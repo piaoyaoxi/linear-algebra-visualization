@@ -1,5 +1,7 @@
 <div align="center">
 
+<p><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
+
 <a href="https://piaoyaoxi.github.io/linear-algebra-visualization/">
   <img src="docs/readme/home.jpg" alt="高等代数可视化首页：夕阳下的玻璃平行六面体" width="100%">
 </a>

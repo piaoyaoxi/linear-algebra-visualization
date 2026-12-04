@@ -54,7 +54,7 @@ defineChapter3Section("elimination", window.LAI18n?.english ? {
       `The operation ${texInline(String.raw`R_2\leftarrow R_2-2R_1`)} gives ${texInline("z=1")}. Both other coefficients vanish, so the plane is parallel to the ${texInline("x")}- and ${texInline("y")}-axes.`,
       `The operation ${texInline(String.raw`R_3\leftarrow R_3-R_1`)} gives ${texInline("-2y=-2")}. To put the pivot in column two above the pivot in column three, swap the second and third rows.`,
       `Back-substitute: ${texInline("z=1")}, ${texInline("y=1")}, and ${texInline("x=2-1-1=0")}.`,
-      `Check the original equations: ${texInline("0+1+1=2")}, ${texInline("0+2+3=5")}, and ${texInline("0-1+1=0")}.`,
+      `Check the original equations: ${texInline(String.raw`0+\nobreak1+\nobreak1=2`)}, ${texInline(String.raw`0+\nobreak2+\nobreak3=5`)}, and ${texInline(String.raw`0-\nobreak1+\nobreak1=0`)}.`,
     ],
   },
   quiz: [

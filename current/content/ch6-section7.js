@@ -1,4 +1,67 @@
-defineChapter6Section("direct-sum", {
+defineChapter6Section("direct-sum", window.LAI18n?.english ? {
+  number: "§7", textbookSection: "Direct Sums of Subspaces", title: "Direct Sums of Subspaces", navTitle: "Direct Sums",
+  question: "What guarantees that a vector can be decomposed, and that the decomposition is unique?",
+  goal: "Recognize direct sums and apply equivalent tests, including for several subspaces. Understand why the decomposition follows the subspace directions and does not require orthogonality.",
+  tags: ["direct sum", "complementary subspace", "unique decomposition"],
+  intro: `${texInline("V=U\\oplus W")} means each vector in ${texInline("V")} can be written uniquely as ${texInline("u+w")}, with ${texInline("u\\in U")} and ${texInline("w\\in W")}. To test uniqueness it suffices to check zero; existence requires ${texInline("U+W=V")}. In ${texInline("\\mathbb R^3")}, a plane through the origin and a line through the origin not contained in it give this decomposition, with projection along the line.`,
+  concepts: [
+    { label: "Direct sum", text: `If each vector in a sum has a unique decomposition, write it as ${texInline("V_1\\oplus V_2")}.` },
+    { label: "Complement", text: `A subspace ${texInline("W")} is a complement of ${texInline("U")} in ${texInline("V")} if ${texInline("V=U\\oplus W")}.` },
+  ],
+  textbook: { reference: "Peking University Advanced Algebra, Chapter 6 §7", items: ["Definition and equivalent tests", "Complementary subspaces", "Direct sums of several subspaces"] },
+  interactive: { type: "slot", title: "When is the decomposition unique?" },
+  theory: {
+    figure: "even-odd", figureLast: true,
+    blocks: [
+      {
+        title: "Equivalent tests for a direct sum",
+        tex: String.raw`V_1+V_2\ \text{is direct}\iff V_1\cap V_2=\{0\}\iff\dim(V_1+V_2)=\dim V_1+\dim V_2`,
+        text: `The sum ${texInline("V_1+V_2")} is direct if each vector in it has a unique expression ${texInline("\\alpha=\\alpha_1+\\alpha_2")}, with ${texInline("\\alpha_i\\in V_i")}. It suffices that zero have only the decomposition ${texInline("0=0+0")}: subtracting two decompositions of the same vector gives a decomposition of zero. The dimension test applies to finite-dimensional subspaces.`,
+      },
+      {
+        title: "Complementary subspaces",
+        text: `Every subspace ${texInline("U")} of a finite-dimensional space ${texInline("V")} has a complement ${texInline("W")} with ${texInline("V=U\\oplus W")}. Extend a basis of ${texInline("U")} to a basis of ${texInline("V")}; the added vectors span one choice of ${texInline("W")}. Complements need not be unique. In ${texInline("\\mathbb R^3")}, any line through the origin not contained in the horizontal plane is a complement of that plane.`,
+      },
+      {
+        title: "Direct sums of several subspaces",
+        tex: String.raw`W_i\cap\sum_{j\ne i}W_j=\{0\}\ (i=1,\dots,s)\iff\dim\sum_i W_i=\sum_i\dim W_i`,
+        text: `For finitely many finite-dimensional subspaces, either test characterizes a direct sum. Pairwise zero intersections do not suffice: three distinct lines through the origin in one plane meet pairwise only at zero, but their dimensions add to ${texInline("1+1+1")}, more than the plane's dimension 2.`,
+      },
+    ],
+    pitfalls: [
+      "A direct sum does not require perpendicular subspaces. Its defining condition is uniqueness of decomposition.",
+      `${texInline("U\\cap W=\\{0\\}")} gives uniqueness on the sum, not existence on the whole space. Two distinct lines through the origin in ${texInline("\\mathbb R^3")} span just a plane.`,
+      "For three or more subspaces, pairwise zero intersections do not give the same test as for two.",
+    ],
+  },
+  example: {
+    title: "Worked example: Symmetric and skew-symmetric parts",
+    question: `Show that ${texInline("\\mathbb R^{n\\times n}")} is the direct sum of the symmetric and skew-symmetric matrix subspaces. Then decompose ${texInline("A=\\begin{pmatrix}1&2\\\\0&3\\end{pmatrix}")}.`,
+    choices: [
+      { text: `${texInline("A=\\begin{pmatrix}1&0\\\\0&3\\end{pmatrix}+\\begin{pmatrix}0&2\\\\0&0\\end{pmatrix}")}` },
+      { text: `${texInline("A=\\begin{pmatrix}1&2\\\\2&3\\end{pmatrix}+\\begin{pmatrix}0&0\\\\-2&0\\end{pmatrix}")}` },
+      { correct: true, text: `${texInline("A=\\begin{pmatrix}1&1\\\\1&3\\end{pmatrix}+\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}")}` },
+      { text: "The decomposition is not unique; the diagonal entries can be assigned to either part." },
+    ],
+    steps: [
+      `Existence: ${texInline("A=\\frac{A+A^T}2+\\frac{A-A^T}2")}. The first summand is symmetric and the second is skew-symmetric.`,
+      `Uniqueness: If ${texInline("B")} is both symmetric and skew-symmetric, then ${texInline("B=B^T=-B")} over the reals, so ${texInline("B=O")}. The two subspaces intersect only at zero.`,
+      `Dimension check: ${texInline("\\frac{n(n+1)}2+\\frac{n(n-1)}2=n^2")}.`,
+      `Substitution gives ${texInline("\\frac{A+A^T}2=\\begin{pmatrix}1&1\\\\1&3\\end{pmatrix}")} and ${texInline("\\frac{A-A^T}2=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}")}. In the first two choices, the second summand is not skew-symmetric.`,
+    ],
+  },
+  quiz: [
+    { question: `Does the ${texInline("x")}-axis have a unique complement in ${texInline("\\mathbb R^2")}?`, answer: `No. Any line through the origin other than the ${texInline("x")}-axis is a complement.` },
+    { question: "If three subspaces intersect pairwise only at zero, must their sum be direct?", answer: `No. In the lab's second mode, the three coplanar lines have generators with ${texInline("w_1+w_2-w_3=0")}, so zero has a nontrivial decomposition.` },
+    { question: `Does ${texInline("U\\cap W=\\{0\\}")} imply ${texInline("U+W=V")}?`, answer: `No. It only says ${texInline("U+W")} is direct. Two distinct lines through the origin in ${texInline("\\mathbb R^3")} span just a plane.` },
+    { question: `If ${texInline("V=U\\oplus W")}, ${texInline("\\dim V=5")}, and ${texInline("\\dim U=2")}, what is ${texInline("\\dim W")}?`, answer: "Three, since the dimensions of the summands add to the dimension of their direct sum." },
+  ],
+  summary: [
+    "For two subspaces, a direct sum is equivalent to a unique decomposition of zero, zero intersection, and (in finite dimensions) additivity of dimension.",
+    "The subspace directions determine the decomposition; orthogonality is not required. Complements need not be unique.",
+    "With several subspaces, check the intersection of each subspace with the sum of the others.",
+  ],
+} : {
   number: "§7",
   textbookSection: "子空间的直和",
   title: "子空间的直和",

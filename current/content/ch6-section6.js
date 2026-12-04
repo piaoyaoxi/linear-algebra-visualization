@@ -1,4 +1,71 @@
-defineChapter6Section("intersection-sum", {
+defineChapter6Section("intersection-sum", window.LAI18n?.english ? {
+  number: "§6",
+  textbookSection: "Intersections and Sums of Subspaces",
+  title: "Intersections and Sums of Subspaces",
+  navTitle: "Intersections and Sums",
+  question: "How large a space do two subspaces span together? How do you avoid counting their common directions twice?",
+  goal: "Work with intersections and sums of subspaces. Use the dimension formula to find either dimension and explain why the intersection is nonzero when the two dimensions add up to more than the ambient dimension.",
+  tags: ["intersection", "sum", "dimension formula"],
+  intro: `${texInline("U+W")} consists of the sums of a vector in ${texInline("U")} and a vector in ${texInline("W")}. It is the smallest subspace containing both. The shared directions contribute to both ${texInline("\\dim U")} and ${texInline("\\dim W")}, so subtract their dimension once. In the lab, move two planes in ${texInline("\\mathbb R^3")} and see whether they can meet only at the origin.`,
+  concepts: [
+    { label: "Sum", text: `${texInline("V_1+V_2=\\{\\alpha_1+\\alpha_2:\\alpha_1\\in V_1,\\ \\alpha_2\\in V_2\\}")}.` },
+    { label: "Dimension formula", text: `${texInline(String.raw`\dim V_1+\dim V_2=\dim(V_1+V_2)+\dim(V_1\cap V_2)`)}.` },
+  ],
+  textbook: { reference: "Peking University Advanced Algebra, Chapter 6 §6", items: ["Intersections and sums", "Sums of spans", "The dimension formula", `Nonzero intersection when the dimensions add to more than ${texInline("n")}`] },
+  interactive: { type: "slot", title: "How large is the sum of two subspaces?" },
+  theory: {
+    figure: "intersection-curves",
+    figureLast: true,
+    blocks: [
+      {
+        title: "Intersections and sums",
+        tex: String.raw`V_1+V_2=\{\alpha_1+\alpha_2:\alpha_1\in V_1,\ \alpha_2\in V_2\}`,
+        text: `Both ${texInline("V_1\\cap V_2")} and ${texInline("V_1+V_2")} are subspaces. A union need not be a subspace. To find the sum of two spans, combine their generators: ${texInline("L(\\alpha_1,\\dots,\\alpha_s)+L(\\beta_1,\\dots,\\beta_t)=L(\\alpha_1,\\dots,\\alpha_s,\\beta_1,\\dots,\\beta_t)")}. A maximal independent sublist is a basis of the sum.`,
+      },
+      {
+        title: "The dimension formula",
+        tex: String.raw`\dim V_1+\dim V_2=\dim(V_1+V_2)+\dim(V_1\cap V_2)`,
+        text: `For finite-dimensional subspaces, take a basis of ${texInline("V_1\\cap V_2")} and extend it separately to bases of ${texInline("V_1")} and ${texInline("V_2")}. Keep the common basis once and combine the vectors added by the two extensions. The resulting list spans the sum and is independent: in any relation, the linear combination of the vectors added on one side would lie in the intersection, forcing its coefficients to vanish. Counting the common basis only once gives the formula.`,
+      },
+      {
+        title: `Corollary: If the dimensions add to more than ${texInline("n")}, the intersection is nonzero`,
+        text: `In an ${texInline("n")}-dimensional space, if ${texInline("\\dim V_1+\\dim V_2>n")}, then ${texInline("V_1\\cap V_2")} contains a nonzero vector. In ${texInline("\\mathbb R^3")}, two planes through the origin share at least a line because ${texInline("2+2>3")}. The figure below shows the same principle in ${texInline("P[x]_4")}.`,
+      },
+    ],
+    pitfalls: [
+      `Do not confuse ${texInline("U+W")} with ${texInline("U\\cup W")}. The sum contains all vectors of the form ${texInline("u+w")}.`,
+      `Concatenating two bases can give a dependent list. To get a basis of ${texInline("U+W")}, discard ${texInline("\\dim(U\\cap W)")} redundant vectors.`,
+      "Two lists can span subspaces with a nonzero intersection even if the lists share no vectors.",
+    ],
+  },
+  example: {
+    title: "Worked example: Intersection and sum in a polynomial space",
+    question: `In ${texInline("P[x]_4")}, the space of polynomials of degree less than four together with zero, let ${texInline("U=\\{p:p(1)=0\\}")} and ${texInline("W=\\{p:p(-1)=0\\}")}. Find ${texInline("U\\cap W")} and its dimension, then determine ${texInline("U+W")}.`,
+    choices: [
+      { text: `${texInline("U\\cap W=\\{0\\}")}; ${texInline("\\dim(U+W)=6")}.` },
+      { text: `${texInline("U\\cap W=\\{c(x^2-1)\\}")} has dimension 1; ${texInline("\\dim(U+W)=5")}.` },
+      { correct: true, text: `${texInline("U\\cap W=\\{(x^2-1)(a+bx)\\}")} has dimension 2; ${texInline("U+W=P[x]_4")}.` },
+      { text: `${texInline("U\\cap W=\\{(x^2-1)(a+bx)\\}")} has dimension 2; ${texInline("U+W=U\\cup W")}.` },
+    ],
+    steps: [
+      `${texInline("\\dim U=\\dim W=3")}. For example, ${texInline("U")} has basis ${texInline("x-1,(x-1)^2,(x-1)^3")}.`,
+      `By the factor theorem, ${texInline("p")} vanishes at both ${texInline("1")} and ${texInline("-1")} exactly when ${texInline("x^2-1")} divides it. The degree bound gives ${texInline("p=(x^2-1)(a+bx)")}, so ${texInline("\\dim(U\\cap W)=2")}.`,
+      `The dimension formula gives ${texInline("\\dim(U+W)=3+3-2=4=\\dim P[x]_4")}, hence ${texInline("U+W=P[x]_4")}.`,
+      `Even before finding a basis, ${texInline("3+3>4")} guarantees a nonzero intersection. For example, ${texInline("x^2-1")} lies in ${texInline("U\\cap W")}.`,
+    ],
+  },
+  quiz: [
+    { question: `What is the dimension of the intersection of two distinct two-dimensional subspaces of ${texInline("\\mathbb R^3")}?`, answer: `Exactly one. The sum strictly contains either plane and so is ${texInline("\\mathbb R^3")}. The intersection has dimension ${texInline("2+2-3=1")}.` },
+    { question: `Can two two-dimensional subspaces of ${texInline("\\mathbb R^4")} intersect only in the zero vector?`, answer: `Yes. For example, take ${texInline("L(\\varepsilon_1,\\varepsilon_2)")} and ${texInline("L(\\varepsilon_3,\\varepsilon_4)")} for a basis ${texInline("\\varepsilon_1,\\dots,\\varepsilon_4")}. Their dimensions add to four, not more than four.` },
+    { question: `When does ${texInline("\\dim(U+W)=\\dim U+\\dim W")} hold for finite-dimensional subspaces?`, answer: `Exactly when ${texInline("U\\cap W=\\{0\\}")}. This is the condition for a direct sum.` },
+    { question: `Let ${texInline("U=L(\\alpha_1,\\alpha_2)")} and ${texInline("W=L(\\beta_1,\\beta_2)")}. Each pair is independent, but the four vectors together have rank 3. What is ${texInline("\\dim(U\\cap W)")}?`, answer: `Since ${texInline("\\dim(U+W)=3")}, the intersection has dimension ${texInline("2+2-3=1")}.` },
+  ],
+  summary: [
+    "The intersection and sum are subspaces. The sum is the smallest subspace containing both.",
+    `${texInline(String.raw`\dim V_1+\dim V_2=\dim(V_1+V_2)+\dim(V_1\cap V_2)`)}.`,
+    "If the dimensions add to more than the ambient dimension, the intersection is nonzero.",
+  ],
+} : {
   number: "§6",
   textbookSection: "子空间的交与和",
   title: "子空间的交与和",

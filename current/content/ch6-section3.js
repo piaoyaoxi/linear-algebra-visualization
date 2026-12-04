@@ -1,4 +1,70 @@
-defineChapter6Section("basis-coordinates", {
+defineChapter6Section("basis-coordinates", window.LAI18n?.english ? {
+  number: "§3",
+  textbookSection: "Dimension, Bases, and Coordinates",
+  title: "Dimension, Bases, and Coordinates",
+  navTitle: "Dimension, Bases, and Coordinates",
+  question: "Once you choose a basis, how does an abstract vector become a list of numbers? Why is that list unique?",
+  goal: "Understand bases, dimension, and coordinates. Use coordinates to test polynomials or matrices for linear dependence, and find the coordinates of a vector in a given basis.",
+  tags: ["basis", "dimension", "coordinates", "finite-dimensional", "infinite-dimensional"],
+  intro: `With the basis ${texInline(String.raw`1,x,x^2`)} of ${texInline(String.raw`P[x]_3`)}, a polynomial ${texInline(String.raw`a_0+a_1x+a_2x^2`)} becomes the point ${texInline(String.raw`(a_0,a_1,a_2)`)} in three-dimensional coordinate space. Coordinates preserve addition and scalar multiplication, so you can read linear relations between the polynomials directly from their coordinate vectors.`,
+  concepts: [
+    { label: "Basis", text: "A linearly independent list of vectors spanning the whole space." },
+    { label: "Coordinates", text: "The unique coefficients that express a vector as a linear combination of an ordered basis." },
+  ],
+  textbook: { reference: "Peking University Advanced Algebra, Chapter 6 §3", items: ["Linear independence and span", "Bases and dimension", "Coordinates", "Finite- and infinite-dimensional spaces"] },
+  interactive: { type: "slot", title: "Polynomials and their coordinate points" },
+  theory: {
+    blocks: [
+      {
+        title: "Bases and dimension",
+        tex: String.raw`V=L(\varepsilon_1,\dots,\varepsilon_n),\qquad \varepsilon_1,\dots,\varepsilon_n\ \text{linearly independent}`,
+        text: `Under these conditions, ${texInline("\\varepsilon_1,\\dots,\\varepsilon_n")} is a basis of ${texInline("V")} and ${texInline("\\dim V=n")}. The space ${texInline("P[x]_n")} has basis ${texInline("1,x,\\dots,x^{n-1}")} and dimension ${texInline("n")}. The matrix space ${texInline("P^{m\\times n}")} has the matrix units ${texInline("E_{ij}")} as a basis and has dimension ${texInline("mn")}. In contrast, any finite list of polynomials has bounded degree and cannot span all of ${texInline("P[x]")}, so that space is infinite-dimensional.`,
+      },
+      {
+        title: "Coordinates",
+        tex: String.raw`\alpha=a_1\varepsilon_1+a_2\varepsilon_2+\cdots+a_n\varepsilon_n\ \longleftrightarrow\ (a_1,a_2,\dots,a_n)`,
+        text: `The basis vectors are linearly independent, so the coefficients in this expansion are unique. They are the coordinates of ${texInline("\\alpha")} in the given basis. Their order matters: swapping two basis vectors swaps the corresponding coordinates.`,
+      },
+      {
+        title: "Testing dependence in coordinates",
+        tex: String.raw`k_1\alpha_1+\cdots+k_s\alpha_s=0\iff k_1X_1+\cdots+k_sX_s=0`,
+        text: `Here ${texInline("X_i")} is the coordinate vector of ${texInline("\\alpha_i")} in one fixed basis. The coordinate map preserves linear combinations and is one-to-one. Thus the original vectors are linearly dependent exactly when their coordinate vectors are. To test whether a list of polynomials or matrices is a basis, check the rank and the number of columns, or the determinant if the coordinate matrix is square.`,
+      },
+    ],
+    pitfalls: [
+      "Counting entries is not the same as finding the dimension. A real symmetric 2 × 2 matrix has four entries, but only three can vary independently.",
+      "Coordinates are relative to a choice of basis and its order.",
+      "Three polynomials may be dependent even if no two are scalar multiples. The preset shows an example.",
+    ],
+  },
+  example: {
+    title: "Worked example: Testing a basis and finding coordinates",
+    question: `Do ${texInline("1+x,\\ x+x^2,\\ 1+x^2")} form a basis of ${texInline("P[x]_3")}? If so, find the coordinates of ${texInline("2+3x+x^2")} in that basis.`,
+    choices: [
+      { text: `No. The polynomial ${texInline("1+x^2")} is a linear combination of the first two.` },
+      { text: `Yes. The coordinates are ${texInline("(1,1,1)")}.` },
+      { text: `Yes. The coordinates are ${texInline("(2,3,1)")}.` },
+      { correct: true, text: `Yes. The coordinates are ${texInline("(2,1,0)")}.` },
+    ],
+    steps: [
+      `In the basis ${texInline("1,x,x^2")}, the three coordinate vectors are ${texInline("(1,1,0),(0,1,1),(1,0,1)")}. The coordinate matrix has determinant ${texInline("2\\ne0")}, so the three are independent. Since ${texInline("\\dim P[x]_3=3")}, they form a basis.`,
+      `Write ${texInline("2+3x+x^2=a(1+x)+b(x+x^2)+c(1+x^2)")}. Comparing coefficients gives ${texInline("a+c=2,\\ a+b=3,\\ b+c=1")}.`,
+      `Adding the three equations gives ${texInline("a+b+c=3")}, hence ${texInline("a=2,\\ b=1,\\ c=0")}.`,
+      `Check: ${texInline("2(1+x)+(x+x^2)=2+3x+x^2")}. The new coordinates ${texInline("(2,1,0)")} differ from ${texInline("(2,3,1)")}, the coordinates in ${texInline("1,x,x^2")}.`,
+    ],
+  },
+  quiz: [
+    { question: "What is the dimension of the space of real symmetric 2 × 2 matrices?", answer: `Three. One basis is ${texInline("E_{11},\\ E_{22},\\ E_{12}+E_{21}")}. The two diagonal entries and one off-diagonal entry determine the matrix.` },
+    { question: `What is the dimension of ${texInline("\\mathbb C")} over ${texInline("\\mathbb R")}? What is its dimension over ${texInline("\\mathbb C")}?`, answer: `Two and one, respectively. Over ${texInline("\\mathbb R")}, use ${texInline("1,\\mathrm i")}; over ${texInline("\\mathbb C")}, any single nonzero complex number is a basis.` },
+    { question: `Why does ${texInline("P[x]")} have no finite basis?`, answer: `Take any finite list of polynomials and choose an upper bound ${texInline("m")} for their degrees. A linear combination still has degree at most ${texInline("m")} if it is nonzero. In particular, the list cannot span ${texInline("x^{m+1}")}.` },
+    { question: `In the lab, if you move the coordinate point for ${texInline("p_3")} to ${texInline("(-1,-\\tfrac12,-\\tfrac12)")}, do the three polynomials form a basis?`, answer: `No. The coordinate relation ${texInline("(-1,-\\tfrac12,-\\tfrac12)=(1,0,2)-\\tfrac12(4,1,5)")} gives ${texInline("p_3=p_1-\\tfrac12p_2")}. The three points and the origin lie in a plane.` },
+  ],
+  summary: [
+    "A basis is linearly independent and spans the whole space. The number of vectors in a finite basis is the dimension.",
+    "In an ordered basis, each vector has unique coordinates, and the coordinate map preserves vector operations.",
+    "Test abstract vectors for linear dependence by testing their coordinate vectors.",
+  ],
+} : {
   number: "§3",
   textbookSection: "维数·基与坐标",
   title: "维数·基与坐标",

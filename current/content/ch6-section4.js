@@ -1,4 +1,70 @@
-defineChapter6Section("change-of-basis", {
+defineChapter6Section("change-of-basis", window.LAI18n?.english ? {
+  number: "§4",
+  textbookSection: "Changes of Basis and Coordinates",
+  title: "Changes of Basis and Coordinates",
+  navTitle: "Change of Basis",
+  question: "How do the coordinates of a fixed vector change when you switch bases? How do you keep track of the direction of the transition matrix?",
+  goal: `Build the transition matrix ${texInline(String.raw`(\eta_1,\dots,\eta_n)=(\varepsilon_1,\dots,\varepsilon_n)A`)} and use ${texInline("X=AY")} to change coordinates. Recognize the coordinates in the shifted polynomial basis ${texInline("1,x-a,(x-a)^2")} as Taylor coefficients.`,
+  tags: ["transition matrix", "coordinate change", "X=AY", "Taylor coefficients"],
+  intro: `A change of basis leaves the vector itself fixed. Put the old-basis coordinates of the new basis vectors in the columns of ${texInline("A")}. Then the old coordinates ${texInline("X")} and new coordinates ${texInline("Y")} of any vector satisfy ${texInline("X=AY")}. Vary ${texInline("a")} to see how one parabola is described in a family of bases.`,
+  concepts: [
+    { label: "Transition matrix", text: `The transition matrix ${texInline("A")} from ${texInline("\\varepsilon")} to ${texInline("\\eta")} satisfies ${texInline("(\\eta)=(\\varepsilon)A")}. Column ${texInline("j")} gives the coordinates of ${texInline("\\eta_j")} in ${texInline("\\varepsilon")}.` },
+    { label: "Coordinate change", text: `The old coordinates ${texInline("X")} and new coordinates ${texInline("Y")} satisfy ${texInline("X=AY")}.` },
+  ],
+  textbook: { reference: "Peking University Advanced Algebra, Chapter 6 §4", items: ["Changes of basis and transition matrices", "Invertibility of transition matrices", `The coordinate formula ${texInline("X=AY")}`] },
+  interactive: { type: "slot", title: "Same curve, different basis" },
+  theory: {
+    blocks: [
+      {
+        title: "The transition matrix",
+        tex: String.raw`(\eta_1,\eta_2,\dots,\eta_n)=(\varepsilon_1,\varepsilon_2,\dots,\varepsilon_n)A`,
+        text: `In this book's convention, ${texInline("A")} is the transition matrix from basis ${texInline("\\varepsilon")} to basis ${texInline("\\eta")}. Its ${texInline("j")}-th column gives the coordinates of ${texInline("\\eta_j")} in ${texInline("\\varepsilon")}. Since both lists are bases, ${texInline("A")} is invertible. The transition matrix for the reverse change of basis is ${texInline("A^{-1}")}.`,
+      },
+      {
+        title: "Changing the coordinate column",
+        tex: String.raw`X=AY,\qquad Y=A^{-1}X`,
+        text: `Let ${texInline("X,Y")} be the coordinates of the same vector ${texInline("\\alpha")} in bases ${texInline("\\varepsilon,\\eta")}, respectively. Then ${texInline("\\alpha=(\\varepsilon)X=(\\eta)Y=(\\varepsilon)AY")}. Uniqueness of coordinates in ${texInline("\\varepsilon")} gives ${texInline("X=AY")}. In ${texInline("\\mathbb R^n")}, put the two bases in the columns of ${texInline("U,W")}; then ${texInline("W=UA")} and ${texInline("A=U^{-1}W")}. Some books write ${texInline("P_{U\\leftarrow W}")} to indicate that this matrix converts coordinates in ${texInline("W")} to coordinates in ${texInline("U")}.`,
+      },
+      {
+        title: "Taylor coordinates of a polynomial",
+        tex: String.raw`p(x)=p(a)+p'(a)(x-a)+\tfrac12p''(a)(x-a)^2`,
+        text: `In ${texInline("P[x]_3")}, the transition matrix from ${texInline("1,x,x^2")} to ${texInline("1,x-a,(x-a)^2")} is ${texInline("A_a=\\begin{pmatrix}1&-a&a^2\\\\0&1&-2a\\\\0&0&1\\end{pmatrix}")}. The new coordinates of ${texInline("p")} are ${texInline("(p(a),p'(a),\\tfrac12p''(a))")}. The reverse transition satisfies ${texInline("A_a^{-1}=A_{-a}")}: it is obtained by replacing ${texInline("a")} with ${texInline("-a")}.`,
+      },
+    ],
+    pitfalls: [
+      `Do not replace ${texInline("X=AY")} with ${texInline("Y=AX")}. The columns of ${texInline("A")} describe the new basis in old coordinates, so multiplying by ${texInline("A")} converts new coordinates to old ones.`,
+      `Putting the old basis vectors in the new coordinates gives ${texInline("A^{-1}")}, not ${texInline("A")}.`,
+      "A change of basis describes the same vector with different coordinates; it does not apply a transformation to the vector itself.",
+    ],
+  },
+  example: {
+    title: "Worked example: The transition matrix and the new coordinates",
+    question: `In ${texInline("P[x]_3")}, find the transition matrix ${texInline("A")} from ${texInline("1,x,x^2")} to ${texInline("1,x-1,(x-1)^2")} and the coordinates ${texInline("Y")} of ${texInline("p=2+3x+x^2")} in the new basis.`,
+    choices: [
+      { text: `${texInline("A=\\begin{pmatrix}1&1&1\\\\0&1&2\\\\0&0&1\\end{pmatrix}")}, ${texInline("Y=(6,5,1)^T")}` },
+      { correct: true, text: `${texInline("A=\\begin{pmatrix}1&-1&1\\\\0&1&-2\\\\0&0&1\\end{pmatrix}")}, ${texInline("Y=(6,5,1)^T")}` },
+      { text: `${texInline("A=\\begin{pmatrix}1&-1&1\\\\0&1&-2\\\\0&0&1\\end{pmatrix}")}, ${texInline("Y=(2,3,1)^T")}` },
+      { text: `${texInline("A=\\begin{pmatrix}1&-1&1\\\\0&1&-2\\\\0&0&1\\end{pmatrix}")}, ${texInline("Y=(0,1,1)^T")}` },
+    ],
+    steps: [
+      `Write each new basis vector in old coordinates: ${texInline("1\\to(1,0,0)^T")}, ${texInline("x-1\\to(-1,1,0)^T")}, and ${texInline("(x-1)^2=1-2x+x^2\\to(1,-2,1)^T")}. These are the columns of ${texInline("A")}.`,
+      `The old coordinates are ${texInline("X=(2,3,1)^T")}. From ${texInline("X=AY")}, get ${texInline("Y=A^{-1}X")}, where ${texInline("A^{-1}=\\begin{pmatrix}1&1&1\\\\0&1&2\\\\0&0&1\\end{pmatrix}")} is the transition matrix for reversing the change of basis.`,
+      `Thus ${texInline("Y=A^{-1}X=(6,5,1)^T")}, so ${texInline("p=6+5(x-1)+(x-1)^2")}. You can also compute ${texInline("p(1)=6,\\ p'(1)=5,\\ \\tfrac12p''(1)=1")} directly.`,
+      `Check ${texInline("AY=(6-5+1,\\ 5-2,\\ 1)^T=(2,3,1)^T=X")}. The distractors either swap ${texInline("A")} and ${texInline("A^{-1}")}, leave the old coordinates unchanged, or compute ${texInline("Y=AX=(0,1,1)^T")} using the matrix in the wrong direction.`,
+    ],
+  },
+  quiz: [
+    { question: `What is the transition matrix from ${texInline("1,x-1,(x-1)^2")} to ${texInline("1,x,x^2")}?`, answer: `The matrix is ${texInline("A^{-1}=\\begin{pmatrix}1&1&1\\\\0&1&2\\\\0&0&1\\end{pmatrix}")}. Its columns come from expanding ${texInline("1")}, ${texInline("x=(x-1)+1")}, and ${texInline("x^2=(x-1)^2+2(x-1)+1")} in the shifted basis. This is ${texInline("A_{-1}")}.` },
+    { question: `How do the coordinates change if every basis vector doubles, so that ${texInline("\\eta_i=2\\varepsilon_i")}?`, answer: `Then ${texInline("A=2E")} and ${texInline("X=2Y")}. So ${texInline("Y=\\tfrac12X")}: the new coordinates are half the old ones.` },
+    { question: `The transition matrix from ${texInline("\\varepsilon")} to ${texInline("\\eta")} is ${texInline("A")}, and from ${texInline("\\eta")} to ${texInline("\\zeta")} it is ${texInline("B")}. What is the transition matrix from ${texInline("\\varepsilon")} to ${texInline("\\zeta")}?`, answer: `It is ${texInline("AB")}, since ${texInline("(\\zeta)=(\\eta)B=(\\varepsilon)AB")}.` },
+    { question: `Why does the point ${texInline("X")} stay fixed in the lab when you drag ${texInline("a")}?`, answer: `${texInline("X")} gives the coordinates of ${texInline("p")} in the old basis ${texInline("1,x,x^2")}. Neither the polynomial nor that basis changes. What changes are the new basis vectors ${texInline("\\eta_j")} (the columns of ${texInline("A_a")}) and the coefficients ${texInline("Y")} needed to reach ${texInline("X")} using those vectors.` },
+  ],
+  summary: [
+    `${texInline(String.raw`(\eta)=(\varepsilon)A`)}: the columns of ${texInline("A")} express the new basis in the old basis.`,
+    `${texInline("X=AY")}, with old coordinates on the left. The reverse transition matrix is ${texInline("A^{-1}")}.`,
+    `The coordinates in ${texInline("1,x-a,(x-a)^2")} are the Taylor coefficients at ${texInline("a")}.`,
+  ],
+} : {
   number: "§4",
   textbookSection: "基变换与坐标变换",
   title: "基变换与坐标变换",

@@ -1,5 +1,9 @@
 /* Chapter 5 geometry-first interactive layer. */
 (() => {
+  const s4Text = (zh, en) => window.LAI18n?.english ? en : zh;
+  const s3Text = (zh, en) => window.LAI18n?.english ? en : zh;
+  const s2Text = (zh, en) => window.LAI18n?.english ? en : zh;
+  const s1Text = (zh, en) => window.LAI18n?.english ? en : zh;
   const M = () => window.Ch5Math;
   const inline = (s) => (window.texInline ? window.texInline(s) : s);
   const $ = (r, s) => r.querySelector(s);
@@ -46,21 +50,21 @@
   }
 
   function counts(inn) {
-    return `<div class="qv-counts"><span>正<strong>${inn.p}</strong></span><span>负<strong>${inn.q}</strong></span><span>零<strong>${inn.zero}</strong></span></div>`;
+    return `<div class="qv-counts"><span>${s3Text("正", "+")}<strong>${inn.p}</strong></span><span>${s3Text("负", "−")}<strong>${inn.q}</strong></span><span>${s3Text("零", "0")}<strong>${inn.zero}</strong></span></div>`;
   }
 
   function mountS1(root) {
-    root.innerHTML = `<h2>交互实验</h2><div class="qv-lab"><header class="qv-head"><h3>矩阵变了，曲面上的同一个高度没有变</h3><p>选择变量替换，再选择测试向量。左边在 ${inline("x=Cy")} 处读 ${inline("A")} 的曲面高度，右边在 ${inline("y")} 处读 ${inline("B=C^TAC")} 的曲面高度。</p></header><div data-s1-gate></div><div class="ch5-toolbar" role="group">${[
-      ["identity", "不变"],
-      ["swap", "交换变量"],
-      ["shear", "剪切"],
-      ["scale", "缩放"],
-      ["singular", "奇异压缩"],
+    root.innerHTML = `<h2>${s1Text("交互实验", "Interactive experiment")}</h2><div class="qv-lab"><header class="qv-head"><h3>${s1Text("矩阵变了，曲面上的同一个高度没有变", "Different matrices, same height")}</h3><p>${window.LAI18n?.english ? `Choose a substitution and a test vector. Compare the height of the original surface ${inline("A")} at ${inline("x=Cy")} with that of the transformed surface ${inline("B=C^TAC")} at ${inline("y")}.` : `选择变量替换，再选择测试向量。左边在 ${inline("x=Cy")} 处读 ${inline("A")} 的曲面高度，右边在 ${inline("y")} 处读 ${inline("B=C^TAC")} 的曲面高度。`}</p></header><div data-s1-gate></div><div class="ch5-toolbar" role="group" aria-label="${s1Text("变量替换预设", "Substitution presets")}">${[
+      ["identity", s1Text("不变", "Identity")],
+      ["swap", s1Text("交换变量", "Swap variables")],
+      ["shear", s1Text("剪切", "Shear")],
+      ["scale", s1Text("缩放", "Scale")],
+      ["singular", s1Text("奇异压缩", "Singular collapse")],
     ]
       .map(([k, l], i) => `<button type="button" ${i ? "" : 'class="is-active"'} data-s1-preset="${k}">${l}</button>`)
       .join(
         "",
-      )}</div><div class="qv-same"><figure><canvas data-s1-a-canvas></canvas><figcaption>先算 ${inline("x=Cy")}，再看 ${inline("x^TAx")}</figcaption></figure><div class="qv-equals"><strong data-s1-eq>?</strong><span data-s1-eq-copy>两根高度杆</span></div><figure><canvas data-s1-b-canvas></canvas><figcaption>在 ${inline("y")} 坐标中直接看 ${inline("y^TBy")}</figcaption></figure></div><div class="ch5-toolbar" role="group">${[
+      )}</div><div class="qv-same"><figure><canvas data-s1-a-canvas></canvas><figcaption>${window.LAI18n?.english ? `Compute ${inline("x=Cy")}, then read ${inline("x^TAx")}.` : `先算 ${inline("x=Cy")}，再看 ${inline("x^TAx")}`}</figcaption></figure><div class="qv-equals"><strong data-s1-eq>?</strong><span data-s1-eq-copy>${s1Text(s1Text("两根高度杆", "Height markers"), "Height markers")}</span></div><figure><canvas data-s1-b-canvas></canvas><figcaption>${window.LAI18n?.english ? `Read ${inline("y^TBy")} directly in the ${inline("y")} coordinates.` : `在 ${inline("y")} 坐标中直接看 ${inline("y^TBy")}`}</figcaption></figure></div><div class="ch5-toolbar" role="group" aria-label="${s1Text("测试向量", "Test vectors")}">${[
       ["e1", "y=(1,0)"],
       ["e2", "y=(0,1)"],
       ["sum", "y=(1,1)"],
@@ -103,14 +107,14 @@
       root: lab,
       manual: true,
       key: "visuals/ch5/geometry-upgrade.js#s1",
-      question: `换一种变量替换 ${inline("x=Cy")}。左图在 ${inline("x")} 处读 ${inline("A")} 的曲面高度 ${inline("x^TAx")}，右图在 ${inline("y")} 处读 ${inline("B=C^TAC")} 的曲面高度 ${inline("y^TBy")}。两根高度杆会怎样？`,
+      question: (window.LAI18n?.english ? `Choose another substitution ${inline("x=Cy")}. Compare the original height ${inline("x^TAx")} for ${inline("A")} at ${inline("x")} with the transformed height ${inline("y^TBy")} for ${inline("B=C^TAC")} at ${inline("y")}. How do the height markers compare?` : `换一种变量替换 ${inline("x=Cy")}。左图在 ${inline("x")} 处读 ${inline("A")} 的曲面高度 ${inline("x^TAx")}，右图在 ${inline("y")} 处读 ${inline("B=C^TAC")} 的曲面高度 ${inline("y^TBy")}。两根高度杆会怎样？`),
       options: [
-        ["一样高：同一个函数值，只是换了变量写法", true, ""],
-        [`右边更高：${inline("B")} 的元素变大了`, false, "B 的元素变大，但它在 y 处读数，而 x=Cy 往往更长；两根杆顶在同一水平面上。"],
-        [`要看测试向量 ${inline("y")} 取哪一个`, false, "三个 y 下两根杆都一样高。"],
-        [`只有 ${inline("\\det C\\ne0")} 时才一样高`, false, "奇异压缩下两根杆也一样高；det C=0 影响的是能不能称为合同。"],
+        [s1Text("一样高：同一个函数值，只是换了变量写法", "Equal: both mark the same function value"), true, ""],
+        [(window.LAI18n?.english ? `The transformed height is greater: the entries of ${inline("B")} get larger` : `右边更高：${inline("B")} 的元素变大了`), false, s1Text("B 的元素变大，但它在 y 处读数，而 x=Cy 往往更长；两根杆顶在同一水平面上。", "Compare the value of B at y with the value of A at x = Cy. The two markers reach the same height.")],
+        [(window.LAI18n?.english ? `It depends on the choice of ${inline("y")}` : `要看测试向量 ${inline("y")} 取哪一个`), false, s1Text("三个 y 下两根杆都一样高。", "The heights agree for every test vector y.")],
+        [(window.LAI18n?.english ? `They agree only when ${inline("\\det C\\ne0")}` : `只有 ${inline("\\det C\\ne0")} 时才一样高`), false, s1Text("奇异压缩下两根杆也一样高；det C=0 影响的是能不能称为合同。", "The heights also agree for a singular substitution. Singularity means the substitution cannot establish congruence.")],
       ],
-      right: `✓ 两根杆顶在同一个水平面上：${inline("y^TBy=y^T(C^TAC)y=(Cy)^TA(Cy)=x^TAx")}。所以换变量后，新矩阵就是 ${inline("C^TAC")}。`,
+      right: (window.LAI18n?.english ? `✓ The markers reach the same height: ${inline("y^TBy=y^T(C^TAC)y=(Cy)^TA(Cy)=x^TAx")}. The substitution gives the matrix ${inline("C^TAC")}.` : `✓ 两根杆顶在同一个水平面上：${inline("y^TBy=y^T(C^TAC)y=(Cy)^TA(Cy)=x^TAx")}。所以换变量后，新矩阵就是 ${inline("C^TAC")}。`),
       onReveal: () => paint(),
     });
     function paint() {
@@ -133,21 +137,21 @@
       $(root, "[data-s1-left]").textContent = open ? num(l, 4) : "?";
       $(root, "[data-s1-right]").textContent = open ? num(r, 4) : "?";
       $(root, "[data-s1-eq]").textContent = open ? "=" : "?";
-      $(root, "[data-s1-eq-copy]").textContent = open ? `同一高度 ${num(l, 4)}` : "两根高度杆";
+      $(root, "[data-s1-eq-copy]").textContent = open ? `${s1Text("同一高度", "Same height:")} ${num(l, 4)}` : s1Text("两根高度杆", "Height markers");
       const s = $(root, "[data-s1-status]");
       if (!open) {
         s.className = "ch5-status";
-        s.textContent = "先猜一猜";
-        $(root, "[data-s1-title]").textContent = "猜好之后换一种替换";
-        $(root, "[data-s1-copy]").textContent = "看两根高度杆的顶端：它们是否落在同一个水平面上。";
+        s.textContent = s1Text("先猜一猜", "Make a prediction");
+        $(root, "[data-s1-title]").textContent = s1Text("猜好之后换一种替换", "Make a prediction, then change the substitution");
+        $(root, "[data-s1-copy]").textContent = s1Text("看两根高度杆的顶端：它们是否落在同一个水平面上。", "Compare the tops of the height markers. Do they lie in the same horizontal plane?");
         return;
       }
       s.className = `ch5-status ${ok ? "is-ok" : "is-warn"}`;
-      s.textContent = ok ? "合同成立" : "不是合同";
-      $(root, "[data-s1-title]").textContent = ok ? "坐标换了，二次型没有换" : "一个方向被压掉，无法反解";
+      s.textContent = ok ? s1Text("合同成立", "Congruent") : s1Text("不是合同", "Singular substitution");
+      $(root, "[data-s1-title]").textContent = ok ? s1Text("坐标换了，二次型没有换", "The coordinates change; the quadratic form stays the same") : s1Text("一个方向被压掉，无法反解", "One direction collapses, so the substitution cannot be reversed");
       $(root, "[data-s1-copy]").innerHTML = ok
-        ? `${inline("\\det C\\ne0")}，新旧变量可互相恢复；两根高度杆顶在同一个水平面上。`
-        : `代数恒等式仍成立，但 ${inline("\\det C=0")}，所以这不是非退化变量替换，也不能称为合同。`;
+        ? (window.LAI18n?.english ? `Since ${inline("\\det C\\ne0")}, you can recover either coordinate description from the other. The height markers agree.` : `${inline("\\det C\\ne0")}，新旧变量可互相恢复；两根高度杆顶在同一个水平面上。`)
+        : (window.LAI18n?.english ? `The heights still agree, but ${inline("\\det C=0")}. For this preset, the matrix rank drops from 2 to 1, so the matrices are not congruent.` : `代数恒等式仍成立，但 ${inline("\\det C=0")}，这个替换不可逆；在这个例子中，矩阵的秩由 2 降为 1，所以它们不合同。`);
     }
     $$(root, "[data-s1-preset]").forEach((b) =>
       b.addEventListener(
@@ -179,16 +183,16 @@
   }
 
   function mountS2(root) {
-    root.innerHTML = `<h2>交互实验</h2><div class="qv-lab"><header class="qv-head"><h3>配方：换一组变量，让交叉项消失</h3><p>每前进一步，公式、替换矩阵 ${inline("C")} 和曲面同步更新。曲面始终画在当前变量的坐标里；曲面下方的小图是从正上方看到的等高线。</p></header><div data-s2-gate></div><div class="ch5-toolbar">${[
-      ["regular", "含交叉项"],
-      ["cross", "只有交叉项"],
-      ["rank1", "退化为一个平方"],
-      ["indef", "一正一负"],
+    root.innerHTML = `<h2>${s2Text("交互实验", "Interactive experiment")}</h2><div class="qv-lab"><header class="qv-head"><h3>${s2Text("配方：换一组变量，让交叉项消失", "Complete the square to remove the cross term")}</h3><p>${window.LAI18n?.english ? `Each step updates the expression, matrix ${inline("C")}, and surface. The surface uses the current variables. The inset shows its level curves from above.` : `每前进一步，公式、替换矩阵 ${inline("C")} 和曲面同步更新。曲面始终画在当前变量的坐标里；曲面下方的小图是从正上方看到的等高线。`}</p></header><div data-s2-gate></div><div class="ch5-toolbar">${[
+      ["regular", s2Text("含交叉项", "With a cross term")],
+      ["cross", s2Text("只有交叉项", "Cross term only")],
+      ["rank1", s2Text("退化为一个平方", "One square")],
+      ["indef", s2Text("一正一负", "Opposite signs")],
     ]
       .map(([k, l], i) => `<button type="button" ${i ? "" : 'class="is-active"'} data-s2-preset="${k}">${l}</button>`)
       .join(
         "",
-      )}</div><div class="qv-stepbar"><span data-s2-step-count></span><button data-s2-nav="prev">上一步</button><button class="is-primary" data-s2-nav="next">下一步</button><button data-s2-nav="reset">重置</button></div><div class="qv-progress" data-s2-progress></div><div class="qv-two"><section><div class="qv-s2-stage"><canvas class="qv-main-canvas" data-s2-canvas></canvas><figure class="qv-s2-inset"><canvas data-s2-top aria-label="俯视等高线"></canvas><figcaption data-s2-top-caption>俯视 · 等高线</figcaption></figure></div><p data-s2-look></p></section><aside><div class="qv-step"><span data-s2-kicker></span><h4 data-s2-title></h4><div data-s2-poly></div><p data-s2-note></p></div><div class="qv-s2-mats"><div><h4>当前替换 ${inline("C")}</h4><div class="ch5-matrix-wrap" data-s2-c></div></div><div><h4>当前矩阵</h4><div class="ch5-matrix-wrap" data-s2-d></div></div><p data-s2-substitution></p></div><div class="qv-values"><span>${inline("\\det C")}<strong data-s2-det></strong></span><span>交叉项系数<strong data-s2-cross></strong></span><span>原秩<strong data-s2-rank-a></strong></span><span>当前秩<strong data-s2-rank-d></strong></span></div><div class="qv-result" data-s2-result><span class="ch5-status" data-s2-status></span><div><h4 data-s2-result-title></h4><p data-s2-result-copy></p></div></div></aside></div></div>`;
+      )}</div><div class="qv-stepbar"><span data-s2-step-count></span><button data-s2-nav="prev">${s2Text("上一步", "Back")}</button><button class="is-primary" data-s2-nav="next">${s2Text("下一步", "Next")}</button><button data-s2-nav="reset">${s2Text("重置", "Reset")}</button></div><div class="qv-progress" data-s2-progress></div><div class="qv-two"><section><div class="qv-s2-stage"><canvas class="qv-main-canvas" data-s2-canvas></canvas><figure class="qv-s2-inset"><canvas data-s2-top aria-label="${s2Text("俯视等高线", "Level curves viewed from above")}"></canvas><figcaption data-s2-top-caption>${s2Text("俯视 · 等高线", "Top view · level curves")}</figcaption></figure></div><p data-s2-look></p></section><aside><div class="qv-step"><span data-s2-kicker></span><h4 data-s2-title></h4><div data-s2-poly></div><p data-s2-note></p></div><div class="qv-s2-mats"><div><h4>${window.LAI18n?.english ? `Substitution ${inline("C")}` : `当前替换 ${inline("C")}`}</h4><div class="ch5-matrix-wrap" data-s2-c></div></div><div><h4>${s2Text("当前矩阵", "Current matrix")}</h4><div class="ch5-matrix-wrap" data-s2-d></div></div><p data-s2-substitution></p></div><div class="qv-values"><span>${inline("\\det C")}<strong data-s2-det></strong></span><span>${s2Text("交叉项系数", "Cross-term coefficient")}<strong data-s2-cross></strong></span><span>${s2Text("原秩", "Original rank")}<strong data-s2-rank-a></strong></span><span>${s2Text("当前秩", "Current rank")}<strong data-s2-rank-d></strong></span></div><div class="qv-result" data-s2-result><span class="ch5-status" data-s2-status></span><div><h4 data-s2-result-title></h4><p data-s2-result-copy></p></div></div></aside></div></div>`;
     const presets = {
         regular: M().mat2FromAbc(1, 2, 6),
         cross: M().mat2FromAbc(0, 1, 0),
@@ -203,14 +207,14 @@
       root: lab,
       manual: true,
       key: "visuals/ch5/geometry-upgrade.js#s2",
-      question: `例子“含交叉项”：${inline("q=x_1^2+4x_1x_2+6x_2^2")} 的等高线是斜着的椭圆。配方换成新变量 ${inline("y")} 以后，在 ${inline("y")} 的坐标里这些椭圆会怎样？`,
+      question: (window.LAI18n?.english ? `In “With a cross term,” ${inline("q=x_1^2+4x_1x_2+6x_2^2")} has tilted elliptical level curves. After completing the square and changing variables to ${inline("y")}, what happens to the ellipses in the ${inline("y")} coordinates?` : `例子“含交叉项”：${inline("q=x_1^2+4x_1x_2+6x_2^2")} 的等高线是斜着的椭圆。配方换成新变量 ${inline("y")} 以后，在 ${inline("y")} 的坐标里这些椭圆会怎样？`),
       options: [
-        [`椭圆的两条轴摆正，落在 ${inline("y_1")}、${inline("y_2")} 坐标轴上`, true, ""],
-        ["椭圆仍然斜着，只是大小变了", false, "终点没有 y₁y₂ 项，等高线 y₁²+2y₂²=常数 的轴就在坐标轴上。"],
-        ["椭圆变成圆", false, "两个平方项的系数是 1 和 2，不相等，仍是椭圆。"],
-        ["椭圆变成双曲线", false, "可逆替换不改变曲面向上的方向个数，碗仍是碗，等高线仍是椭圆。"],
+        [(window.LAI18n?.english ? `Their axes line up with the ${inline("y_1")} and ${inline("y_2")} coordinate axes` : `椭圆的两条轴摆正，落在 ${inline("y_1")}、${inline("y_2")} 坐标轴上`), true, ""],
+        [s2Text("椭圆仍然斜着，只是大小变了", "The ellipses stay tilted and only change size"), false, s2Text("终点没有 y₁y₂ 项，等高线 y₁²+2y₂²=常数 的轴就在坐标轴上。", "The final form has no y₁y₂ term. The axes of y₁² + 2y₂² = constant coincide with the coordinate axes.")],
+        [s2Text("椭圆变成圆", "They become circles"), false, s2Text("两个平方项的系数是 1 和 2，不相等，仍是椭圆。", "The square coefficients are unequal, 1 and 2, so the curves are still ellipses.")],
+        [s2Text("椭圆变成双曲线", "They become hyperbolas"), false, s2Text("可逆替换不改变曲面向上的方向个数，碗仍是碗，等高线仍是椭圆。", "The form remains positive definite under an invertible substitution, so its positive level curves remain ellipses.")],
       ],
-      right: `✓ 交叉项消失以后，等高线 ${inline("y_1^2+2y_2^2=c")} 的两条轴就是 ${inline("y_1")}、${inline("y_2")} 轴。配方就是在找一组让等高线摆正的新坐标。`,
+      right: (window.LAI18n?.english ? `✓ After the cross term vanishes, the axes of ${inline("y_1^2+2y_2^2=c")} align with the ${inline("y_1")} and ${inline("y_2")} coordinate axes. Completing the square finds coordinates in which the ellipses are no longer tilted.` : `✓ 交叉项消失以后，等高线 ${inline("y_1^2+2y_2^2=c")} 的两条轴就是 ${inline("y_1")}、${inline("y_2")} 轴。配方就是在找一组让等高线摆正的新坐标。`),
       onPick: () => {
         if (state.p !== "regular") $(root, '[data-s2-preset="regular"]')?.click();
       },
@@ -318,7 +322,7 @@
         pk = pack(),
         steps = pk.steps || [];
       state.step = M().clamp(state.step, 0, Math.max(0, steps.length - 1));
-      const st = steps[state.step] || { title: "起点", poly: M().polyPlain2(A), note: "", kind: "start", matrix: A },
+      const st = steps[state.step] || { title: s2Text("起点", "Start"), poly: M().polyPlain2(A), note: "", kind: "start", matrix: A },
         C = st.C || M().identity(2),
         D = st.matrix || A,
         final = state.step === steps.length - 1,
@@ -326,9 +330,9 @@
         cross = 2 * D[0][1],
         ra = M().matrixRank(A),
         rd = M().matrixRank(D);
-      $(root, "[data-s2-step-count]").textContent = `第 ${state.step + 1} 步 / ${steps.length}`;
+      $(root, "[data-s2-step-count]").textContent = window.LAI18n?.english ? `Step ${state.step + 1} of ${steps.length}` : `第 ${state.step + 1} 步 / ${steps.length}`;
       $(root, "[data-s2-progress]").style.setProperty("--p", `${(100 * (state.step + 1)) / steps.length}%`);
-      $(root, "[data-s2-kicker]").textContent = st.kind === "done" ? "标准形" : "当前步骤";
+      $(root, "[data-s2-kicker]").textContent = st.kind === "done" ? s2Text("标准形", "Standard form") : s2Text("当前步骤", "Current step");
       $(root, "[data-s2-title]").textContent = st.title;
       $(root, "[data-s2-poly]").innerHTML = inline(
         st.poly
@@ -341,21 +345,24 @@
       );
       $(root, "[data-s2-note]").innerHTML = st.note;
       $(root, "[data-s2-look]").innerHTML = final
-        ? `在新变量 ${inline("y")} 的坐标里，等高线不再倾斜，交叉项为 0。把 ${inline("y")} 轴画回原来的 ${inline("x")} 平面，它们一般是斜的，并不是曲面的主轴。`
-        : "继续配方，观察当前坐标里的倾斜怎样消失。";
-      $(root, "[data-s2-c]").innerHTML = fracMatrix(C);
-      $(root, "[data-s2-d]").innerHTML = fracMatrix(D);
+        ? (window.LAI18n?.english ? `In the new ${inline("y")} coordinates the level curves align with the axes and the cross term vanishes. In the original ${inline("x")} plane, the ${inline("y")} axes are generally oblique and need not be principal axes.` : `在新变量 ${inline("y")} 的坐标里，等高线不再倾斜，交叉项为 0。把 ${inline("y")} 轴画回原来的 ${inline("x")} 平面，它们一般是斜的，并不是曲面的主轴。`)
+        : s2Text("继续配方，观察当前坐标里的倾斜怎样消失。", "Keep stepping to see the tilt disappear in the new coordinates.");
+      $(root, "[data-s2-c]").innerHTML = fracMatrix(C, s2Text("矩阵", "Substitution matrix"));
+      $(root, "[data-s2-d]").innerHTML = fracMatrix(D, s2Text("矩阵", "Current matrix"));
       $(root, "[data-s2-substitution]").innerHTML = st.C
         ? pk.method === "sumdiff"
-          ? `和差替换：${inline("x_1=\\tfrac{y_1+y_2}{2}")}，${inline("x_2=\\tfrac{y_1-y_2}{2}")}。`
-          : `已经写出 ${inline("x=Cy")}，新旧变量可互相恢复。`
-        : `尚未定义新变量，${inline("C")} 为单位矩阵。`;
-      const vars = st.C ? "y" : "x";
+          ? (window.LAI18n?.english ? `Sum and difference: ${inline("x_1=\\tfrac{y_1+y_2}{2}")} and ${inline("x_2=\\tfrac{y_1-y_2}{2}")}.` : `和差替换：${inline("x_1=\\tfrac{y_1+y_2}{2}")}，${inline("x_2=\\tfrac{y_1-y_2}{2}")}。`)
+          : (window.LAI18n?.english ? `The relation ${inline("x=Cy")} can be inverted to recover the new coordinates.` : `已经写出 ${inline("x=Cy")}，新旧变量可互相恢复。`)
+        : (window.LAI18n?.english ? `The new variables have yet to be introduced; ${inline("C")} is the identity matrix.` : `尚未定义新变量，${inline("C")} 为单位矩阵。`);
+      // The sum-and-difference step first displays C while the plots still show A.
+      // Label the new coordinates only once the transformed matrix is on screen.
+      const hasTransformedMatrix = Boolean(st.C && (pk.method !== "sumdiff" || final));
+      const vars = hasTransformedMatrix ? "y" : "x";
       lab.dataset.s2Vars = vars;
-      if (!raf) topView($(root, "[data-s2-top]"), D, st.C ? A : null, vars);
-      $(root, "[data-s2-top-caption]").innerHTML = st.C
-        ? `俯视 · 新坐标 ${inline("y")} 中的等高线（虚线是起点）`
-        : `俯视 · 原坐标 ${inline("x")} 中的等高线`;
+      if (!raf) topView($(root, "[data-s2-top]"), D, hasTransformedMatrix ? A : null, vars);
+      $(root, "[data-s2-top-caption]").innerHTML = hasTransformedMatrix
+        ? (window.LAI18n?.english ? `Top view · level curves in ${inline("y")} (dashed: initial curves)` : `俯视 · 新坐标 ${inline("y")} 中的等高线（虚线是起点）`)
+        : (window.LAI18n?.english ? `Top view · level curves in ${inline("x")}` : `俯视 · 原坐标 ${inline("x")} 中的等高线`);
       if (final && gate?.picked && state.p === "regular") gate.acted();
       $(root, "[data-s2-det]").textContent = fracStr(det);
       $(root, "[data-s2-cross]").textContent = fracStr(cross);
@@ -365,17 +372,17 @@
       if (final) {
         const ok = Math.abs(det) > 1e-8 && Math.abs(cross) < 1e-7 && ra === rd;
         s.className = `ch5-status ${ok ? "is-ok" : "is-warn"}`;
-        s.textContent = ok ? "标准形完成" : "还需检查";
-        $(root, "[data-s2-result-title]").textContent = ok ? "可逆、无交叉项、秩保持" : "尚未闭环";
-        $(root, "[data-s2-result-copy]").textContent = ok ? "三项同时成立，说明这一步确实是合同化标准形。" : "检查变量替换和最终矩阵。";
+        s.textContent = ok ? s2Text("标准形完成", "Standard form reached") : s2Text("还需检查", "Check again");
+        $(root, "[data-s2-result-title]").textContent = ok ? s2Text("可逆、无交叉项、秩保持", "Invertible, diagonal, and rank preserved") : s2Text("尚未闭环", "Checks incomplete");
+        $(root, "[data-s2-result-copy]").textContent = ok ? s2Text("三项同时成立，说明这一步确实是合同化标准形。", "The invertible substitution gives a congruent diagonal matrix and preserves rank.") : s2Text("检查变量替换和最终矩阵。", "Check the substitution and the final matrix.");
       } else {
         s.className = "ch5-status";
-        s.textContent = "处理中";
-        $(root, "[data-s2-result-title]").textContent = "还没有到终点";
-        $(root, "[data-s2-result-copy]").textContent = "不要只看公式；同时看当前坐标里的等高线是否仍然倾斜。";
+        s.textContent = s2Text("处理中", "In progress");
+        $(root, "[data-s2-result-title]").textContent = s2Text("还没有到终点", "Keep going");
+        $(root, "[data-s2-result-copy]").textContent = s2Text("不要只看公式；同时看当前坐标里的等高线是否仍然倾斜。", "Compare the current formula with the level curves. Are they still tilted?");
       }
       if (gate?.picked && !gate.revealed && state.p !== "regular") {
-        $(root, "[data-s2-result-copy]").textContent += "你的猜测针对“含交叉项”：回到这个例子走到最后一步，再核对猜测。";
+        $(root, "[data-s2-result-copy]").textContent += s2Text("你的猜测针对“含交叉项”：回到这个例子走到最后一步，再核对猜测。", " Your prediction applies to the “With a cross term” example. Return to it and advance to the last step to check your answer.");
       }
     }
     $$(root, "[data-s2-preset]").forEach((b) =>
@@ -505,8 +512,8 @@
     // between the half steps while the slider is dragged: a rounded value, marked as such in text
     return tex ? `${sign}${fmt(x, 2)}` : `≈${sign}${fmt(x, 2)}`;
   }
-  const fracMatrix = (A) =>
-    `<div class="ch5-matrix" role="table" aria-label="矩阵">${A.map((row, i) => `<div class="ch5-matrix-row">${row.map((v, j) => `<span class="ch5-cell" data-i="${i}" data-j="${j}" data-v="${v}">${fracStr(v)}</span>`).join("")}</div>`).join("")}</div>`;
+  const fracMatrix = (A, label = "矩阵") =>
+    `<div class="ch5-matrix" role="table" aria-label="${label}">${A.map((row, i) => `<div class="ch5-matrix-row">${row.map((v, j) => `<span class="ch5-cell" data-i="${i}" data-j="${j}" data-v="${v}">${fracStr(v)}</span>`).join("")}</div>`).join("")}</div>`;
   // the form of A in the variables v₁, v₂ (B = CᵀAC is read in y)
   function polyFracTex(A, v = "x") {
     const terms = [
@@ -570,7 +577,7 @@
       const out = small ? 14 : 18;
       const tx = Math.max(14, Math.min(width - 14, cx + vec[0] * (r + out))),
         ty = Math.max(10, Math.min(height - 4, cy - vec[1] * (r + out) + 4));
-      ctx.fillText(lam > 1e-9 ? "向上" : lam < -1e-9 ? "向下" : "平坦", tx, ty);
+      ctx.fillText(lam > 1e-9 ? s3Text("向上", "Up") : lam < -1e-9 ? s3Text("向下", "Down") : s3Text("平坦", "Flat"), tx, ty);
     });
     ctx.textAlign = "left";
     ctx.fillStyle = p.muted;
@@ -579,20 +586,20 @@
   }
 
   function mountS3(root) {
-    root.innerHTML = `<h2>交互实验</h2><div class="qv-lab qv-s3"><header class="qv-head"><h3>可逆变换可以扭曲曲面，却改不了向上、向下和平坦方向的数量</h3><p>${inline("B=C^TAC")}，${inline("C=\\begin{bmatrix}1&h\\\\0&1\\end{bmatrix}")}，${inline("\\det C=1")}。曲面上画出向上、向下的主方向；下方的符号轮把每个方向按 ${inline("q")} 的正负着色。</p></header>
+    root.innerHTML = `<h2>${s3Text("交互实验", "Interactive experiment")}</h2><div class="qv-lab qv-s3"><header class="qv-head"><h3>${s3Text("可逆变换可以扭曲曲面，却改不了向上、向下和平坦方向的数量", "Shear the surface without changing its inertia")}</h3><p>${window.LAI18n?.english ? `Use the shear ${inline("C=\\begin{bmatrix}1&h\\\\0&1\\end{bmatrix}")} to form ${inline("B=C^TAC")}. Since ${inline("\\det C=1")}, the substitution is invertible. The surfaces show the principal axes, and the wheels color each direction by the sign of ${inline("q")}.` : `${inline("B=C^TAC")}，${inline("C=\\begin{bmatrix}1&h\\\\0&1\\end{bmatrix}")}，${inline("\\det C=1")}。曲面上画出向上、向下的主方向；下方的符号轮把每个方向按 ${inline("q")} 的正负着色。`}</p></header>
       <div data-s3-gate></div>
       <div class="ch5-toolbar">${[
-        ["positive", "两个正方向"],
-        ["indefinite", "一正一负"],
-        ["rank1", "一正一零"],
+        ["positive", s3Text("两个正方向", "Two positive eigenvalues")],
+        ["indefinite", s3Text("一正一负", "One positive, one negative")],
+        ["rank1", s3Text("一正一零", "One positive, one zero")],
       ]
         .map(([k, l], i) => `<button type="button" ${i === 1 ? 'class="is-active"' : ""} data-s3-preset="${k}">${l}</button>`)
         .join("")}</div>
-      <label class="ch5-range"><span>剪切参数 ${inline("h")}</span><input type="range" min="-1.5" max="1.5" step="0.01" value="0" data-s3-h><output data-s3-h-value>0</output></label>
-      <div class="qv-same"><figure><canvas data-s3-a-canvas></canvas><figcaption>原曲面 ${inline("A")}<div data-s3-a-counts></div></figcaption></figure><div class="qv-equals"><strong>${inline("C^TAC")}</strong><span>可逆时只换坐标</span></div><figure><canvas data-s3-b-canvas></canvas><figcaption>变换后 ${inline("B")}<div data-s3-b-counts></div></figcaption></figure></div>
-      <div class="qv-s3-wheels"><figure><canvas data-s3-a-wheel aria-label="A 的符号轮"></canvas></figure><figure><canvas data-s3-b-wheel aria-label="B 的符号轮"></canvas></figure></div>
-      <div class="qv-data"><div><span>${inline("C")}</span><div class="ch5-matrix-wrap" data-s3-c></div></div><div><span>${inline("A")}</span><div class="ch5-matrix-wrap" data-s3-a></div></div><div><span>${inline("B")}</span><div class="ch5-matrix-wrap" data-s3-b></div></div><div class="qv-values"><span>${inline("\\det C")}<strong data-s3-det></strong></span><span>${inline("A")} 的多项式<strong data-s3-poly-a></strong></span><span>${inline("B")} 的多项式<strong data-s3-poly-b></strong></span></div></div>
-      <div class="qv-actions"><button data-s3-singular>让替换奇异</button><button data-s3-reset>恢复可逆</button></div>
+      <label class="ch5-range"><span>${window.LAI18n?.english ? `Shear ${inline("h")}` : `剪切参数 ${inline("h")}`}</span><input type="range" min="-1.5" max="1.5" step="0.01" value="0" data-s3-h><output data-s3-h-value>0</output></label>
+      <div class="qv-same"><figure><canvas data-s3-a-canvas></canvas><figcaption>${s3Text("原曲面", "Original surface")} ${inline("A")}<div data-s3-a-counts></div></figcaption></figure><div class="qv-equals"><strong>${inline("C^TAC")}</strong><span>${s3Text("可逆时只换坐标", "Invertible change of coordinates")}</span></div><figure><canvas data-s3-b-canvas></canvas><figcaption>${s3Text("变换后", "Transformed surface")} ${inline("B")}<div data-s3-b-counts></div></figcaption></figure></div>
+      <div class="qv-s3-wheels"><figure><canvas data-s3-a-wheel aria-label="${s3Text("A 的符号轮", "Sign wheel for A")}"></canvas></figure><figure><canvas data-s3-b-wheel aria-label="${s3Text("B 的符号轮", "Sign wheel for B")}"></canvas></figure></div>
+      <div class="qv-data"><div><span>${inline("C")}</span><div class="ch5-matrix-wrap" data-s3-c></div></div><div><span>${inline("A")}</span><div class="ch5-matrix-wrap" data-s3-a></div></div><div><span>${inline("B")}</span><div class="ch5-matrix-wrap" data-s3-b></div></div><div class="qv-values"><span>${inline("\\det C")}<strong data-s3-det></strong></span><span>${window.LAI18n?.english ? `Form for ${inline("A")}` : `${inline("A")} 的多项式`}<strong data-s3-poly-a></strong></span><span>${window.LAI18n?.english ? `Form for ${inline("B")}` : `${inline("B")} 的多项式`}<strong data-s3-poly-b></strong></span></div></div>
+      <div class="qv-actions"><button data-s3-singular>${s3Text("让替换奇异", "Make the substitution singular")}</button><button data-s3-reset>${s3Text("恢复可逆", "Restore invertible substitution")}</button></div>
       <div class="qv-result" data-s3-result><span class="ch5-status" data-s3-status></span><div><h4 data-s3-title></h4><p data-s3-copy></p></div></div></div>`;
     const presets = {
         positive: [
@@ -614,14 +621,14 @@
       root: $(root, ".qv-lab"),
       manual: true,
       key: "visuals/ch5/geometry-upgrade.js#s3",
-      question: `${inline("A")} 是一正一负的马鞍面。拖动 ${inline("h")}（${inline("\\det C=1")} 始终可逆），${inline("B")} 的曲面能不能变成两个方向都向上的碗？`,
+      question: (window.LAI18n?.english ? `${inline("A")} is an indefinite saddle. Vary ${inline("h")}; the substitution is always invertible because ${inline("\\det C=1")}. Can the surface for ${inline("B")} become a positive definite bowl?` : `${inline("A")} 是一正一负的马鞍面。拖动 ${inline("h")}（${inline("\\det C=1")} 始终可逆），${inline("B")} 的曲面能不能变成两个方向都向上的碗？`),
       options: [
-        ["不能：始终恰好一个方向向上、一个方向向下", true, ""],
-        [`能：${inline("h")} 足够大时`, false, "h 越大曲面越斜，但符号轮上蓝色的“向下”弧一直在。"],
-        ["能：交叉项消失的那一刻", false, "交叉项消失时 B 是对角的，对角元仍是一正一负。"],
-        ["会变成一个向上、一个平坦", false, "平坦方向意味着某个非零方向上 q 恒为 0，可逆替换造不出这样的方向。"],
+        [s3Text("不能：始终恰好一个方向向上、一个方向向下", "No: one positive and one negative eigenvalue remain"), true, ""],
+        [(window.LAI18n?.english ? `Yes, if ${inline("h")} is large enough` : `能：${inline("h")} 足够大时`), false, s3Text("h 越大曲面越斜，但符号轮上蓝色的“向下”弧一直在。", "Larger values of h tilt the surface more, but the blue arcs of negative values never disappear.")],
+        [s3Text("能：交叉项消失的那一刻", "Yes, as soon as the cross term disappears"), false, s3Text("交叉项消失时 B 是对角的，对角元仍是一正一负。", "When the cross term vanishes, B is diagonal and its diagonal entries still have opposite signs.")],
+        [s3Text("会变成一个向上、一个平坦", "It will have one positive and one zero eigenvalue"), false, s3Text("平坦的主方向对应零特征值，也就是非零核向量。马鞍面已有 q(v)=0 的方向，但这些方向不在核中；可逆替换保持核的维数。", "A zero eigenvalue would require a nonzero kernel vector. A saddle already has directions with q(v) = 0 outside the kernel. An invertible substitution preserves the nullity.")],
       ],
-      right: `✓ 可逆的 ${inline("C")} 把 ${inline("A")} 的“向下”方向 ${inline("v")} 换成 ${inline("B")} 的方向 ${inline("C^{-1}v")}：${inline("(C^{-1}v)^TB(C^{-1}v)=v^TAv<0")}。向下的方向只是换了位置，不会消失；向上的方向也一样。这就是惯性定理：${inline("p")}、${inline("q")} 由二次型本身决定。`,
+      right: (window.LAI18n?.english ? `✓ If the quadratic form for ${inline("A")} is negative at ${inline("v")}, the form for ${inline("B")} takes the same value at ${inline("C^{-1}v")}: ${inline("(C^{-1}v)^TB(C^{-1}v)=v^TAv<0")}. Invertible substitutions preserve the dimensions of positive and negative subspaces, so the indices ${inline("p")} and ${inline("q")} stay fixed.` : `✓ 可逆的 ${inline("C")} 把 ${inline("A")} 的“向下”方向 ${inline("v")} 换成 ${inline("B")} 的方向 ${inline("C^{-1}v")}：${inline("(C^{-1}v)^TB(C^{-1}v)=v^TAv<0")}。向下的方向只是换了位置，不会消失；向上的方向也一样。这就是惯性定理：${inline("p")}、${inline("q")} 由二次型本身决定。`),
       onPick: () => {
         if (state.p !== "indefinite") $(root, '[data-s3-preset="indefinite"]')?.click();
       },
@@ -651,39 +658,39 @@
       $(root, "[data-s3-h]").value = state.h;
       $(root, "[data-s3-h]").disabled = state.singular;
       $(root, "[data-s3-h-value]").textContent = state.singular ? "—" : fracStr(state.h);
-      $(root, "[data-s3-a]").innerHTML = fracMatrix(A);
-      $(root, "[data-s3-b]").innerHTML = fracMatrix(B);
-      $(root, "[data-s3-c]").innerHTML = fracMatrix(c);
+      $(root, "[data-s3-a]").innerHTML = fracMatrix(A, s3Text("矩阵", "Original matrix"));
+      $(root, "[data-s3-b]").innerHTML = fracMatrix(B, s3Text("矩阵", "Transformed matrix"));
+      $(root, "[data-s3-c]").innerHTML = fracMatrix(c, s3Text("矩阵", "Substitution matrix"));
       $(root, "[data-s3-det]").textContent = fracStr(det);
       $(root, "[data-s3-a-counts]").innerHTML = counts(ia);
       // B's counts are the answer: they appear once the prediction is checked
       $(root, "[data-s3-b-counts]").innerHTML = open
         ? counts(ib)
-        : '<div class="qv-counts"><span>正<strong>?</strong></span><span>负<strong>?</strong></span><span>零<strong>?</strong></span></div>';
+        : counts({ p: "?", q: "?", zero: "?" });
       $(root, "[data-s3-poly-a]").innerHTML = inline(polyFracTex(A));
       $(root, "[data-s3-poly-b]").innerHTML = inline(polyFracTex(B, "y"));
 
-      signWheel($(root, "[data-s3-a-wheel]"), A, "A 的符号轮");
-      signWheel($(root, "[data-s3-b-wheel]"), B, "B 的符号轮");
+      signWheel($(root, "[data-s3-a-wheel]"), A, s3Text("A 的符号轮", "Sign wheel for A"));
+      signWheel($(root, "[data-s3-b-wheel]"), B, s3Text("B 的符号轮", "Sign wheel for B"));
       $(root, "[data-s3-singular]").disabled = !open;
       const s = $(root, "[data-s3-status]");
       $(root, ".qv-lab").dispatchEvent(new Event("la-redraw", { bubbles: true }));
       if (!open) {
         s.className = "ch5-status";
-        s.textContent = "先猜一猜";
-        $(root, "[data-s3-title]").innerHTML = `猜好之后拖动 ${inline("h")}`;
+        s.textContent = s3Text("先猜一猜", "Make a prediction");
+        $(root, "[data-s3-title]").innerHTML = (window.LAI18n?.english ? `Make a prediction, then vary ${inline("h")}` : `猜好之后拖动 ${inline("h")}`);
         $(root, "[data-s3-copy]").innerHTML =
           gate?.picked && state.p !== "indefinite"
-            ? `你的猜测针对“一正一负”：回到这个例子拖动 ${inline("h")}，再核对猜测。`
-            : `盯住右边的曲面和符号轮：蓝色弧是 ${inline("q<0")} 的方向。`;
+            ? (window.LAI18n?.english ? `Your prediction applies to the “One positive, one negative” preset. Return to it and vary ${inline("h")} to check your answer.` : `你的猜测针对“一正一负”：回到这个例子拖动 ${inline("h")}，再核对猜测。`)
+            : (window.LAI18n?.english ? `On the transformed surface’s wheel, the blue arcs show where ${inline("q<0")}.` : `盯住右边的曲面和符号轮：蓝色弧是 ${inline("q<0")} 的方向。`);
         return;
       }
       s.className = `ch5-status ${ok && same ? "is-ok" : "is-warn"}`;
-      s.textContent = ok ? (same ? "惯性锁定" : "数值异常") : "合同停止";
-      $(root, "[data-s3-title]").textContent = ok ? "形状被拉斜，符号骨架没有变" : "一个方向被真正丢失";
+      s.textContent = ok ? (same ? s3Text("惯性锁定", "Same inertia") : s3Text("数值异常", "Numerical mismatch")) : s3Text("合同停止", "Singular substitution");
+      $(root, "[data-s3-title]").textContent = ok ? s3Text("形状被拉斜，符号骨架没有变", "The shape changes; the inertia stays the same") : s3Text("一个方向被真正丢失", "One dimension collapses");
       $(root, "[data-s3-copy]").innerHTML = ok
-        ? `${inline("\\det C\\ne0")}，正、负、零方向数量与 ${inline("A")} 完全一致。`
-        : `${inline("\\det C=0")}，平面被压到一条线；此时替换不可逆，已经离开合同的前提。`;
+        ? (window.LAI18n?.english ? `Since ${inline("\\det C\\ne0")}, the numbers of positive, negative, and zero eigenvalues agree with those of ${inline("A")}.` : `${inline("\\det C\\ne0")}，正、负、零方向数量与 ${inline("A")} 完全一致。`)
+        : (window.LAI18n?.english ? `Since ${inline("\\det C=0")}, the substitution maps the plane onto a line. It is no longer invertible, so the law of inertia does not apply to this substitution.` : `${inline("\\det C=0")}，平面被压到一条线；此时替换不可逆，已经离开合同的前提。`);
     }
     const hRange = smoothRange($(root, "[data-s3-h]"), {
       step: 0.5,
@@ -758,10 +765,10 @@
    * colours and the sign readouts stay hidden; crossing |t| = 1 afterwards checks the prediction.
    */
   const S4_PRESETS = [
-    [0, "圆碗"],
-    [0.75, "狭长碗"],
-    [1, "平底山谷"],
-    [1.25, "马鞍"],
+    [0, s4Text("圆碗", "Circular bowl")],
+    [0.75, s4Text("狭长碗", "Elongated bowl")],
+    [1, s4Text("平底山谷", "Flat-bottomed valley")],
+    [1.25, s4Text("马鞍", "Saddle")],
   ];
 
   // q(cos θ, sin θ) = 1 + t·sin 2θ. Directions run counter-clockwise from x₁, as on the floor.
@@ -812,7 +819,7 @@
       ctx.font = `600 22px ${font}`;
       ctx.fillText("?", cx, cy + 8);
       ctx.font = `13px ${font}`;
-      ctx.fillText("先猜一猜，再看每个方向的正负", cx, height - 18);
+      ctx.fillText(s4Text("先猜一猜，再看每个方向的正负", "Predict the signs first"), cx, height - 18);
       ctx.textAlign = "left";
       return;
     }
@@ -857,32 +864,32 @@
       });
       ctx.restore();
     }
-    const verdict = ak < 4 ? "全部 > 0" : ak === 4 ? "最小 = 0" : "出现 < 0";
+    const verdict = ak < 4 ? s4Text("全部 > 0", "All > 0") : ak === 4 ? s4Text("最小 = 0", "Min = 0") : s4Text("出现 < 0", "Some < 0");
     ctx.fillStyle = p.text;
     ctx.font = `600 17px ${font}`;
     ctx.fillText(verdict, cx, height - 26);
     ctx.fillStyle = p.muted;
     ctx.font = `13px ${font}`;
-    ctx.fillText(`最小 ${fracStr(1 - ak / 4)} · 最大 ${fracStr(1 + ak / 4)}`, cx, height - 8);
+    ctx.fillText((window.LAI18n?.english ? `Min ${fracStr(1 - ak / 4)} · Max ${fracStr(1 + ak / 4)}` : `最小 ${fracStr(1 - ak / 4)} · 最大 ${fracStr(1 + ak / 4)}`), cx, height - 8);
     ctx.textAlign = "left";
   }
 
   function mountS4(root) {
-    root.innerHTML = `<h2>交互实验</h2><div class="qv-lab qv-s4"><header class="qv-head"><h3>正定性就是曲面是否在每个方向都向上</h3><p>改变交叉项 ${inline("t")}，让 ${inline("A(t)=\\begin{bmatrix}1&t\\\\t&1\\end{bmatrix}")} 连续变化。曲面底面上的曲线是等高线 ${inline("q(x)=c")}：从正上方看，同一高度的点连成的线。</p></header>
+    root.innerHTML = `<h2>${s4Text("交互实验", "Interactive experiment")}</h2><div class="qv-lab qv-s4"><header class="qv-head"><h3>${s4Text("正定性就是曲面是否在每个方向都向上", "Can the surface dip below zero?")}</h3><p>${window.LAI18n?.english ? `Vary the off-diagonal entry ${inline("t")} in ${inline("A(t)=\\begin{bmatrix}1&t\\\\t&1\\end{bmatrix}")}. The curves on the floor are level curves ${inline("q(x)=c")}: each joins points where the surface has the same height.` : `改变交叉项 ${inline("t")}，让 ${inline("A(t)=\\begin{bmatrix}1&t\\\\t&1\\end{bmatrix}")} 连续变化。曲面底面上的曲线是等高线 ${inline("q(x)=c")}：从正上方看，同一高度的点连成的线。`}</p></header>
       <div data-s4-gate></div>
-      <div class="ch5-toolbar" role="group" aria-label="t 的预设">${S4_PRESETS.map(([t], i) => `<button type="button" ${i ? "" : 'class="is-active"'} data-s4-preset="${t}">${inline(`t=${fracStr(t)}`)}</button>`).join("")}</div>
-      <label class="ch5-range"><span>连续调节 ${inline("t")}</span><input type="range" min="-1.5" max="1.5" step="0.01" value="0" data-s4-t><output data-s4-t-value>0</output></label>
+      <div class="ch5-toolbar" role="group" aria-label="${s4Text("t 的预设", "Presets for t")}">${S4_PRESETS.map(([t], i) => `<button type="button" ${i ? "" : 'class="is-active"'} data-s4-preset="${t}">${inline(`t=${fracStr(t)}`)}</button>`).join("")}</div>
+      <label class="ch5-range"><span>${window.LAI18n?.english ? `Vary ${inline("t")}` : `连续调节 ${inline("t")}`}</span><input type="range" min="-1.5" max="1.5" step="0.01" value="0" data-s4-t><output data-s4-t-value>0</output></label>
       <div class="qv-s4-grid">
         <div class="qv-s4-main"><div class="qv-hero"><canvas data-s4-surface></canvas><div><span class="ch5-status" data-s4-status></span><div><h4 data-s4-title></h4><p data-s4-scan-copy></p></div></div></div></div>
         <aside class="qv-s4-side">
-          <figure class="qv-s4-wheel"><canvas data-s4-scan aria-label="方向轮：单位圆上每个方向的 q 值"></canvas><figcaption>方向轮：单位圆上的每个方向按 ${inline("q")} 的正负着色。圆点是 ${inline("q")} 最小的方向，虚线是 ${inline("q=0")} 的方向。</figcaption></figure>
+          <figure class="qv-s4-wheel"><canvas data-s4-scan aria-label="${s4Text("方向轮：单位圆上每个方向的 q 值", "Direction wheel: values of q around the unit circle")}"></canvas><figcaption>${window.LAI18n?.english ? `The wheel colors each direction on the unit circle by the sign of ${inline("q")}. Dots mark minima of ${inline("q")}; dashed lines mark directions where ${inline("q=0")}.` : `方向轮：单位圆上的每个方向按 ${inline("q")} 的正负着色。圆点是 ${inline("q")} 最小的方向，虚线是 ${inline("q=0")} 的方向。`}</figcaption></figure>
           <div class="qv-s4-read"><div class="ch5-matrix-wrap" data-s4-matrix></div><div class="qv-values">
             <span class="qv-s4-wide"><b class="qv-s4-label" data-s4-label="min"></b><strong data-s4-min></strong></span>
             <span>${inline("\\Delta_1")}<strong data-s4-d1></strong></span>
             <span><b class="qv-s4-label" data-s4-label="d2"></b><strong data-s4-d2></strong></span>
             <span><b class="qv-s4-label" data-s4-label="lp"></b><strong data-s4-lp></strong></span>
             <span><b class="qv-s4-label" data-s4-label="lm"></b><strong data-s4-lm></strong></span>
-            <span class="qv-s4-wide">二次型<strong data-s4-poly></strong></span>
+            <span class="qv-s4-wide">${s4Text("二次型", "Quadratic form")}<strong data-s4-poly></strong></span>
           </div></div>
         </aside>
       </div></div>`;
@@ -894,18 +901,18 @@
       root: lab,
       manual: true,
       key: "visuals/ch5/geometry-upgrade.js#s4",
-      question: `${inline("A(t)")} 的对角元始终是 1。把交叉项 ${inline("t")} 从 0 往右拖，曲面从什么时候开始出现向下的方向？`,
+      question: (window.LAI18n?.english ? `The diagonal entries of ${inline("A(t)")} are both 1. As ${inline("t")} increases from 0, when does the surface first take negative values?` : `${inline("A(t)")} 的对角元始终是 1。把交叉项 ${inline("t")} 从 0 往右拖，曲面从什么时候开始出现向下的方向？`),
       options: [
-        [`${inline("t")} 超过 1 以后`, true, ""],
-        [`${inline("t")} 一离开 0 就出现`, false, "t=3/4 时方向轮仍然全在 0 上方，底面的等高线还是椭圆。"],
-        ["不会出现：对角元都是正的", false, "t=5/4 时沿 x=(1,−1) 方向 q=2−2t=−1/2，曲面在这个方向向下。"],
+        [(window.LAI18n?.english ? `When ${inline("t")} exceeds 1` : `${inline("t")} 超过 1 以后`), true, ""],
+        [(window.LAI18n?.english ? `As soon as ${inline("t")} leaves 0` : `${inline("t")} 一离开 0 就出现`), false, s4Text("t=3/4 时方向轮仍然全在 0 上方，底面的等高线还是椭圆。", "At t = 3/4, every value on the wheel is still positive, and the level curves are ellipses.")],
+        [s4Text("不会出现：对角元都是正的", "Never: the diagonal entries are positive"), false, s4Text("t=5/4 时沿 x=(1,−1) 方向 q=2−2t=−1/2，曲面在这个方向向下。", "At t = 5/4, the vector x = (1, −1) gives q = 2 − 2t = −1/2, so the surface slopes downward from the origin in that direction.")],
         [
-          `${inline("t")} 超过 ${inline("1/2")} 以后：交叉项系数 ${inline("2t")} 超过对角元 1`,
+          (window.LAI18n?.english ? `When ${inline("t")} exceeds ${inline("1/2")} and the cross-term coefficient ${inline("2t")} exceeds the diagonal entry 1` : `${inline("t")} 超过 ${inline("1/2")} 以后：交叉项系数 ${inline("2t")} 超过对角元 1`),
           false,
-          "t=3/4 时 2t=3/2 已经超过 1，方向轮仍然全在 0 上方。",
+          s4Text("t=3/4 时 2t=3/2 已经超过 1，方向轮仍然全在 0 上方。", "At t = 3/4, the coefficient 2t = 3/2 already exceeds 1, but every value on the wheel is still positive."),
         ],
       ],
-      right: `✓ 沿 ${inline("x=(1,-1)")} 方向 ${inline("q=2-2t")}：${inline("t=1")} 时等于 0，曲面沿这条直线贴住底面；${inline("t>1")} 时变成负的，曲面向下。同时 ${inline("\\Delta_2=1-t^2")} 由正变 0 再变负，所以 ${inline("A(t)")} 正定恰好是 ${inline("-1<t<1")}。`,
+      right: (window.LAI18n?.english ? `✓ At ${inline("x=(1,-1)")}, the form has value ${inline("q=2-2t")}. At ${inline("t=1")} the value is zero and the surface touches the floor along that line. For ${inline("t>1")} it is negative. Meanwhile ${inline("\\Delta_2=1-t^2")} goes from positive to zero to negative. The matrix ${inline("A(t)")} is positive definite exactly when ${inline("-1<t<1")}.` : `✓ 沿 ${inline("x=(1,-1)")} 方向 ${inline("q=2-2t")}：${inline("t=1")} 时等于 0，曲面沿这条直线贴住底面；${inline("t>1")} 时变成负的，曲面向下。同时 ${inline("\\Delta_2=1-t^2")} 由正变 0 再变负，所以 ${inline("A(t)")} 正定恰好是 ${inline("-1<t<1")}。`),
       onPick: () => {
         tRange.stop();
         state.t = 0;
@@ -951,7 +958,7 @@
           b.innerHTML = inline(S4_LABELS[b.dataset.s4Label][full ? 1 : 0]);
         });
       }
-      $(root, "[data-s4-matrix]").innerHTML = fracMatrix(A);
+      $(root, "[data-s4-matrix]").innerHTML = fracMatrix(A, s4Text("矩阵", "Matrix"));
       $(root, "[data-s4-poly]").innerHTML = inline(polyFracTex(A));
       $(root, "[data-s4-d1]").textContent = "1 > 0";
       $(root, "[data-s4-d2]").textContent = !open ? "?" : ak === 4 ? "= 0" : `${fracStr((16 - k * k) / 16)} ${ak < 4 ? "> 0" : "< 0"}`;
@@ -965,25 +972,25 @@
         copy = $(root, "[data-s4-scan-copy]");
       if (!open) {
         status.className = "ch5-status";
-        status.textContent = "先猜一猜";
-        title.textContent = "先在上方选一个猜测";
-        copy.innerHTML = `选好以后把 ${inline("t")} 从 0 往右拖。曲面底面会画出等高线，方向轮会按 ${inline("q")} 的正负着色。`;
+        status.textContent = s4Text("先猜一猜", "Make a prediction");
+        title.textContent = s4Text("先在上方选一个猜测", "Choose a prediction above");
+        copy.innerHTML = (window.LAI18n?.english ? `After predicting, drag ${inline("t")} to the right from 0. The floor shows the level curves, and the wheel colors the signs of ${inline("q")}.` : `选好以后把 ${inline("t")} 从 0 往右拖。曲面底面会画出等高线，方向轮会按 ${inline("q")} 的正负着色。`);
         return;
       }
       status.className = `ch5-status ${type === "inside" ? "is-ok" : "is-warn"}`;
-      status.textContent = type === "inside" ? "正定" : type === "edge" ? "半正定" : "不定";
+      status.textContent = type === "inside" ? s4Text("正定", "Positive definite") : type === "edge" ? s4Text("半正定", "Positive semidefinite") : s4Text("不定", "Indefinite");
       if (type === "inside") {
-        title.textContent = "每个方向都向上：碗面";
+        title.textContent = s4Text("每个方向都向上：碗面", "A bowl: positive in every direction");
         copy.innerHTML =
           k === 0
-            ? `底面的等高线是圆，方向轮全在 0 上方；${inline("\\Delta_1>0")}，${inline("\\Delta_2>0")}。`
-            : `底面的等高线是椭圆，${inline("t")} 离 0 越远越狭长；方向轮全在 0 上方，${inline("\\Delta_1>0")}，${inline("\\Delta_2>0")}。`;
+            ? (window.LAI18n?.english ? `The level curves are circles, and all values on the wheel are positive. We have ${inline("\\Delta_1>0")} and ${inline("\\Delta_2>0")}.` : `底面的等高线是圆，方向轮全在 0 上方；${inline("\\Delta_1>0")}，${inline("\\Delta_2>0")}。`)
+            : (window.LAI18n?.english ? `The level curves are ellipses that elongate as ${inline("t")} moves away from 0. All directions remain positive, with ${inline("\\Delta_1>0")} and ${inline("\\Delta_2>0")}.` : `底面的等高线是椭圆，${inline("t")} 离 0 越远越狭长；方向轮全在 0 上方，${inline("\\Delta_1>0")}，${inline("\\Delta_2>0")}。`);
       } else if (type === "edge") {
-        title.textContent = "一个方向变平：山谷";
-        copy.innerHTML = `沿 ${inline(k > 0 ? "x_1=-x_2" : "x_1=x_2")} 方向 ${inline("q=0")}：曲面沿这条直线贴住底面，等高线变成平行直线，方向轮在这里碰到 0；${inline("\\Delta_2=0")}。`;
+        title.textContent = s4Text("一个方向变平：山谷", "A valley: one flat axis");
+        copy.innerHTML = (window.LAI18n?.english ? `Along ${inline(k > 0 ? "x_1=-x_2" : "x_1=x_2")}, we have ${inline("q=0")}. The surface touches the floor on this line, nonzero level curves consist of parallel lines, and the wheel reaches zero. Here ${inline("\\Delta_2=0")}.` : `沿 ${inline(k > 0 ? "x_1=-x_2" : "x_1=x_2")} 方向 ${inline("q=0")}：曲面沿这条直线贴住底面，等高线变成平行直线，方向轮在这里碰到 0；${inline("\\Delta_2=0")}。`);
       } else {
-        title.textContent = "一个方向向下：马鞍";
-        copy.innerHTML = `方向轮出现 0 下方的弧：曲面沿两条虚线穿过底面，等高线变成双曲线；${inline("\\Delta_2<0")}。`;
+        title.textContent = s4Text("一个方向向下：马鞍", "A saddle: positive and negative values");
+        copy.innerHTML = (window.LAI18n?.english ? `The wheel now shows arcs with negative values. The surface meets the floor along the two dashed lines; nonzero level curves are hyperbolas. Here ${inline("\\Delta_2<0")}.` : `方向轮出现 0 下方的弧：曲面沿两条虚线穿过底面，等高线变成双曲线；${inline("\\Delta_2<0")}。`);
       }
     }
     // past |t| = 1 the prediction is checked, whether dragged, stepped or reached by a preset

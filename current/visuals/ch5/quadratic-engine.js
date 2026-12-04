@@ -1,5 +1,6 @@
 /* Chapter 5 shared quadratic-form math and canvas helpers. */
 (() => {
+  const s2Text = (zh, en) => window.LAI18n?.english ? en : zh;
   const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
   // step notes are HTML: symbols go through KaTeX
   const tex = (source) => (window.texInline ? window.texInline(source) : source);
@@ -219,7 +220,7 @@
       if (nearZero(c)) {
         return {
           ok: true,
-          steps: [{ title: "零二次型", poly: "0", note: "已是标准形。", kind: "done", matrix: mat2FromAbc(0, 0, 0), C: identity(2) }],
+          steps: [{ title: s2Text("零二次型", "Zero form"), poly: "0", note: s2Text("已是标准形。", "Already in standard form."), kind: "done", matrix: mat2FromAbc(0, 0, 0), C: identity(2) }],
           C: identity(2),
           standard: [0, 0],
           D: mat2FromAbc(0, 0, 0),
@@ -229,9 +230,9 @@
         ok: true,
         steps: [
           {
-            title: "已无交叉项",
+            title: s2Text("已无交叉项", "No cross term"),
             poly: polyPlain2(A),
-            note: `${tex("a=0")} 且 ${tex("b=0")}，本身已是对角标准形。`,
+            note: (window.LAI18n?.english ? `With ${tex("a=0")} and ${tex("b=0")}, this form is already diagonal.` : `${tex("a=0")} 且 ${tex("b=0")}，本身已是对角标准形。`),
             kind: "done",
             matrix: mat2FromAbc(0, 0, c),
             C: identity(2),
@@ -253,38 +254,38 @@
 
     const steps = [
       {
-        title: "起点",
+        title: s2Text("起点", "Start"),
         poly: polyPlain2(A),
-        note: "目标：消去交叉项，得到只含平方项的标准形。",
+        note: s2Text("目标：消去交叉项，得到只含平方项的标准形。", "Remove the cross term to express the form using square terms only."),
         kind: "start",
         matrix: cloneMat(A),
       },
       {
-        title: "选取主平方项",
+        title: s2Text("选取主平方项", "Choose a square term"),
         poly: `${fracTex(a)} x₁²${plusTerm(2 * b, "x₁x₂")}${plusTerm(c, "x₂²")}`,
-        note: `以系数非零的 ${tex("x_1^2")} 为主项，把所有含 ${tex("x_1")} 的项归到一起。`,
+        note: (window.LAI18n?.english ? `The coefficient of ${tex("x_1^2")} is nonzero. Gather all terms involving ${tex("x_1")}.` : `以系数非零的 ${tex("x_1^2")} 为主项，把所有含 ${tex("x_1")} 的项归到一起。`),
         kind: "pick",
         matrix: cloneMat(A),
       },
       {
-        title: "完成平方",
+        title: s2Text("完成平方", "Complete the square"),
         poly: `${fracTex(a)} (x₁${plusTerm(r, "x₂")})²${plusTerm(d2, "x₂²")}`,
-        note: `配方恒等式：${tex("ax_1^2+2bx_1x_2=a\\left(x_1+\\frac ba x_2\\right)^2-\\frac{b^2}{a}x_2^2")}。`,
+        note: (window.LAI18n?.english ? `Completing the square gives ${tex("ax_1^2+2bx_1x_2=a\\left(x_1+\\frac ba x_2\\right)^2-\\frac{b^2}{a}x_2^2")}.` : `配方恒等式：${tex("ax_1^2+2bx_1x_2=a\\left(x_1+\\frac ba x_2\\right)^2-\\frac{b^2}{a}x_2^2")}。`),
         kind: "square",
         matrix: cloneMat(A),
       },
       {
-        title: "变量替换",
+        title: s2Text("变量替换", "Change variables"),
         poly: `${fracTex(a)} y₁²${plusTerm(d2, "y₂²")}`,
-        note: `令 ${tex(`y_1=x_1${signedTerm(r, "x_2")}`)}，${tex("y_2=x_2")}。反解得 ${tex(`x_1=y_1${signedTerm(-r, "y_2")}`)}，${tex("x_2=y_2")}，即 ${tex("x=Cy")}。`,
+        note: window.LAI18n?.english ? `Set ${tex(`y_1=x_1${signedTerm(r, "x_2")}`)} and ${tex("y_2=x_2")}. Solving for the original variables gives ${tex(`x_1=y_1${signedTerm(-r, "y_2")}`)} and ${tex("x_2=y_2")}, or ${tex("x=Cy")}.` : `令 ${tex(`y_1=x_1${signedTerm(r, "x_2")}`)}，${tex("y_2=x_2")}。反解得 ${tex(`x_1=y_1${signedTerm(-r, "y_2")}`)}，${tex("x_2=y_2")}，即 ${tex("x=Cy")}。`,
         kind: "sub",
         C: cloneMat(C),
         matrix: cloneMat(D),
       },
       {
-        title: "合同验证",
+        title: s2Text("合同验证", "Verify congruence"),
         poly: polyPlain2(D, "y"),
-        note: `新矩阵 ${tex("B=C^TAC")} 应为对角矩阵 ${tex(`\\operatorname{diag}(${formatNum(a)},${formatNum(d2)})`)}。交叉项已消失。`,
+        note: window.LAI18n?.english ? `The new matrix ${tex("B=C^TAC")} is diagonal: ${tex(`\\operatorname{diag}(${formatNum(a)},${formatNum(d2)})`)}. The cross term is gone.` : `新矩阵 ${tex("B=C^TAC")} 应为对角矩阵 ${tex(`\\operatorname{diag}(${formatNum(a)},${formatNum(d2)})`)}。交叉项已消失。`,
         kind: "check",
         C: cloneMat(C),
         matrix: cloneMat(D),
@@ -306,24 +307,24 @@
     const D = symmetrize(congruence(A, C));
     const steps = [
       {
-        title: "无平方项",
+        title: s2Text("无平方项", "No square term"),
         poly: polyPlain2(A),
-        note: `${tex("x_1^2")} 的系数为 0，没法以它为主项配方。先做和差替换，让平方项出现。`,
+        note: (window.LAI18n?.english ? `The coefficient of ${tex("x_1^2")} is zero. Start with a sum-and-difference substitution to introduce square terms.` : `${tex("x_1^2")} 的系数为 0，没法以它为主项配方。先做和差替换，让平方项出现。`),
         kind: "start",
         matrix: cloneMat(A),
       },
       {
-        title: "和差替换",
+        title: s2Text("和差替换", "Use the sum and difference"),
         poly: "x₁ = \\tfrac{y₁+y₂}{2},\\quad x₂ = \\tfrac{y₁-y₂}{2}",
-        note: `这是可逆替换（${tex("\\det C=-\\tfrac12\\ne0")}）。交叉项会变成平方差。`,
+        note: (window.LAI18n?.english ? `The substitution is invertible (${tex("\\det C=-\\tfrac12\\ne0")}). The cross term becomes a difference of squares.` : `这是可逆替换（${tex("\\det C=-\\tfrac12\\ne0")}）。交叉项会变成平方差。`),
         kind: "sub",
         C: cloneMat(C),
         matrix: cloneMat(A),
       },
       {
-        title: "得到对角形",
+        title: s2Text("得到对角形", "Read the diagonal form"),
         poly: polyPlain2(D, "y"),
-        note: `交叉项已消失：${tex(`B=C^TAC=\\operatorname{diag}(${fracTex(D[0][0])},${fracTex(D[1][1])})`)}。`,
+        note: window.LAI18n?.english ? `The cross term is gone: ${tex(`B=C^TAC=\\operatorname{diag}(${fracTex(D[0][0])},${fracTex(D[1][1])})`)}.` : `交叉项已消失：${tex(`B=C^TAC=\\operatorname{diag}(${fracTex(D[0][0])},${fracTex(D[1][1])})`)}。`,
         kind: "check",
         C: cloneMat(C),
         matrix: cloneMat(D),
@@ -381,7 +382,7 @@
         .join("");
       return `<div class="ch5-matrix-row">${cells}</div>`;
     }).join("");
-    return `<div class="ch5-matrix" role="table" aria-label="矩阵">${rows}</div>`;
+    return `<div class="ch5-matrix" role="table" aria-label="${window.LAI18n?.english ? "Matrix" : "矩阵"}">${rows}</div>`;
   }
 
   /** Random unit vector test: verify x^T A x equals polynomial evaluation. */

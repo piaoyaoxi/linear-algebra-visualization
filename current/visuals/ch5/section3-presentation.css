@@ -98,3 +98,18 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Keep both the renderer and its scrollable equations inside narrow columns. */
+#quadratic-uniqueness-interactive .qv-s3 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#quadratic-uniqueness-formal .ch5-equation {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+#quadratic-uniqueness-interactive [data-s3-preset] {
+  min-width: 0;
+  white-space: normal;
+}

@@ -437,14 +437,14 @@
           { text: `${t("T=E")}, because ${t("A")} is already symmetric.` },
         ],
         steps: [
-          `The characteristic polynomial is ${t("|\\lambda E-A|=(\\lambda-2)(\\lambda+1)^2")}. The eigenvalues are ${t(String.raw`2,\ -1,\ -1`)}.`,
-          `An eigenvector for 2 is ${t("(1,1,1)")}. The eigenspace for ${t("-1")} is the plane ${t("x_1+x_2+x_3=0")}, which has basis ${t("(1,-1,0),(1,0,-1)")}.`,
+          `The characteristic polynomial is ${t("|\\lambda E-\\nobreak A|=(\\lambda-\\nobreak 2)(\\lambda+\\nobreak 1)^2")}. The eigenvalues are ${t(String.raw`2,\ -1,\ -1`)}.`,
+          `An eigenvector for 2 is ${t("(1,1,1)")}. The eigenspace for ${t("-1")} is the plane ${t("x_1+\\nobreak x_2+\\nobreak x_3=0")}, which has basis ${t("(1,-1,0),(1,0,-1)")}.`,
           `Those two vectors are not orthogonal. Gram–Schmidt replaces the second by ${t("(1,0,-1)-\\tfrac12(1,-1,0)=\\tfrac12(1,1,-2)")}.`,
           `Normalize the three vectors to get the stated columns. Then ${t("T^TAT=\\operatorname{diag}(2,-1,-1)")}. The alternative third column ${t("\\tfrac1{\\sqrt2}(1,0,-1)")} has inner product ${t(String.raw`\tfrac12`)} with the second column; the unnormalized choice has non-unit columns.`,
         ],
       },
       quiz: [
-        { question: `A real symmetric ${t("3\\times3")} matrix has eigenvalues ${t(String.raw`1,\ 1,\ 4`)} and eigenvector ${t("(1,1,1)")} for 4. What is the eigenspace for 1?`, answer: `It is the plane ${t("x_1+x_2+x_3=0")}. The eigenspace for 1 is two-dimensional and orthogonal to ${t("(1,1,1)")}.` },
+        { question: `A real symmetric ${t("3\\times3")} matrix has eigenvalues ${t(String.raw`1,\ 1,\ 4`)} and eigenvector ${t("(1,1,1)")} for 4. What is the eigenspace for 1?`, answer: `It is the plane ${t("x_1+\\nobreak x_2+\\nobreak x_3=0")}. The eigenspace for 1 is two-dimensional and orthogonal to ${t("(1,1,1)")}.` },
         { question: `Can ${t(String.raw`A=\begin{bmatrix}2&1\\0&1\end{bmatrix}`)} be diagonalized by an orthogonal matrix?`, answer: `No. If ${t(String.raw`T^TAT=\Lambda`)}, then ${t(String.raw`A=T\Lambda T^T`)} is symmetric, but this matrix is not. Its eigenvector directions ${t("(1,0)")} and ${t("(1,-1)")} meet at ${t(String.raw`45^\circ`)}.` },
         { question: "In the lab's symmetric presets, what determines the principal axes and semiaxis lengths of the ellipse?", answer: `The eigenvector lines give principal axes and ${t(String.raw`|\lambda_i|`)} gives each semiaxis length. A negative eigenvalue also reverses its eigenvector direction.` },
       ],

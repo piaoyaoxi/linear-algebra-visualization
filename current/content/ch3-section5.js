@@ -1,4 +1,81 @@
-defineChapter3Section("solvability", {
+defineChapter3Section("solvability", window.LAI18n?.english ? {
+  number: "§5",
+  textbookSection: "The Consistency Theorem for Linear Systems",
+  title: "When Does a Linear System Have a Solution?",
+  navTitle: "Consistency",
+  question: `How can you tell whether ${texInline("Ax=b")} has a solution without solving it? What does it look like when augmenting the matrix raises its rank by one?`,
+  goal: `Show that ${texInline("Ax=b")} is consistent exactly when ${texInline("b")} lies in the column space of ${texInline("A")}, or equivalently when ${texInline("\\operatorname{rank}A=\\operatorname{rank}[A\\mid b]")}. If the system is consistent, use rank to decide whether the solution is unique.`,
+  tags: ["column space", "augmented matrix", "consistency", "triangular prism"],
+  intro: `As the input varies, ${texInline("Ax")} ranges over all linear combinations of the columns of ${texInline("A")}. These combinations form the column space. The system is consistent exactly when ${texInline("b")} lies in that space. Drag ${texInline("b")} out of it: the augmented column gains a pivot, and the rank rises by one.`,
+  concepts: [
+    { label: "Consistency", text: `${texInline("Ax=b")} has a solution exactly when ${texInline("\\operatorname{rank}A=\\operatorname{rank}[A\\mid b]")}.` },
+    { label: "Uniqueness", text: "If a solution exists, it is unique exactly when the rank equals the number of unknowns." },
+  ],
+  textbook: { reference: "Peking University Advanced Algebra, Chapter 3 §5", items: ["The consistency theorem", "The number of solutions"] },
+  interactive: { type: "slot", title: "Move b out of the column space" },
+  theory: {
+    blocks: [
+      {
+        title: "The consistency theorem",
+        ponder: {
+          q: "If there are more equations than unknowns (say, five equations in three unknowns), must the system be inconsistent?",
+          a: `No. The system is consistent whenever ${texInline("b")} lies in the column space. For instance, when ${texInline("b=0")}, the zero vector is always a solution.`,
+        },
+        tex: String.raw`Ax=b\ \text{is consistent}\iff b\in\operatorname{span}\{a_1,\dots,a_n\}\iff\operatorname{rank}A=\operatorname{rank}[A\mid b]`,
+        text: `If ${texInline("b")} is in the span of the columns, appending it leaves that span and its dimension unchanged. Otherwise it adds one independent direction. Since the augmented matrix has just one extra column, its rank can rise by at most one.`,
+      },
+      {
+        title: "How many solutions?",
+        tex: String.raw`\operatorname{rank}A=\operatorname{rank}[A\mid b]=r`,
+        text: `For a consistent system with ${texInline("n")} unknowns over a number field, ${texInline("r=n")} gives a unique solution. If ${texInline("r<n")}, there are infinitely many solutions, with ${texInline("n-r")} free variables.`,
+      },
+      {
+        title: "Where does the offset come from?",
+        text: `In the lab, row 3 of ${texInline("A")} is the sum of rows 1 and 2. Consistency requires the same relation on the right-hand side: ${texInline("b_3=b_1+b_2")}. Subtracting the first two rows from the third gives ${texInline(String.raw`[0\ 0\ 0\mid b_3-b_1-b_2]`)}. If the offset is nonzero, this row is a contradiction. What matters is whether the offset is exactly zero, not how far ${texInline("b")} lies from the column space.`,
+      },
+    ],
+    pitfalls: [
+      "More equations than unknowns do not force inconsistency, and a square coefficient matrix need not give a consistent system.",
+      "An inconsistent system need not contain two parallel planes. Three planes can meet pairwise along three distinct parallel lines without sharing a point.",
+      "Check whether a solution exists before asking whether it is unique.",
+    ],
+  },
+  example: {
+    title: "Worked example: Check consistency before solving",
+    question: `Let ${texInline(String.raw`A=\begin{bmatrix}1&0&1\\0&1&1\\1&1&2\end{bmatrix}`)}. Which systems are consistent for the right-hand sides ${texInline("b=(1,2,3)^T")} and ${texInline("b'=(1,2,4)^T")}, and how many solutions do they have?`,
+    choices: [
+      { correct: true, text: `There are infinitely many solutions for ${texInline("b")} and none for ${texInline("b'")}. In the latter case, ${texInline(String.raw`\operatorname{rank}[A\mid b']=3>\operatorname{rank}A=2`)}.` },
+      { text: `Both systems have unique solutions because ${texInline("A")} is square.` },
+      { text: `Neither system has a solution because the determinant of ${texInline("A")} is zero.` },
+      { text: `The system for ${texInline("b")} has one solution; the system for ${texInline("b'")} has infinitely many.` },
+    ],
+    steps: [
+      `The first two rows are independent and their sum is the third row, so ${texInline("\\operatorname{rank}A=2")}. Consistency requires ${texInline("b_3=b_1+b_2")}.`,
+      `For ${texInline("b=(1,2,3)^T")}, ${texInline("3=1+2")}. Elimination gives ${texInline("x=(1,2,0)^T+t(-1,-1,1)^T")}. The three planes share this line.`,
+      `For ${texInline("b'=(1,2,4)^T")}, the final row after elimination is ${texInline(String.raw`[0\ 0\ 0\mid 1]`)}. Thus ${texInline(String.raw`\operatorname{rank}[A\mid b']=3`)} and the system is inconsistent.`,
+      `The vector ${texInline("b'")} is outside the column-space plane. In the input space, the three planes meet pairwise along distinct parallel lines, forming the sides of a triangular prism.`,
+    ],
+  },
+  quiz: [
+    {
+      question: `For this ${texInline("A")}, which right-hand sides give a consistent system?`,
+      answer: `The plane through the origin defined by ${texInline("b_3=b_1+b_2")}. This plane is the column space of ${texInline("A")}.`,
+    },
+    {
+      question: `Suppose ${texInline("A")} is a ${texInline("3\\times4")} matrix with ${texInline("\\operatorname{rank}A=3")}. Is ${texInline("Ax=b")} consistent for every ${texInline("b\\in P^3")}? How many solutions are there?`,
+      answer: `Yes. The column space is all of ${texInline("P^3")}. There is one free variable, since ${texInline("4-3=1")}, so there are infinitely many solutions.`,
+    },
+    {
+      question: `Can ${texInline(String.raw`\operatorname{rank}[A\mid b]`)} equal ${texInline("\\operatorname{rank}A+2")}?`,
+      answer: "No. Appending a single column raises the rank by at most one.",
+    },
+  ],
+  summary: [
+    `${texInline("Ax=b")} is consistent exactly when ${texInline("b")} is in the column space, or equivalently when ${texInline(String.raw`\operatorname{rank}A=\operatorname{rank}[A\mid b]`)}.`,
+    "For a consistent system, full column rank gives uniqueness. Otherwise there are free variables.",
+    "Next: Describe the complete solution set when there are infinitely many solutions.",
+  ],
+} : {
   number: "§5",
   textbookSection: "线性方程组有解判别定理",
   title: "线性方程组有解判别定理",

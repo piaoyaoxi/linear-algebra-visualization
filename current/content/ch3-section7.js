@@ -1,4 +1,107 @@
-defineChapter3Section("binary-higher-degree", {
+defineChapter3Section("binary-higher-degree", window.LAI18n?.english ? {
+  number: "＊§7",
+  textbookSection: "Higher-Degree Systems in Two Variables",
+  title: "Higher-Degree Systems in Two Variables",
+  navTitle: "Polynomial Systems",
+  question: "How does elimination work when the equations are nonlinear? How can the intersection of two curves be reduced to finding candidate roots of a single-variable polynomial?",
+  goal: "Interpret common solutions as intersections of algebraic curves. Choose a variable to eliminate, form the Sylvester matrix and resultant, and back-substitute to verify candidates. Recognize repeated roots and drops in degree.",
+  tags: ["Optional", "Polynomial elimination", "Sylvester matrix", "Resultant", "Back-substitution and verification"],
+  intro:
+    `Treat both equations as polynomials in ${texInline("x")} with coefficients that are polynomials in ${texInline("y")}. Values at which the resultant ${texInline("R(y)")} vanishes are candidates for ${texInline("y")}, the second coordinate of an intersection. Back-substitute each candidate to find ${texInline("x")} and check both original equations.`,
+  videoPlan: {
+    title: "From intersecting lines to intersecting curves",
+    duration: "About 2.5 minutes",
+    scenes: [
+      "Move from eliminating a variable in two line equations to a circle and a line.",
+      "Arrange the coefficients of f and g in descending powers of x and stack shifted rows to form the Sylvester matrix.",
+      "Compute the determinant to get a resultant polynomial in y alone.",
+      "Substitute candidate y-values to find x and distinguish unverified points from confirmed intersections.",
+    ],
+  },
+  concepts: [
+    {
+      label: "Curve intersections",
+      text: `${texInline(String.raw`f(x,y)=0`)} and ${texInline(String.raw`g(x,y)=0`)} represent two algebraic curves. Common solutions are their intersections.`,
+    },
+    {
+      label: "Choosing a variable to eliminate",
+      text: `Treat ${texInline("f")} and ${texInline("g")} as polynomials in ${texInline("x")} with coefficients in ${texInline("y")}. Alternatively, eliminate ${texInline("y")}. One choice can simplify the calculation.`,
+    },
+    {
+      label: "Sylvester matrix",
+      text: "Arrange the coefficient lists in shifted rows to form a square matrix. Its determinant is the resultant in the variable you keep.",
+    },
+    {
+      label: "The resultant criterion",
+      text: `When specialization preserves both degrees, ${texInline(String.raw`\operatorname{Res}_x(f,g)=0`)} holds exactly when ${texInline("f")} and ${texInline("g")} have a common root in ${texInline("x")} over an algebraic closure.`,
+    },
+    {
+      label: "Candidates and verification",
+      text: "Find candidate values of the retained variable, then back-substitute to solve for the eliminated variable. Verify each point in the original equations, watching for vanishing leading coefficients, repeated roots, and nonreal roots.",
+    },
+  ],
+  textbook: {
+    reference: "Peking University Advanced Algebra, Chapter 3, optional §7",
+    page: "",
+    items: ["Higher-Degree Systems in Two Variables", "Elimination", "Resultant", "Back-substitution and verification", "Repeated roots and degenerate cases"],
+  },
+  interactive: {
+    type: "slot",
+    title: "Lab: From intersecting curves to one variable",
+    description: "Work through the crossing, tangent, and no-real-intersection presets, from coefficient lists to verification.",
+    task: "First eliminate x for the unit circle and x = y. Then switch to the tangent example to see a repeated root arising from tangency.",
+    prompts: [
+      "Advance through the coefficients, Sylvester matrix, resultant, candidates, and verification.",
+      "Compare the two simple roots in the crossing case with the double root in the tangent case.",
+      "In the last preset, distinguish complex candidates from intersections in the real plane.",
+      "Eliminate the other variable and confirm that the verified intersections are unchanged.",
+    ],
+  },
+  example: {
+    title: "Worked example: The resultant of a circle and a line",
+    question: `Find the real common solutions of ${texInline(String.raw`x^2+y^2=1`)} and ${texInline(String.raw`x-y=0`)}. Treat both equations as polynomials in ${texInline("x")}. Form the Sylvester matrix and resultant, then verify by substitution.`,
+    choices: [
+      {
+        correct: true,
+        text: `The resultant is ${texInline(String.raw`2y^2-1`)}; hence ${texInline(String.raw`y=\pm\frac{\sqrt2}{2}`)}. Since ${texInline(String.raw`x=y`)}, the intersections are ${texInline(String.raw`\left(\tfrac{\sqrt2}{2},\tfrac{\sqrt2}{2}\right)`)} and ${texInline(String.raw`\left(-\tfrac{\sqrt2}{2},-\tfrac{\sqrt2}{2}\right)`)}.`,
+      },
+      { text: "Every root of the resultant automatically gives a solution, so there is no need to check." },
+      { text: "Their degrees are 2 and 1, so there must be three real intersections." },
+      { text: `Eliminating ${texInline("x")} can only give ${texInline(String.raw`y=0`)}.` },
+    ],
+    steps: [
+      `Write ${texInline(String.raw`f=x^2+(y^2-1)`)} and ${texInline(String.raw`g=x-y`)}.`,
+      `One Sylvester matrix is ${texInline(String.raw`\begin{bmatrix}1&0&y^2-1\\1&-y&0\\0&1&-y\end{bmatrix}`)}.`,
+      `Its determinant is ${texInline(String.raw`2y^2-1`)}.`,
+      `Solve to get ${texInline(String.raw`y=\pm\sqrt2/2`)}.`,
+      `Use ${texInline(String.raw`x-y=0`)} to get ${texInline(String.raw`x=y`)}.`,
+      "Both points satisfy both equations, confirming two real intersections.",
+    ],
+  },
+  quiz: [
+    {
+      question: `In solving ${texInline("x^2+y^2=5,\\ xy=2")}, the candidate ${texInline("y=1")} gives ${texInline("x^2=4")}. Is ${texInline("(-2,1)")} a solution?`,
+      answer: `No. ${texInline("x")} must be a root of both ${texInline("f(x,1)=x^2-4")} and ${texInline("g(x,1)=x-2")}; only ${texInline("x=2")} is a common root. Check both equations when back-substituting.`,
+    },
+    {
+      question: `${texInline("x^2+y^2=2")} and ${texInline("y=x^2")}. Eliminating ${texInline("x")} gives ${texInline("R(y)=(y-1)^2(y+2)^2")}. Does the double root ${texInline("y=1")} indicate tangency?`,
+      answer: `No. ${texInline("y=1")} corresponds to the transverse intersections ${texInline("(1,1)")} and ${texInline("(-1,1)")}. They have the same y-coordinate, so ${texInline("y=1")} is a double root. Substituting ${texInline("y=-2")} gives ${texInline("x=\\pm\\sqrt2\\,i")}, so there are no real intersections with that y-coordinate.`,
+    },
+    {
+      question: `${texInline("xy=1")} and ${texInline("xy=2")}. Eliminating ${texInline("x")} gives ${texInline("R(y)=-y")}. Why does ${texInline("y=0")} fail to give a solution?`,
+      answer: `Both equations have leading coefficient ${texInline("y")} when viewed as polynomials in ${texInline("x")}; at ${texInline("y=0")}, both vanish, and the resultant gives a spurious candidate. Substitution gives ${texInline("0=1")}, a contradiction.`,
+    },
+  ],
+  summary: [
+    "The resultant replaces the curve-intersection problem with a polynomial in one variable.",
+    "Resultant roots give candidates: some lead to nonreal intersections, and vanishing leading coefficients can produce spurious candidates.",
+    "Back-substitute each candidate to find the other coordinate, then check both original equations.",
+  ],
+  exercises: [
+    "For the unit circle and x = y, eliminate y instead. Compare the Sylvester matrices and the verified intersections.",
+    "For y = x² and y = 2x − 1, explain how the double root of the resultant reflects tangency.",
+  ],
+} : {
   number: "＊§7",
   textbookSection: "二元高次方程组",
   title: "二元高次方程组",

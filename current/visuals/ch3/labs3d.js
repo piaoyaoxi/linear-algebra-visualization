@@ -5,6 +5,7 @@
  * are decided with exact rational arithmetic (Ch3Math), never with float tolerances.
  */
 (() => {
+  const ch3Text = (zh, en) => window.LAI18n?.english ? en : zh;
   const M = () => window.Ch3Math;
   const S = () => window.LAScene3D;
   const tex = (s) => M().tex(s);
@@ -74,9 +75,9 @@
       prefix: "ch3l",
       question: spec.question,
       options: spec.options,
-      actHint: "记下了你的猜测。现在在图上动手操作一次，结论随后出现。",
+      actHint: ch3Text("记下了你的猜测。现在在图上动手操作一次，结论随后出现。", "Prediction recorded. Try the experiment to reveal the result."),
       right: spec.right,
-      fallbackWhy: spec.hint || "再看看图。",
+      fallbackWhy: spec.hint || ch3Text("再看看图。", "Take another look at the diagram."),
       onPick: () => spec.onPick?.(),
       onReveal: () => onAnswered?.(),
     });
@@ -155,7 +156,7 @@
   }
 
   function labShell(root, { title, task }) {
-    root.innerHTML = `<h2>交互实验</h2>`;
+    root.innerHTML = `<h2>${ch3Text("交互实验", "Interactive experiment")}</h2>`;
     const lab = el("section", "ch3l-lab");
     lab.innerHTML = `<header class="ch3l-head"><h3>${title}</h3><p>${task}</p></header>`;
     root.append(lab);
@@ -186,8 +187,8 @@
     if (!part.ok) return [];
     const ns = M().nullspaceBasis(aug.map((r) => r.slice(0, 3))).basis.map(vecNum);
     const p = vecNum(part.x);
-    if (ns.length === 0) return [{ type: "point", p, color, r: 6.5, label: "解" }];
-    if (ns.length === 1) return [{ type: "line", p, dir: ns[0], color, width: 3.6, label: "解集" }];
+    if (ns.length === 0) return [{ type: "point", p, color, r: 6.5, label: ch3Text("解", "Solution") }];
+    if (ns.length === 1) return [{ type: "line", p, dir: ns[0], color, width: 3.6, label: ch3Text("解集", "Solution set") }];
     if (ns.length === 2) {
       const n = S().vec.cross(ns[0], ns[1]);
       return [{ type: "plane", n, d: S().vec.dot(n, p), color, alpha: 0.22 }];
@@ -198,12 +199,14 @@
   function describeSolution(aug) {
     const c = M().classifySystem(aug);
     const { rankA, rankAug, free } = c.info;
-    if (c.key === "none") return `无解：${tex(`\\operatorname{rank}A=${rankA}<\\operatorname{rank}[A\\mid b]=${rankAug}`)}`;
+    if (c.key === "none") return `${ch3Text("无解：", "No solution: ")}${tex(`\\operatorname{rank}A=${rankA}<\\operatorname{rank}[A\\mid b]=${rankAug}`)}`;
     if (c.key === "unique") {
       const x = M().particularSolution(aug).x;
-      return `唯一解 ${tex(`x=(${x.map(fmt).join(",")})`)}`;
+      return `${ch3Text("唯一解 ", "Unique solution: ")}${tex(`x=(${x.map(fmt).join(",")})`)}`;
     }
-    return `无穷多解：${free.length} 个自由变量，解集是${free.length === 1 ? "一条直线" : "一个平面"}`;
+    return window.LAI18n?.english
+      ? `Infinitely many solutions: ${free.length} free ${free.length === 1 ? "variable" : "variables"}. The solution set is a ${free.length === 1 ? "line" : "plane"}.`
+      : `无穷多解：${free.length} 个自由变量，解集是${free.length === 1 ? "一条直线" : "一个平面"}`;
   }
 
   /*
@@ -216,16 +219,16 @@
   /* ================= §1 消元法 ================= */
 
   const ELIM_PRESETS = {
-    unique: { label: "交于一点", rows: [[1, 1, 1, 2], [2, 2, 3, 5], [1, -1, 1, 0]] },
-    prism: { label: "三棱柱（无解）", rows: [[1, 1, 1, 1], [1, -1, 2, 2], [2, 0, 3, 4]] },
-    line: { label: "共一条线", rows: [[1, 1, 1, 1], [1, -1, 2, 2], [2, 0, 3, 3]] },
-    parallel: { label: "两平面平行", rows: [[1, 1, 1, 1], [1, 1, 1, 3], [1, -1, 0, 0]] },
+    unique: { label: ch3Text("交于一点", "Meet at a point"), rows: [[1, 1, 1, 2], [2, 2, 3, 5], [1, -1, 1, 0]] },
+    prism: { label: ch3Text("三棱柱（无解）", "Triangular prism (no solution)"), rows: [[1, 1, 1, 1], [1, -1, 2, 2], [2, 0, 3, 4]] },
+    line: { label: ch3Text("共一条线", "Share a line"), rows: [[1, 1, 1, 1], [1, -1, 2, 2], [2, 0, 3, 3]] },
+    parallel: { label: ch3Text("两平面平行", "Two parallel planes"), rows: [[1, 1, 1, 1], [1, 1, 1, 3], [1, -1, 0, 0]] },
   };
 
   function eliminationLab(root) {
     const lab = labShell(root, {
-      title: "消元：平面绕交线转动，解点不动",
-      task: `选一个倍加操作，拖动倍数 ${tex("c")}，看第 ${tex("i")} 个平面怎样变化。消去某个未知量的那一刻，新平面恰好平行于对应坐标轴。`,
+      title: ch3Text("消元：平面绕交线转动，解点不动", "Elimination: Rotate planes without changing the solution set"),
+      task: window.LAI18n?.english ? `Choose a row replacement and drag the multiplier ${tex("c")}. Watch plane ${tex("i")} move. When a variable is eliminated, the new plane is parallel to its coordinate direction.` : `选一个倍加操作，拖动倍数 ${tex("c")}，看第 ${tex("i")} 个平面怎样变化。消去某个未知量的那一刻，新平面恰好平行于对应坐标轴。`,
     });
     const presetBar = el("div", "ch3l-toolbar");
     lab.append(presetBar);
@@ -235,15 +238,15 @@
     const side = el("aside", "ch3l-side");
     body.append(stage, side);
 
-    const scene = S().create(stage, { range: 3.2, label: "三个方程对应的三个平面", yaw: -0.8, pitch: 0.38, spreadLabels: true, labelSafe: true });
+    const scene = S().create(stage, { range: 3.2, label: ch3Text("三个方程对应的三个平面", "Three planes, one for each equation"), yaw: -0.8, pitch: 0.38, spreadLabels: true, labelSafe: true });
     const state = { key: "unique", rows: null, target: 1, source: 0, c: 0, history: [], animating: false };
 
     const opBox = el("div", "ch3l-card");
-    opBox.innerHTML = `<h4>倍加 ${tex("R_i\\leftarrow R_i+cR_j")}</h4>
-      <div class="ch3l-op-row"><label>${tex("i")} <select data-t></select></label><label>${tex("j")} <select data-s></select></label></div>
-      <label class="ch3l-range"><span>${tex("c")}</span><input type="range" min="-4" max="4" step="0.25" value="0" data-c /><b data-cv>0</b></label>
-      <div class="ch3l-actions"><button type="button" class="ch3l-btn" data-suggest>消去一个未知量</button><button type="button" class="ch3l-btn is-primary" data-apply>执行</button></div>
-      <div class="ch3l-actions"><button type="button" class="ch3l-btn" data-swap>交换 ${tex("R_2")}、${tex("R_3")}</button><button type="button" class="ch3l-btn" data-undo>撤销</button><button type="button" class="ch3l-btn" data-look>沿 ${tex("x_1")} 看</button></div>`;
+    opBox.innerHTML = `<h4>${ch3Text("倍加","Row replacement")} ${tex("R_i\\leftarrow R_i+cR_j")}</h4>
+      <div class="ch3l-op-row"><label>${tex("i")} <select data-t aria-label="${ch3Text("目标行", "Target row")}"></select></label><label>${tex("j")} <select data-s aria-label="${ch3Text("源行", "Source row")}"></select></label></div>
+      <label class="ch3l-range"><span>${tex("c")}</span><input type="range" min="-4" max="4" step="0.25" value="0" data-c aria-label="${ch3Text("倍加系数", "Row multiplier")}" /><b data-cv>0</b></label>
+      <div class="ch3l-actions"><button type="button" class="ch3l-btn" data-suggest>${ch3Text("消去一个未知量", "Eliminate a variable")}</button><button type="button" class="ch3l-btn is-primary" data-apply>${ch3Text("执行", "Apply")}</button></div>
+      <div class="ch3l-actions"><button type="button" class="ch3l-btn" data-swap>${ch3Text("交换","Swap")} ${tex("R_2")}${ch3Text("、"," and ")}${tex("R_3")}</button><button type="button" class="ch3l-btn" data-undo>${ch3Text("撤销", "Undo")}</button><button type="button" class="ch3l-btn" data-look>${window.LAI18n?.english ? `View along ${tex("x_1")}` : `沿 ${tex("x_1")} 看`}</button></div>`;
     const sysBox = el("div", "ch3l-card");
     const resultBox = el("div", "ch3l-result");
     resultBox.hidden = true;
@@ -274,12 +277,12 @@
         rows.forEach((r, i) => {
           if (isZeroRow(r)) return;
           const moving = i === state.target && state.c !== 0 && state.target !== state.source;
-          objs.push(planeObj(r, PLANE_COLORS[i], { label: `平面 ${i + 1}`, alpha: moving ? 0.22 : 0.12, width: moving ? 2.2 : 1.2 }));
+          objs.push(planeObj(r, PLANE_COLORS[i], { label: `${ch3Text("平面","Plane")} ${i + 1}`, alpha: moving ? 0.22 : 0.12, width: moving ? 2.2 : 1.2 }));
         });
         // the intersection line names the answer to the prediction, so it appears with the verdict
         if (state.target !== state.source && !resultBox.hidden) {
           const hinge = planeLine(state.rows[state.target], state.rows[state.source]);
-          if (hinge) objs.push({ type: "line", ...hinge, color: "axis", width: 2.8, dash: [8, 5], label: "交线" });
+          if (hinge) objs.push({ type: "line", ...hinge, color: "axis", width: 2.8, dash: [8, 5], label: ch3Text("交线", "Line of intersection") });
         }
         objs.push(...solutionObjects(rows));
         return objs;
@@ -292,7 +295,7 @@
         shown = state.rows.map((r) => r.slice());
         shown[state.target] = M().rowAdd(shown, state.target, state.source, F(Math.round(state.c * 12) / 12))[state.target];
       }
-      sysBox.innerHTML = `<h4>当前方程组${shown === rows ? "" : "（约）"}</h4>${M().htmlEquations(shown, changed)}<p class="ch3l-muted">${describeSolution(shown)}</p>`;
+      sysBox.innerHTML = `<h4>${ch3Text("当前方程组","Current system")}${shown === rows ? "" : ch3Text("（约）", " (approx.)")}</h4>${M().htmlEquations(shown, changed)}<p class="ch3l-muted">${describeSolution(shown)}</p>`;
       // “执行” only makes sense when it changes something
       $("[data-apply]").disabled = state.animating || state.c === 0 || state.target === state.source;
       // the slider moves in quarters, so c is exact at rest; mid-animation it is marked ≈
@@ -363,7 +366,7 @@
         else state.eliminated = f.k;
       };
       anim = requestAnimationFrame(step);
-      $("[data-look]").innerHTML = `沿 ${tex(`x_${f.k + 1}`)} 看`;
+      $("[data-look]").innerHTML = window.LAI18n?.english ? `View along ${tex(`x_${f.k + 1}`)}` : `沿 ${tex(`x_${f.k + 1}`)} 看`;
       $("[data-look]").dataset.axis = String(f.k);
     });
     $("[data-apply]").addEventListener("click", () => {
@@ -396,21 +399,21 @@
     predictGate(
       gateHost,
       {
-        question: `对“交于一点”的方程组做 ${tex("R_2\\leftarrow R_2+cR_1")}。${tex("c")} 连续变化时，平面 2 会怎样运动？`,
+        question: window.LAI18n?.english ? `Choose the case where the planes meet at a point and apply ${tex("R_2\\leftarrow R_2+cR_1")}. How does plane 2 move as ${tex("c")} varies?` : `对“交于一点”的方程组做 ${tex("R_2\\leftarrow R_2+cR_1")}。${tex("c")} 连续变化时，平面 2 会怎样运动？`,
         options: [
-          { text: "绕平面 1 与平面 2 的交线转动", correct: true },
-          { text: "平行移动", why: "倍加同时改变法向和右端，平面不会只平移。" },
-          { text: "绕平面 2 与平面 3 的交线转动", why: "平面 3 没有参与这次操作。" },
-          { text: `绕 ${tex("x_1")} 轴转动`, why: "转轴由参与操作的两个方程决定。" },
+          { text: ch3Text("绕平面 1 与平面 2 的交线转动", "It rotates about the line where planes 1 and 2 meet."), correct: true },
+          { text: ch3Text("平行移动", "It translates without rotating."), why: ch3Text("倍加同时改变法向和右端，平面不会只平移。", "Adding the first equation changes the normal direction, so the plane rotates.") },
+          { text: ch3Text("绕平面 2 与平面 3 的交线转动", "It rotates about the line where planes 2 and 3 meet."), why: ch3Text("平面 3 没有参与这次操作。", "This operation does not involve plane 3.") },
+          { text: window.LAI18n?.english ? `It rotates about the ${tex("x_1")}-axis.` : `绕 ${tex("x_1")} 轴转动`, why: ch3Text("转轴由参与操作的两个方程决定。", "The two equations in the row operation determine the line of rotation.") },
         ],
-        right: "新方程是两个旧方程的组合，凡满足旧方程 1、2 的点都满足它，所以新平面始终含着平面 1、2 的交线（图中的虚线），解点也就一直在上面。",
+        right: ch3Text("新方程是两个旧方程的组合，凡满足旧方程 1、2 的点都满足它，所以新平面始终含着平面 1、2 的交线（图中的虚线），解点也就一直在上面。", "Every point that satisfies equations 1 and 2 satisfies their linear combination. The new plane always contains their line of intersection (dashed), including the solution point."),
       },
       () => {
         resultBox.hidden = false;
         redraw();
       },
     );
-    resultBox.innerHTML = `<strong>结论</strong><p>倍加得到的新方程是旧方程的组合，逆操作是 ${tex("R_i\\leftarrow R_i-cR_j")}。两个方向都不丢解、不添解，所以解集不变。消去 ${tex("x_k")} 就是把新平面转到与 ${tex("x_k")} 轴平行，此时沿 ${tex("x_k")} 轴看，这个平面只剩一条线。</p>`;
+    resultBox.innerHTML = `<strong>${ch3Text("结论", "Result")}</strong><p>${window.LAI18n?.english ? `The new equation is a combination of the old equations. Reverse the operation with ${tex("R_i\\leftarrow R_i-cR_j")}. Each system therefore has the same solutions. When you eliminate ${tex("x_k")}, the new plane is parallel to that coordinate direction. Viewed along the ${tex("x_k")}-axis, the plane appears as a line.` : `倍加得到的新方程是旧方程的组合，逆操作是 ${tex("R_i\\leftarrow R_i-cR_j")}。两个方向都不丢解、不添解，所以解集不变。消去 ${tex("x_k")} 就是把新平面转到与 ${tex("x_k")} 轴平行，此时沿 ${tex("x_k")} 轴看，这个平面只剩一条线。`}</p>`;
 
     load("unique");
     return () => {
@@ -423,8 +426,8 @@
 
   function vectorSpaceLab(root) {
     const lab = labShell(root, {
-      title: "同一个方程组，两幅图同时成立",
-      task: `调节 ${tex("x_1")}、${tex("x_2")}、${tex("x_3")}。左图是输入空间：点 ${tex("x")} 要落在三个平面的公共点上。右图是输出空间：箭头链 ${tex("x_1a_1+x_2a_2+x_3a_3")} 要命中 ${tex("b")}。`,
+      title: ch3Text("同一个方程组，两幅图同时成立", "One system, two pictures"),
+      task: window.LAI18n?.english ? `Adjust ${tex("x_1")}, ${tex("x_2")}, and ${tex("x_3")}. In the row picture, ${tex("x")} must lie on all three planes. In the column picture, the arrow chain ${tex("x_1a_1+x_2a_2+x_3a_3")} must end at ${tex("b")}.` : `调节 ${tex("x_1")}、${tex("x_2")}、${tex("x_3")}。左图是输入空间：点 ${tex("x")} 要落在三个平面的公共点上。右图是输出空间：箭头链 ${tex("x_1a_1+x_2a_2+x_3a_3")} 要命中 ${tex("b")}。`,
     });
     const A = [[1, 2, 3], [2, 5, 2], [6, -3, 1]].map((r) => r.map(F));
     const targets = { b1: { label: tex("b=(6,4,2)"), b: [6, 4, 2] }, b2: { label: tex("b=(4,4,7)"), b: [4, 4, 7] } };
@@ -436,16 +439,16 @@
     const pair = el("div", "ch3l-pair");
     const left = el("div", "ch3l-view");
     const right = el("div", "ch3l-view");
-    left.innerHTML = `<div class="ch3l-view-title">行图景 · 输入空间 ${tex("\\mathbb R^3")}</div>`;
-    right.innerHTML = `<div class="ch3l-view-title">列图景 · 输出空间 ${tex("\\mathbb R^3")}</div>`;
+    left.innerHTML = `<div class="ch3l-view-title">${ch3Text("行图景 · 输入空间", "Row picture · input")} ${tex("\\mathbb R^3")}</div>`;
+    right.innerHTML = `<div class="ch3l-view-title">${ch3Text("列图景 · 输出空间", "Column picture · output")} ${tex("\\mathbb R^3")}</div>`;
     pair.append(left, right);
     lab.append(pair);
-    const rowScene = S().create(left, { range: 3, label: "三个平面与点 x", hint: "拖动旋转", spreadLabels: true, labelSafe: true });
-    const colScene = S().create(right, { range: 7, label: "列向量的组合与目标 b", hint: "拖动旋转", axisNames: ["b₁", "b₂", "b₃"] });
+    const rowScene = S().create(left, { range: 3, label: ch3Text("三个平面与点 x", "Row picture: three planes and the point x"), hint: ch3Text("拖动旋转", "Drag to rotate"), spreadLabels: true, labelSafe: true });
+    const colScene = S().create(right, { range: 7, label: ch3Text("列向量的组合与目标 b", "Column picture: the linear combination and target b"), hint: ch3Text("拖动旋转", "Drag to rotate"), axisNames: ["b₁", "b₂", "b₃"] });
 
     const controls = el("div", "ch3l-controls");
     controls.innerHTML = [0, 1, 2]
-      .map((i) => `<label class="ch3l-range"><span>${tex(`x_${i + 1}`)}</span><input type="range" min="-3" max="3" step="0.5" value="0" data-x="${i}" /><b data-xv="${i}">0</b></label>`)
+      .map((i) => `<label class="ch3l-range"><span>${tex(`x_${i + 1}`)}</span><input type="range" min="-3" max="3" step="0.5" value="0" aria-label="x${"₁₂₃"[i]}" data-x="${i}" /><b data-xv="${i}">0</b></label>`)
       .join("");
     const status = el("div", "ch3l-status");
     lab.append(controls, status);
@@ -502,13 +505,13 @@
         .map((r, i) => {
           const on = M().isZero(r);
           const d = distTex(r, NORM2[i]);
-          return `<span class="ch3l-dist${on ? " is-on" : ""}" data-plane="${i + 1}">${on ? "✓ " : ""}到平面 ${i + 1}：${tex(d)}</span>`;
+          return `<span class="ch3l-dist${on ? " is-on" : ""}" data-plane="${i + 1}">${on ? "✓ " : ""}${ch3Text("到平面", "To plane")} ${i + 1}${ch3Text("：", ": ")}${tex(d)}</span>`;
         })
         .join("");
       status.innerHTML = `<div class="ch3l-dists">${dists}</div>${
         hit
-          ? `<span class="ch3l-ok">命中</span> ${tex(`x=(${x.map(fmt).join(",")})`)}：点 ${tex("x")} 落在三个平面的公共点上，同时箭头链的终点就是 ${tex("b")}。`
-          : `${tex(`Ax=(${Ax.map(fmt).join(",")})`)}，目标 ${tex(`b=(${bb.map(fmt).join(",")})`)}。`
+          ? window.LAI18n?.english ? `<span class="ch3l-ok">Match</span> ${tex(`x=(${x.map(fmt).join(",")})`)}: the point ${tex("x")} lies on all three planes, and the arrow chain ends at ${tex("b")}.` : `<span class="ch3l-ok">命中</span> ${tex(`x=(${x.map(fmt).join(",")})`)}：点 ${tex("x")} 落在三个平面的公共点上，同时箭头链的终点就是 ${tex("b")}。`
+          : `${tex(`Ax=(${Ax.map(fmt).join(",")})`)}${ch3Text("，目标 ", "; target: ")}${tex(`b=(${bb.map(fmt).join(",")})`)}${ch3Text("。", ".")}`
       }`;
     }
 
@@ -523,14 +526,14 @@
       }),
     );
     predictGate(gateHost, {
-      question: `${tex("A")} 的三列是 ${tex("a_1=(1,2,6),\\ a_2=(2,5,-3),\\ a_3=(3,2,1)")}。不做消元，${tex("b=(6,4,2)")} 该取怎样的 ${tex("x")}？`,
+      question: window.LAI18n?.english ? `The columns of ${tex("A")} are ${tex("a_1=(1,2,6)")}, ${tex("a_2=(2,5,-3)")}, and ${tex("a_3=(3,2,1)")}. If ${tex("b=(6,4,2)")}, which choice of ${tex("x")} works without elimination?` : `${tex("A")} 的三列是 ${tex("a_1=(1,2,6),\\ a_2=(2,5,-3),\\ a_3=(3,2,1)")}。不做消元，${tex("b=(6,4,2)")} 该取怎样的 ${tex("x")}？`,
       options: [
         { text: tex("x=(0,0,2)"), correct: true },
-        { text: tex("x=(6,4,2)"), why: "x 是列的权重，不是 b 的坐标。" },
-        { text: tex("x=(2,0,0)"), why: "2a₁=(2,4,12)，只有第二个分量与 b 相同。" },
-        { text: "必须先消元才能知道", why: "b 和 a₃ 有什么关系？" },
+        { text: tex("x=(6,4,2)"), why: ch3Text("x 是列的权重，不是 b 的坐标。", "The entries of x are the weights on the columns, not the components of b.") },
+        { text: tex("x=(2,0,0)"), why: ch3Text("2a₁=(2,4,12)，只有第二个分量与 b 相同。", "Only the second component of 2a₁ = (2,4,12) agrees with b.") },
+        { text: ch3Text("必须先消元才能知道", "You need elimination to tell."), why: ch3Text("b 和 a₃ 有什么关系？", "How is b related to the third column a₃?") },
       ],
-      right: `${tex("b=2a_3")}。把 ${tex("x_3")} 调到 2 验证：左图的点同时落到三个平面上。`,
+      right: window.LAI18n?.english ? `${tex("b=2a_3")}. Set ${tex("x_3")} to 2 with the other weights at zero. In the row picture the point now lies on all three planes.` : `${tex("b=2a_3")}。把 ${tex("x_3")} 调到 2 验证：左图的点同时落到三个平面上。`,
     });
 
     redraw();
@@ -544,8 +547,8 @@
 
   function dependenceLab(root) {
     const lab = labShell(root, {
-      title: "第三个向量有没有带来新方向",
-      task: `${tex("v_1")}、${tex("v_2")} 张成一个过原点的平面。上下拖动 ${tex("v_3")}（每次移动半格），看平行六面体的体积：体积为 0 的那一刻，${tex("v_3")} 落进了平面，三个向量线性相关。`,
+      title: ch3Text("第三个向量有没有带来新方向", "Does the third vector add a direction?"),
+      task: window.LAI18n?.english ? `The vectors ${tex("v_1")} and ${tex("v_2")} span a plane through the origin. Drag ${tex("v_3")} up or down in half-unit steps. When the signed volume reaches zero, ${tex("v_3")} lies in the plane and the three vectors are dependent.` : `${tex("v_1")}、${tex("v_2")} 张成一个过原点的平面。上下拖动 ${tex("v_3")}（每次移动半格），看平行六面体的体积：体积为 0 的那一刻，${tex("v_3")} 落进了平面，三个向量线性相关。`,
     });
     // free: after the reveal every vector can be dragged anywhere; before it, v₁ and v₂ stay
     // as in the question and v₃ moves straight up and down, so (1,1,2) can be reached
@@ -557,10 +560,10 @@
     const side = el("aside", "ch3l-side");
     body.append(stage, side);
     lab.append(body);
-    const scene = S().create(stage, { range: 2.5, label: "三个向量与它们张成的空间", yaw: 0.4, pitch: 0.35, spreadLabels: true, labelSafe: true });
+    const scene = S().create(stage, { range: 2.5, label: ch3Text("三个向量与它们张成的空间", "Three vectors and their span"), yaw: 0.4, pitch: 0.35, spreadLabels: true, labelSafe: true });
     const info = el("div", "ch3l-card");
     const tools = el("div", "ch3l-actions");
-    tools.innerHTML = `<button type="button" class="ch3l-btn" data-snap>把 ${tex("v_3")} 放进平面</button><button type="button" class="ch3l-btn" data-look>沿平面看</button><button type="button" class="ch3l-btn" data-reset>回到默认视角</button>`;
+    tools.innerHTML = `<button type="button" class="ch3l-btn" data-snap>${window.LAI18n?.english ? `Move ${tex("v_3")} into the plane` : `把 ${tex("v_3")} 放进平面`}</button><button type="button" class="ch3l-btn" data-look>${ch3Text("沿平面看", "View edge-on")}</button><button type="button" class="ch3l-btn" data-reset>${ch3Text("回到默认视角", "Reset view")}</button>`;
     const gateHost = el("div");
     const result = el("div", "ch3l-result");
     result.hidden = true;
@@ -603,21 +606,21 @@
       );
       const matrix = [0, 1, 2].map((r) => state.v.slice(0, state.stage).map((v) => F(v[r])));
       const rank = M().rankOf(matrix);
-      let html = `<h4>当前读数</h4><p>秩 ${tex(`r=${rank}`)}，向量个数 ${state.stage}</p>`;
+      let html = `<h4>${ch3Text("当前读数", "Readout")}</h4><p>${ch3Text("秩 ", "Rank ")}${tex(`r=${rank}`)}${ch3Text("，向量个数 ", " · Number of vectors: ")}${state.stage}</p>`;
       if (state.stage === 3) {
         const det = M().determinant(matrix);
-        html += `<p>有向体积 ${tex(`\\det[v_1\\ v_2\\ v_3]=${fmt(det)}`)}</p>`;
+        html += `<p>${ch3Text("有向体积 ", "Signed volume ")}${tex(`\\det[v_1\\ v_2\\ v_3]=${fmt(det)}`)}</p>`;
         const cert = M().relationCertificate(state.v.map(vecF));
         html += cert.dependent
-          ? `<p class="ch3l-bad">线性相关：${tex(M().latexRelation(cert.coeffs))}</p>`
-          : `<p class="ch3l-ok">线性无关：只有零组合等于 0</p>`;
+          ? `<p class="ch3l-bad">${ch3Text("线性相关：", "Dependent: ")}${tex(M().latexRelation(cert.coeffs))}</p>`
+          : `<p class="ch3l-ok">${ch3Text("线性无关：只有零组合等于 0", "Independent: only the trivial combination gives zero")}</p>`;
       }
       info.innerHTML = html;
     }
 
     buttons(
       toolbar,
-      [["1", `只有 ${tex("v_1")}`], ["2", `加入 ${tex("v_2")}`], ["3", `加入 ${tex("v_3")}`]],
+      [["1", `${ch3Text("只有", "Only")} ${tex("v_1")}`], ["2", `${ch3Text("加入", "Add")} ${tex("v_2")}`], ["3", `${ch3Text("加入", "Add")} ${tex("v_3")}`]],
       (k) => {
         state.stage = Number(k);
         redraw();
@@ -641,17 +644,19 @@
     predictGate(
       gateHost,
       {
-        question: `把 ${tex("v_3")} 从 ${tex("(1,1,0)")} 拖到 ${tex("(1,1,2)")}，体积会变成多少？`,
+        question: window.LAI18n?.english ? `Drag ${tex("v_3")} from ${tex("(1,1,0)")} to ${tex("(1,1,2)")}. What will the signed volume be?` : `把 ${tex("v_3")} 从 ${tex("(1,1,0)")} 拖到 ${tex("(1,1,2)")}，体积会变成多少？`,
         options: [
           { text: "0", correct: true },
-          { text: "2", why: "(1,1,2) 与 v₁+v₂ 有什么关系？" },
-          { text: "−2", why: "(1,1,0) 时体积是 −2；换到 (1,1,2) 以后呢？" },
-          { text: "取决于视角", why: "体积由三个向量决定，与观察方向无关。" },
+          { text: "2", why: ch3Text("(1,1,2) 与 v₁+v₂ 有什么关系？", "How is (1,1,2) related to v₁ + v₂?") },
+          { text: "−2", why: ch3Text("(1,1,0) 时体积是 −2；换到 (1,1,2) 以后呢？", "The signed volume at (1,1,0) is −2. What happens at (1,1,2)?") },
+          { text: ch3Text("取决于视角", "It depends on the viewing angle."), why: ch3Text("体积由三个向量决定，与观察方向无关。", "The three vectors determine the signed volume; the viewing angle does not change it.") },
         ],
-        right: `${tex("(1,1,2)=v_1+v_2")} 落在平面里，六面体被压扁。点“沿平面看”，三个向量排成一条线。`,
+        right: window.LAI18n?.english ? `${tex("(1,1,2)=v_1+v_2")}, so ${tex("v_3")} lies in the plane. The parallelepiped flattens and its signed volume is zero.` : `${tex("(1,1,2)=v_1+v_2")} 落在平面里，六面体被压扁。点“沿平面看”，三个向量排成一条线。`,
         // judged only when v₃ reaches (1,1,2) with v₁, v₂ as in the question
         inExample: () => state.stage === 3 && [[1, 0, 1], [0, 1, 1], [1, 1, 2]].every((target, i) => target.every((x, k) => state.v[i][k] === x)),
-        elsewhere: () => (state.stage === 3 ? `接着把 ${tex("v_3")} 拖到 ${tex("(1,1,2)")}，再看体积。` : `这道题问三个向量的体积：换回“加入 ${tex("v_3")}”，把 ${tex("v_3")} 拖到 ${tex("(1,1,2)")} 再看结果。`),
+        elsewhere: () => window.LAI18n?.english
+          ? (state.stage === 3 ? `Keep dragging ${tex("v_3")} to ${tex("(1,1,2)")}, then check the volume.` : `This question uses all three vectors. Select Add ${tex("v_3")}, then drag it to ${tex("(1,1,2)")}.`)
+          : (state.stage === 3 ? `接着把 ${tex("v_3")} 拖到 ${tex("(1,1,2)")}，再看体积。` : `这道题问三个向量的体积：换回“加入 ${tex("v_3")}”，把 ${tex("v_3")} 拖到 ${tex("(1,1,2)")} 再看结果。`),
       },
       () => {
         result.hidden = false;
@@ -660,7 +665,7 @@
         redraw();
       },
     );
-    result.innerHTML = `<strong>结论</strong><p>${tex("v_3")} 带来新方向，当且仅当它不在 ${tex("\\operatorname{span}\\{v_1,v_2\\}")} 里。不在平面里，体积非零，三个向量无关；落进平面，体积为 0，并且可以写出一个非平凡关系。体积很小但不为 0，仍然是无关。</p>`;
+    result.innerHTML = `<strong>${ch3Text("结论", "Result")}</strong><p>${window.LAI18n?.english ? `A vector adds a direction when it lies outside the span of the preceding vectors. If ${tex("v_1,v_2")} are independent, then ${tex("v_3")} must lie outside their plane for the three vectors to be independent. The determinant gives the signed volume: a nonzero value, however small, means independence. When it is zero, look for a nontrivial relation.` : `${tex("v_3")} 带来新方向，当且仅当它不在 ${tex("\\operatorname{span}\\{v_1,v_2\\}")} 里。不在平面里，体积非零，三个向量无关；落进平面，体积为 0，并且可以写出一个非平凡关系。体积很小但不为 0，仍然是无关。`}</p>`;
 
     redraw();
     return () => scene.destroy();
@@ -669,9 +674,9 @@
   /* ================= §4 矩阵的秩：行空间与列空间 ================= */
 
   const RANK_PRESETS = {
-    r2: { label: "秩 2", A: [[1, 2, 3], [2, 4, 6], [0, 1, 1]], ops: [[1, 0, -2], [0, 2, -2], "swap12"] },
-    r1: { label: "秩 1", A: [[1, 2, 1], [2, 4, 2], [-1, -2, -1]], ops: [[1, 0, -2], [2, 0, 1]] },
-    r3: { label: "秩 3", A: [[1, 0, 1], [0, 1, 1], [1, 1, 0]], ops: [[2, 0, -1], [2, 1, -1]] },
+    r2: { label: ch3Text("秩 2", "Rank 2"), A: [[1, 2, 3], [2, 4, 6], [0, 1, 1]], ops: [[1, 0, -2], [0, 2, -2], "swap12"] },
+    r1: { label: ch3Text("秩 1", "Rank 1"), A: [[1, 2, 1], [2, 4, 2], [-1, -2, -1]], ops: [[1, 0, -2], [2, 0, 1]] },
+    r3: { label: ch3Text("秩 3", "Rank 3"), A: [[1, 0, 1], [0, 1, 1], [1, 1, 0]], ops: [[2, 0, -1], [2, 1, -1]] },
   };
 
   function spanObjects(vectors, color) {
@@ -688,7 +693,7 @@
   }
 
   function spanName(r) {
-    return ["原点", "一条直线", "一个平面", "整个空间"][r];
+    return ch3Text(["原点", "一条直线", "一个平面", "整个空间"], ["origin", "line", "plane", "entire space"])[r];
   }
 
   /*
@@ -742,8 +747,8 @@
 
   function rankLab(root) {
     const lab = labShell(root, {
-      title: "行变换：行空间不动，列空间在动，维数都不变",
-      task: "左图是三个行向量在输入空间里张成的行空间，右图是三个列向量在输出空间里张成的列空间。逐步做行变换化到阶梯形：虚线平面是上一步的位置，虚线平行四边形检验列之间的关系。",
+      title: ch3Text("行变换：行空间不动，列空间在动，维数都不变", "What row operations preserve"),
+      task: ch3Text("左图是三个行向量在输入空间里张成的行空间，右图是三个列向量在输出空间里张成的列空间。逐步做行变换化到阶梯形：虚线平面是上一步的位置，虚线平行四边形检验列之间的关系。", "The row view shows the row space in the input space. The column view shows the column space in the output space. Apply one row operation at a time. Dashed outlines mark the previous subspaces, and the dashed parallelogram tracks a relation among the columns."),
     });
     const state = { key: "r2", A: null, prev: null, step: 0, relations: [] };
     const toolbar = el("div", "ch3l-toolbar");
@@ -751,12 +756,12 @@
     const pair = el("div", "ch3l-pair");
     const left = el("div", "ch3l-view");
     const right = el("div", "ch3l-view");
-    left.innerHTML = `<div class="ch3l-view-title">行空间（输入空间）</div>`;
-    right.innerHTML = `<div class="ch3l-view-title">列空间（输出空间）</div>`;
+    left.innerHTML = `<div class="ch3l-view-title">${ch3Text("行空间（输入空间）", "Row space (input)")}</div>`;
+    right.innerHTML = `<div class="ch3l-view-title">${ch3Text("列空间（输出空间）", "Column space (output)")}</div>`;
     pair.append(left, right);
     lab.append(pair);
-    const rowScene = S().create(left, { range: 4, hint: "拖动旋转", label: "行向量与行空间", yaw: 0.4, pitch: 0.35, spreadLabels: true });
-    const colScene = S().create(right, { range: 4, hint: "拖动旋转", label: "列向量与列空间", yaw: -0.55, pitch: 0.7, axisNames: ["y₁", "y₂", "y₃"], spreadLabels: true });
+    const rowScene = S().create(left, { range: 4, hint: ch3Text("拖动旋转", "Drag to rotate"), label: ch3Text("行向量与行空间", "Rows and their span"), yaw: 0.4, pitch: 0.35, spreadLabels: true });
+    const colScene = S().create(right, { range: 4, hint: ch3Text("拖动旋转", "Drag to rotate"), label: ch3Text("列向量与列空间", "Columns and their span"), yaw: -0.55, pitch: 0.7, axisNames: ["y₁", "y₂", "y₃"], spreadLabels: true });
     const strip = el("div", "ch3l-strip");
     lab.append(strip);
     const gateHost = el("div");
@@ -813,12 +818,12 @@
       const next = list[state.step];
       const label = next === "swap12" ? "R_2\\leftrightarrow R_3" : next ? `R_${next[0] + 1}\\leftarrow R_${next[0] + 1}${num(F(next[2])) < 0 ? "-" : "+"}${Math.abs(next[2]) === 1 ? "" : Math.abs(next[2])}R_${next[1] + 1}` : "";
       const relText = state.relations.length
-        ? state.relations.map((rel) => `${tex(rel.tex)}${state.step ? (relationHolds(A, rel) ? " ✓" : " ×") : ""}`).join("，")
-        : "三列线性无关";
+        ? state.relations.map((rel) => `${tex(rel.tex)}${state.step ? (relationHolds(A, rel) ? " ✓" : " ×") : ""}`).join(ch3Text("，", ", "))
+        : ch3Text("三列线性无关", "All three columns are independent");
       strip.innerHTML = `<div class="ch3l-matrix">${texD(`A=${M().latexMatrix(A)}`)}</div>
-        <div class="ch3l-strip-info"><p>行空间：${spanName(r)}　列空间：${spanName(r)}</p><p>${tex(`\\dim\\text{行空间}=\\dim\\text{列空间}=${r}`)}</p>
-        <p>列的关系：${relText}${state.step ? `（第 ${state.step} 步后）` : ""}</p>
-        <div class="ch3l-actions">${next ? `<button type="button" class="ch3l-btn is-primary" data-next>下一步 ${tex(label)}</button>` : `<span class="ch3l-ok">已化到阶梯形</span>`}<button type="button" class="ch3l-btn" data-restart>重来</button></div></div>`;
+        <div class="ch3l-strip-info"><p>${ch3Text("行空间：", "Row space: ")}${spanName(r)}${ch3Text("　列空间：", " · Column space: ")}${spanName(r)}</p><p>${tex(window.LAI18n?.english ? `\\dim(\\mathrm{row}\,A)=\\dim(\\mathrm{col}\,A)=${r}` : `\\dim\\text{行空间}=\\dim\\text{列空间}=${r}`)}</p>
+        <p>${ch3Text("列的关系：", "Column relations: ")}${relText}${state.step ? ch3Text(`（第 ${state.step} 步后）`, ` (after step ${state.step})`) : ""}</p>
+        <div class="ch3l-actions">${next ? `<button type="button" class="ch3l-btn is-primary" data-next>${ch3Text("下一步 ", "Next: ")}${tex(label)}</button>` : `<span class="ch3l-ok">${ch3Text("已化到阶梯形", "Echelon form reached")}</span>`}<button type="button" class="ch3l-btn" data-restart>${ch3Text("重来", "Reset")}</button></div></div>`;
       strip.querySelector("[data-next]")?.addEventListener("click", () => {
         const op = list[state.step];
         state.prev = state.A;
@@ -840,14 +845,14 @@
 
     buttons(toolbar, Object.entries(RANK_PRESETS).map(([k, v]) => [k, v.label]), load, "r2");
     predictGate(gateHost, {
-      question: `对秩 2 的 ${tex("A")} 做第一步 ${tex("R_2\\leftarrow R_2-2R_1")}。右图的列空间平面和关系 ${tex("c_3=c_1+c_2")} 会怎样？`,
+      question: window.LAI18n?.english ? `For the rank-2 matrix ${tex("A")}, apply its first operation: ${tex("R_2\\leftarrow R_2-2R_1")}. What happens to the plane in the column view and to the relation ${tex("c_3=c_1+c_2")}?` : `对秩 2 的 ${tex("A")} 做第一步 ${tex("R_2\\leftarrow R_2-2R_1")}。右图的列空间平面和关系 ${tex("c_3=c_1+c_2")} 会怎样？`,
       options: [
-        { text: `平面换了位置，${tex("c_3=c_1+c_2")} 仍成立`, correct: true },
-        { text: `平面不动，${tex("c_3=c_1+c_2")} 仍成立`, why: "右图里，新平面离开了虚线留下的旧平面。" },
-        { text: `平面换了位置，${tex("c_3=c_1+c_2")} 不再成立`, why: "虚线平行四边形里，c₁+c₂ 的顶点仍落在 c₃ 的箭头尖上。" },
-        { text: "平面不动，关系也不再成立", why: "两处都和图不符：平面动了，平行四边形仍闭合。" },
+        { text: window.LAI18n?.english ? `The plane moves, and ${tex("c_3=c_1+c_2")} still holds.` : `平面换了位置，${tex("c_3=c_1+c_2")} 仍成立`, correct: true },
+        { text: window.LAI18n?.english ? `The plane stays fixed, and ${tex("c_3=c_1+c_2")} still holds.` : `平面不动，${tex("c_3=c_1+c_2")} 仍成立`, why: ch3Text("右图里，新平面离开了虚线留下的旧平面。", "In the column view, the new plane differs from the previous one, marked by the dashed outline.") },
+        { text: window.LAI18n?.english ? `The plane moves, and ${tex("c_3=c_1+c_2")} fails.` : `平面换了位置，${tex("c_3=c_1+c_2")} 不再成立`, why: ch3Text("虚线平行四边形里，c₁+c₂ 的顶点仍落在 c₃ 的箭头尖上。", "The far corner of the dashed parallelogram still meets the tip of c₃.") },
+        { text: ch3Text("平面不动，关系也不再成立", "The plane stays fixed, and the relation fails."), why: ch3Text("两处都和图不符：平面动了，平行四边形仍闭合。", "The plane moves, and the parallelogram still closes.") },
       ],
-      right: `行变换把每一列都左乘同一个可逆矩阵 ${tex("P")}，${tex("Pc_3=Pc_1+Pc_2")}，所以列之间的线性关系每一步都成立。列空间换了位置，维数却不变；左图的行空间始终是同一个平面（虚线与实线重合）。`,
+      right: window.LAI18n?.english ? `A row operation multiplies every column by the same invertible matrix ${tex("P")}. The relation becomes ${tex("Pc_3=Pc_1+Pc_2")}, so the column relations survive each step. The column plane changes but its dimension does not. In the row view, the previous and current planes coincide.` : `行变换把每一列都左乘同一个可逆矩阵 ${tex("P")}，${tex("Pc_3=Pc_1+Pc_2")}，所以列之间的线性关系每一步都成立。列空间换了位置，维数却不变；左图的行空间始终是同一个平面（虚线与实线重合）。`,
     });
     load("r2");
     return () => {
@@ -860,8 +865,8 @@
 
   function solvabilityLab(root) {
     const lab = labShell(root, {
-      title: `把 ${tex("b")} 拖离列空间，三个平面失去公共线`,
-      task: `${tex("A")} 的第三列等于前两列之和，列空间是平面 ${tex("b_3=b_1+b_2")}。拖动 ${tex("b")}：它在平面上时方程组有解，一离开就无解。虚线竖段是偏离量 ${tex("b_3-b_1-b_2")}。右图同步显示三个方程对应的平面。`,
+      title: ch3Text(`把 ${tex("b")} 拖离列空间，三个平面失去公共线`, `Move ${tex("b")} out of the column space`),
+      task: ch3Text(`${tex("A")} 的第三列等于前两列之和，列空间是平面 ${tex("b_3=b_1+b_2")}。拖动 ${tex("b")}：它在平面上时方程组有解，一离开就无解。虚线竖段是偏离量 ${tex("b_3-b_1-b_2")}。右图同步显示三个方程对应的平面。`, `The third column of ${tex("A")} is the sum of the first two. Its column space is the plane ${tex("b_3=b_1+b_2")}. Drag ${tex("b")} on and off the plane. The system has a solution only while the vector is in the plane. The dashed vertical segment marks the offset ${tex("b_3-b_1-b_2")}. The second view shows the three equations as planes.`),
     });
     // rows (1,0,1), (0,1,1), (1,1,2): the end-on triangle has sides √6/3, √6/3, √2 (no sliver)
     const A = [[1, 0, 1], [0, 1, 1], [1, 1, 2]].map((r) => r.map(F));
@@ -872,24 +877,24 @@
     const pair = el("div", "ch3l-pair");
     const left = el("div", "ch3l-view");
     const right = el("div", "ch3l-view");
-    left.innerHTML = `<div class="ch3l-view-title">列空间与目标 ${tex("b")}（输出空间）</div>`;
-    right.innerHTML = `<div class="ch3l-view-title">三个方程的平面（输入空间）</div>`;
+    left.innerHTML = `<div class="ch3l-view-title">${ch3Text(`列空间与目标 ${tex("b")}（输出空间）`, `Column space and target ${tex("b")} (output)`)}</div>`;
+    right.innerHTML = `<div class="ch3l-view-title">${ch3Text(`三个方程的平面（输入空间）`, `Equation planes (input)`)}</div>`;
     pair.append(left, right);
     lab.append(pair);
-    const colScene = S().create(left, { range: 5, label: "列空间平面与可拖动的 b", hint: "拖动 b 或旋转", yaw: 0.4, pitch: 0.35, axisNames: ["b₁", "b₂", "b₃"], spreadLabels: true, labelSafe: true });
-    const rowScene = S().create(right, { range: 3.5, label: "三个平面", hint: "拖动旋转", yaw: 0.35, pitch: 0.3, clampLabels: true });
+    const colScene = S().create(left, { range: 5, label: ch3Text("列空间平面与可拖动的 b", "Column-space plane and draggable b"), hint: ch3Text("拖动 b 或旋转", "Drag b or orbit"), yaw: 0.4, pitch: 0.35, axisNames: ["b₁", "b₂", "b₃"], spreadLabels: true, labelSafe: true });
+    const rowScene = S().create(right, { range: 3.5, label: ch3Text("三个平面", "Three equation planes"), hint: ch3Text("拖动旋转", "Drag to orbit"), yaw: 0.35, pitch: 0.3, clampLabels: true });
     rowScene.on("camera", () => {
       // any orbit away from the end-on view gives the button back its first meaning
       const d = S().vec.norm(LINE_DIR);
       const cp = Math.cos(rowScene.camera.pitch);
       const view = [cp * Math.cos(rowScene.camera.yaw), cp * Math.sin(rowScene.camera.yaw), Math.sin(rowScene.camera.pitch)];
       state.endOn = Math.abs(S().vec.dot(view, d)) > 0.999;
-      lookBtn.textContent = state.endOn ? "转回斜视" : "沿交线方向看";
+      lookBtn.textContent = state.endOn ? ch3Text("转回斜视", "Back to angled view") : ch3Text("沿交线方向看", "Look along the lines");
       redraw();
     });
     const status = el("div", "ch3l-status");
     const tools = el("div", "ch3l-actions");
-    tools.innerHTML = `<button type="button" class="ch3l-btn" data-on>${tex("b=(1,2,3)")}</button><button type="button" class="ch3l-btn" data-off>${tex("b=(1,2,4)")}</button><button type="button" class="ch3l-btn" data-look>沿列空间平面看</button><button type="button" class="ch3l-btn" data-along disabled>沿交线方向看</button>`;
+    tools.innerHTML = `<button type="button" class="ch3l-btn" data-on>${tex("b=(1,2,3)")}</button><button type="button" class="ch3l-btn" data-off>${tex("b=(1,2,4)")}</button><button type="button" class="ch3l-btn" data-look>${ch3Text(`沿列空间平面看`, `Look along the column-space plane`)}</button><button type="button" class="ch3l-btn" data-along disabled>${ch3Text("沿交线方向看", "Look along the lines")}</button>`;
     lab.append(tools, status);
     const lookBtn = tools.querySelector("[data-along]");
     const gateHost = el("div");
@@ -952,11 +957,11 @@
       const picture = !state.revealed
         ? ""
         : onPlane
-          ? "三个平面交于一条直线。"
-          : "三个平面两两相交成三条平行线，沿交线方向看是一个三角形，没有公共点。";
-      status.innerHTML = `${tex(`b=(${b.map(fmt).join(",")})`)}，偏离量 ${tex(`b_3-b_1-b_2=${fmt(h)}`)}。
-        ${tex(`\\operatorname{rank}A=${info.rankA}`)}，${tex(`\\operatorname{rank}[A\\mid b]=${info.rankAug}`)}：
-        ${onPlane ? `<span class="ch3l-ok">有解</span>` : `<span class="ch3l-bad">无解</span>`}${picture ? `，${picture}` : "。"}`;
+          ? ch3Text("三个平面交于一条直线。", "The three planes share one line.")
+          : ch3Text("三个平面两两相交成三条平行线，沿交线方向看是一个三角形，没有公共点。", "The planes meet pairwise along parallel lines and share no point. The end-on view shows a triangle.");
+      status.innerHTML = `${tex(`b=(${b.map(fmt).join(",")})`)}${ch3Text("，偏离量 ", "; offset ")}${tex(`b_3-b_1-b_2=${fmt(h)}`)}${ch3Text("。", ".")}
+        ${tex(`\\operatorname{rank}A=${info.rankA}`)}${ch3Text("，", ", ")}${tex(`\\operatorname{rank}[A\\mid b]=${info.rankAug}`)}${ch3Text("：", ": ")}
+        ${onPlane ? `<span class="ch3l-ok">${ch3Text("有解", "Consistent")}</span>` : `<span class="ch3l-bad">${ch3Text("无解", "Inconsistent")}</span>`}${picture ? ch3Text(`，${picture}`, `. ${picture}`) : ch3Text("。", ".")}`;
     }
 
     tools.querySelector("[data-on]").addEventListener("click", () => {
@@ -973,14 +978,14 @@
       else rowScene.lookAlong(LINE_DIR);
     });
     predictGate(gateHost, {
-      question: `把 ${tex("b")} 从 ${tex("(1,2,3)")} 拉到 ${tex("(1,2,4)")}，右边三个平面会变成什么样？`,
+      question: ch3Text(`把 ${tex("b")} 从 ${tex("(1,2,3)")} 拉到 ${tex("(1,2,4)")}，右边三个平面会变成什么样？`, `If you move ${tex("b")} from ${tex("(1,2,3)")} to ${tex("(1,2,4)")}, how will the three equation planes meet?`),
       options: [
-        { text: "两两相交，三条交线互相平行", correct: true },
-        { text: "仍然交于一条直线", why: "右图里，公共线断开了。" },
-        { text: "出现两个平行平面", why: "三个法向两两不平行，任意两个平面都相交。" },
-        { text: "交于一个点", why: "rank A=2，任何 b 都不会给出唯一解。" },
+        { text: ch3Text("两两相交，三条交线互相平行", "Each pair meets in a line, and the three lines are parallel"), correct: true },
+        { text: ch3Text("仍然交于一条直线", "They still share a single line"), why: ch3Text("右图里，公共线断开了。", "The equation planes have lost their shared line.") },
+        { text: ch3Text("出现两个平行平面", "Two of the planes become parallel"), why: ch3Text("三个法向两两不平行，任意两个平面都相交。", "No two normals are parallel, so every pair of planes intersects.") },
+        { text: ch3Text("交于一个点", "They intersect at one point"), why: ch3Text("rank A=2，任何 b 都不会给出唯一解。", "The coefficient matrix has rank 2, so no right-hand side gives a unique solution.") },
       ],
-      right: `没有两个平面平行，却没有公共点：沿交线方向看，三个平面围成一个三角形（三棱柱）。此时化简后最后一行是 ${tex("[0\\ 0\\ 0\\mid b_3-b_1-b_2]")}，偏离量不为 0，增广矩阵的秩比 ${tex("A")} 的秩多 1。`,
+      right: ch3Text(`没有两个平面平行，却没有公共点：沿交线方向看，三个平面围成一个三角形（三棱柱）。此时化简后最后一行是 ${tex("[0\\ 0\\ 0\\mid b_3-b_1-b_2]")}，偏离量不为 0，增广矩阵的秩比 ${tex("A")} 的秩多 1。`, `Every pair intersects, but the three planes share no point. Seen end-on, they form the sides of a triangle: a cross-section of the triangular prism. The final reduced row is ${tex("[0\\ 0\\ 0\\mid b_3-b_1-b_2]")}. Its nonzero offset raises the rank by one when the last column is appended.`),
       onPick: () => {
         state.picked = true;
         lookBtn.disabled = false;
@@ -1001,39 +1006,39 @@
   function structureLab(root) {
     const presets = {
       line: {
-        label: "两个方程",
+        label: ch3Text("两个方程", "Two equations"),
         A: [[1, 1, 1], [1, 2, -1]],
         b: [3, 4],
-        task: `实线平面是两个方程，它们的交线是全部解；虚线平面是对应的齐次方程，交线是零空间。改变 ${tex("b")}，或者沿解线移动 ${tex("t")}，比较两条直线。蓝色箭头是一个特解 ${tex("x_0")}，金色点 ${tex("x")} 是解线上的任意一个解。`,
+        task: ch3Text(`实线平面是两个方程，它们的交线是全部解；虚线平面是对应的齐次方程，交线是零空间。改变 ${tex("b")}，或者沿解线移动 ${tex("t")}，比较两条直线。蓝色箭头是一个特解 ${tex("x_0")}，金色点 ${tex("x")} 是解线上的任意一个解。`, `Solid planes represent the two equations. Their intersection is the solution line. The dashed planes represent the corresponding homogeneous equations, and their intersection is the null space. Change ${tex("b")} or use ${tex("t")} to move along the line. The blue arrow shows a particular solution ${tex("x_0")}; the gold point ${tex("x")} is a solution on the line.`),
         predict: {
-          question: `改变 ${tex("b_1")} 或 ${tex("b_2")}，金色的解线会怎样？`,
+          question: ch3Text(`改变 ${tex("b_1")} 或 ${tex("b_2")}，金色的解线会怎样？`, `How does the gold solution line change when you vary ${tex("b_1")} or ${tex("b_2")}?`),
           options: [
-            { text: "只平移，方向不变", correct: true },
-            { text: "绕特解转动", why: "方向由齐次方程 Ax=0 决定，与 b 无关。" },
-            { text: "变成一个平面", why: "解集的维数是 n−rank A，与 b 无关。" },
-            { text: "穿过原点", why: "b≠0 时 A·0=0≠b，原点不是解。" },
+            { text: ch3Text("只平移，方向不变", "It shifts without changing direction"), correct: true },
+            { text: ch3Text("绕特解转动", "It rotates about the particular solution"), why: ch3Text("方向由齐次方程 Ax=0 决定，与 b 无关。", "The homogeneous equation Ax = 0 determines the direction, regardless of b.") },
+            { text: ch3Text("变成一个平面", "It becomes a plane"), why: ch3Text("解集的维数是 n−rank A，与 b 无关。", "The dimension is n \u2212 rank A, regardless of b.") },
+            { text: ch3Text("穿过原点", "It must pass through the origin"), why: ch3Text("b≠0 时 A·0=0≠b，原点不是解。", "The line passes through the origin only when b = 0.") },
           ],
-          right: "两个平面各自平移，交线也跟着平移，但始终与零空间平行。全部解 = 一个特解 + 零空间。",
+          right: ch3Text("两个平面各自平移，交线也跟着平移，但始终与零空间平行。全部解 = 一个特解 + 零空间。", "Both planes translate, so their line of intersection shifts but remains parallel to the null space. The solution set is a particular solution plus the null space."),
         },
       },
       plane: {
-        label: "一个方程",
+        label: ch3Text("一个方程", "One equation"),
         A: [[1, 1, 1]],
         b: [2],
-        task: `只有一个方程 ${tex("x_1+x_2+x_3=b_1")}：全部解是一个平面，零空间是过原点的平行平面，由两个基础解向量张成。用 ${tex("s")}、${tex("t")} 在解平面上移动点 ${tex("x")}；蓝色箭头是一个特解 ${tex("x_0")}。`,
+        task: ch3Text(`只有一个方程 ${tex("x_1+x_2+x_3=b_1")}：全部解是一个平面，零空间是过原点的平行平面，由两个基础解向量张成。用 ${tex("s")}、${tex("t")} 在解平面上移动点 ${tex("x")}；蓝色箭头是一个特解 ${tex("x_0")}。`, `For the single equation ${tex("x_1+x_2+x_3=b_1")}, the solution set is a plane. The null space is its parallel plane through the origin, spanned by two basis vectors. Use ${tex("s")} and ${tex("t")} to move ${tex("x")} in the solution plane. The blue arrow is a particular solution ${tex("x_0")}.`),
         predict: {
-          question: `这个方程有 3 个未知量、秩为 1。基础解系含几个向量？`,
+          question: ch3Text(`这个方程有 3 个未知量、秩为 1。基础解系含几个向量？`, `This equation has three unknowns and rank 1. How many vectors are in a basis for the null space?`),
           options: [
-            { text: "2 个", correct: true },
-            { text: "1 个", why: "自由未知量的个数是 n−r=3−1。" },
-            { text: "3 个", why: "秩为 1，主元未知量占掉一个。" },
-            { text: "0 个", why: "方程个数少于未知量个数，一定有自由未知量。" },
+            { text: ch3Text("2 个", "Two"), correct: true },
+            { text: ch3Text("1 个", "One"), why: ch3Text("自由未知量的个数是 n−r=3−1。", "There are n \u2212 r = 3 \u2212 1 free variables.") },
+            { text: ch3Text("3 个", "Three"), why: ch3Text("秩为 1，主元未知量占掉一个。", "The rank is 1, so one of the three variables is a pivot variable.") },
+            { text: ch3Text("0 个", "None"), why: ch3Text("方程个数少于未知量个数，一定有自由未知量。", "With fewer equations than unknowns, there is at least one free variable.") },
           ],
-          right: `${tex("n-r=2")}：零空间是一个平面，解集是把这个平面平移到特解处。`,
+          right: ch3Text(`${tex("n-r=2")}：零空间是一个平面，解集是把这个平面平移到特解处。`, `${tex("n-r=2")}: the null space is a plane. Translate it by the particular solution to get the solution plane.`),
         },
       },
     };
-    const lab = labShell(root, { title: "解集是零空间平移过去的样子", task: presets.line.task });
+    const lab = labShell(root, { title: ch3Text("解集是零空间平移过去的样子", "Translate the null space to get the solution set"), task: presets.line.task });
     // ghostB: b before the last change, so the old solution set stays on the picture
     const state = { key: "line", b: [3, 4], t: 0, s: 0, ghostB: null, lastInput: 0 };
     const toolbar = el("div", "ch3l-toolbar");
@@ -1043,7 +1048,7 @@
     const side = el("aside", "ch3l-side");
     body.append(stage, side);
     lab.append(body);
-    const scene = S().create(stage, { range: 3.6, label: "解集与零空间", yaw: -0.7, pitch: 0.4, spreadLabels: true, labelSafe: true });
+    const scene = S().create(stage, { range: 3.6, label: ch3Text("解集与零空间", "Solution set and null space"), yaw: -0.7, pitch: 0.4, spreadLabels: true, labelSafe: true });
     const controls = el("div", "ch3l-card");
     const info = el("div", "ch3l-card");
     const gateHost = el("div");
@@ -1062,8 +1067,8 @@
       const x = ns.reduce((acc, v, i) => S().vec.add(acc, S().vec.mul(v, params[i] || 0)), xp);
       scene.setObjects(() => {
         const objs = [];
-        aug.forEach((r, i) => objs.push(planeObj(r, ns.length === 2 ? "drag" : PLANE_COLORS[i], { alpha: ns.length === 2 ? 0.2 : 0.1, label: ns.length === 2 ? "解集" : undefined })));
-        hom.forEach((r, i) => objs.push(planeObj(r, ns.length === 2 ? "subspace" : PLANE_COLORS[i], { alpha: 0.03, dash: [5, 5], strokeAlpha: 0.45, label: ns.length === 2 ? "零空间" : undefined })));
+        aug.forEach((r, i) => objs.push(planeObj(r, ns.length === 2 ? "drag" : PLANE_COLORS[i], { alpha: ns.length === 2 ? 0.2 : 0.1, label: ns.length === 2 ? ch3Text("解集", "Solutions") : undefined })));
+        hom.forEach((r, i) => objs.push(planeObj(r, ns.length === 2 ? "subspace" : PLANE_COLORS[i], { alpha: 0.03, dash: [5, 5], strokeAlpha: 0.45, label: ns.length === 2 ? ch3Text("零空间", "Null space") : undefined })));
         // the solution set before the last change of b: same colour, dashed and faint
         const gb = state.ghostB && state.ghostB.some((v, i) => v !== state.b[i]) ? state.ghostB : null;
         const gp = gb ? M().particularSolution(A.map((r, i) => [...r, F(gb[i])])) : null;
@@ -1083,19 +1088,19 @@
             const u = V.mul(V.norm(ns[0]), 0.12 * L);
             const along = seg ? [seg[0], seg[1], V.sub(seg[0], u), V.add(seg[1], u)] : [];
             const labelAt = along.length ? farthestAnchor(scene, along, others, ghostCentre) : undefined;
-            objs.push({ type: "line", p: g, dir: ns[0], color: "drag", width: 3, ghost: true, alpha: 0.5, label: "原来的解集", labelAt });
+            objs.push({ type: "line", p: g, dir: ns[0], color: "drag", width: 3, ghost: true, alpha: 0.5, label: ch3Text("原来的解集", "Previous set"), labelAt });
           }
           if (ns.length === 2) {
             const n = S().vec.cross(ns[0], ns[1]);
             const poly = S().clipPlane(n, S().vec.dot(n, g), L);
             const others = [...aug, ...hom].map((r) => S().clipPlane(vecNum(r.slice(0, 3)), num(r[3]), L)[0]).filter(Boolean).concat([x], axisNames);
             const labelAt = poly.length && others.length ? farthestAnchor(scene, poly, others, ghostCentre) : undefined;
-            objs.push({ type: "plane", n, d: S().vec.dot(n, g), color: "drag", ghost: true, alpha: 0.05, label: "原来的解集", labelAt });
+            objs.push({ type: "plane", n, d: S().vec.dot(n, g), color: "drag", ghost: true, alpha: 0.05, label: ch3Text("原来的解集", "Previous set"), labelAt });
           }
         }
         if (ns.length === 1) {
-          objs.push({ type: "line", dir: ns[0], color: "subspace", width: 2, dash: [7, 5], label: "零空间" });
-          objs.push({ type: "line", p: xp, dir: ns[0], color: "drag", width: 3.4, label: "解集" });
+          objs.push({ type: "line", dir: ns[0], color: "subspace", width: 2, dash: [7, 5], label: ch3Text("零空间", "Null space") });
+          objs.push({ type: "line", p: xp, dir: ns[0], color: "drag", width: 3.4, label: ch3Text("解集", "Solutions") });
         }
         // the blue arrow is the particular solution (named in the task text); an on-canvas
         // label would sit on the gold x, which starts at the arrow tip
@@ -1106,10 +1111,10 @@
         return objs;
       });
       const Ax = M().matVec(A, x.map(F));
-      info.innerHTML = `<h4>读数</h4>
+      info.innerHTML = `<h4>${ch3Text("读数", "Readouts")}</h4>
         <p>${tex(`x_0=(${part.x.map(fmt).join(",")})`)}</p>
-        <p>基础解系 ${M().nullspaceBasis(A).basis.map((v) => tex(`(${v.map(fmt).join(",")})`)).join("、")}</p>
-        <p>${tex(`Ax=(${Ax.map(fmt).join(",")})=b`)}：在解集上移动，${tex("Ax")} 始终等于 ${tex("b")}。</p>`;
+        <p>${ch3Text("基础解系", "Null-space basis")} ${M().nullspaceBasis(A).basis.map((v) => tex(`(${v.map(fmt).join(",")})`)).join(ch3Text("、", ", "))}</p>
+        <p>${tex(`Ax=(${Ax.map(fmt).join(",")})=b`)}${ch3Text(`：在解集上移动，${tex("Ax")} 始终等于 ${tex("b")}。`, `. As the point moves within the solution set, ${tex("Ax")} stays equal to ${tex("b")}.`)}</p>`;
     }
 
     function renderControls() {
@@ -1117,7 +1122,7 @@
       const ranges = P.b.map((_, i) => `<label class="ch3l-range"><span>${tex(`b_${i + 1}`)}</span><input type="range" min="-3" max="5" step="0.5" value="${state.b[i]}" data-b="${i}" /><b data-bv="${i}">${texNum(state.b[i])}</b></label>`);
       ranges.push(`<label class="ch3l-range"><span>${tex("t")}</span><input type="range" min="-1.5" max="1.5" step="0.25" value="${state.t}" data-p="t" /><b data-pv="t">${texNum(state.t)}</b></label>`);
       if (state.key === "plane") ranges.push(`<label class="ch3l-range"><span>${tex("s")}</span><input type="range" min="-1.5" max="1.5" step="0.25" value="${state.s}" data-p="s" /><b data-pv="s">${texNum(state.s)}</b></label>`);
-      controls.innerHTML = `<h4>调节</h4>${ranges.join("")}`;
+      controls.innerHTML = `<h4>${ch3Text("调节", "Controls")}</h4>${ranges.join("")}`;
       controls.querySelectorAll("[data-b]").forEach((input) => {
         // a new burst of changes (a drag, or key presses close together) keeps the
         // solution set it started from as the ghost
@@ -1164,11 +1169,11 @@
   const FIGURES = {
     "three-planes": () => {
       const cases = [
-        { label: "交于一点", sub: "唯一解", rows: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0]] },
-        { label: "交于一条直线", sub: "无穷多解", rows: [[1, 0, -1, 0], [0, 1, -1, 0], [1, 1, -2, 0]] },
-        { label: "三棱柱", sub: "两两相交，无公共点", rows: [[1, 0, -1, 0.8], [0, 1, -1, -0.8], [1, 1, -2, 0.8]], view: [1, 0.94, 1.04] },
-        { label: "两个平面平行", sub: "无解", rows: [[0, 0, 1, -1], [0, 0, 1, 1], [1, -1, 0, 0]] },
-        { label: "三个平面重合", sub: "解集是一个平面", rows: [[1, 1, 1, 0], [2, 2, 2, 0], [-1, -1, -1, 0]] },
+        { label: ch3Text("交于一点", "Meet at a point"), sub: ch3Text("唯一解", "One solution"), rows: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0]] },
+        { label: ch3Text("交于一条直线", "Meet along a line"), sub: ch3Text("无穷多解", "Infinitely many solutions"), rows: [[1, 0, -1, 0], [0, 1, -1, 0], [1, 1, -2, 0]] },
+        { label: ch3Text("三棱柱", "Triangular prism"), sub: ch3Text("两两相交，无公共点", "Pairwise intersections, no common point"), rows: [[1, 0, -1, 0.8], [0, 1, -1, -0.8], [1, 1, -2, 0.8]], view: [1, 0.94, 1.04] },
+        { label: ch3Text("两个平面平行", "Two parallel planes"), sub: ch3Text("无解", "No solution"), rows: [[0, 0, 1, -1], [0, 0, 1, 1], [1, -1, 0, 0]] },
+        { label: ch3Text("三个平面重合", "Three coincident planes"), sub: ch3Text("解集是一个平面", "The solution set is a plane"), rows: [[1, 1, 1, 0], [2, 2, 2, 0], [-1, -1, -1, 0]] },
       ];
       return {
         html: `<div class="ch3l-mini-row">${cases.map((c, i) => `<figure class="ch3l-mini" data-mini="${i}"><figcaption><strong>${c.label}</strong><span>${c.sub}</span></figcaption></figure>`).join("")}</div>`,
@@ -1203,13 +1208,13 @@
       return `<div class="ch3l-figure" data-figure="${i}">${fig.html}</div>`;
     };
     const ponder = (p) =>
-      p ? `<details class="ch3l-ponder"><summary><span>停一下</span>${p.q}</summary><p>${p.a}</p></details>` : "";
-    root.innerHTML = `<h2>定理与方法</h2><div class="ch3l-formal">${f.blocks
+      p ? `<details class="ch3l-ponder"><summary><span>${ch3Text("停一下", "Pause and think")}</span>${p.q}</summary><p>${p.a}</p></details>` : "";
+    root.innerHTML = `<h2>${ch3Text("定理与方法", "Theorems and methods")}</h2><div class="ch3l-formal">${f.blocks
       .map(
         (b, i) =>
           `<article class="ch3l-theorem"><h3>${b.title}</h3>${b.tex ? `<div class="ch3l-theorem-math">${texD(b.tex)}</div>` : ""}${b.text ? `<p>${b.text}</p>` : ""}${b.figure ? figureHtml(b.figure, i) : ""}${ponder(b.ponder)}</article>`,
       )
-      .join("")}${f.pitfalls?.length ? `<div class="ch3l-pitfalls"><h3>容易错在哪里</h3><ul>${f.pitfalls.map((p) => `<li>${p}</li>`).join("")}</ul></div>` : ""}</div>`;
+      .join("")}${f.pitfalls?.length ? `<div class="ch3l-pitfalls"><h3>${ch3Text("容易错在哪里", "Common pitfalls")}</h3><ul>${f.pitfalls.map((p) => `<li>${p}</li>`).join("")}</ul></div>` : ""}</div>`;
     const cleanups = mounts.map(({ i, fig }) => fig.mount(root.querySelector(`[data-figure="${i}"]`)));
     return () => cleanups.forEach((c) => c?.());
   }

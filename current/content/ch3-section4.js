@@ -1,4 +1,80 @@
-defineChapter3Section("matrix-rank", {
+defineChapter3Section("matrix-rank", window.LAI18n?.english ? {
+  number: "§4",
+  textbookSection: "Matrix Rank",
+  title: "Matrix Rank",
+  navTitle: "Matrix Rank",
+  question: "Row operations change the column vectors. Why do they preserve column rank? Why are row rank and column rank always equal?",
+  goal: "Relate row rank, column rank, and nonzero minors. Find rank by row reduction and identify a basis for the column space using columns of the original matrix.",
+  tags: ["row rank", "column rank", "row space", "column space", "minor", "pivot"],
+  intro: `The rows of an ${texInline("m\\times n")} matrix span its row space in ${texInline("P^n")}; the columns span its column space in ${texInline("P^m")}. These spaces generally differ, but they always have the same dimension. That common dimension is the rank of the matrix.`,
+  concepts: [
+    { label: "Rank", text: "Row rank and column rank agree with the largest order of a nonzero minor. The zero matrix has rank zero." },
+    { label: "Elementary row operations", text: "They preserve the row space and all linear relations among the columns." },
+  ],
+  textbook: { reference: "Peking University edition of Advanced Algebra, Chapter 3 §4", items: ["Row rank and column rank", "Rank and minors", "Computing rank by elementary operations"] },
+  interactive: { type: "slot", title: "What row operations preserve" },
+  theory: {
+    blocks: [
+      {
+        title: "What row operations preserve",
+        text: `The new rows are linear combinations of the old ones, and the inverse operations recover the old rows. Thus the <strong>row space stays the same</strong>. The transformed matrix is ${texInline("PA")} for some invertible ${texInline("P")}, so ${texInline("c_1a_1+\\cdots+c_na_n=0")} holds exactly when ${texInline("c_1(Pa_1)+\\cdots+c_n(Pa_n)=0")}. Thus <strong>the dependence relations among columns stay the same</strong>, including which column sublists are independent.`,
+      },
+      {
+        title: "Row rank and column rank agree in echelon form",
+        ponder: {
+          q: "Can the row space and column space be the same plane?",
+          a: `Yes. For a symmetric square matrix, each row is the transpose of the corresponding column. Identifying rows and columns by their coordinates, the spaces coincide; for instance this gives the same plane when the rank is 2.`,
+        },
+        tex: String.raw`\begin{aligned}\operatorname{rank} A&=\text{number of nonzero echelon rows}\\&=\text{number of pivot columns}.\end{aligned}`,
+        text: `The nonzero echelon rows are independent. The pivot columns also form a basis for the echelon column space: their entries in the nonzero rows form an invertible triangular matrix, and all entries below those rows vanish. Thus both ranks equal the pivot count ${texInline("r")}. To find a basis for the column space of the original matrix, take the columns of <strong>${texInline("A")}</strong> in the pivot positions; row operations preserve the relations that certify this basis.`,
+      },
+      {
+        title: "Rank from minors",
+        text: `For ${texInline("r>0")}, ${texInline("\\operatorname{rank}A=r")} exactly when an order-${texInline("r")} minor is nonzero and every order-${texInline("r+1")} minor is zero, if there are any of that order. To find such a nonzero minor, take the ${texInline("r")} pivot columns in the original matrix and then choose ${texInline("r")} independent rows of that rectangular submatrix. Their square intersection has nonzero determinant.`,
+      },
+    ],
+    pitfalls: [
+      "Count pivots, not nonzero entries or nonzero rows in an unreduced matrix.",
+      "Use the pivot positions to select columns of the original matrix, not columns of its echelon form.",
+      "Row operations can change the column space itself. They preserve its dimension.",
+    ],
+  },
+  example: {
+    title: "Example: Are the row and column spaces the same plane?",
+    question: `Let ${texInline(String.raw`A=\begin{bmatrix}1&2&3\\2&4&6\\0&1&1\end{bmatrix}`)}. Find equations for the row and column spaces. Are they the same plane? What is ${texInline("\\operatorname{rank}A")}?`,
+    choices: [
+      { correct: true, text: `The row space is ${texInline("z=x+y")} and the column space is ${texInline("y=2x")}. They are different planes, both of dimension 2, so ${texInline("\\operatorname{rank}A=2")}.` },
+      { text: `Both spaces are the same plane ${texInline("z=x+y")}, and ${texInline("\\operatorname{rank}A=2")}.` },
+      { text: `The second row is twice the first, so ${texInline("\\operatorname{rank}A=1")}.` },
+      { text: `${texInline("A")} is ${texInline("3\\times3")}, so ${texInline("\\operatorname{rank}A=3")}.` },
+    ],
+    steps: [
+      `For the rows, ${texInline("r_2=2r_1")}. Rows ${texInline("r_1,r_3")} are independent and both satisfy ${texInline("z=x+y")}, so they span that plane.`,
+      `For the columns, ${texInline("c_3=c_1+c_2")}. Columns ${texInline("c_1=(1,2,0)^T")} and ${texInline("c_2=(2,4,1)^T")} are independent and both satisfy ${texInline("y=2x")}, so they span that plane.`,
+      `The two planes differ, but both are two-dimensional, so ${texInline("\\operatorname{rank}A=2")}.`,
+      `Columns 1 and 2 are pivot columns. With rows 1 and 3 they give the nonzero minor ${texInline(String.raw`\begin{vmatrix}1&2\\0&1\end{vmatrix}=1`)}. Using rows 1 and 2 instead gives ${texInline(String.raw`\begin{vmatrix}1&2\\2&4\end{vmatrix}=0`)}.`,
+    ],
+  },
+  quiz: [
+    {
+      question: `Apply ${texInline(String.raw`R_2\leftarrow R_2-2R_1`)} to the matrix above. Does the column space change? Does its dimension change? Does ${texInline("c_3=c_1+c_2")} still hold?`,
+      answer: `The column space changes from ${texInline("y=2x")} to ${texInline("y=0")}. Its dimension remains 2, and ${texInline("c_3=c_1+c_2")} still holds.`,
+    },
+    {
+      question: `What is the largest possible rank of a ${texInline("3\\times5")} matrix? What is the smallest possible dimension of the solution space of ${texInline("Ax=0")}?`,
+      answer: `The largest possible rank is 3. Thus the solution space has dimension at least ${texInline("5-3=2")}.`,
+    },
+    {
+      question: `Let ${texInline("u")} and ${texInline("v")} be nonzero column vectors. Find the rank, row space, and column space of ${texInline("uv^T")}.`,
+      answer: `It has rank 1. Its column space is the line spanned by ${texInline("u")}, and its row space is the line spanned by ${texInline("v^T")}.`,
+    },
+  ],
+  summary: [
+    "Elementary row operations preserve the row space and the dependence relations among columns.",
+    "Row rank and column rank both equal the pivot count. For a nonzero matrix this also equals the largest order of a nonzero minor.",
+    `Next: Use rank to decide whether ${texInline("Ax=b")} has a solution.`,
+  ],
+} : {
   number: "§4",
   textbookSection: "矩阵的秩",
   title: "矩阵的秩",

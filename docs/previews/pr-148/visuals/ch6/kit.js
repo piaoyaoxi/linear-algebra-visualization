@@ -64,7 +64,7 @@
   }
 
   function labShell(root, { title, task }) {
-    root.innerHTML = `<h2>交互实验</h2>`;
+    root.innerHTML = `<h2>${window.LAI18n.pick("交互实验", "Interactive experiment")}</h2>`;
     const lab = el("section", "ch6l-lab");
     lab.innerHTML = `<header class="ch6l-head"><h3>${title}</h3><p>${task}</p></header>`;
     root.append(lab);
@@ -72,7 +72,7 @@
   }
 
   function resultBox(html) {
-    const box = el("div", "ch6l-result", `<strong>结论</strong>${html}`);
+    const box = el("div", "ch6l-result", `<strong>${window.LAI18n.pick("结论", "Result")}</strong>${html}`);
     box.hidden = true;
     return box;
   }
@@ -404,7 +404,7 @@
     (spec.labels || []).forEach((l) => {
       parts.push(`<text x="${sx(l.x)}" y="${sy(l.y)}" class="ch6p-label" style="fill:${cssColor(l.color)}" text-anchor="${l.anchor || "start"}">${l.text}</text>`);
     });
-    return `<svg class="ch6p-plot" viewBox="0 0 ${W} ${H}" role="img" aria-label="${spec.label || "函数图像"}">${parts.join("")}</svg>`;
+    return `<svg class="ch6p-plot" viewBox="0 0 ${W} ${H}" role="img" aria-label="${spec.label || window.LAI18n.pick("函数图像", "Function graph")}">${parts.join("")}</svg>`;
   }
 
   function legend(items) {
@@ -426,9 +426,9 @@
     const blocks = f.blocks
       .map((b) => `<article class="ch6l-theorem"><h3>${b.title}</h3>${b.tex ? `<div class="ch6l-theorem-math">${texD(b.tex)}</div>` : ""}${b.text ? `<p>${b.text}</p>` : ""}</article>`)
       .join("");
-    const pitfalls = f.pitfalls?.length ? `<div class="ch6l-pitfalls"><h3>容易错在哪里</h3><ul>${f.pitfalls.map((p) => `<li>${p}</li>`).join("")}</ul></div>` : "";
+    const pitfalls = f.pitfalls?.length ? `<div class="ch6l-pitfalls"><h3>${window.LAI18n.pick("容易错在哪里", "Common pitfalls")}</h3><ul>${f.pitfalls.map((p) => `<li>${p}</li>`).join("")}</ul></div>` : "";
     const ordered = f.figureLast ? blocks + fig + pitfalls : fig + blocks + pitfalls;
-    root.innerHTML = `<h2>定理与方法</h2><div class="ch6l-formal">${ordered}</div>`;
+    root.innerHTML = `<h2>${window.LAI18n.pick("定理与方法", "Theorems and methods")}</h2><div class="ch6l-formal">${ordered}</div>`;
   }
 
   window.Ch6Kit = Object.freeze({

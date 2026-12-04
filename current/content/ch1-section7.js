@@ -54,7 +54,7 @@ const section = window.LAI18n?.english ? {
     ],
     steps: [
       `The Lagrange basis polynomials are ${t("L_0=\\tfrac{(x-1)(x-2)}{2}")}, ${t("L_1=-x(x-2)")}, and ${t("L_2=\\tfrac{x(x-1)}{2}")}.`,
-      `Combine them as ${t("f=1\\cdot L_0+2L_1+5L_2")}, which simplifies to ${t("f=x^2+1")}.`,
+      `Combine them as ${t(String.raw`f= L_0+\nobreak2L_1+\nobreak5L_2`)}. This simplifies to ${t("f=x^2+1")}.`,
       `Check: ${t("f(0)=1,\\ f(1)=2,\\ f(2)=5")}. No other polynomial of degree at most 2 has these values.`,
     ],
   },

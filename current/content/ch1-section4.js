@@ -142,7 +142,7 @@ const section = window.LAI18n?.english ? {
       `${texInline("x^4-1=x(x^3-1)+(x-1)")}。`,
       `${texInline("x^3-1=(x^2+x+1)(x-1)")}，余式为 0。`,
       `最后的非零余式 ${texInline("x-1")} 已首一，所以 ${texInline("\\gcd=x-1")}。`,
-      `由第一步，${texInline("x-1=1\\cdot(x^4-1)+(-x)(x^3-1)")}，即 ${texInline("s=1,\\ t=-x")}。`,
+      `由第一步，${texInline(String.raw`x-1=1\cdot(x^4-1)\allowbreak+\nobreak(-x)(x^3-1)`)}，即 ${texInline("s=1,\\ t=-x")}。`,
     ],
   },
   quiz: [

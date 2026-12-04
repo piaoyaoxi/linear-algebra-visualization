@@ -4,12 +4,12 @@ registerAlgebraChapter({
   title: "第七章 线性变换",
   subtitle: "矩阵背后的变换",
   summary:
-    "线性变换是线性空间到自身、保持线性组合的映射。取定一组基，它就记成一个矩阵；换一组基，矩阵换成相似的矩阵。本章寻找让矩阵最简单的基：特征向量给出对角形，不变子空间给出准对角形，特征向量不够时用若尔当形，最小多项式判断能否对角化。",
-  structureTitle: "一条主线串起九个小节",
+    (window.LAI18n?.english ? "A linear transformation maps a vector space to itself and preserves linear combinations. In a chosen basis it has a matrix; a change of basis gives a similar matrix. This chapter looks for bases that simplify the matrix, using eigenvectors, invariant subspaces, Jordan form when available over the field, and the minimal polynomial." : "线性变换是线性空间到自身、保持线性组合的映射。取定一组基，它就记成一个矩阵；换一组基，矩阵换成相似的矩阵。本章寻找让矩阵最简单的基：特征向量给出对角形，不变子空间给出准对角形，特征向量不够时用若尔当形，最小多项式判断能否对角化。"),
+  structureTitle: (window.LAI18n?.english ? "How the sections fit together" : "一条主线串起九个小节"),
   overviewCards: [
-    { title: "变换与矩阵（§1–§3）", text: "线性变换由基的像决定，记成一个矩阵；换一组基，矩阵换成与它相似的矩阵。" },
-    { title: "特征向量（§4–§6）", text: "特征向量所在的直线只被伸缩；特征向量够组成一组基时可以对角化。值域与核记录保留和丢掉的方向。" },
-    { title: "更一般的标准形（§7–§9）", text: "不变子空间把矩阵化成准对角形；特征向量不够时用若尔当形；最小多项式是互素的一次因式之积时，恰好能对角化。" },
+    { title: (window.LAI18n?.english ? "Transformations and matrices (§§1–3)" : "变换与矩阵（§1–§3）"), text: (window.LAI18n?.english ? "The images of a basis determine a linear transformation and give the columns of its matrix. A change of basis replaces that matrix by a similar one." : "线性变换由基的像决定，记成一个矩阵；换一组基，矩阵换成与它相似的矩阵。") },
+    { title: (window.LAI18n?.english ? "Eigenvectors, image, and kernel (§§4–6)" : "特征向量（§4–§6）"), text: (window.LAI18n?.english ? "An eigenline maps into itself and can collapse to zero. A basis of eigenvectors gives a diagonal matrix. The image describes what the transformation can reach, and the kernel describes what it sends to zero." : "特征向量所在的直线只被伸缩；特征向量够组成一组基时可以对角化。值域与核记录保留和丢掉的方向。") },
+    { title: (window.LAI18n?.english ? "Canonical forms (§§7–9)" : "更一般的标准形（§7–§9）"), text: (window.LAI18n?.english ? "Invariant subspaces can reveal block structure. When the minimal polynomial splits over the field, Jordan form handles cases with too few independent eigenvectors for diagonalization. Diagonalizability holds exactly when the minimal polynomial is a product of distinct linear factors over the field." : "不变子空间把矩阵化成准对角形；特征向量不够时用若尔当形；最小多项式是互素的一次因式之积时，恰好能对角化。") },
   ],
   sections: [
     { id: "linear-map-definition", number: "§1", title: "线性变换的定义", navTitle: "线性变换的定义" },

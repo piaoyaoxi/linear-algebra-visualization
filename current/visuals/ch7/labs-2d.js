@@ -30,44 +30,47 @@
 
   /* ================= §3 线性变换的矩阵 ================= */
 
+  const basisEnglish = Boolean(window.LAI18n?.english);
+  const basisText = (zh, en) => basisEnglish ? en : zh;
+
   const BASIS_PRESETS = {
     stretch: {
-      label: "两个伸缩方向",
+      label: basisText("两个伸缩方向", "Two scaling directions"),
       A: [[2, 1], [0, 3]],
       eigen: [[1, 0], [1, 1]],
-      note: `${tex("\\sigma")} 把直线 ${tex("L((1,0))")} 上的向量乘 2，把直线 ${tex("L((1,1))")} 上的向量乘 3。`,
+      note: (basisEnglish ? `On the line ${tex("L((1,0))")}, ${tex("\\sigma")} multiplies vectors by 2. On ${tex("L((1,1))")}, it multiplies vectors by 3.` : `${tex("\\sigma")} 把直线 ${tex("L((1,0))")} 上的向量乘 2，把直线 ${tex("L((1,1))")} 上的向量乘 3。`),
     },
     project: {
-      label: `投影到直线 ${tex("x_1+x_2=0")}`,
+      label: (basisEnglish ? `Project onto ${tex("x_1+x_2=0")}` : `投影到直线 ${tex("x_1+x_2=0")}`),
       A: [["1/2", "-1/2"], ["-1/2", "1/2"]],
       eigen: [[1, -1], [1, 1]],
-      note: `${tex("\\sigma")} 保持直线 ${tex("L((1,-1))")} 上的向量，把直线 ${tex("L((1,1))")} 压成 ${tex("0")}。`,
+      note: (basisEnglish ? `The projection leaves every vector on ${tex("L((1,-1))")} fixed and sends every vector on ${tex("L((1,1))")} to ${tex("0")}.` : `${tex("\\sigma")} 保持直线 ${tex("L((1,-1))")} 上的向量，把直线 ${tex("L((1,1))")} 压成 ${tex("0")}。`),
     },
     shear: {
-      label: "剪切",
+      label: basisText("剪切", "Shear"),
       A: [[1, 1], [0, 1]],
       eigen: [[1, 0]],
-      note: `${tex("\\sigma")} 只保持 ${tex("x_1")} 轴这一条直线。`,
+      note: (basisEnglish ? `Only the ${tex("x_1")} axis maps into itself under this shear.` : `${tex("\\sigma")} 只保持 ${tex("x_1")} 轴这一条直线。`),
     },
   };
 
   function basisLab(root) {
     const lab = K.labShell(root, {
-      title: `同一个 ${tex("\\sigma")}，换一组基记录`,
-      task: `下面两张图记录同一个 ${tex("\\sigma")}：“标准基”一张用 ${tex("\\varepsilon_1,\\varepsilon_2")}，“新基”一张用你拖动的 ${tex("\\eta_1,\\eta_2")}。紫色箭头是基向量的像，它在网格里的坐标就是矩阵的一列。`,
+      title: (basisEnglish ? `One transformation ${tex("\\sigma")}, two bases` : `同一个 ${tex("\\sigma")}，换一组基记录`),
+      task: (basisEnglish ? `Both plots show the same transformation ${tex("\\sigma")}. The standard-basis view uses ${tex("\\varepsilon_1,\\varepsilon_2")}. The new-basis view uses the vectors ${tex("\\eta_1,\\eta_2")} you drag. Each purple arrow is the image of a basis vector; its coordinates in the corresponding grid give one matrix column.` : `下面两张图记录同一个 ${tex("\\sigma")}：“标准基”一张用 ${tex("\\varepsilon_1,\\varepsilon_2")}，“新基”一张用你拖动的 ${tex("\\eta_1,\\eta_2")}。紫色箭头是基向量的像，它在网格里的坐标就是矩阵的一列。`),
     });
     const state = { key: "stretch", eta: [[1, 0.5], [-0.5, 1]] };
     const toolbar = el("div", "ch7l-toolbar");
     const gateHost = el("div");
     const pair = el("div", "ch7l-pair");
-    const left = el("div", "ch7l-view", `<div class="ch7l-view-title">标准基 ${tex("\\varepsilon_1,\\varepsilon_2")}：矩阵 ${tex("A")}</div>`);
-    const right = el("div", "ch7l-view", `<div class="ch7l-view-title">新基 ${tex("\\eta_1,\\eta_2")}：矩阵 ${tex("B")}</div>`);
+    const left = el("div", "ch7l-view", `<div class="ch7l-view-title">${basisText("标准基 ", "Standard basis ")}${tex("\\varepsilon_1,\\varepsilon_2")}${basisText("：矩阵 ", ": matrix ")}${tex("A")}</div>`);
+    const right = el("div", "ch7l-view", `<div class="ch7l-view-title">${basisText("新基 ", "New basis ")}${tex("\\eta_1,\\eta_2")}${basisText("：矩阵 ", ": matrix ")}${tex("B")}</div>`);
     pair.append(left, right);
     const strip = el("div", "ch7l-strip");
     const result = el("div", "ch7l-result");
     lab.append(toolbar, gateHost, pair, strip, result);
-    const L = K.plane2d(left, { extent: 3.2, hint: "", label: "标准网格中的 σ", spreadLabels: true });
-    const R = K.plane2d(right, { extent: 3.2, hint: "拖动 η₁、η₂（每次半格）", label: "新基网格中的 σ", spreadLabels: true });
+    const L = K.plane2d(left, { extent: 3.2, hint: "", label: basisText("标准网格中的 σ", "Transformation σ in the standard grid"), spreadLabels: true });
+    const R = K.plane2d(right, { extent: 3.2, hint: basisText("拖动 η₁、η₂（每次半格）", "Drag η₁ or η₂ in half-grid steps."), label: basisText("新基网格中的 σ", "Transformation σ in the new basis grid"), spreadLabels: true });
     let flow = null;
 
     /* Both views share one scale, wide enough for every image arrow; refit when a drag ends. */
@@ -178,18 +181,18 @@
         <div>${texD(`A=${roomy(K.latexMatrix(A))}`)}</div>
         <div>${texD(`X=(\\eta_1,\\eta_2)=${roomy(K.latexMatrix(X))}`)}</div>
         <div>${B ? K.hlHtml(texD(`B=X^{-1}AX=${roomy(bTex)}`)) : texD("B=\\ ?")}</div></div>`;
-      if (B) html += `<p>${tex(coord(0))}，${tex(coord(1))}</p>`;
+      if (B) html += `<p>${tex(coord(0))}${basisText("，", ", ")}${tex(coord(1))}</p>`;
       if (!B) {
-        html += `<p class="ch7l-bad">${tex("\\eta_1,\\eta_2")} 共线，不构成基，${tex("B")} 无从谈起。</p>`;
+        html += `<p class="ch7l-bad">${tex("\\eta_1,\\eta_2")}${basisText(" 共线，不构成基，", " are collinear. They do not form a basis, so ")}${tex("B")}${basisText(" 无从谈起。", " is undefined.")}</p>`;
       } else {
         const trB = M().add(B[0][0], B[1][1]);
-        html += `<p>${tex(`\\operatorname{tr}A=${lf(tr)}`)}，${tex(`\\operatorname{tr}B=${lf(trB)}`)}；${tex(`|A|=${lf(K.det(A))}`)}，<span class="la-keep">${tex(`|B|=${lf(K.det(B))}`)}。</span></p>`;
+        html += `<p>${tex(`\\operatorname{tr}A=${lf(tr)}`)}${basisText("，", ", ")}${tex(`\\operatorname{tr}B=${lf(trB)}`)}${basisText("；", "; ")}${tex(`|A|=${lf(K.det(A))}`)}${basisText("，", ", ")}<span class="la-keep">${tex(`|B|=${lf(K.det(B))}`)}${basisText("。", ".")}</span></p>`;
         const named = [tex("\\eta_1"), tex("\\eta_2")].filter((_, j) => lit[j]);
         html += flow?.revealed && K.isDiagonal(B)
-          ? `<p class="ch7l-ok">${tex("B")} 是对角矩阵：每个 ${tex("\\sigma\\eta_j")} 都是 ${tex("\\eta_j")} 的倍数。</p>`
+          ? `<p class="ch7l-ok">${tex("B")}${basisText(" 是对角矩阵：每个 ", " is diagonal: each ")}${tex("\\sigma\\eta_j")}${basisText(" 都是 ", " is a scalar multiple of ")}${tex("\\eta_j")}${basisText(" 的倍数。", ".")}</p>`
           : flow?.revealed && named.length
-            ? `<p class="ch7l-muted">${named.join("、")} 在 ${tex("\\sigma")} 的不动直线上，${tex("B")} 中对应的非对角元为 ${tex("0")}。</p>`
-            : `<p class="ch7l-muted">${tex("B")} 的第 ${tex("j")} 列 ${tex("=\\sigma\\eta_j")} 在 ${tex("\\eta_1,\\eta_2")} 下的坐标（新基图中的虚线）。</p>`;
+            ? (basisEnglish ? `<p class="ch7l-muted">${named.join(" and ")} ${named.length === 1 ? "lies on an eigenline" : "lie on eigenlines"}. The corresponding off-diagonal entries in ${tex("B")} are ${tex("0")}.</p>` : `<p class="ch7l-muted">${named.join("、")} 在 ${tex("\\sigma")} 的不动直线上，${tex("B")} 中对应的非对角元为 ${tex("0")}。</p>`)
+            : (basisEnglish ? `<p class="ch7l-muted">Column ${tex("j")} of ${tex("B")} gives the coordinates of ${tex("\\sigma\\eta_j")} in the basis ${tex("\\eta_1,\\eta_2")}. The dashed steps in the new basis grid show these coordinates.</p>` : `<p class="ch7l-muted">${tex("B")} 的第 ${tex("j")} 列 ${tex("=\\sigma\\eta_j")} 在 ${tex("\\eta_1,\\eta_2")} 下的坐标（新基图中的虚线）。</p>`);
       }
       strip.innerHTML = html;
     }
@@ -214,14 +217,14 @@
 
     function newFlow() {
       flow = K.predictFlow(gateHost, result, {
-        question: `拖动 ${tex("\\eta_1,\\eta_2")}。什么时候 ${tex("B=X^{-1}AX")} 会成为对角矩阵？`,
+        question: (basisEnglish ? `Drag ${tex("\\eta_1,\\eta_2")}. When is ${tex("B=X^{-1}AX")} diagonal?` : `拖动 ${tex("\\eta_1,\\eta_2")}。什么时候 ${tex("B=X^{-1}AX")} 会成为对角矩阵？`),
         options: [
-          { text: `${tex("\\eta_1")}、${tex("\\eta_2")} 分别落在 ${tex("\\sigma")} 保持的两条直线上`, correct: true },
-          { text: `${tex("\\eta_1")}、${tex("\\eta_2")} 互相垂直且等长`, why: "试试“两个伸缩方向”：垂直的 η 一般得不到对角的 B。" },
-          { text: `只有 ${tex("\\eta")} 等于 ${tex("\\varepsilon")} 时`, why: "η=ε 时 B=A，A 本身不一定是对角的。" },
-          { text: "永远不会，换基不改变矩阵", why: "换基不改变 σ，矩阵却会变。" },
+          { text: (basisEnglish ? `${tex("\\eta_1")} and ${tex("\\eta_2")} lie on distinct lines that ${tex("\\sigma")} maps into themselves` : `${tex("\\eta_1")}、${tex("\\eta_2")} 分别落在 ${tex("\\sigma")} 保持的两条直线上`), correct: true },
+          { text: (basisEnglish ? `${tex("\\eta_1")} and ${tex("\\eta_2")} are perpendicular and have equal length` : `${tex("\\eta_1")}、${tex("\\eta_2")} 互相垂直且等长`), why: basisText("试试“两个伸缩方向”：垂直的 η 一般得不到对角的 B。", "Try “Two scaling directions”. Perpendicular basis vectors need not give a diagonal B.") },
+          { text: (basisEnglish ? `Only when ${tex("\\eta")} equals ${tex("\\varepsilon")}` : `只有 ${tex("\\eta")} 等于 ${tex("\\varepsilon")} 时`), why: basisText("η=ε 时 B=A，A 本身不一定是对角的。", "If η = ε, then B = A. The matrix A itself need not be diagonal.") },
+          { text: basisText("永远不会，换基不改变矩阵", "Never; changing the basis leaves the matrix unchanged"), why: basisText("换基不改变 σ，矩阵却会变。", "A change of basis keeps σ the same but changes its matrix.") },
         ],
-        conclusion: `${tex("B")} 的第 ${tex("j")} 列是 ${tex("\\sigma\\eta_j")} 在新基下的坐标。${tex("B")} 是对角矩阵，当且仅当 ${tex("\\sigma\\eta_j=\\lambda_j\\eta_j")}，即每个 ${tex("\\eta_j")} 都在 ${tex("\\sigma")} 保持的直线上（图中绿色虚线，把 ${tex("\\eta")} 拖近它会吸附上去）。无论怎样换基，迹与行列式都不变，因为 ${tex("B")} 与 ${tex("A")} 相似。${preset().note}${state.key === "shear" ? `剪切只有一条这样的直线，${tex("B")} 最多化成三角形。` : ""}`,
+        conclusion: (basisEnglish ? `Column ${tex("j")} of ${tex("B")} records ${tex("\\sigma\\eta_j")} in the new basis. The matrix is diagonal exactly when ${tex("\\sigma\\eta_j=\\lambda_j\\eta_j")} for each ${tex("j")}. In other words, each basis vector maps into its own line. Drag close to a green dashed line to snap onto it. Since ${tex("B")} and ${tex("A")} are similar, trace and determinant are unchanged. ${preset().note}${state.key === "shear" ? " The shear has only one eigenline, so its matrix can be triangular in a suitable basis but cannot be diagonal." : ""}` : `${tex("B")} 的第 ${tex("j")} 列是 ${tex("\\sigma\\eta_j")} 在新基下的坐标。${tex("B")} 是对角矩阵，当且仅当 ${tex("\\sigma\\eta_j=\\lambda_j\\eta_j")}，即每个 ${tex("\\eta_j")} 都在 ${tex("\\sigma")} 保持的直线上（图中绿色虚线，把 ${tex("\\eta")} 拖近它会吸附上去）。无论怎样换基，迹与行列式都不变，因为 ${tex("B")} 与 ${tex("A")} 相似。${preset().note}${state.key === "shear" ? `剪切只有一条这样的直线，${tex("B")} 最多化成三角形。` : ""}`),
         onReveal: redraw,
       });
     }
@@ -244,80 +247,83 @@
   /* ================= §4 特征值与特征向量 ================= */
 
   /* Exact eigen-directions at integer angles, verified at load with rationals. */
+  const eigenEnglish = Boolean(window.LAI18n?.english);
+  const eigenText = (zh, en) => eigenEnglish ? en : zh;
+
   const SWEEP_PRESETS = {
     sym: {
-      label: "对称拉伸",
+      label: eigenText("对称拉伸", "Symmetric stretch"),
       A: [[2, 1], [1, 2]],
       eigen: [{ angle: 45, v: [1, 1] }, { angle: 135, v: [-1, 1] }],
       predict: {
-        question: `把 ${tex("v")} 从 0° 转到 180°，${tex("v")} 与 ${tex("Av")} 共线会出现几次？`,
+        question: (eigenEnglish ? `Rotate ${tex("v")} from 0° to 180°. How many distinct lines do you find on which ${tex("v")} and ${tex("Av")} are collinear?` : `把 ${tex("v")} 从 0° 转到 180°，${tex("v")} 与 ${tex("Av")} 共线会出现几次？`),
         options: [
-          { text: "2 次", correct: true },
-          { text: "1 次", why: "转到 135° 附近再看一看。" },
-          { text: "4 次", why: "θ 与 θ+180° 是同一条直线，0°–180° 已经走遍所有直线。" },
-          { text: "0 次", why: "转到 45° 看 v 和 Av。" },
+          { text: eigenText("2 次", "Two"), correct: true },
+          { text: eigenText("1 次", "One"), why: eigenText("转到 135° 附近再看一看。", "Check the direction at 135°.") },
+          { text: eigenText("4 次", "Four"), why: eigenText("θ 与 θ+180° 是同一条直线，0°–180° 已经走遍所有直线。", "Angles θ and θ + 180° give the same line. A half-turn covers all lines.") },
+          { text: eigenText("0 次", "None"), why: eigenText("转到 45° 看 v 和 Av。", "Compare v and Av at 45°.") },
         ],
-        conclusion: `45° 与 135° 两条直线被保持，${tex("\\lambda")} 分别是 ${tex("3")} 和 ${tex("1")}。对称矩阵的两条特征直线互相垂直。`,
+        conclusion: (eigenEnglish ? `The lines at 45° and 135° map into themselves, with eigenvalues ${tex("3")} and ${tex("1")}, respectively. The two eigenlines of this symmetric matrix are perpendicular.` : `45° 与 135° 两条直线被保持，${tex("\\lambda")} 分别是 ${tex("3")} 和 ${tex("1")}。对称矩阵的两条特征直线互相垂直。`),
       },
     },
     upper: {
-      label: "非对称",
+      label: eigenText("非对称", "Nonsymmetric"),
       A: [[1, 1], [0, 2]],
       eigen: [{ angle: 0, v: [1, 0] }, { angle: 45, v: [1, 1] }],
       predict: {
-        question: `${tex("A=\\begin{pmatrix}1&1\\\\0&2\\end{pmatrix}")} 的两条特征直线互相垂直吗？`,
+        question: (eigenEnglish ? `Are the two eigenlines of ${tex("A=\\begin{pmatrix}1&1\\\\0&2\\end{pmatrix}")} perpendicular?` : `${tex("A=\\begin{pmatrix}1&1\\\\0&2\\end{pmatrix}")} 的两条特征直线互相垂直吗？`),
         options: [
-          { text: "不垂直，夹角 45°", correct: true },
-          { text: "垂直", why: "转到 0° 和 45° 各看一次。" },
-          { text: "只有一条特征直线", why: "这里有两个不同的特征值 1 和 2。" },
-          { text: "没有特征直线", why: "转到 0°：Av=v。" },
+          { text: eigenText("不垂直，夹角 45°", "No; they meet at 45°"), correct: true },
+          { text: eigenText("垂直", "Yes; they are perpendicular"), why: eigenText("转到 0° 和 45° 各看一次。", "Compare the directions at 0° and 45°.") },
+          { text: eigenText("只有一条特征直线", "There is only one eigenline"), why: eigenText("这里有两个不同的特征值 1 和 2。", "The two distinct eigenvalues are 1 and 2.") },
+          { text: eigenText("没有特征直线", "There are no eigenlines"), why: eigenText("转到 0°：Av=v。", "At 0°, Av = v.") },
         ],
-        conclusion: `0° 方向 ${tex("\\lambda=1")}，45° 方向 ${tex("\\lambda=2")}。特征直线只需线性无关，不必垂直。`,
+        conclusion: (eigenEnglish ? `The line at 0° has ${tex("\\lambda=1")}; the line at 45° has ${tex("\\lambda=2")}. Eigenvectors for distinct eigenvalues are linearly independent, but they need not be perpendicular.` : `0° 方向 ${tex("\\lambda=1")}，45° 方向 ${tex("\\lambda=2")}。特征直线只需线性无关，不必垂直。`),
       },
     },
     shear: {
-      label: "剪切",
+      label: eigenText("剪切", "Shear"),
       A: [[1, 1], [0, 1]],
       eigen: [{ angle: 0, v: [1, 0] }],
       predict: {
-        question: `剪切 ${tex("\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}")} 有几条特征直线？`,
+        question: (eigenEnglish ? `How many eigenlines does the shear ${tex("\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}")} have?` : `剪切 ${tex("\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}")} 有几条特征直线？`),
         options: [
-          { text: "1 条", correct: true },
-          { text: "2 条", why: "特征值 1 是二重根，但 (E−A)x=0 的解只有一维。" },
-          { text: "0 条", why: "转到 0° 看看。" },
-          { text: "无穷多条", why: "除了 0°，其余方向都被推歪了。" },
+          { text: eigenText("1 条", "One"), correct: true },
+          { text: eigenText("2 条", "Two"), why: eigenText("特征值 1 是二重根，但 (E−A)x=0 的解只有一维。", "The eigenvalue 1 is a double root, but the solution space of (E − A)x = 0 is one-dimensional.") },
+          { text: eigenText("0 条", "None"), why: eigenText("转到 0° 看看。", "Check the direction at 0°.") },
+          { text: eigenText("无穷多条", "Infinitely many"), why: eigenText("除了 0°，其余方向都被推歪了。", "Only the line at 0° maps into itself.") },
         ],
-        conclusion: `只有 ${tex("x_1")} 轴被保持（${tex("\\lambda=1")}）。二重特征值只给出一条特征直线，所以凑不出两个线性无关的特征向量。`,
+        conclusion: (eigenEnglish ? `Only the ${tex("x_1")} axis maps into itself (${tex("\\lambda=1")}). The double eigenvalue has a one-dimensional eigenspace, so there are no two linearly independent eigenvectors.` : `只有 ${tex("x_1")} 轴被保持（${tex("\\lambda=1")}）。二重特征值只给出一条特征直线，所以凑不出两个线性无关的特征向量。`),
       },
     },
     project: {
-      label: "投影",
+      label: eigenText("投影", "Projection"),
       A: [[1, 0], [0, 0]],
       eigen: [{ angle: 0, v: [1, 0] }, { angle: 90, v: [0, 1] }],
       predict: {
-        question: `投影到 ${tex("x_1")} 轴时，${tex("x_2")} 轴上的 ${tex("v")} 满足 ${tex("Av=0")}。${tex("x_2")} 轴算特征直线吗？`,
+        question: (eigenEnglish ? `Projection onto the ${tex("x_1")} axis sends every ${tex("v")} on the ${tex("x_2")} axis to zero. Is the ${tex("x_2")} axis an eigenline?` : `投影到 ${tex("x_1")} 轴时，${tex("x_2")} 轴上的 ${tex("v")} 满足 ${tex("Av=0")}。${tex("x_2")} 轴算特征直线吗？`),
         options: [
-          { text: `算，对应 ${tex("\\lambda=0")}`, correct: true },
-          { text: `不算，${tex("Av=0")} 不能叫伸缩`, why: "Av=0·v 正是 λ=0 的情形，v 本身非零即可。" },
-          { text: "不算，零向量不是特征向量", why: "v 不是零向量；被送到零的是 Av。" },
-          { text: `只有 ${tex("x_1")} 轴才算`, why: "转到 90° 看 Av。" },
+          { text: (eigenEnglish ? `Yes, with ${tex("\\lambda=0")}` : `算，对应 ${tex("\\lambda=0")}`), correct: true },
+          { text: (eigenEnglish ? `No, because ${tex("Av=0")} is not a stretch` : `不算，${tex("Av=0")} 不能叫伸缩`), why: eigenText("Av=0·v 正是 λ=0 的情形，v 本身非零即可。", "Av = 0·v is exactly the case λ = 0. The input v must be nonzero.") },
+          { text: eigenText("不算，零向量不是特征向量", "No; the zero vector is not an eigenvector"), why: eigenText("v 不是零向量；被送到零的是 Av。", "The vector v is nonzero; only its image Av is zero.") },
+          { text: (eigenEnglish ? `Only the ${tex("x_1")} axis is an eigenline` : `只有 ${tex("x_1")} 轴才算`), why: eigenText("转到 90° 看 Av。", "Check Av when θ = 90°.") },
         ],
-        conclusion: `${tex("x_1")} 轴上 ${tex("\\lambda=1")}，${tex("x_2")} 轴上 ${tex("\\lambda=0")}。特征值可以是 ${tex("0")}，此时特征子空间就是核。`,
+        conclusion: (eigenEnglish ? `The ${tex("x_1")} axis has ${tex("\\lambda=1")} and the ${tex("x_2")} axis has ${tex("\\lambda=0")}. The eigenspace for the eigenvalue ${tex("0")} is the kernel.` : `${tex("x_1")} 轴上 ${tex("\\lambda=1")}，${tex("x_2")} 轴上 ${tex("\\lambda=0")}。特征值可以是 ${tex("0")}，此时特征子空间就是核。`),
       },
     },
     rotate: {
-      label: "旋转 90°",
+      label: eigenText("旋转 90°", "90° rotation"),
       A: [[0, -1], [1, 0]],
       eigen: [],
       predict: {
-        question: "旋转 90° 有没有实的特征直线？",
+        question: eigenText("旋转 90° 有没有实的特征直线？", "Does a 90° rotation have an eigenline in the real plane?"),
         options: [
-          { text: "没有", correct: true },
-          { text: "有一条", why: "转一整圈，Av 始终与 v 垂直。" },
-          { text: "每条直线都是", why: "旋转把每条直线都转走了。" },
-          { text: `取决于 ${tex("v")} 的长度`, why: "是否共线与长度无关。" },
+          { text: eigenText("没有", "No"), correct: true },
+          { text: eigenText("有一条", "Exactly one"), why: eigenText("转一整圈，Av 始终与 v 垂直。", "Through a full turn, Av is always perpendicular to v.") },
+          { text: eigenText("每条直线都是", "Every line is an eigenline"), why: eigenText("旋转把每条直线都转走了。", "The rotation sends each line to a different line.") },
+          { text: (eigenEnglish ? `It depends on the length of ${tex("v")}` : `取决于 ${tex("v")} 的长度`), why: eigenText("是否共线与长度无关。", "Collinearity depends on direction, not length.") },
         ],
-        conclusion: `${tex("|\\lambda E-A|=\\lambda^2+1")} 在实数域上没有根。复数域上特征值是 ${tex("\\pm i")}，但复特征向量不能画在实平面上。`,
+        conclusion: (eigenEnglish ? `The polynomial ${tex("|\\lambda E-A|=\\lambda^2+1")} has no real roots. Its complex eigenvalues are ${tex("\\pm i")}, and their eigenvectors lie in the complex vector space rather than the real plane.` : `${tex("|\\lambda E-A|=\\lambda^2+1")} 在实数域上没有根。复数域上特征值是 ${tex("\\pm i")}，但复特征向量不能画在实平面上。`),
       },
     },
   };
@@ -338,8 +344,8 @@
 
   function eigenLab(root) {
     const lab = K.labShell(root, {
-      title: "哪些方向只被伸缩",
-      task: `紫色曲线是单位圆上所有方向经过 ${tex("A")} 以后的终点。转动金色的 ${tex("v")}，看 ${tex("Av")} 何时与 ${tex("v")} 落在同一条直线上。`,
+      title: eigenText("哪些方向只被伸缩", "Find the eigenlines"),
+      task: (eigenEnglish ? `The purple curve traces the image of the dashed circle under ${tex("A")}. Rotate the gold vector ${tex("v")}. When does ${tex("Av")} lie on the same line as ${tex("v")}?` : `紫色曲线是单位圆上所有方向经过 ${tex("A")} 以后的终点。转动金色的 ${tex("v")}，看 ${tex("Av")} 何时与 ${tex("v")} 落在同一条直线上。`),
     });
     const modeBar = el("div", "ch7l-toolbar ch7l-modes");
     lab.append(modeBar);
@@ -352,13 +358,13 @@
       host.innerHTML = "";
       cleanup = mode === "space" ? spaceMode(host, lab) : planeMode(host, lab);
     }
-    K.chips(modeBar, [["plane", "平面：转动方向"], ["space", "空间：二维特征子空间"]], mount, "plane");
+    K.chips(modeBar, [["plane", eigenText("平面：转动方向", "2D: Sweep directions")], ["space", eigenText("空间：二维特征子空间", "3D: Explore an eigenspace")]], mount, "plane");
     mount("plane");
     return () => cleanup?.();
   }
 
   function planeMode(host, lab) {
-    lab.querySelector(".ch7l-head p").innerHTML = `紫色曲线是单位圆上所有方向经过 ${tex("A")} 以后的终点。转动金色的 ${tex("v")}，看 ${tex("Av")} 何时与 ${tex("v")} 落在同一条直线上。`;
+    lab.querySelector(".ch7l-head p").innerHTML = (eigenEnglish ? `The purple curve traces the image of the dashed circle under ${tex("A")}. Rotate the gold vector ${tex("v")}. When does ${tex("Av")} lie on the same line as ${tex("v")}?` : `紫色曲线是单位圆上所有方向经过 ${tex("A")} 以后的终点。转动金色的 ${tex("v")}，看 ${tex("Av")} 何时与 ${tex("v")} 落在同一条直线上。`);
     const state = { key: "sym", theta: 20 };
     const toolbar = el("div", "ch7l-toolbar");
     const body = el("div", "ch7l-body");
@@ -366,9 +372,9 @@
     const side = el("aside", "ch7l-side");
     body.append(stage, side);
     host.append(toolbar, body);
-    const plane = K.plane2d(stage, { extent: 3, hint: "拖动 v 的端点，或用下方滑杆", label: "方向 v 与它的像 Av" });
+    const plane = K.plane2d(stage, { extent: 3, hint: eigenText("拖动 v 的端点，或用下方滑杆", "Drag the tip of v or use the angle slider."), label: eigenText("方向 v 与它的像 Av", "Vector v and its image Av") });
     const control = el("div", "ch7l-card");
-    control.innerHTML = `<div class="ch7l-actions"><button type="button" class="ch7l-btn is-primary" data-sweep>从 0° 转到 180°</button></div><label class="ch7l-range"><span>${tex("\\theta")}</span><input type="range" min="0" max="359" step="1" value="${state.theta}" data-theta aria-label="方向角" /><b data-theta-v>${state.theta}°</b></label>`;
+    control.innerHTML = `<div class="ch7l-actions"><button type="button" class="ch7l-btn is-primary" data-sweep>${eigenText("从 0° 转到 180°", "Sweep 0° to 180°")}</button></div><label class="ch7l-range"><span>${tex("\\theta")}</span><input type="range" min="0" max="359" step="1" value="${state.theta}" data-theta aria-label="${eigenText("方向角", "Direction angle")}" /><b data-theta-v>${state.theta}°</b></label>`;
     const info = el("div", "ch7l-card");
     const gateHost = el("div");
     const result = el("div", "ch7l-result");
@@ -443,7 +449,7 @@
       const now = state.theta % 180;
       const pNow = psiAt(A, now);
       if (pNow != null) parts.push(`<circle cx="${sx(now)}" cy="${sy(pNow)}" r="4.5" class="ch7s-now"/>`);
-      strip.innerHTML = `<svg viewBox="0 0 ${SW} ${SH}" role="img" aria-label="v 与 Av 的有向夹角随 θ 的变化">${parts.join("")}</svg><figcaption>${tex("v")} 到 ${tex("Av")} 的有向夹角（${tex("\\theta")} 从 0° 到 180°）${flow?.predicted ? "" : " · 猜过之后记录轨迹"}</figcaption>`;
+      strip.innerHTML = `<svg viewBox="0 0 ${SW} ${SH}" role="img" aria-label="${eigenText("v 与 Av 的有向夹角随 θ 的变化", "Signed angle from the line of v to Av as θ changes")}">${parts.join("")}</svg><figcaption>${eigenEnglish ? `Signed angle from the line of ${tex("v")} to ${tex("Av")} (${tex("\\theta")} from 0° to 180°)${flow?.predicted ? "" : " · Make a prediction to start the trace"}` : `${tex("v")} 到 ${tex("Av")} 的有向夹角（${tex("\\theta")} 从 0° 到 180°）${flow?.predicted ? "" : " · 猜过之后记录轨迹"}`}</figcaption>`;
     }
 
     function hit() {
@@ -509,12 +515,12 @@
       control.querySelector("[data-theta-v]").textContent = `${state.theta}°`;
       control.querySelector("[data-theta]").value = String(state.theta);
       if (h) {
-        info.innerHTML = `<h4>共线</h4><p>${tex(`Av=${lf(h.lambda)}\\,v`)}，${tex(`\\lambda=${lf(h.lambda)}`)}</p><p class="ch7l-muted">方向 ${tex(K.latexRow(K.vec(h.v)))} 上的每个非零向量都是特征向量。</p>`;
+        info.innerHTML = `<h4>${eigenText("共线", "Collinear")}</h4><p>${tex(`Av=${lf(h.lambda)}\\,v`)}${eigenText("，", ", ")}${tex(`\\lambda=${lf(h.lambda)}`)}</p><p class="ch7l-muted">${eigenText("方向 ", "Every nonzero vector along ")}${tex(K.latexRow(K.vec(h.v)))}${eigenText(" 上的每个非零向量都是特征向量。", " is an eigenvector.")}</p>`;
       } else {
         const avLen = Math.hypot(Av[0], Av[1]);
         const ang = avLen < 1e-9 ? 0 : (Math.acos(Math.max(-1, Math.min(1, (v[0] * Av[0] + v[1] * Av[1]) / (r * avLen)))) * 180) / Math.PI;
         const line = Math.min(ang, 180 - ang);
-        info.innerHTML = `<h4>${tex("v")} 与 ${tex("Av")}</h4><p>${tex("Av")} 偏离 ${tex("v")} 所在直线 ${fmt(line, 1) === "0" ? "0" : `≈${fmt(line, 1)}`}°</p><p class="ch7l-muted">偏离为 0 时，${tex("Av=\\lambda v")}。</p>`;
+        info.innerHTML = `<h4>${tex("v")}${eigenText(" 与 ", " and ")}${tex("Av")}</h4><p>${eigenEnglish ? `${tex("Av")} is ${fmt(line, 1) === "0" ? "0" : `≈${fmt(line, 1)}`}° from the line spanned by ${tex("v")}.` : `${tex("Av")} 偏离 ${tex("v")} 所在直线 ${fmt(line, 1) === "0" ? "0" : `≈${fmt(line, 1)}`}°`}</p><p class="ch7l-muted">${eigenText("偏离为 0 时，", "At zero angle, ")}${tex("Av=\\lambda v")}${eigenText("。", ".")}</p>`;
       }
     }
 
@@ -594,7 +600,7 @@
   }
 
   function spaceMode(host, lab) {
-    lab.querySelector(".ch7l-head p").innerHTML = `${tex("A=\\begin{pmatrix}1&2&2\\\\2&1&2\\\\2&2&1\\end{pmatrix}")}。拖动 ${tex("v")} 改变方向（图中 ${tex("v")} 画成固定长度），看 ${tex("Av")} 何时与 ${tex("v")} 共线。`;
+    lab.querySelector(".ch7l-head p").innerHTML = (eigenEnglish ? `${tex("A=\\begin{pmatrix}1&2&2\\\\2&1&2\\\\2&2&1\\end{pmatrix}")}. Drag ${tex("v")} to change its direction (its drawn length stays fixed). When are ${tex("Av")} and ${tex("v")} collinear?` : `${tex("A=\\begin{pmatrix}1&2&2\\\\2&1&2\\\\2&2&1\\end{pmatrix}")}。拖动 ${tex("v")} 改变方向（图中 ${tex("v")} 画成固定长度），看 ${tex("Av")} 何时与 ${tex("v")} 共线。`);
     const A = K.mat(SPACE_A);
     const An = matNum(A);
     const state = { u: [1, 0, 0.5] };
@@ -603,9 +609,9 @@
     const side = el("aside", "ch7l-side");
     body.append(stage, side);
     host.append(body);
-    const scene = window.LAScene3D.create(stage, { range: 2.6, label: "三维中的 v 与 Av", hint: "拖动空白处旋转 · 拖动圆点改变 v", yaw: -0.75, pitch: 0.38 });
+    const scene = window.LAScene3D.create(stage, { range: 2.6, label: eigenText("三维中的 v 与 Av", "Vectors v and Av in three dimensions"), hint: eigenText("拖动空白处旋转 · 拖动圆点改变 v", "Drag the background to rotate; drag the handle to move v."), yaw: -0.75, pitch: 0.38 });
     const tools = el("div", "ch7l-actions");
-    tools.innerHTML = `<button type="button" class="ch7l-btn" data-plane>放进平面 ${tex("x_1+x_2+x_3=0")}</button><button type="button" class="ch7l-btn" data-line>放到 ${tex("(1,1,1)")} 方向</button><button type="button" class="ch7l-btn" data-look>沿 ${tex("(1,1,1)")} 看</button><button type="button" class="ch7l-btn" data-edge>侧看平面</button>`;
+    tools.innerHTML = `<button type="button" class="ch7l-btn" data-plane>${eigenText("放进平面 ", "Move into plane ")}${tex("x_1+x_2+x_3=0")}</button><button type="button" class="ch7l-btn" data-line>${eigenText("放到 ", "Align with ")}${tex("(1,1,1)")}${eigenText(" 方向", "")}</button><button type="button" class="ch7l-btn" data-look>${eigenText("沿 ", "Look along ")}${tex("(1,1,1)")}${eigenText(" 看", "")}</button><button type="button" class="ch7l-btn" data-edge>${eigenText("侧看平面", "View plane edge-on")}</button>`;
     const info = el("div", "ch7l-card");
     const gateHost = el("div");
     const result = el("div", "ch7l-result");
@@ -647,10 +653,10 @@
         objs.push({ type: "arrow", to: Av, color: "image", width: 2.6, label: "Av" });
         return objs;
       });
-      info.innerHTML = `<h4>读数</h4><p>${tex("v")} 的方向 ${tex(K.latexRow(s.u))}，${tex(`Av\\ \\text{的方向}\\ ${K.latexRow(s.Au)}`)}</p>${
+      info.innerHTML = `<h4>${eigenText("读数", "Readout")}</h4><p>${eigenEnglish ? `Direction of ${tex("v")}: ${tex(K.latexRow(s.u))}. Direction of ${tex("Av")}: ${tex(K.latexRow(s.Au))}.` : `${tex("v")} 的方向 ${tex(K.latexRow(s.u))}，${tex(`Av\\ \\text{的方向}\\ ${K.latexRow(s.Au)}`)}`}</p>${
         s.parallel
-          ? `<p class="ch7l-ok">共线：${tex(`Av=${lf(s.lambda)}\\,v`)}</p>`
-          : `<p class="ch7l-muted">不共线：${tex("Av")} 离开了 ${tex("v")} 所在的直线。</p>`
+          ? `<p class="ch7l-ok">${eigenText("共线：", "Collinear: ")}${tex(`Av=${lf(s.lambda)}\\,v`)}</p>`
+          : `<p class="ch7l-muted">${eigenText("不共线：", "Not collinear: ")}${tex("Av")}${eigenText(" 离开了 ", " leaves the line spanned by ")}${tex("v")}${eigenText(" 所在的直线。", ".")}</p>`
       }`;
     }
 
@@ -686,14 +692,14 @@
     tools.querySelector("[data-edge]").addEventListener("click", () => scene.lookAlong([1, -1, 0]));
 
     flow = K.predictFlow(gateHost, result, {
-      question: `${tex("A")} 保持多少条过原点的直线（直线上的 ${tex("v")} 满足 ${tex("Av")} 与 ${tex("v")} 共线）？`,
+      question: (eigenEnglish ? `How many lines through the origin does ${tex("A")} map into themselves? On each such line, ${tex("Av")} and ${tex("v")} are collinear.` : `${tex("A")} 保持多少条过原点的直线（直线上的 ${tex("v")} 满足 ${tex("Av")} 与 ${tex("v")} 共线）？`),
       options: [
-        { text: "无穷多条", correct: true },
-        { text: "恰好 3 条", why: "三阶矩阵最多三个特征值，可一个特征值可以对应一整个平面。" },
-        { text: "1 条", why: "先点“放进平面”，看 Av 与 v 的关系。" },
-        { text: "没有", why: "点“放到 (1,1,1) 方向”。" },
+        { text: eigenText("无穷多条", "Infinitely many"), correct: true },
+        { text: eigenText("恰好 3 条", "Exactly three"), why: eigenText("三阶矩阵最多三个特征值，可一个特征值可以对应一整个平面。", "A 3 × 3 matrix has at most three distinct eigenvalues. An eigenspace can still be an entire plane.") },
+        { text: eigenText("1 条", "One"), why: eigenText("先点“放进平面”，看 Av 与 v 的关系。", "Select “Move into plane” and compare Av with v.") },
+        { text: eigenText("没有", "None"), why: eigenText("点“放到 (1,1,1) 方向”。", "Select “Align with (1,1,1)”.") },
       ],
-      conclusion: `${tex("\\lambda=5")} 只给出直线 ${tex("V_5=L((1,1,1)^T)")}；${tex("\\lambda=-1")} 是二重根，${tex("(-E-A)x=0")} 只有一个独立方程 ${tex("x_1+x_2+x_3=0")}，${tex("V_{-1}")} 是一整个平面，平面里每条直线都被保持（${tex("v")} 被反向）。点“沿 ${tex("(1,1,1)")} 看”：平面正对着你，${tex("V_5")} 缩成一点。`,
+      conclusion: (eigenEnglish ? `The eigenspace for ${tex("\\lambda=5")} is the line ${tex("V_5=L((1,1,1)^T)")}. The eigenvalue ${tex("\\lambda=-1")} is a double root, and ${tex("(-E-A)x=0")} reduces to one independent equation, ${tex("x_1+x_2+x_3=0")}. The eigenspace ${tex("V_{-1}")} is the whole plane: every vector in it reverses direction, leaving each line in the plane unchanged as a set. Select “Look along” to view the plane head-on; ${tex("V_5")} appears as a point.` : `${tex("\\lambda=5")} 只给出直线 ${tex("V_5=L((1,1,1)^T)")}；${tex("\\lambda=-1")} 是二重根，${tex("(-E-A)x=0")} 只有一个独立方程 ${tex("x_1+x_2+x_3=0")}，${tex("V_{-1}")} 是一整个平面，平面里每条直线都被保持（${tex("v")} 被反向）。点“沿 ${tex("(1,1,1)")} 看”：平面正对着你，${tex("V_5")} 缩成一点。`),
       onReveal: redraw,
     });
     redraw();

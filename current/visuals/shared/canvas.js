@@ -117,7 +117,7 @@
       if (chosen && canvas.matches(":focus-visible")) show(current());
     });
     canvas.addEventListener("blur", () => show(null));
-    const refresh = () => canvas.setAttribute("aria-label", handles().length ? `${base}。${help}` : base);
+    const refresh = () => canvas.setAttribute("aria-label", handles().length ? `${base}${window.LAI18n.pick("。", ". ")}${help}` : base);
     refresh();
     return { refresh, holding: () => chosen && Boolean(handles().length) };
   }

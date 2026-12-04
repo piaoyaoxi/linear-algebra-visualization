@@ -708,8 +708,8 @@ function finishRoute({ scroll, keepY = null }) {
 
 function updateDocumentTitle(chapter, section) {
   document.title = section
-    ? `${section.number} ${section.navTitle || section.title} | ${window.LAI18n.pick("高等代数可视化", "Advanced Algebra, Visualized")}`
-    : `${chapter.title} | ${window.LAI18n.pick("高等代数可视化", "Advanced Algebra, Visualized")}`;
+    ? `${section.number} ${section.navTitle || section.title} | ${window.LAI18n.pick("高等代数可视化", "Linear Algebra, Visualized")}`
+    : `${chapter.title} | ${window.LAI18n.pick("高等代数可视化", "Linear Algebra, Visualized")}`;
 }
 
 /* ---------- Guide ---------- */
@@ -722,7 +722,7 @@ function renderGuide() {
     <section class="section-band guide-hero" id="guide-intro">
       <div class="section-kicker">${window.LAI18n.pick("导学", "Study Guide")}</div>
       <h2>${window.LAI18n.pick("先看见，再定义", "Explore first, then define")}</h2>
-      <p class="lead">${window.LAI18n.pick("这里沿北大版《高等代数》的章节展开。每个小节从一个具体的问题出发，先用图像与交互把画面立起来，再回到教材里的定义、定理与例题。", "This course follows the Peking University edition of Advanced Algebra. Each section starts with a question. Explore it through diagrams and interactive experiments, then connect what you see to the definitions, theorems, and examples.")}</p>
+      <p class="lead">${window.LAI18n.pick("这里沿北大版《高等代数》的章节展开。每个小节从一个具体的问题出发，先用图像与交互把画面立起来，再回到教材里的定义、定理与例题。", "This course follows the Peking University textbook Higher Algebra. Each section starts with a question. Explore it through diagrams and interactive experiments, then connect what you see to the definitions, theorems, and examples.")}</p>
       <p>${window.LAI18n.pick("你可以从头按顺序读，也可以在左侧目录里直接跳到正在学的小节。学习进度保存在这台设备上，随时可以接着上次的位置继续。", "Start at the beginning or jump to a section in the sidebar. Your progress is saved on this device, so you can pick up where you left off.")}</p>
       <div class="hero-actions">
         <a class="button primary" href="${startTarget}">${visited ? window.LAI18n.pick("继续学习", "Continue learning") : window.LAI18n.pick("从第一节开始", "Start at Section 1")}</a>
@@ -984,7 +984,7 @@ function renderFormalSection(section, concepts) {
       ${concepts.length ? `<p>${concepts.map((concept) => `<span class="term-chip">${concept.label}</span> ${concept.text}`).join(" ")}</p>` : ""}
       ${concepts.length ? renderConceptStrip(concepts) : ""}
       <div class="script-panel textbook-panel">
-        <h3>${section.textbookSection || section.title} · ${section.textbook?.reference || window.LAI18n.pick("北大版《高等代数》", "Peking University edition of Advanced Algebra")}</h3>
+        <h3>${section.textbookSection || section.title} · ${section.textbook?.reference || window.LAI18n.pick("北大版《高等代数》", "Peking University textbook Higher Algebra")}</h3>
         ${section.textbook?.page ? `<p>${window.LAI18n.pick("页码：", "Page: ")}${section.textbook.page}</p>` : ""}
         <ul>${(section.textbook?.items || []).map((item) => `<li>${item}</li>`).join("")}</ul>
       </div>

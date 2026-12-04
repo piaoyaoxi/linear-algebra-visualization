@@ -215,7 +215,7 @@
     {
       host: ".ch3-lab:has(> .ch3-resultant-steps)",
       panels: [1, 2, 3, 4].map((i) => `.ch3-resultant-steps > section:nth-of-type(${i})`),
-      labels: window.LAI18n?.english ? ["1 Arrange", "2 Matrix", "3 Resultant", "4 Candidate roots"] : ["1 整理", "2 矩阵", "3 结式", "4 候选根"],
+      labels: window.LAI18n?.english ? ["1 Coeffs", "2 Matrix", "3 Res.", "4 Roots"] : ["1 整理", "2 矩阵", "3 结式", "4 候选根"],
       follow: ".is-current",
     },
   ];

@@ -20,3 +20,8 @@ html[lang="en"] body .lesson-cover h1 {
   overflow-wrap: anywhere;
   min-width: 0;
 }
+html[lang="en"] body :is(.ch3l-ponder, .lx-ponder):not([open]) > summary::after { content: "Reveal answer ↓"; }
+html[lang="en"] main .ch1-more-ops > summary::after { content: "Expand"; }
+html[lang="en"] main .ch1-more-ops[open] > summary::after { content: "Collapse"; }
+html[lang="en"] .ch1-graph-details summary::after { content: "Expand ▾"; }
+html[lang="en"] .ch1-graph-details[open] summary::after { content: "Collapse ▴"; }

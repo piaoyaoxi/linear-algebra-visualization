@@ -27,10 +27,10 @@
     );
     const head = b.map((bj, j) => `<text x="${x0 + j * c + (c - 6) / 2}" y="${y0 - 14}" text-anchor="middle" class="lx-svg-muted">b${sub(j)}=${bj}</text>`).join("");
     const side = a.map((ai, i) => `<text x="${x0 - 14}" y="${y0 + i * c + (c - 6) / 2 + 5}" text-anchor="end" class="lx-svg-muted">a${sub(i)}=${ai}</text>`).join("");
-    const sum = `<text x="${x0 + 3 * c + 30}" y="${y0 + 1.5 * c - 18}" class="lx-svg-text">i+j=2 的格子：</text>
+    const sum = `<text x="${x0 + 3 * c + 30}" y="${y0 + 1.5 * c - 18}" class="lx-svg-text">${window.LAI18n?.english ? "Cells with i+j=2:" : "i+j=2 的格子："}</text>
       <text x="${x0 + 3 * c + 30}" y="${y0 + 1.5 * c + 8}" class="lx-svg-text">2 + (−2) + 3 = 3</text>
-      <text x="${x0 + 3 * c + 30}" y="${y0 + 1.5 * c + 34}" class="lx-svg-muted">= fg 中 x² 的系数</text>`;
-    return `<svg viewBox="0 0 520 240" role="img" aria-label="系数乘法表">${head}${side}${cells}${sum}</svg>`;
+      <text x="${x0 + 3 * c + 30}" y="${y0 + 1.5 * c + 34}" class="lx-svg-muted">${window.LAI18n?.english ? "= coefficient of x² in fg" : "= fg 中 x² 的系数"}</text>`;
+    return `<svg viewBox="0 0 520 240" role="img" aria-label="${window.LAI18n?.english ? "Coefficient multiplication table" : "系数乘法表"}">${head}${side}${cells}${sum}</svg>`;
   });
 
   /* ch1 §4: roots of f and g in the complex plane; the shared root is the root of gcd(f,g). */
@@ -42,7 +42,7 @@
     const s = 62;
     const P = (re, im) => [ox + re * s, oy - im * s];
     let grid = `<line x1="40" y1="${oy}" x2="${W - 40}" y2="${oy}" class="lx-svg-line"/><line x1="${ox}" y1="16" x2="${ox}" y2="${H - 16}" class="lx-svg-line"/>`;
-    grid += `<text x="${W - 46}" y="${oy - 8}" class="lx-svg-muted">实轴</text><text x="${ox + 8}" y="26" class="lx-svg-muted">虚轴</text>`;
+    grid += `<text x="${W - 46}" y="${oy - 8}" class="lx-svg-muted">${window.LAI18n?.english ? "Re" : "实轴"}</text><text x="${ox + 8}" y="26" class="lx-svg-muted">${window.LAI18n?.english ? "Im" : "虚轴"}</text>`;
     const fRoots = [[1, 0, "1"], [0, 1, "i"], [0, -1, "−i"]];
     const gRoots = [[1, 0], [-2, 0, "−2"]];
     let marks = "";
@@ -56,9 +56,9 @@
       marks += `<circle cx="${x}" cy="${y}" r="5.5" class="lx-svg-dot2"/>`;
       if (t) marks += `<text x="${x - 6}" y="${y + 24}" class="lx-svg-text">${t}</text>`;
     });
-    const legend = `<circle cx="56" cy="34" r="8" fill="none" stroke="var(--accent)" stroke-width="2.2"/><text x="72" y="39" class="lx-svg-muted">f=(x−1)(x²+1) 的根</text>
-      <circle cx="56" cy="60" r="5" class="lx-svg-dot2"/><text x="72" y="65" class="lx-svg-muted">g=(x−1)(x+2) 的根</text>`;
-    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="两个多项式的根与公共根">${grid}${legend}${marks}</svg>`;
+    const legend = `<circle cx="56" cy="34" r="8" fill="none" stroke="var(--accent)" stroke-width="2.2"/><text x="72" y="39" class="lx-svg-muted">${window.LAI18n?.english ? "Roots of f=(x−1)(x²+1)" : "f=(x−1)(x²+1) 的根"}</text>
+      <circle cx="56" cy="60" r="5" class="lx-svg-dot2"/><text x="72" y="65" class="lx-svg-muted">${window.LAI18n?.english ? "Roots of g=(x−1)(x+2)" : "g=(x−1)(x+2) 的根"}</text>`;
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${window.LAI18n?.english ? "Roots of two polynomials and their common root" : "两个多项式的根与公共根"}">${grid}${legend}${marks}</svg>`;
   });
 
   /* ch2 §3: the six terms of a 3x3 determinant as rook placements. */
@@ -86,6 +86,6 @@
       out += `<text x="${x0 + bw / 2}" y="${y0 + bw + 20}" text-anchor="middle" class="lx-svg-text">${sign} ${p.join("")}</text>`;
       out += `<text x="${x0 + bw / 2}" y="${y0 + bw + 38}" text-anchor="middle" class="lx-svg-muted">a₁${sub(p[0])}a₂${sub(p[1])}a₃${sub(p[2])}</text>`;
     });
-    return `<svg viewBox="0 0 ${14 + 3 * (bw + gap)} 262" role="img" aria-label="三阶行列式的六个项" style="max-width:420px;margin:0 auto">${out}</svg>`;
+    return `<svg viewBox="0 0 ${14 + 3 * (bw + gap)} 262" role="img" aria-label="${window.LAI18n?.english ? "Six terms of a 3×3 determinant" : "三阶行列式的六个项"}" style="max-width:420px;margin:0 auto">${out}</svg>`;
   });
 })();

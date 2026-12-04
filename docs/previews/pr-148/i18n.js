@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const key = "la-visual-language";
-  const productionDefault = "zh";
+  const productionDefault = "en";
   const supported = (value) => value === "en" || value === "zh";
   const url = new URL(location.href);
   const explicit = url.searchParams.get("lang");
@@ -29,6 +29,7 @@
         }
       }
     }
+    for (const link of document.querySelectorAll("[data-la-keep-locale]")) link.href = withLocale(link.href);
     for (const link of document.querySelectorAll("[data-la-language-switch]")) {
       const target = english ? "zh" : "en";
       const label = english ? "Switch to Chinese" : "Switch to English";

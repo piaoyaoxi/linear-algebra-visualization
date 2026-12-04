@@ -707,10 +707,13 @@
   }
 
   /* ================= §5 对角矩阵：迭代 ================= */
+  const iterEnglish = Boolean(window.LAI18n?.english);
+  const iterText = (zh, en) => iterEnglish ? en : zh;
+
 
   const ITER_PRESETS = {
     attract: {
-      label: "吸引",
+      label: iterText("吸引", "Attraction"),
       A: [["1/2", "3/10"], [0, "4/5"]],
       vecs: [[1, 0], [1, 1]],
       lambdas: ["1/2", "4/5"],
@@ -718,76 +721,76 @@
       x0: [3, 1],
       extent: 3.2,
       predict: {
-        question: "点会趋向原点。最后几步，它贴着哪条特征直线进来？",
+        question: iterText("点会趋向原点。最后几步，它贴着哪条特征直线进来？", "The point tends to the origin. Along which eigenline does it approach for the displayed starting point?"),
         options: [
-          { text: `${tex("\\eta_2")} 方向（${tex("\\lambda=4/5")}）`, correct: true },
-          { text: `${tex("\\eta_1")} 方向（${tex("\\lambda=1/2")}）`, why: "1/2ᵏ 衰减得更快，这一份先消失。" },
-          { text: `沿 ${tex("x_0")} 与原点的连线`, why: "两个分量缩小的速度不同，方向会改变。" },
-          { text: "绕原点转圈", why: "两个特征值都是正实数，没有转动。" },
+          { text: (iterEnglish ? `The ${tex("\\eta_2")} line (${tex("\\lambda=4/5")})` : `${tex("\\eta_2")} 方向（${tex("\\lambda=4/5")}）`), correct: true },
+          { text: (iterEnglish ? `The ${tex("\\eta_1")} line (${tex("\\lambda=1/2")})` : `${tex("\\eta_1")} 方向（${tex("\\lambda=1/2")}）`), why: iterText("1/2ᵏ 衰减得更快，这一份先消失。", "The factor (1/2)ᵏ decays faster.") },
+          { text: (iterEnglish ? `The line through ${tex("x_0")} and the origin` : `沿 ${tex("x_0")} 与原点的连线`), why: iterText("两个分量缩小的速度不同，方向会改变。", "The two components shrink at different rates, so the direction changes.") },
+          { text: iterText("绕原点转圈", "It circles the origin"), why: iterText("两个特征值都是正实数，没有转动。", "Both eigenvalues are positive, so each eigencomponent keeps its direction.") },
         ],
-        conclusion: `${tex("x_k=c_1(1/2)^k\\eta_1+c_2(4/5)^k\\eta_2")}。两份都在缩小，${tex("(1/2)^k")} 缩得快，剩下的主要是 ${tex("\\eta_2")} 分量，所以点贴着 ${tex("\\eta_2")} 所在的直线进入原点。`,
+        conclusion: (iterEnglish ? `${tex("x_k=c_1(1/2)^k\\eta_1+c_2(4/5)^k\\eta_2")}. Both components shrink, but ${tex("(1/2)^k")} decays faster. If the ${tex("\\eta_2")} component starts nonzero, it dominates, and the trajectory approaches the origin along that direction.` : `${tex("x_k=c_1(1/2)^k\\eta_1+c_2(4/5)^k\\eta_2")}。两份都在缩小，${tex("(1/2)^k")} 缩得快，剩下的主要是 ${tex("\\eta_2")} 分量，所以点贴着 ${tex("\\eta_2")} 所在的直线进入原点。`),
       },
     },
     saddle: {
-      label: "鞍点",
+      label: iterText("鞍点", "Saddle"),
       A: [["1/2", "7/10"], [0, "6/5"]],
       vecs: [[1, 0], [1, 1]],
       lambdas: ["1/2", "6/5"],
       x0: [1.5, 0.5],
       extent: 4.2,
       predict: {
-        question: `${tex("\\lambda_1=1/2")}，${tex("\\lambda_2=6/5")}。多数初始点最后沿哪条直线跑远？`,
+        question: (iterEnglish ? `${tex("\\lambda_1=1/2")} and ${tex("\\lambda_2=6/5")}. For most starting points, which line does the trajectory eventually follow as it moves away?` : `${tex("\\lambda_1=1/2")}，${tex("\\lambda_2=6/5")}。多数初始点最后沿哪条直线跑远？`),
         options: [
-          { text: `${tex("\\eta_2")} 所在直线`, correct: true },
-          { text: `${tex("\\eta_1")} 所在直线`, why: "η₁ 分量每步乘 1/2，越来越小。" },
-          { text: "所有点都跑向原点", why: "6/5>1，η₂ 分量在增长。" },
-          { text: "点停在原地不动", why: "按一次“作用一次”看看。" },
+          { text: (iterEnglish ? `The line spanned by ${tex("\\eta_2")}` : `${tex("\\eta_2")} 所在直线`), correct: true },
+          { text: (iterEnglish ? `The line spanned by ${tex("\\eta_1")}` : `${tex("\\eta_1")} 所在直线`), why: iterText("η₁ 分量每步乘 1/2，越来越小。", "Each step halves the η₁ component.") },
+          { text: iterText("所有点都跑向原点", "Every point tends to the origin"), why: iterText("6/5>1，η₂ 分量在增长。", "Since 6/5 > 1, the η₂ component grows if it is nonzero.") },
+          { text: iterText("点停在原地不动", "The point stays where it starts"), why: iterText("按一次“作用一次”看看。", "Select “Apply A once” and watch the point.") },
         ],
-        conclusion: `${tex("\\eta_2")} 分量每步乘 ${tex("6/5")}，越来越大，${tex("\\eta_1")} 分量趋于 ${tex("0")}，点沿 ${tex("\\eta_2")} 的方向跑远。只有恰好落在 ${tex("\\eta_1")} 直线上（${tex("c_2=0")}）的点会跑向原点：把 ${tex("x_0")} 拖到 ${tex("x_1")} 轴上试试。`,
+        conclusion: (iterEnglish ? `The ${tex("\\eta_2")} component grows by a factor of ${tex("6/5")} each step, while the ${tex("\\eta_1")} component tends to ${tex("0")}. If ${tex("c_2\\ne0")}, the point escapes along the ${tex("\\eta_2")} direction. The points on the ${tex("\\eta_1")} line (${tex("c_2=0")}) tend to the origin instead. Drag ${tex("x_0")} onto the ${tex("x_1")} axis to try it.` : `${tex("\\eta_2")} 分量每步乘 ${tex("6/5")}，越来越大，${tex("\\eta_1")} 分量趋于 ${tex("0")}，点沿 ${tex("\\eta_2")} 的方向跑远。只有恰好落在 ${tex("\\eta_1")} 直线上（${tex("c_2=0")}）的点会跑向原点：把 ${tex("x_0")} 拖到 ${tex("x_1")} 轴上试试。`),
       },
     },
     markov: {
-      label: "马尔可夫",
+      label: iterText("马尔可夫", "Markov"),
       A: [["4/5", "3/10"], ["1/5", "7/10"]],
       vecs: [[3, 2], [1, -1]],
       lambdas: [1, "1/2"],
       x0: [2, 0],
       extent: 2.6,
       predict: {
-        question: `每列元素之和为 1。从 ${tex("x_0=(2,0)")} 出发，最后停在哪里？`,
+        question: (iterEnglish ? `The entries in each column sum to 1. Starting at ${tex("x_0=(2,0)")}, what point does the trajectory approach?` : `每列元素之和为 1。从 ${tex("x_0=(2,0)")} 出发，最后停在哪里？`),
         options: [
           { text: `${tex("(6/5,4/5)")}`, correct: true },
-          { text: `${tex("(1,1)")}`, why: "极限在 λ=1 的特征直线 L((3,2)) 上。" },
-          { text: "原点", why: "λ=1 的分量不衰减。" },
-          { text: "不会停下", why: "λ=1/2 的分量越来越小，点会停下。" },
+          { text: `${tex("(1,1)")}`, why: iterText("极限在 λ=1 的特征直线 L((3,2)) 上。", "The limit lies on the eigenline L((3,2)) for λ = 1.") },
+          { text: iterText("原点", "The origin"), why: iterText("λ=1 的分量不衰减。", "The component for λ = 1 does not decay.") },
+          { text: iterText("不会停下", "The trajectory does not converge"), why: iterText("λ=1/2 的分量越来越小，点会停下。", "The component for λ = 1/2 tends to zero, so the trajectory converges.") },
         ],
-        conclusion: `${tex("\\lambda=1")} 的分量保持不变，${tex("\\lambda=1/2")} 的分量衰减为 ${tex("0")}，${tex("x_k")} 趋于 ${tex("c_1\\eta_1")}。分量之和保持为 ${tex("2")}，所以极限是 ${tex("2\\cdot(3/5,2/5)=(6/5,4/5)")}。`,
+        conclusion: (iterEnglish ? `The component for ${tex("\\lambda=1")} stays fixed, and the component for ${tex("\\lambda=1/2")} decays to ${tex("0")}. Thus ${tex("x_k")} tends to ${tex("c_1\\eta_1")}. The coordinates sum to ${tex("2")} at every step, so for this starting point the limit is ${tex("2\\cdot(3/5,2/5)=(6/5,4/5)")}.` : `${tex("\\lambda=1")} 的分量保持不变，${tex("\\lambda=1/2")} 的分量衰减为 ${tex("0")}，${tex("x_k")} 趋于 ${tex("c_1\\eta_1")}。分量之和保持为 ${tex("2")}，所以极限是 ${tex("2\\cdot(3/5,2/5)=(6/5,4/5)")}。`),
       },
     },
     jordan: {
-      label: "特征向量不够",
+      label: iterText("特征向量不够", "One eigenline"),
       A: [[1, 1], [0, 1]],
       vecs: [[1, 0]],
       lambdas: [1],
       x0: [-2.5, 0.5],
       extent: 3.2,
       predict: {
-        question: `${tex("A=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}")} 只有一条特征直线。反复作用，点怎样运动？`,
+        question: (iterEnglish ? `The matrix ${tex("A=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}")} has only one eigenline. How does the displayed point move as you apply ${tex("A")} repeatedly?` : `${tex("A=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}")} 只有一条特征直线。反复作用，点怎样运动？`),
         options: [
-          { text: "沿水平方向等距前进", correct: true },
-          { text: "越走越快（指数增长）", why: "每一步 x₁ 加上的都是同一个 x₂。" },
-          { text: "趋向原点", why: "特征值是 1，没有衰减。" },
-          { text: "绕原点转动", why: "x₂ 坐标始终不变。" },
+          { text: iterText("沿水平方向等距前进", "Equal steps horizontally"), correct: true },
+          { text: iterText("越走越快（指数增长）", "It speeds up exponentially"), why: iterText("每一步 x₁ 加上的都是同一个 x₂。", "Every step adds the same x₂ to x₁.") },
+          { text: iterText("趋向原点", "It approaches the origin"), why: iterText("特征值是 1，没有衰减。", "The eigenvalue is 1, so there is no decay.") },
+          { text: iterText("绕原点转动", "It turns around the origin"), why: iterText("x₂ 坐标始终不变。", "The vertical coordinate x₂ stays fixed.") },
         ],
-        conclusion: `${tex("A^k=\\begin{pmatrix}1&k\\\\0&1\\end{pmatrix}")}，${tex("x_k=(x_1+k\\cdot x_2,x_2)")}：每步平移 ${tex("x_2")}，是等差的漂移。特征向量只有一个，${tex("x_0")} 拆不成两个按几何级数伸缩的分量，${tex("A")} 不能对角化。`,
+        conclusion: (iterEnglish ? `${tex("A^k=\\begin{pmatrix}1&k\\\\0&1\\end{pmatrix}")}, so ${tex("x_k=(x_1+kx_2,x_2)")} when ${tex("x_0=(x_1,x_2)")}. Each step adds ${tex("x_2")} to the horizontal coordinate. The eigenspace is one-dimensional, so an eigenbasis does not exist and ${tex("A")} cannot be diagonalized.` : `${tex("A^k=\\begin{pmatrix}1&k\\\\0&1\\end{pmatrix}")}，${tex("x_k=(x_1+k\\cdot x_2,x_2)")}：每步平移 ${tex("x_2")}，是等差的漂移。只存在一条特征直线，${tex("x_0")} 拆不成两个按几何级数伸缩的分量，${tex("A")} 不能对角化。`),
       },
     },
   };
 
   function iterationLab(root) {
     const lab = K.labShell(root, {
-      title: `反复作用 ${tex("A")}，点跑向哪里`,
-      task: `拖动金色的 ${tex("x_0")}，然后按“作用一次”。蓝、朱两支箭头是 ${tex("x_k")} 的两个特征分量，每按一次各乘自己的 ${tex("\\lambda")}；紫色折线是轨迹。`,
+      title: (iterEnglish ? `What happens when you apply ${tex("A")} repeatedly?` : `反复作用 ${tex("A")}，点跑向哪里`),
+      task: (iterEnglish ? `Drag the gold point ${tex("x_0")}, then select “Apply A once”. When there are two eigenlines, the blue and red arrows show the eigenvector components of ${tex("x_k")}. Each scales by its own ${tex("\\lambda")}. The purple path records the iterates.` : `拖动金色的 ${tex("x_0")}，然后按“作用一次”。蓝、朱两支箭头是 ${tex("x_k")} 的两个特征分量，每按一次各乘自己的 ${tex("\\lambda")}；紫色折线是轨迹。`),
     });
     const state = { key: "attract", x0: [3, 1], k: 0 };
     const toolbar = el("div", "ch7l-toolbar");
@@ -796,9 +799,9 @@
     const side = el("aside", "ch7l-side");
     body.append(stage, side);
     lab.append(toolbar, body);
-    const plane = K.plane2d(stage, { extent: 3.2, hint: "拖动 x₀（每次半格）", label: "迭代轨迹" });
+    const plane = K.plane2d(stage, { extent: 3.2, hint: iterText("拖动 x₀（每次半格）", "Drag x₀ in half-grid steps."), label: iterText("迭代轨迹", "Iteration trajectory") });
     const tools = el("div", "ch7l-actions");
-    tools.innerHTML = `<button type="button" class="ch7l-btn is-primary" data-step>作用一次 ${tex("A")}</button><button type="button" class="ch7l-btn" data-ten>连续 10 次</button><button type="button" class="ch7l-btn" data-reset>回到 ${tex("x_0")}</button>`;
+    tools.innerHTML = `<button type="button" class="ch7l-btn is-primary" data-step>${iterText("作用一次 ", "Apply ")}${tex("A")}${iterEnglish ? " once" : ""}</button><button type="button" class="ch7l-btn" data-ten>${iterText("连续 10 次", "Apply 10 times")}</button><button type="button" class="ch7l-btn" data-reset>${iterText("回到 ", "Reset to ")}${tex("x_0")}</button>`;
     const info = el("div", "ch7l-card");
     const gateHost = el("div");
     const result = el("div", "ch7l-result");
@@ -873,9 +876,9 @@
         for (let k = Math.max(0, state.k - 4); k <= state.k; k += 1) rows.push(k);
         const ratioHead = tex(`\\eta_${weak + 1}/\\eta_${strong + 1}`);
         html += `<table class="ch7l-table ch7l-iter"><thead><tr><th>${tex("k")}</th>
-          <th style="color:var(--cv-v1)">${tex("\\eta_1")} 分量 ${tex(`\\times${P.lambdas[0]}`)}</th>
-          <th style="color:var(--cv-v2)">${tex("\\eta_2")} 分量 ${tex(`\\times${P.lambdas[1]}`)}</th>
-          <th>${ratioHead}</th></tr></thead><tbody>
+          <th style="color:var(--cv-v1)">${tex("\\eta_1")}${iterText(" 分量 ", " component ")}${tex(`\\times${P.lambdas[0]}`)}</th>
+          <th style="color:var(--cv-v2)">${tex("\\eta_2")}${iterText(" 分量 ", " component ")}${tex(`\\times${P.lambdas[1]}`)}</th>
+          <th aria-label="${iterText("两分量的系数之比", "Ratio of the two component coefficients")}">${ratioHead}</th></tr></thead><tbody>
           ${rows.map((k) => {
             const a = comp(0, k), b = comp(1, k);
             const st = comp(strong, k), wk = comp(weak, k);
@@ -884,9 +887,9 @@
           }).join("")}
           </tbody></table>`;
         const onLine = c.findIndex((x) => M().isZero(x));
-        if (onLine >= 0) html += `<p class="ch7l-ok">${tex("x_0")} 在 ${tex(`\\eta_${2 - onLine}`)} 所在直线上：${tex(`c_${onLine + 1}=0`)}，点永远不离开这条直线。</p>`;
+        if (onLine >= 0) html += `<p class="ch7l-ok">${tex("x_0")}${iterText(" 在 ", " lies on the ")}${tex(`\\eta_${2 - onLine}`)}${iterText(" 所在直线上：", " line: ")}${tex(`c_${onLine + 1}=0`)}${iterText("，点永远不离开这条直线。", ", so every iterate stays on that line.")}</p>`;
       } else {
-        html += `<p class="ch7l-muted">只有一条特征直线，${tex("x_k")} 拆不成两个特征分量。${tex(`A^{k}=\\begin{pmatrix}1&${state.k}\\\\0&1\\end{pmatrix}`)}</p>`;
+        html += `<p class="ch7l-muted">${iterText("只有一条特征直线，", "There is only one eigenline, so ")}${tex("x_k")}${iterText(" 拆不成两个特征分量。", " cannot be represented in a basis of two eigenvectors. ")}${tex(`A^{k}=\\begin{pmatrix}1&${state.k}\\\\0&1\\end{pmatrix}`)}</p>`;
       }
       info.innerHTML = html;
     }
@@ -945,7 +948,7 @@
       state.x0 = preset().x0.slice();
       state.k = 0;
       plane.setExtent(preset().extent);
-      flow = K.predictFlow(gateHost, result, { ...preset().predict, actHint: "记下了你的猜测。按“作用一次 A”至少三次，结论随后出现。" });
+      flow = K.predictFlow(gateHost, result, { ...preset().predict, actHint: iterText("记下了你的猜测。按“作用一次 A”至少三次，结论随后出现。", "Prediction recorded. Apply A at least three times to see the conclusion.") });
       redraw();
     }
     K.chips(toolbar, Object.entries(ITER_PRESETS).map(([k, v]) => [k, v.label]), load, state.key);

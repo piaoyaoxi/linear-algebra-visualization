@@ -35,59 +35,62 @@
     return null;
   }
 
+  const kernelEnglish = Boolean(window.LAI18n?.english);
+  const kernelText = (zh, en) => kernelEnglish ? en : zh;
+
   function dimName(k) {
-    return ["只有零向量", "一条直线", "一个平面", "整个空间"][k];
+    return (kernelEnglish ? ["the zero subspace", "a line", "a plane", "the whole space"] : ["只有零向量", "一条直线", "一个平面", "整个空间"])[k];
   }
 
   /* ================= §6 值域与核 ================= */
 
   const KERNEL_MODES = {
     oblique: {
-      label: "沿直线压到平面",
+      label: kernelText("沿直线压到平面", "Project onto a plane"),
       A: [[1, 0, "-1/2"], [0, 1, "-1/2"], [0, 0, 0]],
       x: [1.5, -0.5, 2],
       axes: ["x₁", "x₂", "x₃"],
       predict: {
-        question: `${tex("\\sigma")} 沿一条直线把 ${tex("\\mathbb R^3")} 压到一个平面上。${tex("\\dim\\sigma^{-1}(0)+\\dim\\sigma V")} 等于多少？`,
+        question: (kernelEnglish ? `The map ${tex("\\sigma")} projects ${tex("\\mathbb R^3")} onto a plane along a line. What is ${tex("\\dim\\sigma^{-1}(0)+\\dim\\sigma V")}?` : `${tex("\\sigma")} 沿一条直线把 ${tex("\\mathbb R^3")} 压到一个平面上。${tex("\\dim\\sigma^{-1}(0)+\\dim\\sigma V")} 等于多少？`),
         options: [
           { text: "3", correct: true },
-          { text: "2", why: "核是压缩方向那条直线，它也占一维。" },
-          { text: "4", why: "数一数：核一条直线，值域一个平面。" },
-          { text: "取决于压缩的方向", why: "换个方向压，核与值域的维数都不变。" },
+          { text: "2", why: kernelText("核是压缩方向那条直线，它也占一维。", "The projection direction is a line, so the kernel contributes one dimension.") },
+          { text: "4", why: kernelText("数一数：核一条直线，值域一个平面。", "Count one dimension for the kernel line and two for the image plane.") },
+          { text: kernelText("取决于压缩的方向", "It depends on the projection direction"), why: kernelText("换个方向压，核与值域的维数都不变。", "A projection confined to these line and plane dimensions always gives the same sum.") },
         ],
-        conclusion: `核是压缩方向所在的直线（1 维），值域是平面 ${tex("x_3=0")}（2 维），${tex("1+2=3")}。沿核拖动 ${tex("x'")}，${tex("\\sigma x'")} 始终等于 ${tex("\\sigma x")}：${tex("\\sigma x")} 的全部原像恰是 ${tex("x+\\sigma^{-1}(0)")}。这个 ${tex("\\sigma")} 满足 ${tex("\\sigma^2=\\sigma")}，此时 ${tex("\\mathbb R^3=\\sigma V\\oplus\\sigma^{-1}(0)")}。`,
+        conclusion: (kernelEnglish ? `The kernel is the projection direction, a 1-dimensional line. The image is the 2-dimensional plane ${tex("x_3=0")}, and ${tex("1+2=3")}. Moving ${tex("x'")} along a kernel direction leaves ${tex("\\sigma x'=\\sigma x")}. The full preimage of ${tex("\\sigma x")} is ${tex("x+\\sigma^{-1}(0)")}. Here ${tex("\\sigma^2=\\sigma")}, and ${tex("\\mathbb R^3=\\sigma V\\oplus\\sigma^{-1}(0)")}.` : `核是压缩方向所在的直线（1 维），值域是平面 ${tex("x_3=0")}（2 维），${tex("1+2=3")}。沿核拖动 ${tex("x'")}，${tex("\\sigma x'")} 始终等于 ${tex("\\sigma x")}：${tex("\\sigma x")} 的全部原像恰是 ${tex("x+\\sigma^{-1}(0)")}。这个 ${tex("\\sigma")} 满足 ${tex("\\sigma^2=\\sigma")}，此时 ${tex("\\mathbb R^3=\\sigma V\\oplus\\sigma^{-1}(0)")}。`),
       },
     },
     toLine: {
-      label: "沿平面压到直线",
+      label: kernelText("沿平面压到直线", "Project onto a line"),
       A: [[0, 0, "1/2"], [0, 0, "1/2"], [0, 0, 1]],
       x: [1.5, -1, 2],
       axes: ["x₁", "x₂", "x₃"],
       predict: {
-        question: `换成沿平面 ${tex("x_3=0")} 压到直线 ${tex("L((1,1,2)^T)")} 上。核与值域各是几维？`,
+        question: (kernelEnglish ? `Now project along the plane ${tex("x_3=0")} onto the line ${tex("L((1,1,2)^T)")}. What are the dimensions of the kernel and image?` : `换成沿平面 ${tex("x_3=0")} 压到直线 ${tex("L((1,1,2)^T)")} 上。核与值域各是几维？`),
         options: [
-          { text: "核 2 维，值域 1 维", correct: true },
-          { text: "核 1 维，值域 2 维", why: "被压成 0 的是平面 x₃=0 里的全部向量。" },
-          { text: "核 2 维，值域 2 维", why: "所有像都落在一条直线上。" },
-          { text: "核 0 维，值域 3 维", why: "x₃=0 的向量都被送到 0。" },
+          { text: kernelText("核 2 维，值域 1 维", "Kernel: 2D; image: 1D"), correct: true },
+          { text: kernelText("核 1 维，值域 2 维", "Kernel: 1D; image: 2D"), why: kernelText("被压成 0 的是平面 x₃=0 里的全部向量。", "The entire plane x₃ = 0 maps to zero.") },
+          { text: kernelText("核 2 维，值域 2 维", "Kernel: 2D; image: 2D"), why: kernelText("所有像都落在一条直线上。", "All images lie on a line.") },
+          { text: kernelText("核 0 维，值域 3 维", "Kernel: 0D; image: 3D"), why: kernelText("x₃=0 的向量都被送到 0。", "Every vector in x₃ = 0 maps to zero.") },
         ],
-        conclusion: `这个变换是 ${tex("E-\\sigma")}（${tex("\\sigma")} 是第一种模式）：核与值域对调，${tex("2+1=3")}。在核平面里拖动 ${tex("x'")}，像始终是同一个点。`,
+        conclusion: (kernelEnglish ? `This map is ${tex("E-\\sigma")}, with ${tex("\\sigma")} the first preset's map. Image and kernel trade places, giving ${tex("2+1=3")}. Move ${tex("x'")} along the translated kernel plane: its image stays at the same point.` : `这个变换是 ${tex("E-\\sigma")}（${tex("\\sigma")} 是第一种模式）：核与值域对调，${tex("2+1=3")}。在核平面里拖动 ${tex("x'")}，像始终是同一个点。`),
       },
     },
     deriv: {
-      label: `求导 ${tex("D")}（${tex("P[x]_3")}）`,
+      label: (kernelEnglish ? `Differentiate ${tex("D")} on ${tex("P[x]_3")}` : `求导 ${tex("D")}（${tex("P[x]_3")}）`),
       A: [[0, 1, 0], [0, 0, 2], [0, 0, 0]],
       x: [1, 1.5, 1],
       axes: ["a₀", "a₁", "a₂"],
       predict: {
-        question: `点 ${tex("(a_0,a_1,a_2)")} 代表 ${tex("a_0+a_1x+a_2x^2")}。${tex("D")} 的核（常数）与值域（次数 ${tex("\\le1")} 的多项式）是什么关系？`,
+        question: (kernelEnglish ? `The point ${tex("(a_0,a_1,a_2)")} represents ${tex("a_0+a_1x+a_2x^2")}. How are the kernel (constant polynomials) and image (polynomials of degree at most 1) of ${tex("D")} related?` : `点 ${tex("(a_0,a_1,a_2)")} 代表 ${tex("a_0+a_1x+a_2x^2")}。${tex("D")} 的核（常数）与值域（次数 ${tex("\\le1")} 的多项式）是什么关系？`),
         options: [
-          { text: "核含在值域里，两者的和不是整个空间", correct: true },
-          { text: `两者互补，${tex("P[x]_3=DV\\oplus D^{-1}(0)")}`, why: "常数 1 在核里，同时 1=D(x) 也在值域里。" },
-          { text: "两者只交于零向量", why: "常数 1 既在核里，也等于 D(x)。" },
-          { text: `值域是整个 ${tex("P[x]_3")}`, why: "x² 不是任何次数 <3 的多项式的导数。" },
+          { text: kernelText("核含在值域里，两者的和不是整个空间", "The kernel lies in the image, and their sum is smaller than the whole space"), correct: true },
+          { text: (kernelEnglish ? `They are complementary: ${tex("P[x]_3=DV\\oplus D^{-1}(0)")}` : `两者互补，${tex("P[x]_3=DV\\oplus D^{-1}(0)")}`), why: kernelText("常数 1 在核里，同时 1=D(x) 也在值域里。", "The constant 1 is in the kernel and also in the image, since D(x) = 1.") },
+          { text: kernelText("两者只交于零向量", "Their intersection contains only the zero vector"), why: kernelText("常数 1 既在核里，也等于 D(x)。", "The constant 1 is in the kernel and equals D(x).") },
+          { text: (kernelEnglish ? `The image is all of ${tex("P[x]_3")}` : `值域是整个 ${tex("P[x]_3")}`), why: kernelText("x² 不是任何次数 <3 的多项式的导数。", "No polynomial of degree less than 3 has derivative x².") },
         ],
-        conclusion: `${tex("D^{-1}(0)=L(1)")} 是 ${tex("a_0")} 轴，${tex("DV=L(1,x)")} 是 ${tex("a_0a_1")} 平面。${tex("1+2=3")} 照样成立，但 ${tex("a_0")} 轴在 ${tex("a_0a_1")} 平面里：${tex("DV+D^{-1}(0)=DV\\ne P[x]_3")}。维数公式不保证直和。`,
+        conclusion: (kernelEnglish ? `The kernel ${tex("D^{-1}(0)=L(1)")} is the ${tex("a_0")} axis. The image ${tex("DV=L(1,x)")} is the ${tex("a_0a_1")} coordinate plane. Their dimensions still add to 3, but the axis lies in the plane: ${tex("DV+D^{-1}(0)=DV\\ne P[x]_3")}. Rank–nullity alone does not give a direct sum.` : `${tex("D^{-1}(0)=L(1)")} 是 ${tex("a_0")} 轴，${tex("DV=L(1,x)")} 是 ${tex("a_0a_1")} 平面。${tex("1+2=3")} 照样成立，但 ${tex("a_0")} 轴在 ${tex("a_0a_1")} 平面里：${tex("DV+D^{-1}(0)=DV\\ne P[x]_3")}。维数公式不保证直和。`),
       },
     },
   };
@@ -110,8 +113,8 @@
 
   function kernelLab(root) {
     const lab = K.labShell(root, {
-      title: "沿核滑动，像不动",
-      task: `金色圆点 ${tex("x")} 可以随意拖动，紫色点是它的像 ${tex("\\sigma x")}。金色圆点 ${tex("x'")} 只能沿绿色虚线 ${tex("x+\\sigma^{-1}(0)")} 移动：拖动它，看 ${tex("\\sigma x'")} 会不会离开 ${tex("\\sigma x")}。`,
+      title: kernelText("沿核滑动，像不动", "Move along the kernel and watch the image"),
+      task: (kernelEnglish ? `Drag the gold point ${tex("x")} freely; the purple point is its image, ${tex("\\sigma x")}. The other gold point ${tex("x'")} can move only within ${tex("x+\\sigma^{-1}(0)")}, shown as a green line or plane. Drag it and see whether ${tex("\\sigma x'")} separates from ${tex("\\sigma x")}.` : `金色圆点 ${tex("x")} 可以随意拖动，紫色点是它的像 ${tex("\\sigma x")}。金色圆点 ${tex("x'")} 只能沿绿色虚线 ${tex("x+\\sigma^{-1}(0)")} 移动：拖动它，看 ${tex("\\sigma x'")} 会不会离开 ${tex("\\sigma x")}。`),
     });
     const toolbar = el("div", "ch7l-toolbar");
     const body = el("div", "ch7l-body");
@@ -121,7 +124,7 @@
     lab.append(toolbar, body);
     const gateHost = el("div");
     const tools = el("div", "ch7l-actions");
-    tools.innerHTML = `<button type="button" class="ch7l-btn is-primary" data-slide>让 ${tex("x'")} 走遍 ${tex("x+\\sigma^{-1}(0)")}</button><button type="button" class="ch7l-btn" data-look-ker>沿核看</button><button type="button" class="ch7l-btn" data-reset>回到默认视角</button>`;
+    tools.innerHTML = `<button type="button" class="ch7l-btn is-primary" data-slide>${kernelEnglish ? `Sweep ${tex("x+\\sigma^{-1}(0)")}` : `让 ${tex("x'")} 走遍 ${tex("x+\\sigma^{-1}(0)")}`}</button><button type="button" class="ch7l-btn" data-look-ker>${kernelText("沿核看", "Look along the kernel")}</button><button type="button" class="ch7l-btn" data-reset>${kernelText("回到默认视角", "Reset view")}</button>`;
     const info = el("div", "ch7l-card");
     const result = el("div", "ch7l-result");
     side.append(gateHost, tools, info, result);
@@ -186,20 +189,20 @@
         return objs;
       });
       const poly = (v) => K.polyLatex(v, "x");
-      let html = `<h4>读数</h4>`;
+      let html = `<h4>${kernelText("读数", "Readout")}</h4>`;
       if (state.key === "deriv") {
-        html += `<p>${tex(`f=${poly(x)}`)}，${tex(`Df=${poly(sx)}`)}</p>`;
-        html += `<p>${tex(`g=${poly(xp)}`)}，${tex(`Dg=${poly(sxp)}`)}</p>`;
+        html += `<p>${tex(`f=${poly(x)}`)}${kernelText("，", ", ")}${tex(`Df=${poly(sx)}`)}</p>`;
+        html += `<p>${tex(`g=${poly(xp)}`)}${kernelText("，", ", ")}${tex(`Dg=${poly(sxp)}`)}</p>`;
       } else {
-        html += `<p>${tex(`x=${K.latexRow(x)}`)}，${tex(`\\sigma x=${K.latexRow(sx)}`)}</p><p>${tex(`x'=${K.latexRow(xp)}`)}，${tex(`\\sigma x'=${K.latexRow(sxp)}`)}</p>`;
+        html += `<p>${tex(`x=${K.latexRow(x)}`)}${kernelText("，", ", ")}${tex(`\\sigma x=${K.latexRow(sx)}`)}</p><p>${tex(`x'=${K.latexRow(xp)}`)}${kernelText("，", ", ")}${tex(`\\sigma x'=${K.latexRow(sxp)}`)}</p>`;
       }
       const D = state.key === "deriv";
       const s = D ? "D" : "\\sigma";
       html += same
-        ? `<p class="ch7l-ok">${tex(D ? "Dg=Df" : "\\sigma x'=\\sigma x")}：${tex(D ? "g-f" : "x'-x")} 在核里。</p>`
+        ? `<p class="ch7l-ok">${tex(D ? "Dg=Df" : "\\sigma x'=\\sigma x")}${kernelText("：", ": ")}${tex(D ? "g-f" : "x'-x")}${kernelText(" 在核里。", " lies in the kernel.")}</p>`
         : `<p class="ch7l-bad">${tex(D ? "Dg\\ne Df" : "\\sigma x'\\ne\\sigma x")}</p>`;
       if (flow?.revealed) {
-        html += `<p>${tex(`\\dim ${s}^{-1}(0)=${ker.length}`)}（${dimName(ker.length)}），${tex(`\\dim ${s} V=${im.length}`)}（${dimName(im.length)}），${tex(`\\dim(${s} V\\cap ${s}^{-1}(0))=${cap}`)}</p>`;
+        html += `<p>${tex(`\\dim ${s}^{-1}(0)=${ker.length}`)}${kernelText("（", " (")}${dimName(ker.length)}${kernelText("）", ")")}${kernelText("，", ", ")}${tex(`\\dim ${s} V=${im.length}`)}${kernelText("（", " (")}${dimName(im.length)}${kernelText("）", ")")}${kernelText("，", ", ")}${tex(`\\dim(${s} V\\cap ${s}^{-1}(0))=${cap}`)}</p>`;
       }
       info.innerHTML = html;
     }
@@ -303,7 +306,7 @@
       clearInterval(slideTimer);
       trail.clear();
       state.key = key;
-      tools.querySelector("[data-slide]").innerHTML = key === "deriv" ? `让 ${tex("x'")} 走遍 ${tex("x+D^{-1}(0)")}` : `让 ${tex("x'")} 走遍 ${tex("x+\\sigma^{-1}(0)")}`;
+      tools.querySelector("[data-slide]").innerHTML = kernelEnglish ? `Sweep ${tex(key === "deriv" ? "x+D^{-1}(0)" : "x+\\sigma^{-1}(0)")}` : key === "deriv" ? `让 ${tex("x'")} 走遍 ${tex("x+D^{-1}(0)")}` : `让 ${tex("x'")} 走遍 ${tex("x+\\sigma^{-1}(0)")}`;
       state.x = mode().x.slice();
       const { ker } = structure();
       // x′ starts well away from x and from σx (so handles and labels do not overlap), on the half grid
@@ -323,7 +326,7 @@
       scene?.destroy();
       // the old scene's caption (added by lab-layout.js) goes with it
       stage.querySelectorAll(".la-figcaption").forEach((n) => n.remove());
-      scene = S().create(stage, { range: 3, label: "核、值域与一个点的像", hint: "拖动空白处旋转 · 拖动金色圆点 x 或 x′", yaw: -0.9, pitch: 0.35, axisNames: mode().axes, spreadLabels: true, labelSafe: true });
+      scene = S().create(stage, { range: 3, label: kernelText("核、值域与一个点的像", "Kernel, image, and the image of a point"), hint: kernelText("拖动空白处旋转 · 拖动金色圆点 x 或 x′", "Drag the background to rotate. Drag either gold point, x or x′, to move it."), yaw: -0.9, pitch: 0.35, axisNames: mode().axes, spreadLabels: true, labelSafe: true });
       handles();
       flow = K.predictFlow(gateHost, result, { ...mode().predict, onReveal: redraw });
       redraw();
@@ -346,53 +349,55 @@
 
   /* ================= §7 不变子空间 ================= */
 
+  const invariantText = (zh, en) => window.LAI18n?.english ? en : zh;
+
   const INVARIANT_PRESETS = {
     standard: {
-      label: "转 90° 再拉伸",
+      label: invariantText("转 90° 再拉伸", "Rotate 90°, then stretch"),
       A: [[0, -1, 0], [1, 0, 0], [0, 0, 2]],
       basis: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
       basisName: "\\varepsilon_1,\\varepsilon_2\\mid\\varepsilon_3",
       predict: {
-        question: `${tex("A")} 先绕 ${tex("x_3")} 轴转 90°，再沿 ${tex("x_3")} 轴拉伸 2 倍。有没有不变的平面？那个平面里有没有特征向量？`,
+        question: invariantText(`${tex("A")} 先绕 ${tex("x_3")} 轴转 90°，再沿 ${tex("x_3")} 轴拉伸 2 倍。有没有不变的平面？那个平面里有没有特征向量？`, `${tex("A")} rotates by 90° about the ${tex("x_3")}-axis, then doubles the coordinate along the ${tex("x_3")}-axis. Is there an invariant plane? Does it contain a real eigenvector?`),
         options: [
-          { text: `${tex("x_1x_2")} 平面不变，但平面里没有实特征向量`, correct: true },
-          { text: `${tex("x_1x_2")} 平面不变，所以平面里一定有特征向量`, why: "平面里每个方向都被转了 90°。" },
-          { text: "没有不变平面", why: "试试候选平面 x₁x₂。" },
-          { text: `每个含 ${tex("x_3")} 轴的平面都不变`, why: "试试 x₁x₃ 平面：Aε₁=ε₂ 跑了出去。" },
+          { text: invariantText(`${tex("x_1x_2")} 平面不变，但平面里没有实特征向量`, `The ${tex("x_1x_2")}-plane is invariant and has no real eigenvectors`), correct: true },
+          { text: invariantText(`${tex("x_1x_2")} 平面不变，所以平面里一定有特征向量`, `The ${tex("x_1x_2")}-plane is invariant, so it must contain a real eigenvector`), why: invariantText("平面里每个方向都被转了 90°。", "Every direction in that plane is rotated by 90°.") },
+          { text: invariantText("没有不变平面", "There is no invariant plane"), why: invariantText("试试候选平面 x₁x₂。", "Try the x₁x₂-plane.") },
+          { text: invariantText(`每个含 ${tex("x_3")} 轴的平面都不变`, `Every plane containing the ${tex("x_3")}-axis is invariant`), why: invariantText("试试 x₁x₃ 平面：Aε₁=ε₂ 跑了出去。", "Try the x₁x₃-plane: Aε₁ = ε₂ lies outside it.") },
         ],
-        conclusion: `${tex("A")} 把 ${tex("x_1x_2")} 平面转 90°，平面整体留在原处，平面里的每条直线却都被转走，所以没有实特征向量。不变直线只有 ${tex("x_3")} 轴（${tex("\\lambda=2")}）。按 ${tex("x_1x_2")} 平面的基接上 ${tex("x_3")} 轴的基，矩阵是一个 2 阶块和一个 1 阶块组成的准对角矩阵。`,
+        conclusion: invariantText(`${tex("A")} 把 ${tex("x_1x_2")} 平面转 90°，平面整体留在原处，平面里的每条直线却都被转走，所以没有实特征向量。不变直线只有 ${tex("x_3")} 轴（${tex("\\lambda=2")}）。按 ${tex("x_1x_2")} 平面的基接上 ${tex("x_3")} 轴的基，矩阵是一个 2 阶块和一个 1 阶块组成的准对角矩阵。`, `${tex("A")} rotates the ${tex("x_1x_2")}-plane by 90°. The plane is invariant, but no line in it stays on itself, so it contains no real eigenvectors. The only invariant line is the ${tex("x_3")}-axis (${tex("\\lambda=2")}). A basis of the ${tex("x_1x_2")}-plane followed by a basis of the ${tex("x_3")}-axis gives a block diagonal matrix with a 2 × 2 block and a 1 × 1 block.`),
       },
     },
     tilted: {
-      label: "同样结构，斜放",
+      label: invariantText("同样结构，斜放", "Tilted invariant plane"),
       A: [[-1, -1, 0], [2, 1, 0], [1, 2, 2]],
       basis: [[1, -1, 0], [0, 1, -1], [0, 0, 1]],
       basisName: "\\eta_1,\\eta_2\\mid\\eta_3",
       predict: {
-        question: `${tex("A'=\\begin{pmatrix}-1&-1&0\\\\2&1&0\\\\1&2&2\\end{pmatrix}")} 的特征多项式也是 ${tex("(\\lambda^2+1)(\\lambda-2)")}。它的不变平面在哪里？`,
+        question: invariantText(`${tex("A'=\\begin{pmatrix}-1&-1&0\\\\2&1&0\\\\1&2&2\\end{pmatrix}")} 的特征多项式也是 ${tex("(\\lambda^2+1)(\\lambda-2)")}。它的不变平面在哪里？`, `${tex("A'=\\begin{pmatrix}-1&-1&0\\\\2&1&0\\\\1&2&2\\end{pmatrix}")} also has characteristic polynomial ${tex("(\\lambda^2+1)(\\lambda-2)")}. Which plane is invariant?`),
         options: [
-          { text: `平面 ${tex("x_1+x_2+x_3=0")}`, correct: true },
-          { text: `仍是 ${tex("x_1x_2")} 平面`, why: "A′ε₁=(−1,2,1)ᵀ 离开了 x₁x₂ 平面。" },
-          { text: `每个含 ${tex("x_3")} 轴的平面`, why: "拖动法向试几个，A′W 会转开。" },
-          { text: "没有不变平面", why: "把法向 n 拖到 (1,1,1) 方向。" },
+          { text: invariantText(`平面 ${tex("x_1+x_2+x_3=0")}`, `The plane ${tex("x_1+x_2+x_3=0")}`), correct: true },
+          { text: invariantText(`仍是 ${tex("x_1x_2")} 平面`, `Still the ${tex("x_1x_2")}-plane`), why: invariantText("A′ε₁=(−1,2,1)ᵀ 离开了 x₁x₂ 平面。", "A′ε₁ = (−1, 2, 1)ᵀ lies outside the x₁x₂-plane.") },
+          { text: invariantText(`每个含 ${tex("x_3")} 轴的平面`, `Every plane containing the ${tex("x_3")}-axis`), why: invariantText("拖动法向试几个，A′W 会转开。", "Try different normal vectors and watch A′W leave the candidate plane.") },
+          { text: invariantText("没有不变平面", "There is no invariant plane"), why: invariantText("把法向 n 拖到 (1,1,1) 方向。", "Set the normal n to (1, 1, 1).") },
         ],
-        conclusion: `${tex("A'(1,-1,0)^T=(0,1,-1)^T")}，${tex("A'(0,1,-1)^T=(-1,1,0)^T")}，都留在 ${tex("x_1+x_2+x_3=0")} 里；${tex("A'\\varepsilon_3=2\\varepsilon_3")}。取这三个向量作基，矩阵就化成准对角形。`,
+        conclusion: invariantText(`${tex("A'(1,-1,0)^T=(0,1,-1)^T")}，${tex("A'(0,1,-1)^T=(-1,1,0)^T")}，都留在 ${tex("x_1+x_2+x_3=0")} 里；${tex("A'\\varepsilon_3=2\\varepsilon_3")}。取这三个向量作基，矩阵就化成准对角形。`, `${tex("A'(1,-1,0)^T=(0,1,-1)^T")} and ${tex("A'(0,1,-1)^T=(-1,1,0)^T")}, so both images stay in the plane ${tex("x_1+x_2+x_3=0")}. Also, ${tex("A'\\varepsilon_3=2\\varepsilon_3")}. These two plane vectors followed by the axis vector give a block diagonal representation.`),
       },
     },
   };
 
   const CANDIDATES = [
-    ["z", `${tex("x_3")} 轴`, { kind: "line", u: [0, 0, 1.5] }],
-    ["x", `${tex("x_1")} 轴`, { kind: "line", u: [1.5, 0, 0] }],
-    ["xy", `${tex("x_1x_2")} 平面`, { kind: "plane", n: [0, 0, 1.5] }],
-    ["xz", `${tex("x_1x_3")} 平面`, { kind: "plane", n: [0, 1.5, 0] }],
+    ["z", invariantText(`${tex("x_3")} 轴`, `${tex("x_3")} axis`), { kind: "line", u: [0, 0, 1.5] }],
+    ["x", invariantText(`${tex("x_1")} 轴`, `${tex("x_1")} axis`), { kind: "line", u: [1.5, 0, 0] }],
+    ["xy", invariantText(`${tex("x_1x_2")} 平面`, `${tex("x_1x_2")} plane`), { kind: "plane", n: [0, 0, 1.5] }],
+    ["xz", invariantText(`${tex("x_1x_3")} 平面`, `${tex("x_1x_3")} plane`), { kind: "plane", n: [0, 1.5, 0] }],
     ["sum", tex("x_1+x_2+x_3=0"), { kind: "plane", n: [1, 1, 1] }],
   ];
 
   function invariantLab(root) {
     const lab = K.labShell(root, {
-      title: `${tex("\\sigma W")} 有没有离开 ${tex("W")}`,
-      task: `绿色是候选子空间 ${tex("W")}，紫色是它的像 ${tex("AW")}。拖动金色圆点改变候选直线的方向或候选平面的法向；${tex("AW")} 与 ${tex("W")} 重合、${tex("W")} 加深时，${tex("W")} 就是不变子空间。`,
+      title: invariantText(`${tex("\\sigma W")} 有没有离开 ${tex("W")}`, `Does ${tex("\\sigma W")} stay inside ${tex("W")}?`),
+      task: invariantText(`绿色是候选子空间 ${tex("W")}，紫色是它的像 ${tex("AW")}。拖动金色圆点改变候选直线的方向或候选平面的法向；${tex("AW")} 与 ${tex("W")} 重合、${tex("W")} 加深时，${tex("W")} 就是不变子空间。`, `Green shows the candidate subspace ${tex("W")}; purple shows its image ${tex("AW")}. Drag the gold handle to change the line direction or the plane normal. If ${tex("AW")} coincides with ${tex("W")}, the darker ${tex("W")} marks an invariant subspace ${tex("W")}.`),
     });
     const state = { key: "standard", kind: "plane", u: [1, 0.5, 1], n: [0.5, 1, 1.5] };
     const toolbar = el("div", "ch7l-toolbar");
@@ -402,7 +407,7 @@
     const side = el("aside", "ch7l-side");
     body.append(stage, side);
     lab.append(toolbar, body);
-    const scene = S().create(stage, { range: 2.6, label: "候选子空间与它的像", hint: "拖动空白处旋转 · 拖动圆点改变候选", yaw: -0.8, pitch: 0.4, spreadLabels: true, labelSafe: true });
+    const scene = S().create(stage, { range: 2.6, label: invariantText("候选子空间与它的像", "Candidate subspace and its image"), hint: invariantText("拖动空白处旋转 · 拖动圆点改变候选", "Drag the background to rotate. Drag the handle to change the candidate."), yaw: -0.8, pitch: 0.4, spreadLabels: true, labelSafe: true });
     const gateHost = el("div");
     const quick = el("div", "ch7l-actions ch7l-quick");
     const info = el("div", "ch7l-card");
@@ -477,33 +482,33 @@
             objs.push({ type: "arrow", to: tipsA[i], color: "image", width: 2.2, label: merged[i] >= 0 ? undefined : `Aw${"₁₂"[i]}` });
           });
           objs.push({ type: "segment", a: [0, 0, 0], b: n, color: "drag", width: 1.4, dash: [3, 3] });
-          objs.push({ type: "label", p: n, text: "法向 n", color: "drag" });
+          objs.push({ type: "label", p: n, text: invariantText("法向 n", "normal n"), color: "drag" });
         }
         return objs;
       });
-      let html = `<h4>${state.kind === "line" ? "候选直线" : "候选平面"}</h4>`;
+      let html = `<h4>${state.kind === "line" ? invariantText("候选直线", "Candidate line") : invariantText("候选平面", "Candidate plane")}</h4>`;
       if (state.kind === "line") {
-        html += `<p>${tex(`W=L(${K.latexRow(r.u)}^{T})`)}，${tex(`Au=${K.latexRow(r.Au)}^{T}`)}</p>`;
-        html += r.inv ? `<p class="ch7l-ok">${tex("AW=W")}：${tex("u")} 是特征向量</p>` : `<p class="ch7l-muted">${tex("AW")} 与 ${tex("W")} 夹角 ≈${angleBetween(numVec(r.u), numVec(r.Au)).toFixed(1)}°</p>`;
+        html += `<p>${tex(`W=L(${K.latexRow(r.u)}^{T})`)}${invariantText(`，`, ` · `)}${tex(`Au=${K.latexRow(r.Au)}^{T}`)}</p>`;
+        html += r.inv ? `<p class="ch7l-ok">${tex("AW=W")}${invariantText(`：${tex("u")} 是特征向量`, ` : ${tex("u")} is an eigenvector`)}</p>` : `<p class="ch7l-muted">${invariantText(`${tex("AW")} 与 ${tex("W")} 夹角 ≈`, `Angle between ${tex("AW")} and ${tex("W")} ≈`)}${angleBetween(numVec(r.u), numVec(r.Au)).toFixed(1)}°</p>`;
       } else {
         html += `<p>${tex(`W:\\ ${planeLatex(r.n)}=0`)}</p>`;
         if (r.inv) {
-          html += `<p class="ch7l-ok">${tex("AW=W")}：${tex("W")} 是不变子空间</p>`;
-          html += r.hasEig ? `<p class="ch7l-muted">${tex("W")} 中含有特征向量（${tex("x_3")} 轴方向）。</p>` : `<p class="ch7l-muted">${tex("W")} 中没有实特征向量：每条直线都被转走，平面整体不动。</p>`;
+          html += `<p class="ch7l-ok">${tex("AW=W")}${invariantText(`：${tex("W")} 是不变子空间`, ` : ${tex("W")} is invariant`)}</p>`;
+          html += r.hasEig ? `<p class="ch7l-muted">${invariantText(`${tex("W")} 中含有特征向量（${tex("x_3")} 轴方向）。`, `${tex("W")} contains real eigenvectors along the ${tex("x_3")}-axis.`)}</p>` : `<p class="ch7l-muted">${invariantText(`${tex("W")} 中没有实特征向量：每条直线都被转走，平面整体不动。`, `${tex("W")} has no real eigenvectors, even though the plane itself is invariant.`)}</p>`;
         } else {
           const imgs = r.images.map(numVec);
-          html += `<p class="ch7l-muted">${tex("AW")} 与 ${tex("W")} 的夹角 ≈${angleBetween(numVec(r.n), V().cross(imgs[0], imgs[1])).toFixed(1)}°</p>`;
+          html += `<p class="ch7l-muted">${invariantText(`${tex("AW")} 与 ${tex("W")} 的夹角 ≈`, `Angle between ${tex("AW")} and ${tex("W")} ≈`)}${angleBetween(numVec(r.n), V().cross(imgs[0], imgs[1])).toFixed(1)}°</p>`;
         }
       }
       // legend at the bottom of the readout: what the colours and the deeper W mean
-      html += `<div class="ch7l-legend"><span><i class="is-w"></i><span>${tex("W")}：候选${state.kind === "line" ? "直线" : "平面"}</span></span><span><i class="is-aw"></i><span>${tex("AW")}：${tex("W")} 的像（虚线）</span></span><span><i class="is-same"></i><span>${tex("AW=W")} 时两者重合，${tex("W")} 加深</span></span></div>`;
+      html += `<div class="ch7l-legend"><span><i class="is-w"></i><span>${tex("W")}${invariantText(`：候选${state.kind === "line" ? "直线" : "平面"}`, `: candidate ${state.kind}`)}</span></span><span><i class="is-aw"></i><span>${tex("AW")}${invariantText(`：${tex("W")} 的像（虚线）`, `: image of ${tex("W")} (dashed)`)}</span></span><span><i class="is-same"></i><span>${tex("AW=W")}${invariantText(` 时两者重合，${tex("W")} 加深`, `: ${tex("W")} darkens when they coincide`)}</span></span></div>`;
       info.innerHTML = html;
       if (flow?.revealed) {
         const A = K.mat(preset().A);
         const X = K.transpose(K.mat(preset().basis));
         const Bm = K.mul(K.inv(X), K.mul(A, X));
         blockBox.hidden = false;
-        blockBox.innerHTML = `<h4>适配基 ${tex(preset().basisName)}</h4>${texD(`X^{-1}AX=${K.latexMatrix(Bm)}`)}<p class="ch7l-muted">前两个基向量张成不变平面，第三个张成不变直线。</p>`;
+        blockBox.innerHTML = `<h4>${invariantText("适配基", "Adapted basis")} ${tex(preset().basisName)}</h4>${texD(`X^{-1}AX=${K.latexMatrix(Bm)}`)}<p class="ch7l-muted">${invariantText(`前两个基向量张成不变平面，第三个张成不变直线。`, `The first two basis vectors span the invariant plane. The third spans the invariant line.`)}</p>`;
       } else {
         blockBox.hidden = true;
       }
@@ -536,7 +541,7 @@
       setHandles();
     }
 
-    K.chips(kindBar, [["line", "候选直线"], ["plane", "候选平面"]], setKind, state.kind);
+    K.chips(kindBar, [["line", invariantText("候选直线", "Candidate line")], ["plane", invariantText("候选平面", "Candidate plane")]], setKind, state.kind);
     quick.innerHTML = CANDIDATES.map(([k, label]) => `<button type="button" class="ch7l-btn" data-c="${k}">${label}</button>`).join("");
     quick.querySelectorAll("[data-c]").forEach((b) =>
       b.addEventListener("click", () => {
@@ -561,6 +566,8 @@
 
   /* ================= §9 最小多项式：Krylov 序列 ================= */
 
+  const krylovText = (zh, en) => window.LAI18n?.english ? en : zh;
+
   const KRYLOV_PRESETS = {
     j21: {
       label: tex("J(2,2)\\oplus J(2,1)"),
@@ -569,14 +576,14 @@
       // look at L(v, Av) (normal (−1,0,1)) from slightly off its normal
       camera: { yaw: 2.75, pitch: 0.62 },
       predict: {
-        question: `这个 ${tex("A")} 的特征多项式是 ${tex("(\\lambda-2)^3")}。从 ${tex("v")} 出发依次作用 ${tex("A")}：${tex("v")}、${tex("Av")}、${tex("A^2v")} 在哪一步落回前面向量张成的空间，那一步的关系式就给出最小多项式。${tex("A")} 的最小多项式是什么？`,
+        question: krylovText(`这个 ${tex("A")} 的特征多项式是 ${tex("(\\lambda-2)^3")}。从 ${tex("v")} 出发依次作用 ${tex("A")}：${tex("v")}、${tex("Av")}、${tex("A^2v")} 在哪一步落回前面向量张成的空间，那一步的关系式给出该起始向量的最小多项式。${tex("A")} 的最小多项式是什么？`, `The characteristic polynomial of ${tex("A")} is ${tex("(\\lambda-2)^3")}. Start with ${tex("v")} and apply ${tex("A")} repeatedly to obtain ${tex("v")}, ${tex("Av")}, ${tex("A^2v")}, and so on. The first dependence gives a polynomial that annihilates the starting vector. What is the minimal polynomial of ${tex("A")} itself?`),
         options: [
           { text: `${tex("(\\lambda-2)^2")}`, correct: true },
-          { text: `${tex("\\lambda-2")}`, why: "A≠2E：从 v=(1,0,1)ᵀ 出发，Av 与 v 不共线。" },
-          { text: `${tex("(\\lambda-2)^3")}`, why: "多拖几个 v：A²v 总落回平面 L(v,Av)，2 次多项式已经零化 A。" },
-          { text: `${tex("(\\lambda-2)^2(\\lambda-1)")}`, why: "1 不是 A 的特征值，最小多项式的根都是特征值。" },
+          { text: `${tex("\\lambda-2")}`, why: krylovText("A≠2E：从 v=(1,0,1)ᵀ 出发，Av 与 v 不共线。", "A ≠ 2E: for v = (1, 0, 1)ᵀ, the vectors Av and v are not collinear.") },
+          { text: `${tex("(\\lambda-2)^3")}`, why: krylovText("多拖几个 v：A²v 总落回平面 L(v,Av)，2 次多项式已经零化 A。", "Try several starting vectors. A²v always lies in L(v, Av); the same quadratic polynomial annihilates A.") },
+          { text: `${tex("(\\lambda-2)^2(\\lambda-1)")}`, why: krylovText("1 不是 A 的特征值，最小多项式的根都是特征值。", "The roots of the minimal polynomial are eigenvalues of A, and 1 is not an eigenvalue.") },
         ],
-        conclusion: `${tex("(A-2E)^2=O")}，所以对每个 ${tex("v")} 都有 ${tex("A^2v=4Av-4v")}，张成最多是平面：${tex("m=(\\lambda-2)^2")}。它有重因式，${tex("A")} 不能对角化。对照 ${tex("\\operatorname{diag}(2,2,1)")}：${tex("A^2v")} 同样在第 2 步落回平面，关系式却是 ${tex("A^2v=3Av-2v")}，最小多项式 ${tex("(\\lambda-1)(\\lambda-2)")} 没有重因式。`,
+        conclusion: krylovText(`${tex("(A-2E)^2=O")}，所以对每个 ${tex("v")} 都有 ${tex("A^2v=4Av-4v")}，张成最多是平面：${tex("m=(\\lambda-2)^2")}。它有重因式，${tex("A")} 不能对角化。对照 ${tex("\\operatorname{diag}(2,2,1)")}：${tex("A^2v")} 同样在第 2 步落回平面，关系式却是 ${tex("A^2v=3Av-2v")}，最小多项式 ${tex("(\\lambda-1)(\\lambda-2)")} 没有重因式。`, `Since ${tex("(A-2E)^2=O")}, every ${tex("v")} satisfies ${tex("A^2v=4Av-4v")}, so the span has dimension at most 2. The minimal polynomial ${tex("m=(\\lambda-2)^2")} has a repeated factor, so ${tex("A")} is not diagonalizable. Compare ${tex("\\operatorname{diag}(2,2,1)")}: there ${tex("A^2v")} also lies in the preceding span, but the relation is ${tex("A^2v=3Av-2v")} and the minimal polynomial ${tex("(\\lambda-1)(\\lambda-2)")} has no repeated factor.`),
       },
     },
     d221: {
@@ -586,14 +593,14 @@
       // L(v, Av) has normal (−1,1,0)
       camera: { yaw: 2.05, pitch: 0.3 },
       predict: {
-        question: `${tex("A=\\operatorname{diag}(2,2,1)")}，从 ${tex("v=(1,1,1)^T")} 出发。${tex("A^2v")} 落回 ${tex("L(v,Av)")} 时，得到的 ${tex("m_v")} 是什么？`,
+        question: krylovText(`${tex("A=\\operatorname{diag}(2,2,1)")}，从 ${tex("v=(1,1,1)^T")} 出发。${tex("A^2v")} 落回 ${tex("L(v,Av)")} 时，得到的 ${tex("m_v")} 是什么？`, `For ${tex("A=\\operatorname{diag}(2,2,1)")}, start with ${tex("v=(1,1,1)^T")}. When ${tex("A^2v")} lies in ${tex("L(v,Av)")}, which polynomial ${tex("m_v")} does the relation give?`),
         options: [
           { text: `${tex("(\\lambda-1)(\\lambda-2)")}`, correct: true },
-          { text: `${tex("(\\lambda-2)^2")}`, why: "落回的关系是 A²v=3Av−2v，对应 λ²−3λ+2。" },
-          { text: `${tex("(\\lambda-2)^2(\\lambda-1)")}`, why: "这是特征多项式；A²v 已经落回平面，mᵥ 只有 2 次。" },
-          { text: `${tex("\\lambda-2")}`, why: "v 不是特征向量，Av 与 v 不共线。" },
+          { text: `${tex("(\\lambda-2)^2")}`, why: krylovText("落回的关系是 A²v=3Av−2v，对应 λ²−3λ+2。", "The relation is A²v = 3Av − 2v, which corresponds to λ² − 3λ + 2.") },
+          { text: `${tex("(\\lambda-2)^2(\\lambda-1)")}`, why: krylovText("这是特征多项式；A²v 已经落回平面，mᵥ 只有 2 次。", "That is the characteristic polynomial. A²v already lies in the plane, so mᵥ has degree 2.") },
+          { text: `${tex("\\lambda-2")}`, why: krylovText("v 不是特征向量，Av 与 v 不共线。", "v is not an eigenvector: Av and v are not collinear.") },
         ],
-        conclusion: `${tex("A^2v=3Av-2v")}，${tex("m_v=(\\lambda-1)(\\lambda-2)")}，它也是 ${tex("A")} 的最小多项式：没有重因式，${tex("A")} 可以对角化。${tex("J(2,2)\\oplus J(2,1)")} 也在第 2 步落回平面，但那里的关系式给出 ${tex("(\\lambda-2)^2")}，有重因式，不能对角化。`,
+        conclusion: krylovText(`${tex("A^2v=3Av-2v")}，${tex("m_v=(\\lambda-1)(\\lambda-2)")}，它也是 ${tex("A")} 的最小多项式：没有重因式，${tex("A")} 可以对角化。${tex("J(2,2)\\oplus J(2,1)")} 也在第 2 步落回平面，但那里的关系式给出 ${tex("(\\lambda-2)^2")}，有重因式，不能对角化。`, `The relation ${tex("A^2v=3Av-2v")} gives ${tex("m_v=(\\lambda-1)(\\lambda-2)")}, which is also the minimal polynomial of ${tex("A")}. It has no repeated factor, so ${tex("A")} is diagonalizable. For ${tex("J(2,2)\\oplus J(2,1)")} the first dependence also occurs at step 2, but the relation there gives ${tex("(\\lambda-2)^2")}, a repeated factor that rules out diagonalization.`),
       },
     },
     j3: {
@@ -601,14 +608,14 @@
       A: [[2, 0, 0], [1, 2, 0], [0, 1, 2]],
       v: [1, 0, 0],
       predict: {
-        question: `${tex("A=J(2,3)")}，特征多项式是 ${tex("(\\lambda-2)^3")}。它的最小多项式是几次？`,
+        question: krylovText(`${tex("A=J(2,3)")}，特征多项式是 ${tex("(\\lambda-2)^3")}。它的最小多项式是几次？`, `For ${tex("A=J(2,3)")}, the characteristic polynomial is ${tex("(\\lambda-2)^3")}. What is the degree of its minimal polynomial?`),
         options: [
-          { text: "3 次", correct: true },
-          { text: "1 次", why: "A≠2E。" },
-          { text: "2 次", why: "从 v=ε₁ 出发，看 A²v 是否落回。" },
-          { text: "4 次", why: "最小多项式整除特征多项式。" },
+          { text: krylovText("3 次", "Degree 3"), correct: true },
+          { text: krylovText("1 次", "Degree 1"), why: krylovText("A≠2E。", "A ≠ 2E.") },
+          { text: krylovText("2 次", "Degree 2"), why: krylovText("从 v=ε₁ 出发，看 A²v 是否落回。", "Start with v = ε₁ and check whether A²v lies in the earlier span.") },
+          { text: krylovText("4 次", "Degree 4"), why: krylovText("最小多项式整除特征多项式。", "The minimal polynomial divides the characteristic polynomial.") },
         ],
-        conclusion: `${tex("v=\\varepsilon_1")} 时 ${tex("v,Av,A^2v")} 线性无关，所以没有 2 次多项式零化 ${tex("A")}，${tex("m=(\\lambda-2)^3")} 与特征多项式相同，有重因式，不能对角化。${tex("v=\\varepsilon_3")} 是特征向量，一步就停：${tex("m_v=\\lambda-2")}。`,
+        conclusion: krylovText(`${tex("v=\\varepsilon_1")} 时 ${tex("v,Av,A^2v")} 线性无关，所以没有 2 次多项式零化 ${tex("A")}，${tex("m=(\\lambda-2)^3")} 与特征多项式相同，有重因式，不能对角化。${tex("v=\\varepsilon_3")} 是特征向量，一步就停：${tex("m_v=\\lambda-2")}。`, `For ${tex("v=\\varepsilon_1")}, the vectors ${tex("v,Av,A^2v")} are linearly independent, so no quadratic polynomial annihilates ${tex("A")}. Its minimal polynomial ${tex("m=(\\lambda-2)^3")} equals its characteristic polynomial and has a repeated factor, so A is not diagonalizable. Starting instead at the eigenvector ${tex("v=\\varepsilon_3")} stops after one step: ${tex("m_v=\\lambda-2")}.`),
       },
     },
   };
@@ -623,8 +630,8 @@
 
   function krylovLab(root) {
     const lab = K.labShell(root, {
-      title: `${tex("v,Av,A^2v,\\dots")} 第几步落回`,
-      task: `拖动 ${tex("v")} 选一个起点，然后逐个加入 ${tex("Av,A^2v,\\dots")}。张成从直线长成平面，再长满空间；新向量第一次落回已有张成时，得到 ${tex("v")} 的最小多项式 ${tex("m_v")}。`,
+      title: krylovText(`${tex("v,Av,A^2v,\\dots")} 第几步落回`, `When does the sequence ${tex("v,Av,A^2v,\\dots")} first become dependent?`),
+      task: krylovText(`拖动 ${tex("v")} 选一个起点，然后逐个加入 ${tex("Av,A^2v,\\dots")}。张成从直线长成平面，再长满空间；新向量第一次落回已有张成时，得到 ${tex("v")} 的最小多项式 ${tex("m_v")}。`, `Drag ${tex("v")} to choose a starting vector, then add ${tex("Av,A^2v,\\dots")} one at a time. The span may grow from a line to a plane and then to the whole space. When a new vector first lies in the previous span, the relation gives the minimal polynomial of ${tex("v")}, denoted by ${tex("m_v")}.`),
     });
     const state = { key: "j21", v: [1, 0, 1], seq: null, flash: 0 };
     const toolbar = el("div", "ch7l-toolbar");
@@ -633,10 +640,10 @@
     const side = el("aside", "ch7l-side");
     body.append(stage, side);
     lab.append(toolbar, body);
-    const scene = S().create(stage, { range: 2, label: "Krylov 序列与它的张成", hint: "拖动空白处旋转 · 拖动圆点改变 v（箭头只画方向）", yaw: -0.85, pitch: 0.4, spreadLabels: true, labelSafe: true });
+    const scene = S().create(stage, { range: 2, label: krylovText("Krylov 序列与它的张成", "Krylov sequence and its span"), hint: krylovText("拖动空白处旋转 · 拖动圆点改变 v（箭头只画方向）", "Drag the background to rotate. Drag the handle to change v. Arrows show direction only."), yaw: -0.85, pitch: 0.4, spreadLabels: true, labelSafe: true });
     const gateHost = el("div");
     const tools = el("div", "ch7l-actions");
-    tools.innerHTML = `<button type="button" class="ch7l-btn is-primary" data-next>加入下一个</button><button type="button" class="ch7l-btn" data-restart>只留 ${tex("v")}</button><button type="button" class="ch7l-btn" data-e1>${tex("v=\\varepsilon_1")}</button><button type="button" class="ch7l-btn" data-e3>${tex("v=\\varepsilon_3")}</button>`;
+    tools.innerHTML = `<button type="button" class="ch7l-btn is-primary" data-next>${krylovText("加入下一个", "Add next vector")}</button><button type="button" class="ch7l-btn" data-restart>${krylovText("只留", "Reset to")} ${tex("v")}</button><button type="button" class="ch7l-btn" data-e1>${tex("v=\\varepsilon_1")}</button><button type="button" class="ch7l-btn" data-e3>${tex("v=\\varepsilon_3")}</button>`;
     const info = el("div", "ch7l-card");
     const result = el("div", "ch7l-result");
     const polyBox = el("div", "ch7l-card");
@@ -722,7 +729,7 @@
       const rows = vs
         .map((v, i) => `<li><span style="color:var(${TEXT_VARS[i]})">${tex(NAMES_TEX[i])}</span> ${tex(K.latexRow(v))}</li>`)
         .join("");
-      let html = `<h4>序列（张成维数 ${indep.length}）</h4><ul class="ch7l-seq">${rows}</ul>`;
+      let html = `<h4>${krylovText(`序列（张成维数 ${indep.length}）`, `Sequence (span dimension ${indep.length})`)}</h4><ul class="ch7l-seq">${rows}</ul>`;
       if (stop) {
         const { k, c } = stop;
         const rhs = c
@@ -735,17 +742,17 @@
           })
           .join("") || "0";
         const mv = [...c.map((x) => M().neg(x)), F(1)];
-        html += `<p class="ch7l-ok">${tex(NAMES_TEX[k])} 落回了${["", `直线 ${tex("L(v)")}`, `平面 ${tex("L(v,Av)")}`, "前面的张成"][k]}：</p><p>${tex(`${NAMES_TEX[k]}=${rhs}`)}</p><p>${tex(`m_v(\\lambda)=${K.polyFactorLatex(mv)}`)}</p>`;
-        if (flow?.predicted && !flow.revealed && !asked()) html += `<p class="ch7l-muted">换一个 ${tex("v")} 再试。</p>`;
+        html += `<p class="ch7l-ok">${tex(NAMES_TEX[k])}${krylovText(` 落回了${["", `直线 ${tex("L(v)")}`, `平面 ${tex("L(v,Av)")}`, "前面的张成"][k]}：`, ` lies in ${["", `the line ${tex("L(v)")}`, `the plane ${tex("L(v,Av)")}`, "the previous span"][k]}:`)}</p><p>${tex(`${NAMES_TEX[k]}=${rhs}`)}</p><p>${tex(`m_v(\\lambda)=${K.polyFactorLatex(mv)}`)}</p>`;
+        if (flow?.predicted && !flow.revealed && !asked()) html += `<p class="ch7l-muted">${krylovText(`换一个 ${tex("v")} 再试。`, `Try a different starting vector ${tex("v")}.`)}</p>`;
       } else {
-        html += `<p class="ch7l-muted">${vs.length === 1 ? "先按“加入下一个”。" : "还没有落回，继续加入。"}</p>`;
+        html += `<p class="ch7l-muted">${vs.length === 1 ? krylovText("先按“加入下一个”。", "Start with Add next vector.") : krylovText("还没有落回，继续加入。", "Still independent. Add another vector.")}</p>`;
       }
       info.innerHTML = html;
       tools.querySelector("[data-next]").disabled = Boolean(stop);
       if (flow?.revealed) {
         const A = K.mat(preset().A);
         polyBox.hidden = false;
-        polyBox.innerHTML = `<h4>整个矩阵</h4><p>${tex(`m_A(\\lambda)=${K.polyFactorLatex(K.minimalPolynomial(A))}`)}</p><p>${tex(`f(\\lambda)=|\\lambda E-A|=${K.polyFactorLatex(K.charPolynomial(A))}`)}</p><p class="${hasRepeatedFactor(K.minimalPolynomial(A)) ? "ch7l-bad" : "ch7l-ok"}">${tex("m_A")} ${hasRepeatedFactor(K.minimalPolynomial(A)) ? `有重因式，${tex("A")} 不能对角化` : `没有重因式，${tex("A")} 可以对角化`}。</p><p class="ch7l-muted">每个 ${tex("m_v")} 都整除 ${tex("m_A")}，${tex("m_A")} 又整除 ${tex("f")}。</p>`;
+        polyBox.innerHTML = `<h4>${krylovText("整个矩阵", "The whole matrix")}</h4><p>${tex(`m_A(\\lambda)=${K.polyFactorLatex(K.minimalPolynomial(A))}`)}</p><p>${tex(`f(\\lambda)=|\\lambda E-A|=${K.polyFactorLatex(K.charPolynomial(A))}`)}</p><p class="${hasRepeatedFactor(K.minimalPolynomial(A)) ? "ch7l-bad" : "ch7l-ok"}">${tex("m_A")} ${hasRepeatedFactor(K.minimalPolynomial(A)) ? krylovText(`有重因式，${tex("A")} 不能对角化。`, `has a repeated factor, so ${tex("A")} is not diagonalizable.`) : krylovText(`没有重因式，${tex("A")} 可以对角化。`, `has distinct linear factors, so ${tex("A")} is diagonalizable.`)}</p><p class="ch7l-muted">${krylovText(`每个 ${tex("m_v")} 都整除 ${tex("m_A")}，${tex("m_A")} 又整除 ${tex("f")}。`, `Every ${tex("m_v")} divides ${tex("m_A")}, which in turn divides ${tex("f")}.`)}</p>`;
       } else polyBox.hidden = true;
     }
 

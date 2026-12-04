@@ -94,11 +94,12 @@
 
   /* §8: J(λ,3)⊕J(λ,1) drawn as two chains pushed by σ−λE. */
   function jordanChain() {
+    const en = window.LAI18n?.english;
     const box = (x, y, w, label, cls = "") => `<rect x="${x}" y="${y - 17}" width="${w}" height="34" rx="9" class="ch7f-box ${cls}"/><text x="${x + w / 2}" y="${y + 5}" text-anchor="middle" class="ch7f-text ${cls}">${label}</text>`;
     const link = (x1, x2, y, label) => `${arrow(x1 + 4, y, x2 - 4, y, "is-text", 8)}${label ? `<text x="${(x1 + x2) / 2}" y="${y - 24}" text-anchor="middle" class="ch7f-small">${label}</text>` : ""}`;
     const r1 = 56;
     const r2 = 150;
-    return `<svg class="ch7f-svg" viewBox="0 0 440 200" role="img" aria-label="若尔当形 J(λ,3)⊕J(λ,1) 对应的两条链">
+    return `<svg class="ch7f-svg" viewBox="0 0 440 200" role="img" aria-label="${en ? "Two Jordan chains for J(λ,3) ⊕ J(λ,1). Every arrow applies σ − λE, and the last vector in each chain is an eigenvector." : "若尔当形 J(λ,3)⊕J(λ,1) 对应的两条链"}">
       <text x="6" y="${r1 + 5}" class="ch7f-small">J(λ,3)</text>
       ${box(66, r1, 46, "ε₁", "is-accent")}${link(112, 168, r1, "σ−λE")}
       ${box(168, r1, 46, "ε₂", "is-accent")}${link(214, 270, r1, "σ−λE")}
@@ -107,8 +108,8 @@
       <text x="6" y="${r2 + 5}" class="ch7f-small">J(λ,1)</text>
       ${box(270, r2, 46, "ε₄", "is-gold")}${link(316, 372, r2, "σ−λE")}
       <text x="384" y="${r2 + 5}" class="ch7f-text">0</text>
-      <text x="293" y="${(r1 + r2) / 2 + 5}" text-anchor="middle" class="ch7f-small is-gold">链尾：特征向量</text>
-      <text x="66" y="${r2 + 5}" class="ch7f-small">两条链 · 两个块</text>
+      <text x="293" y="${(r1 + r2) / 2 + 5}" text-anchor="middle" class="ch7f-small is-gold">${en ? "Eigenvectors at the ends" : "链尾：特征向量"}</text>
+      <text x="66" y="${r2 + 5}" class="ch7f-small">${en ? "Two chains, two blocks" : "两条链 · 两个块"}</text>
     </svg>`;
   }
 

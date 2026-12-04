@@ -184,11 +184,11 @@
     canvas.className = "la3d-canvas";
     canvas.tabIndex = 0;
     canvas.setAttribute("role", "img");
-    canvas.setAttribute("aria-label", options.label || "可旋转的三维图");
+    canvas.setAttribute("aria-label", options.label || window.LAI18n.pick("可旋转的三维图", "Rotatable 3D diagram"));
     wrap.append(canvas);
     const hint = document.createElement("div");
     hint.className = "la3d-hint";
-    hint.textContent = options.hint ?? "拖动空白处旋转 · 拖动圆点改变向量";
+    hint.textContent = options.hint ?? window.LAI18n.pick("拖动空白处旋转 · 拖动圆点改变向量", "Drag the background to rotate. Drag a handle to change a vector.");
     wrap.append(hint);
     host.append(wrap);
     const ctx = canvas.getContext("2d");
@@ -828,7 +828,7 @@
         render();
       },
       rotate: true,
-      help: "方向键旋转视角；按 Enter 键选中圆点后，方向键移动它，Esc 键回到旋转",
+      help: window.LAI18n.pick("方向键旋转视角；按 Enter 键选中圆点后，方向键移动它，Esc 键回到旋转", "Use the arrow keys to rotate. Press Enter to select a handle, then use the arrow keys to move it. Press Escape to return to rotation."),
     });
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);

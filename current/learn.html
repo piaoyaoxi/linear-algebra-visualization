@@ -2,6 +2,8 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
+    <script src="./i18n.js?v=1"></script>
+    <script src="./i18n-titles.js?v=1"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <script>
       // iPhone / iPad: Safari draws its own top scroll-edge effect (see design-a.css)
@@ -19,7 +21,7 @@
         }
       })();
     </script>
-    <title>高等代数可视化</title>
+    <title data-la-en="Advanced Algebra, Visualized">高等代数可视化</title>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="./vendor/katex/katex.min.css" />
     <link rel="preload" href="./vendor/fonts/noto-serif-sc/NotoSerifSC-0.woff2?v=ec740572" as="font" type="font/woff2" crossorigin />
@@ -255,6 +257,7 @@
       <script src="./visuals/ch7/figures.js?v=r7c6"></script>
       <script src="./visuals/ch10/labs.js?v=kb1"></script>
     </template>
+    <link rel="stylesheet" href="./i18n.css?v=1" />
   </head>
   <body>
     <script>
@@ -263,7 +266,7 @@
       document.documentElement.style.backgroundColor = "";
     </script>
     <header class="topbar">
-      <button class="icon-button" id="sidebarToggle" type="button" aria-label="切换目录" title="切换目录">
+      <button class="icon-button" id="sidebarToggle" type="button" aria-label="切换目录" data-la-en-aria-label="Toggle table of contents" title="切换目录" data-la-en-title="Toggle table of contents">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M5 7h14" />
           <path d="M5 12h14" />
@@ -279,28 +282,29 @@
             aria-haspopup="dialog"
             aria-controls="searchModal"
             aria-expanded="false"
-            aria-label="搜索课程内容"
+            aria-label="搜索课程内容" data-la-en-aria-label="Search course content"
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="11" cy="11" r="6.5" />
               <path d="m16.2 16.2 4.3 4.3" />
             </svg>
-            <span class="topbar-search-text">搜索</span>
+            <span class="topbar-search-text" data-la-en="Search">搜索</span>
           </button>
           <div class="search-capsule-open" aria-hidden="true">
             <svg class="search-modal-icon" viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="11" cy="11" r="6.5" />
               <path d="m16.2 16.2 4.3 4.3" />
             </svg>
-            <input id="searchModalInput" type="search" aria-label="搜索课程内容" placeholder="搜索章节、概念或关键词" autocomplete="off" enterkeyhint="search" tabindex="-1" />
-            <button class="search-close-button" id="searchCloseButton" type="button" data-search-close aria-label="关闭搜索" title="关闭搜索" tabindex="-1">
+            <input id="searchModalInput" type="search" aria-label="搜索课程内容" data-la-en-aria-label="Search course content" placeholder="搜索章节、概念或关键词" data-la-en-placeholder="Search lessons, concepts, or keywords" autocomplete="off" enterkeyhint="search" tabindex="-1" />
+            <button class="search-close-button" id="searchCloseButton" type="button" data-search-close aria-label="关闭搜索" data-la-en-aria-label="Close search" title="关闭搜索" data-la-en-title="Close search" tabindex="-1">
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5.25 5.25 9.5 9.5M14.75 5.25l-9.5 9.5" /></svg>
             </button>
           </div>
         </div>
       </div>
       <div class="topbar-right">
-        <button class="icon-button" id="themeToggle" type="button" aria-label="切换明暗外观" title="切换明暗外观">
+        <a class="topbar-language" data-la-language-switch href="?lang=en">English</a>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="切换明暗外观" data-la-en-aria-label="Toggle light and dark appearance" title="切换明暗外观" data-la-en-title="Toggle light and dark appearance">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="4" />
             <path d="M12 3.2v1.8" />
@@ -316,15 +320,15 @@
       </div>
     </header>
     <div class="app-layout">
-      <aside class="sidebar" id="sidebar"><div class="sidebar-scroll"><a class="sidebar-brand" href="./index.html" aria-label="Linear Algebra，返回封面" title="返回封面"><img class="sidebar-brand-mark" src="./assets/brand/linear-algebra.png" alt="Linear Algebra" draggable="false" /></a><nav class="chapter-nav" id="chapterNav" aria-label="章节目录"></nav></div></aside>
+      <aside class="sidebar" id="sidebar"><div class="sidebar-scroll"><a class="sidebar-brand" href="./index.html" aria-label="Linear Algebra，返回封面" data-la-en-aria-label="Linear Algebra: return to home" title="返回封面" data-la-en-title="Return to home"><img class="sidebar-brand-mark" src="./assets/brand/linear-algebra.png" alt="Linear Algebra" draggable="false" /></a><nav class="chapter-nav" id="chapterNav" aria-label="章节目录" data-la-en-aria-label="Chapter navigation"></nav></div></aside>
       <main class="content" id="mainContent" tabindex="-1"></main>
     </div>
-    <aside class="page-toc" id="pageToc" aria-label="当前页目录"></aside>
+    <aside class="page-toc" id="pageToc" aria-label="当前页目录" data-la-en-aria-label="On this page"></aside>
     <div class="drawer-backdrop" id="drawerBackdrop"></div>
     <div class="search-modal" id="searchModal" hidden data-phase="closed">
       <div class="search-modal-backdrop" data-search-close tabindex="-1" aria-hidden="true"></div>
       <div class="search-modal-panel" role="dialog" aria-modal="true" aria-labelledby="searchModalTitle" aria-describedby="searchModalDescription">
-        <h2 class="visually-hidden" id="searchModalTitle">搜索课程内容</h2>
+        <h2 class="visually-hidden" id="searchModalTitle" data-la-en="Search course content">搜索课程内容</h2>
         <div class="search-modal-bar-anchor" aria-hidden="true"></div>
         <svg class="search-results-merge-field" aria-hidden="true" preserveAspectRatio="none">
           <defs>

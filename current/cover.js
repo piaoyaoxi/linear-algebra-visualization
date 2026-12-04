@@ -39,7 +39,29 @@
     { cn: "函数", en: "Linear Function", tag: "第十章 §1", href: "#ch10/linear-functional", q: ["线性函数怎样把每个向量读成一个数？"] }
   ];
 
-  const RIBBON_TEXT = "数域 ✦ 多项式 ✦ 行列式 ✦ 克拉默法则 ✦ 矩阵的秩 ✦ 逆矩阵 ✦ 分块矩阵 ✦ 初等矩阵 ✦ 二次型 ✦ 正定 ✦ 线性空间 ✦ 基与坐标 ✦ 直和 ✦ 线性变换 ✦ 特征值 ✦ 若尔当标准形 ✦ 不变因子 ✦ 正交变换 ✦ 最小二乘 ✦ 对偶空间 ✦ 辛空间 ✦ ";
+  const localizedQuestions = [
+    ["Why can we add matrices, scale them, and multiply them? How does multiplication combine two successive operations?"],
+    ["Why do swapping, scaling, and adding equations leave the solution set unchanged?"],
+    ["Which vectors in this set add a new direction?"],
+    ["Once you choose a basis, how does a vector become a list of coordinates? Why is the list unique?"],
+    ["When do two different-looking vector spaces have the same linear structure?"],
+    ["Which lines does a linear transformation map into themselves?"],
+    ["Which maps ", { tex: String.raw`\sigma: V\to V`, text: "σ: V→V" }, " preserve linear combinations?"],
+    ["How does a linear functional assign a scalar to every vector?"],
+  ];
+  if (window.LAI18n.english) {
+    WORDS.forEach((word, index) => {
+      word.cn = ["Linear algebra", "Linear equations", "Linear dependence", "Linear combinations",
+        "Vector spaces", "Linear transformations", "Linear maps", "Linear functionals"][index];
+      word.q = localizedQuestions[index];
+      const [chapter, slug] = word.href.slice(1).split("/");
+      const section = Object.keys(window.LAEnglishTitles[chapter].sections).indexOf(slug) + 1;
+      word.tag = `Chapter ${chapter.slice(2)} §${section}`;
+    });
+  }
+  const RIBBON_TEXT = window.LAI18n.english
+    ? "Fields ✦ Polynomials ✦ Determinants ✦ Cramer's rule ✦ Matrix rank ✦ Inverses ✦ Block matrices ✦ Quadratic forms ✦ Vector spaces ✦ Bases ✦ Direct sums ✦ Linear maps ✦ Eigenvalues ✦ Jordan form ✦ Invariant factors ✦ Orthogonality ✦ Least squares ✦ Duality ✦ Symplectic spaces ✦ "
+    : "数域 ✦ 多项式 ✦ 行列式 ✦ 克拉默法则 ✦ 矩阵的秩 ✦ 逆矩阵 ✦ 分块矩阵 ✦ 初等矩阵 ✦ 二次型 ✦ 正定 ✦ 线性空间 ✦ 基与坐标 ✦ 直和 ✦ 线性变换 ✦ 特征值 ✦ 若尔当标准形 ✦ 不变因子 ✦ 正交变换 ✦ 最小二乘 ✦ 对偶空间 ✦ 辛空间 ✦ ";
 
   const $ = (selector) => document.querySelector(selector);
   const later = (fn, ms) => window.setTimeout(fn, ms);
@@ -115,7 +137,7 @@
       if (isDone && !note) {
         note = document.createElement("span");
         note.className = "home-sr home-done-note";
-        note.textContent = "（已完成）";
+        note.textContent = window.LAI18n.pick("（已完成）", " (complete)");
         link.append(note);
       } else if (!isDone && note) {
         note.remove();
@@ -123,7 +145,7 @@
     });
 
     const last = readLastTarget();
-    const target = last ? document.querySelector(`.home-chapters a[href="${LEARN_HREF}${last}"]`) : null;
+    const target = last ? [...document.querySelectorAll(".home-chapters a")].find(link => link.hash === last) : null;
     document.querySelectorAll(".home-sections a.is-last").forEach((link) => link.classList.remove("is-last"));
 
     const resume = $("#homeResume");
@@ -139,7 +161,7 @@
     const chapterName = sectionTitle(chapter?.querySelector(".home-chapter-title a") || target);
     const isSection = target.hasAttribute("data-section");
     if (isSection) target.classList.add("is-last");
-    resumeLink.href = `${LEARN_HREF}${last}`;
+    resumeLink.href = window.LAI18n.withLocale(`${LEARN_HREF}${last}`);
     resumeLink.textContent = `${chapterLabel} · ${isSection ? target.dataset.short || sectionTitle(target) : chapterName}`;
     resume.hidden = false;
   }
@@ -414,7 +436,7 @@
       serial += 1;
       const el = document.createElement("a");
       el.className = "home-card";
-      el.href = LEARN_HREF + data.href;
+      el.href = window.LAI18n.withLocale(LEARN_HREF + data.href);
       el.setAttribute("aria-label", `${questionText(data)}（${data.tag}）`);
       const num = document.createElement("span");
       num.className = "home-card-num";
@@ -461,8 +483,8 @@
       const data = WORDS[i];
       wordCn.textContent = data.cn;
       wordEn.textContent = data.en;
-      word.href = LEARN_HREF + data.href;
-      word.setAttribute("aria-label", `线性${data.cn}：${data.tag}`);
+      word.href = window.LAI18n.withLocale(LEARN_HREF + data.href);
+      word.setAttribute("aria-label", window.LAI18n.english ? `${data.cn}: ${data.tag}` : `线性${data.cn}：${data.tag}`);
     }
 
     // 换词（同一时刻开始）：旧词模糊淡出 250ms、卡片整体上移 700ms、像素波 900ms；
@@ -927,7 +949,7 @@
     toggle?.addEventListener("click", () => {
       const open = toggle.getAttribute("aria-expanded") !== "true";
       toggle.setAttribute("aria-expanded", String(open));
-      toggle.textContent = open ? "收起答案" : "展开答案";
+      toggle.textContent = open ? window.LAI18n.pick("收起答案", "Hide solution") : window.LAI18n.pick("展开答案", "Show solution");
       answer?.classList.toggle("is-open", open);
       if (hint) hint.hidden = open;
     });
@@ -980,6 +1002,25 @@
   }
 
   function init() {
+    for (const link of document.querySelectorAll('a[href^="./learn.html"]')) {
+      const [chapter, slug] = link.hash.slice(1).split("/");
+      const titles = window.LAEnglishTitles[chapter];
+      if (window.LAI18n.english && titles && link.closest(".home-chapters")) {
+        const number = link.querySelector(".home-section-num");
+        const chapterPrefix = link.querySelector(".home-sr");
+        if (number && titles.sections[slug]) {
+          link.replaceChildren(number, document.createTextNode(titles.sections[slug]));
+          link.dataset.short = titles.sections[slug];
+        } else if (chapterPrefix) {
+          chapterPrefix.textContent = `Chapter ${chapter.slice(2)}: `;
+          link.replaceChildren(chapterPrefix, document.createTextNode(titles.title));
+        }
+      }
+      // Language choice must survive cross-page navigation even with localStorage disabled.
+      if (window.LAI18n.english || new URL(location.href).searchParams.has("lang")) {
+        link.href = window.LAI18n.withLocale(link.href);
+      }
+    }
     renderTexBlocks();
     applyLearningState();
     glint.init();

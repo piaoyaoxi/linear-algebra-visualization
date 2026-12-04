@@ -2,10 +2,12 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
+    <script src="./i18n.js?v=1"></script>
+    <script src="./i18n-titles.js?v=1"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="description" content="高等代数可视化：按北大版《高等代数》十章 73 节组织的可视化学习网站。" />
+    <meta name="description" content="高等代数可视化：按北大版《高等代数》十章 73 节组织的可视化学习网站。" data-la-en-content="An interactive companion to the Peking University edition of Advanced Algebra, with 73 lessons in 10 chapters." />
     <meta name="theme-color" content="#7ea3c8" />
-    <title>高等代数可视化</title>
+    <title data-la-en="Advanced Algebra, Visualized">高等代数可视化</title>
     <link rel="icon" href="data:," />
     <link rel="preload" as="image" href="./assets/home/hero-crystal-2400.webp" imagesrcset="./assets/home/hero-crystal-1600.webp 1600w, ./assets/home/hero-crystal-2400.webp 2400w, ./assets/home/hero-crystal-3104.webp 3104w" imagesizes="(max-aspect-ratio: 2/1) 200vh, 100vw" fetchpriority="high" />
     <script>
@@ -32,11 +34,13 @@
     <script defer src="./vendor/katex/katex.min.js"></script>
     <script defer src="./cover.js?v=g7"></script>
     <script defer src="./home-prefetch.js?v=ll2"></script>
+    <link rel="stylesheet" href="./i18n.css?v=1" />
   </head>
   <body>
-    <nav class="home-bar" id="homeBar" data-bar="hero" aria-label="站点">
-      <h1 class="home-brand"><a href="#top">高等代数可视化</a></h1>
-      <a class="home-bar-link" href="#contents">目录</a>
+    <nav class="home-bar" id="homeBar" data-bar="hero" aria-label="站点" data-la-en-aria-label="Site navigation">
+      <h1 class="home-brand"><a href="#top" data-la-en="Advanced Algebra, Visualized">高等代数可视化</a></h1>
+      <a class="home-bar-link" href="#contents" data-la-en="Course contents">目录</a>
+      <a class="home-bar-link" data-la-language-switch href="?lang=en">English</a>
     </nav>
 
     <header class="home-hero" id="top">
@@ -57,40 +61,40 @@
         <canvas class="home-hero-mosaic" id="heroMosaic"></canvas>
       </div>
 
-      <div class="home-cards" id="homeCards" aria-label="起点问题"></div>
+      <div class="home-cards" id="homeCards" aria-label="起点问题" data-la-en-aria-label="Starting question"></div>
 
       <div class="home-headline" id="homeHeadline">
-        <p class="home-headline-fixed">线性</p>
-        <a class="home-word" id="homeWord" href="./learn.html#ch4/matrix-operations" aria-label="线性代数：第四章 §2">
-          <span class="home-word-cn">代数</span>
+        <p class="home-headline-fixed" data-la-en="Explore">线性</p>
+        <a class="home-word" id="homeWord" href="./learn.html#ch4/matrix-operations" aria-label="线性代数：第四章 §2" data-la-en-aria-label="Matrix operations, Chapter 4 §2">
+          <span class="home-word-cn" data-la-en="Linear algebra">代数</span>
           <span class="home-word-en" lang="en">Linear Algebra</span>
         </a>
       </div>
 
       <div class="home-start">
-        <a class="home-cta" href="./learn.html#guide" aria-label="开始学习">
+        <a class="home-cta" href="./learn.html#guide" aria-label="开始学习" data-la-en-aria-label="Start learning">
           <span class="home-cta-label" aria-hidden="true">Start</span>
           <span class="home-cta-arrow" aria-hidden="true">
             <svg viewBox="0 0 20 20"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" /></svg>
           </span>
         </a>
-        <p class="home-resume" id="homeResume" hidden>上次学到<a id="homeResumeLink" href="./learn.html#guide"></a></p>
+        <p class="home-resume" id="homeResume" hidden><span data-la-en="Continue with ">上次学到</span><a id="homeResumeLink" href="./learn.html#guide"></a></p>
       </div>
 
-      <a class="home-scroll" href="#lead" aria-label="向下滚动">
+      <a class="home-scroll" href="#lead" aria-label="向下滚动" data-la-en-aria-label="Scroll down">
         <span class="home-scroll-line" aria-hidden="true"></span>
       </a>
     </header>
 
     <section class="home-lead" id="lead">
       <div class="home-lead-inner">
-        <p class="home-statement">按北大版《高等代数》十章七十三节编排。</p>
-        <p class="home-statement">每一节从一个问题开始。</p>
-        <p class="home-statement">先动手拖一拖，再回到定理和公式。</p>
+        <p class="home-statement" data-la-en="Follow the 73 sections of the Peking University edition of Advanced Algebra.">按北大版《高等代数》十章七十三节编排。</p>
+        <p class="home-statement" data-la-en="Every lesson begins with a question.">每一节从一个问题开始。</p>
+        <p class="home-statement" data-la-en="Explore the diagrams, then connect what you see to the theorems and formulas.">先动手拖一拖，再回到定理和公式。</p>
       </div>
     </section>
 
-    <section class="home-ribbon" id="ribbon" aria-label="从多项式到辛空间">
+    <section class="home-ribbon" id="ribbon" aria-label="从多项式到辛空间" data-la-en-aria-label="From polynomials to symplectic spaces">
       <div class="home-ribbon-stage">
         <div class="home-ribbon-bg" id="ribbonBg" aria-hidden="true"></div>
         <div class="home-ribbon-shade" aria-hidden="true"></div>
@@ -122,7 +126,7 @@
             <text class="home-ribbon-text" id="ribTextC" font-size="54" letter-spacing="2" fill-opacity="0.8" dominant-baseline="central"><textPath href="#homeRibPathC" startOffset="-5000"></textPath></text>
           </g>
         </svg>
-        <p class="home-ribbon-title">从多项式到辛空间</p>
+        <p class="home-ribbon-title" data-la-en="From polynomials to symplectic spaces">从多项式到辛空间</p>
         <div class="home-ribbon-paper" id="ribbonPaper" aria-hidden="true"></div>
         <div class="home-clouds" id="homeClouds" aria-hidden="true"></div>
       </div>
@@ -130,11 +134,11 @@
 
     <section class="home-how" id="how" aria-labelledby="howTitle">
       <div class="home-inner">
-        <h2 class="home-section-title" id="howTitle">一节怎么学</h2>
+        <h2 class="home-section-title" id="howTitle" data-la-en="How each lesson works">一节怎么学</h2>
         <div class="home-how-grid">
           <article class="home-step">
             <div class="home-step-stage">
-              <p class="home-step-question">哪些方向在线性变换下只被伸缩？</p>
+              <p class="home-step-question" data-la-en="Which lines does a linear transformation map into themselves?">哪些方向在线性变换下只被伸缩？</p>
               <svg class="home-step-svg" viewBox="0 0 320 240" aria-hidden="true">
                 <rect class="home-demo-bg" id="eigenBg" width="320" height="240" />
                 <path class="home-demo-grid" d="M30 0V240M56 0V240M82 0V240M108 0V240M134 0V240M186 0V240M212 0V240M238 0V240M264 0V240M290 0V240M0 26H320M0 52H320M0 78H320M0 104H320M0 156H320M0 182H320M0 208H320M0 234H320" />
@@ -151,8 +155,8 @@
             </div>
             <div class="home-step-body">
               <span class="home-step-num">01</span>
-              <h3>起点问题</h3>
-              <p>每一节先抛出一个问题。</p>
+              <h3 data-la-en="Starting question">起点问题</h3>
+              <p data-la-en="Begin with the question the lesson will answer.">每一节先抛出一个问题。</p>
             </div>
           </article>
 
@@ -169,32 +173,32 @@
                 <circle class="home-demo-hit" id="gridJHit" cx="160" cy="74" r="16" />
               </svg>
               <p class="home-step-readout" id="gridReadout"></p>
-              <p class="home-step-hint">拖动两个端点</p>
+              <p class="home-step-hint" data-la-en="Drag the two handles">拖动两个端点</p>
             </div>
             <div class="home-step-body">
               <span class="home-step-num">02</span>
-              <h3>动手实验</h3>
-              <p>拖动参数，看空间怎样变化。</p>
+              <h3 data-la-en="Try it yourself">动手实验</h3>
+              <p data-la-en="Drag the controls and see how the space changes.">拖动参数，看空间怎样变化。</p>
             </div>
           </article>
 
           <article class="home-step">
             <div class="home-step-stage home-step-example">
-              <p class="home-example-question"><span class="home-example-tag">例</span>求 <span class="home-tex" data-tex="A=\begin{pmatrix}2&amp;1\\1&amp;2\end{pmatrix}" data-fallback="A = (2 1; 1 2)"></span> 的特征值。</p>
+              <p class="home-example-question"><span class="home-example-tag" data-la-en="Example">例</span><span data-la-en="Find the eigenvalues of ">求 </span><span class="home-tex" data-tex="A=\begin{pmatrix}2&amp;1\\1&amp;2\end{pmatrix}" data-fallback="A = (2 1; 1 2)"></span><span data-la-en="."> 的特征值。</span></p>
               <div class="home-example-answer" id="exampleAnswer">
                 <div>
-                  <p>特征多项式 <span class="home-tex" data-tex="|\lambda E-A|=(\lambda-2)^2-1=(\lambda-3)(\lambda-1)" data-fallback="|λE − A| = (λ − 2)² − 1 = (λ − 3)(λ − 1)"></span>，所以特征值为 <span class="home-tex" data-tex="\lambda_1=3,\ \lambda_2=1" data-fallback="λ₁ = 3，λ₂ = 1"></span>。</p>
+                  <p><span data-la-en="The characteristic polynomial is ">特征多项式 </span><span class="home-tex" data-tex="|\lambda E-A|=(\lambda-2)^2-1=(\lambda-3)(\lambda-1)" data-fallback="|λE − A| = (λ − 2)² − 1 = (λ − 3)(λ − 1)"></span><span data-la-en=", so the eigenvalues are ">，所以特征值为 </span><span class="home-tex" data-tex="\lambda_1=3,\ \lambda_2=1" data-fallback="λ₁ = 3，λ₂ = 1"></span><span data-la-en=".">。</span></p>
                 </div>
               </div>
               <div class="home-example-actions">
-                <button class="home-example-toggle" id="exampleToggle" type="button" aria-expanded="false" aria-controls="exampleAnswer">展开答案</button>
-                <span class="home-example-hint" id="exampleHint">先自己想一想。</span>
+                <button class="home-example-toggle" id="exampleToggle" type="button" aria-expanded="false" aria-controls="exampleAnswer" data-la-en="Show solution">展开答案</button>
+                <span class="home-example-hint" id="exampleHint" data-la-en="Try it on your own first.">先自己想一想。</span>
               </div>
             </div>
             <div class="home-step-body">
               <span class="home-step-num">03</span>
-              <h3>例题与自测</h3>
-              <p>先自己想，再展开答案。</p>
+              <h3 data-la-en="Examples and self-checks">例题与自测</h3>
+              <p data-la-en="Work it out first, then reveal the solution.">先自己想，再展开答案。</p>
             </div>
           </article>
         </div>
@@ -204,14 +208,14 @@
     <main class="home-contents" id="contents">
       <div class="home-inner">
         <div class="home-contents-head">
-          <h2>目录</h2>
-          <p>10 章 · 73 节</p>
+          <h2 data-la-en="Course contents">目录</h2>
+          <p data-la-en="10 chapters · 73 sections">10 章 · 73 节</p>
         </div>
         <ol class="home-chapters">
           <li class="home-chapter" data-chapter="ch1">
             <span class="home-chapter-num" aria-hidden="true">01</span>
             <h3 class="home-chapter-title"><a href="./learn.html#ch1"><span class="home-sr">第一章 </span>多项式</a></h3>
-            <span class="home-chapter-count">11 节</span>
+            <span class="home-chapter-count" data-la-en="11 sections">11 节</span>
             <ol class="home-sections">
               <li><a href="./learn.html#ch1/number-fields" data-section="number-fields" data-short="数域"><span class="home-section-num">§1</span>数域</a></li>
               <li><a href="./learn.html#ch1/univariate-polynomials" data-section="univariate-polynomials" data-short="一元多项式"><span class="home-section-num">§2</span>一元多项式</a></li>
@@ -229,7 +233,7 @@
           <li class="home-chapter" data-chapter="ch2">
             <span class="home-chapter-num" aria-hidden="true">02</span>
             <h3 class="home-chapter-title"><a href="./learn.html#ch2"><span class="home-sr">第二章 </span>行列式</a></h3>
-            <span class="home-chapter-count">8 节</span>
+            <span class="home-chapter-count" data-la-en="8 sections">8 节</span>
             <ol class="home-sections">
               <li><a href="./learn.html#ch2/determinant-intro" data-section="determinant-intro" data-short="引言"><span class="home-section-num">§1</span>引言</a></li>
               <li><a href="./learn.html#ch2/permutations" data-section="permutations" data-short="排列"><span class="home-section-num">§2</span>排列</a></li>
@@ -244,7 +248,7 @@
           <li class="home-chapter" data-chapter="ch3">
             <span class="home-chapter-num" aria-hidden="true">03</span>
             <h3 class="home-chapter-title"><a href="./learn.html#ch3"><span class="home-sr">第三章 </span>线性方程组</a></h3>
-            <span class="home-chapter-count">7 节</span>
+            <span class="home-chapter-count" data-la-en="7 sections">7 节</span>
             <ol class="home-sections">
               <li><a href="./learn.html#ch3/elimination" data-section="elimination" data-short="消元法"><span class="home-section-num">§1</span>消元法</a></li>
               <li><a href="./learn.html#ch3/n-vector-space" data-section="n-vector-space" data-short="n维向量空间"><span class="home-section-num">§2</span>n维向量空间</a></li>
@@ -258,7 +262,7 @@
           <li class="home-chapter" data-chapter="ch4">
             <span class="home-chapter-num" aria-hidden="true">04</span>
             <h3 class="home-chapter-title"><a href="./learn.html#ch4"><span class="home-sr">第四章 </span>矩阵</a></h3>
-            <span class="home-chapter-count">7 节</span>
+            <span class="home-chapter-count" data-la-en="7 sections">7 节</span>
             <ol class="home-sections">
               <li><a href="./learn.html#ch4/matrix-language" data-section="matrix-language" data-short="矩阵概念背景"><span class="home-section-num">§1</span>矩阵概念的一些背景</a></li>
               <li><a href="./learn.html#ch4/matrix-operations" data-section="matrix-operations" data-short="矩阵的运算"><span class="home-section-num">§2</span>矩阵的运算</a></li>
@@ -272,7 +276,7 @@
           <li class="home-chapter" data-chapter="ch5">
             <span class="home-chapter-num" aria-hidden="true">05</span>
             <h3 class="home-chapter-title"><a href="./learn.html#ch5"><span class="home-sr">第五章 </span>二次型</a></h3>
-            <span class="home-chapter-count">4 节</span>
+            <span class="home-chapter-count" data-la-en="4 sections">4 节</span>
             <ol class="home-sections">
               <li><a href="./learn.html#ch5/quadratic-matrix" data-section="quadratic-matrix" data-short="矩阵表示"><span class="home-section-num">§1</span>二次型及其矩阵表示</a></li>
               <li><a href="./learn.html#ch5/quadratic-standard-form" data-section="quadratic-standard-form" data-short="标准形"><span class="home-section-num">§2</span>标准形</a></li>
@@ -283,7 +287,7 @@
           <li class="home-chapter" data-chapter="ch6">
             <span class="home-chapter-num" aria-hidden="true">06</span>
             <h3 class="home-chapter-title"><a href="./learn.html#ch6"><span class="home-sr">第六章 </span>线性空间</a></h3>
-            <span class="home-chapter-count">8 节</span>
+            <span class="home-chapter-count" data-la-en="8 sections">8 节</span>
             <ol class="home-sections">
               <li><a href="./learn.html#ch6/sets-maps" data-section="sets-maps" data-short="集合·映射"><span class="home-section-num">§1</span>集合·映射</a></li>
               <li><a href="./learn.html#ch6/vector-space-definition" data-section="vector-space-definition" data-short="线性空间定义"><span class="home-section-num">§2</span>线性空间的定义与简单性质</a></li>
@@ -298,7 +302,7 @@
           <li class="home-chapter" data-chapter="ch7">
             <span class="home-chapter-num" aria-hidden="true">07</span>
             <h3 class="home-chapter-title"><a href="./learn.html#ch7"><span class="home-sr">第七章 </span>线性变换</a></h3>
-            <span class="home-chapter-count">9 节</span>
+            <span class="home-chapter-count" data-la-en="9 sections">9 节</span>
             <ol class="home-sections">
               <li><a href="./learn.html#ch7/linear-map-definition" data-section="linear-map-definition" data-short="线性变换的定义"><span class="home-section-num">§1</span>线性变换的定义</a></li>
               <li><a href="./learn.html#ch7/linear-map-operations" data-section="linear-map-operations" data-short="线性变换的运算"><span class="home-section-num">§2</span>线性变换的运算</a></li>
@@ -314,7 +318,7 @@
           <li class="home-chapter" data-chapter="ch8">
             <span class="home-chapter-num" aria-hidden="true">08</span>
             <h3 class="home-chapter-title"><a href="./learn.html#ch8"><span class="home-sr">第八章 </span>λ-矩阵</a></h3>
-            <span class="home-chapter-count">7 节</span>
+            <span class="home-chapter-count" data-la-en="7 sections">7 节</span>
             <ol class="home-sections">
               <li><a href="./learn.html#ch8/lambda-matrix" data-section="lambda-matrix" data-short="λ-矩阵"><span class="home-section-num">§1</span>λ-矩阵</a></li>
               <li><a href="./learn.html#ch8/smith-form" data-section="smith-form" data-short="λ-矩阵标准形"><span class="home-section-num">§2</span>λ-矩阵在初等变换下的标准形</a></li>
@@ -328,7 +332,7 @@
           <li class="home-chapter" data-chapter="ch9">
             <span class="home-chapter-num" aria-hidden="true">09</span>
             <h3 class="home-chapter-title"><a href="./learn.html#ch9"><span class="home-sr">第九章 </span>欧几里得空间</a></h3>
-            <span class="home-chapter-count">8 节</span>
+            <span class="home-chapter-count" data-la-en="8 sections">8 节</span>
             <ol class="home-sections">
               <li><a href="./learn.html#ch9/inner-product-geometry" data-section="inner-product-geometry" data-short="定义与基本性质"><span class="home-section-num">§1</span>定义与基本性质</a></li>
               <li><a href="./learn.html#ch9/orthonormal-bases" data-section="orthonormal-bases" data-short="标准正交基"><span class="home-section-num">§2</span>标准正交基</a></li>
@@ -343,7 +347,7 @@
           <li class="home-chapter" data-chapter="ch10">
             <span class="home-chapter-num" aria-hidden="true">10</span>
             <h3 class="home-chapter-title"><a href="./learn.html#ch10"><span class="home-sr">第十章 </span>双线性函数与辛空间</a></h3>
-            <span class="home-chapter-count">4 节</span>
+            <span class="home-chapter-count" data-la-en="4 sections">4 节</span>
             <ol class="home-sections">
               <li><a href="./learn.html#ch10/linear-functional" data-section="linear-functional" data-short="线性函数"><span class="home-section-num">§1</span>线性函数</a></li>
               <li><a href="./learn.html#ch10/dual-space" data-section="dual-space" data-short="对偶空间"><span class="home-section-num">§2</span>对偶空间</a></li>
@@ -357,17 +361,17 @@
     </main>
 
     <section class="home-end">
-      <p class="home-end-line">第一节从数域讲起。</p>
+      <p class="home-end-line" data-la-en="Start with fields of numbers.">第一节从数域讲起。</p>
       <a class="home-end-cta" href="./learn.html#ch1/number-fields">
-        <span>从第一章开始</span>
+        <span data-la-en="Start Chapter 1">从第一章开始</span>
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" /></svg>
       </a>
     </section>
 
     <footer class="home-foot">
       <div class="home-inner">
-        <span class="home-foot-name">高等代数可视化</span>
-        <span class="home-foot-links"><a href="./learn.html#guide">导学</a><a href="#top">回到顶部</a></span>
+        <span class="home-foot-name" data-la-en="Advanced Algebra, Visualized">高等代数可视化</span>
+        <span class="home-foot-links"><a href="./learn.html#guide" data-la-en="Study guide">导学</a><a href="#top" data-la-en="Back to top">回到顶部</a></span>
       </div>
     </footer>
   </body>

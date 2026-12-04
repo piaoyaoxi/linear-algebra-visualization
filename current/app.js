@@ -142,8 +142,8 @@ window.registerAlgebraChapter = registerAlgebraChapter;
 const GUIDE_CHAPTER = {
   id: "guide",
   icon: "0",
-  title: "导学",
-  subtitle: "如何使用",
+  title: window.LAI18n.pick("导学", "Study Guide"),
+  subtitle: window.LAI18n.pick("如何使用", "How to use this site"),
   sections: [],
 };
 
@@ -179,6 +179,7 @@ window.findStructuredSection = findStructuredSection;
 function chapterShortTitle(chapter) {
   const trimmed = String(chapter?.title || "")
     .replace(/^第[0-9一二三四五六七八九十百]+章/, "")
+    .replace(/^Chapter \d+:\s*/, "")
     .replace(/^[\s·:：\-—]+/, "")
     .trim();
   return trimmed || chapter?.title || "";
@@ -445,6 +446,20 @@ function init() {
   // All content files have run: formulas render at once from here on, and the shells the
   // content files wrote fill in when a page first reads their text.
   contentLoading = false;
+  if (window.LAI18n.english) {
+    for (const chapter of algebraContent.chapters) {
+      const titles = window.LAEnglishTitles[chapter.id];
+      if (!titles) continue;
+      chapter.title = `Chapter ${chapterNumber(chapter)}: ${titles.title}`;
+      chapter.subtitle = titles.subtitle;
+      for (const section of chapter.sections) {
+        const title = titles.sections[section.id];
+        if (!title) continue;
+        if (!section.title || /\p{Script=Han}/u.test(section.title)) section.title = title;
+        if (!section.navTitle || /\p{Script=Han}/u.test(section.navTitle)) section.navTitle = title;
+      }
+    }
+  }
   deferContentTex(algebraContent);
   deferContentTex(window.LESSON_EXTRAS);
 
@@ -561,7 +576,7 @@ function renderNav() {
       if (chapter.id === "guide") {
         return `
           <div class="chapter-group is-direct" data-chapter="guide" data-search-text="${searchText}">
-      <a class="nav-chapter is-direct" href="#guide" data-search-text="${searchText}" aria-label="进入导学页">
+      <a class="nav-chapter is-direct" href="#guide" data-search-text="${searchText}" aria-label="${window.LAI18n.pick("进入导学页", "Open the study guide")}">
         <span class="chapter-icon">${chapter.icon}</span>
         <span class="chapter-label"><strong>${chapter.title}</strong><small>${chapter.subtitle}</small></span>
       </a></div>`;
@@ -575,7 +590,7 @@ function renderNav() {
                       )}">
                         <span class="status-dot"></span>
                         <span>${section.number} ${section.navTitle || section.title}</span>
-                        <span class="section-status">未掌握</span>
+                        <span class="section-status">${window.LAI18n.pick("未掌握", "Not completed")}</span>
                       </a>`,
         )
         .join("");
@@ -584,7 +599,7 @@ function renderNav() {
           <div class="chapter-group" data-chapter="${chapter.id}" data-search-text="${searchText}">
             <button class="nav-chapter" type="button" aria-expanded="false">
               <span class="chapter-icon">${chapter.icon}</span>
-              <span class="chapter-label"><strong>${chapter.title}</strong><small>${chapter.subtitle || "章节导览"}</small></span>
+              <span class="chapter-label"><strong>${chapter.title}</strong><small>${chapter.subtitle || window.LAI18n.pick("章节导览", "Chapter overview")}</small></span>
               <span class="chapter-arrow">›</span>
             </button>
             <div class="section-list">
@@ -634,7 +649,7 @@ function renderRoute({ keepScroll = false } = {}) {
   const [requestedRoute, requestedSection] = raw.split("/");
 
   if (requestedRoute === "home") {
-    window.location.replace("./index.html");
+    window.location.replace(window.LAI18n.withLocale("./index.html"));
     return;
   }
 
@@ -693,8 +708,8 @@ function finishRoute({ scroll, keepY = null }) {
 
 function updateDocumentTitle(chapter, section) {
   document.title = section
-    ? `${section.number} ${section.navTitle || section.title} | 高等代数可视化`
-    : `${chapter.title} | 高等代数可视化`;
+    ? `${section.number} ${section.navTitle || section.title} | ${window.LAI18n.pick("高等代数可视化", "Advanced Algebra, Visualized")}`
+    : `${chapter.title} | ${window.LAI18n.pick("高等代数可视化", "Advanced Algebra, Visualized")}`;
 }
 
 /* ---------- Guide ---------- */
@@ -705,28 +720,28 @@ function renderGuide() {
 
   els.main.innerHTML = `
     <section class="section-band guide-hero" id="guide-intro">
-      <div class="section-kicker">导学</div>
-      <h2>先看见，再定义</h2>
-      <p class="lead">这里沿北大版《高等代数》的章节展开。每个小节从一个具体的问题出发，先用图像与交互把画面立起来，再回到教材里的定义、定理与例题。</p>
-      <p>你可以从头按顺序读，也可以在左侧目录里直接跳到正在学的小节。学习进度保存在这台设备上，随时可以接着上次的位置继续。</p>
+      <div class="section-kicker">${window.LAI18n.pick("导学", "Study Guide")}</div>
+      <h2>${window.LAI18n.pick("先看见，再定义", "Explore first, then define")}</h2>
+      <p class="lead">${window.LAI18n.pick("这里沿北大版《高等代数》的章节展开。每个小节从一个具体的问题出发，先用图像与交互把画面立起来，再回到教材里的定义、定理与例题。", "This course follows the Peking University edition of Advanced Algebra. Each section starts with a question. Explore it through diagrams and interactive experiments, then connect what you see to the definitions, theorems, and examples.")}</p>
+      <p>${window.LAI18n.pick("你可以从头按顺序读，也可以在左侧目录里直接跳到正在学的小节。学习进度保存在这台设备上，随时可以接着上次的位置继续。", "Start at the beginning or jump to a section in the sidebar. Your progress is saved on this device, so you can pick up where you left off.")}</p>
       <div class="hero-actions">
-        <a class="button primary" href="${startTarget}">${visited ? "继续学习" : "从第一节开始"}</a>
-        <a class="button ghost" href="#guide-map" data-scroll-to="guide-map">查看学习路线</a>
+        <a class="button primary" href="${startTarget}">${visited ? window.LAI18n.pick("继续学习", "Continue learning") : window.LAI18n.pick("从第一节开始", "Start at Section 1")}</a>
+        <a class="button ghost" href="#guide-map" data-scroll-to="guide-map">${window.LAI18n.pick("查看学习路线", "View the course outline")}</a>
       </div>
     </section>
 
     <section class="section-band" id="guide-usage">
-      <div class="section-head"><div><div class="section-kicker">怎么学</div><h2>每个小节的三个动作</h2></div></div>
+      <div class="section-head"><div><div class="section-kicker">${window.LAI18n.pick("怎么学", "How to study")}</div><h2>${window.LAI18n.pick("每个小节的三个动作", "Three steps in each lesson")}</h2></div></div>
       <div class="usage-grid">
-        <div class="usage-card"><span class="usage-step">01</span><strong>先抓住问题</strong><p>先明确这一节在回答什么，再建立必要的图像、结构和阅读方向。</p></div>
-        <div class="usage-card"><span class="usage-step">02</span><strong>动手实验</strong><p>拖动矩阵元素、切换视角，亲手看网格、向量和结构怎样随参数变化。</p></div>
-        <div class="usage-card"><span class="usage-step">03</span><strong>回到教材</strong><p>对照定义与定理，再做一道代表例题——答案默认折叠，先自己算。</p></div>
+        <div class="usage-card"><span class="usage-step">01</span><strong>${window.LAI18n.pick("先抓住问题", "Start with the question")}</strong><p>${window.LAI18n.pick("先明确这一节在回答什么，再建立必要的图像、结构和阅读方向。", "Identify what the lesson is asking, then build a picture of the objects involved.")}</p></div>
+        <div class="usage-card"><span class="usage-step">02</span><strong>${window.LAI18n.pick("动手实验", "Try it yourself")}</strong><p>${window.LAI18n.pick("拖动矩阵元素、切换视角，亲手看网格、向量和结构怎样随参数变化。", "Drag controls and change viewpoints to see how grids, vectors, and other objects respond.")}</p></div>
+        <div class="usage-card"><span class="usage-step">03</span><strong>${window.LAI18n.pick("回到教材", "Return to the mathematics")}</strong><p>${window.LAI18n.pick("对照定义与定理，再做一道代表例题——答案默认折叠，先自己算。", "Read the definitions and theorems, then try the worked example before revealing its solution.")}</p></div>
       </div>
-      <div class="usage-tip">读完一节，点底部的「标记掌握」，进度会同步到左侧目录和下面的学习路线。</div>
+      <div class="usage-tip">${window.LAI18n.pick("读完一节，点底部的「标记掌握」，进度会同步到左侧目录和下面的学习路线。", "When you finish a lesson, select Mark as complete to update the sidebar and course outline.")}</div>
     </section>
 
     <section class="section-band" id="guide-map">
-      <div class="section-head"><div><div class="section-kicker">学习路线</div><h2>沿教材章节展开</h2></div></div>
+      <div class="section-head"><div><div class="section-kicker">${window.LAI18n.pick("学习路线", "Course outline")}</div><h2>${window.LAI18n.pick("沿教材章节展开", "Follow the textbook chapter by chapter")}</h2></div></div>
       <div class="route-grid">${algebraContent.chapters.map(renderRouteCard).join("")}</div>
     </section>`;
 }
@@ -738,8 +753,8 @@ function renderRouteCard(chapter) {
   const percent = ready ? Math.round((done / trackable.length) * 100) : 0;
   const preview = chapter.sections.slice(0, 4).map(getSectionLabel).join(" · ");
   const status = ready
-    ? `<div class="route-meter" role="img" aria-label="已掌握 ${done} / ${trackable.length}"><span style="width:${percent}%"></span></div><span class="route-count">${done}/${trackable.length} 已掌握</span>`
-    : `<span class="route-count">${chapter.sections.length} 个小节</span>`;
+    ? `<div class="route-meter" role="img" aria-label="${window.LAI18n.pick("已掌握", "Completed")} ${done} / ${trackable.length}"><span style="width:${percent}%"></span></div><span class="route-count">${done}/${trackable.length} ${window.LAI18n.pick("已掌握", "completed")}</span>`
+    : `<span class="route-count">${chapter.sections.length} ${window.LAI18n.pick("个小节", "sections")}</span>`;
   const href = ready ? `#${chapter.id}/${trackable[0].id}` : `#${chapter.id}`;
 
   return `
@@ -762,17 +777,17 @@ function renderChapterOverview(chapter) {
           <span class="eyebrow">${chapter.title}</span>
           <h1>${chapter.overviewTitle || chapterShortTitle(chapter)}</h1>
           <p>${chapter.summary || ""}</p>
-          <div class="meta-row"><span class="tag accent">${sections.length} 个小节</span></div>
+          <div class="meta-row"><span class="tag accent">${sections.length} ${window.LAI18n.pick("个小节", "sections")}</span></div>
         </div>
       </section>
       ${cards.length ? `<section class="section-band compact-band" id="${chapter.id}-structure">
-        <div class="section-head"><div><div class="section-kicker">本章结构</div><h2>${chapter.structureTitle || "一条主线连接全部小节"}</h2></div></div>
+        <div class="section-head"><div><div class="section-kicker">${window.LAI18n.pick("本章结构", "Chapter structure")}</div><h2>${chapter.structureTitle || window.LAI18n.pick("一条主线连接全部小节", "How the sections fit together")}</h2></div></div>
         <div class="overview-grid">
           ${cards.map((card) => `<div class="info-panel"><strong>${card.title}</strong><p>${card.text}</p></div>`).join("")}
         </div>
       </section>` : ""}
       <section class="section-band compact-band" id="${chapter.id}-lessons">
-        <div class="section-head"><div><div class="section-kicker">本章目录</div><h2>进入具体小节</h2></div></div>
+        <div class="section-head"><div><div class="section-kicker">${window.LAI18n.pick("本章目录", "In this chapter")}</div><h2>${window.LAI18n.pick("进入具体小节", "Choose a section")}</h2></div></div>
         <div class="lesson-card-grid">${sections.map((section) => renderLessonCard(chapter, section)).join("")}</div>
       </section>`;
 }
@@ -795,7 +810,7 @@ function lessonCoverHtml(section, owner) {
   return `
     <section class="lesson-cover" id="${section.id}">
       <div class="lesson-cover-copy">
-        <div class="breadcrumb">${owner?.title || "课程"} <span>/</span> ${section.title}</div>
+        <div class="breadcrumb">${owner?.title || window.LAI18n.pick("课程", "Course")} <span>/</span> ${section.title}</div>
         <h1>${section.title}</h1>
         <p>${section.goal}</p>
       </div>
@@ -807,7 +822,7 @@ function lessonCoverHtml(section, owner) {
 function renderLessonLoading(section, chapter) {
   els.main.innerHTML = `${lessonCoverHtml(section, chapter)}
     <section class="section-band lesson-page-section lab-load-state" role="status">
-      <p class="lead">正在载入这一节……</p>
+      <p class="lead">${window.LAI18n.pick("正在载入这一节……", "Loading this lesson…")}</p>
     </section>`;
 }
 
@@ -815,8 +830,8 @@ function renderLabLoadError() {
   const box = els.main.querySelector(".lab-load-state");
   if (!box) return;
   box.innerHTML = `
-    <p class="lead">这一节的实验没有载入成功，可能是网络断了一下。</p>
-    <button class="button primary" type="button" data-reload-page>重新载入</button>`;
+    <p class="lead">${window.LAI18n.pick("这一节的实验没有载入成功，可能是网络断了一下。", "The experiment could not load. Check your connection and try again.")}</p>
+    <button class="button primary" type="button" data-reload-page>${window.LAI18n.pick("重新载入", "Reload")}</button>`;
   box.querySelector("[data-reload-page]").addEventListener("click", () => window.location.reload());
 }
 
@@ -828,7 +843,7 @@ function renderLessonPage(section, chapter) {
   els.main.innerHTML = `${lessonCoverHtml(section, owner)}
 
     <section class="section-band lesson-page-section" id="${section.id}-question">
-      <h2>概念问题</h2>
+      <h2>${window.LAI18n.pick("概念问题", "Starting question")}</h2>
       <p class="lead">${section.question}</p>
       <p>${section.intro}</p>
     </section>
@@ -844,9 +859,9 @@ function renderLessonPage(section, chapter) {
     ${renderSelfTestSection(section)}
 
     <section class="section-band lesson-page-section" id="${section.id}-summary">
-      <h2>小结</h2>
+      <h2>${window.LAI18n.pick("小结", "Summary")}</h2>
       ${renderSummary(section)}
-      <button class="button mark-button" type="button" data-complete="${section.id}">标记掌握</button>
+      <button class="button mark-button" type="button" data-complete="${section.id}">${window.LAI18n.pick("标记掌握", "Mark as complete")}</button>
     </section>
 
     ${renderLessonNavigation(section, owner)}
@@ -873,7 +888,7 @@ function getCourseNavigationNodes() {
         id: chapter.id,
         href: `#${chapter.id}`,
         title: chapter.title,
-        context: chapter.subtitle || "章节导览",
+        context: chapter.subtitle || window.LAI18n.pick("章节导览", "Chapter overview"),
         type: "chapter",
       },
     ];
@@ -892,7 +907,7 @@ function renderLessonNavigation(section, chapter) {
   const renderCard = (node, direction) => {
     if (!node) return `<span class="lesson-neighbor-spacer" aria-hidden="true"></span>`;
     const isPrevious = direction === "previous";
-    const label = node.type === "chapter" ? (isPrevious ? "上一章" : "下一章") : isPrevious ? "上一节" : "下一节";
+    const label = node.type === "chapter" ? (isPrevious ? window.LAI18n.pick("上一章", "Previous chapter") : window.LAI18n.pick("下一章", "Next chapter")) : isPrevious ? window.LAI18n.pick("上一节", "Previous section") : window.LAI18n.pick("下一节", "Next section");
     const arrow = isPrevious ? "←" : "→";
 
     return `
@@ -905,7 +920,7 @@ function renderLessonNavigation(section, chapter) {
   };
 
   return `
-    <nav class="lesson-neighbor-nav" aria-label="上下节导航">
+    <nav class="lesson-neighbor-nav" aria-label="${window.LAI18n.pick("上下节导航", "Adjacent lessons")}">
       ${renderCard(previous, "previous")}
       ${renderCard(next, "next")}
     </nav>
@@ -915,18 +930,18 @@ function renderLessonNavigation(section, chapter) {
 function renderVideoSection(section, video) {
   if (!video) return "";
   const media = video.embed
-    ? `<iframe src="${escapeAttribute(video.embed)}" title="${escapeAttribute(video.title || "概念短讲")}" allowfullscreen loading="lazy"></iframe>`
+    ? `<iframe src="${escapeAttribute(video.embed)}" title="${escapeAttribute(video.title || window.LAI18n.pick("概念短讲", "Concept video"))}" allowfullscreen loading="lazy"></iframe>`
     : `<video controls preload="metadata"${video.poster ? ` poster="${escapeAttribute(video.poster)}"` : ""}>
         <source src="${escapeAttribute(video.src)}" type="${escapeAttribute(video.type || "video/mp4")}" />
       </video>`;
 
   const transcript = video.transcript
-    ? `<details class="transcript-box"><summary>文字稿</summary><div class="disclose-panel"><div class="disclose-panel-inner"><p>${video.transcript}</p></div></div></details>`
+    ? `<details class="transcript-box"><summary>${window.LAI18n.pick("文字稿", "Transcript")}</summary><div class="disclose-panel"><div class="disclose-panel-inner"><p>${video.transcript}</p></div></div></details>`
     : "";
 
   return `
     <section class="section-band lesson-page-section" id="${section.id}-video">
-      <h2>概念短讲</h2>
+      <h2>${window.LAI18n.pick("概念短讲", "Concept video")}</h2>
       <div class="video-panel">
         <div class="video-frame">${media}</div>
         <div class="video-meta">
@@ -948,7 +963,7 @@ function renderInteractiveSection(section) {
   const promptBlock =
     task || prompts.length
       ? `<div class="script-panel">
-          <h3>操作任务</h3>
+          <h3>${window.LAI18n.pick("操作任务", "What to try")}</h3>
           ${task ? `<p>${task}</p>` : ""}
           ${prompts.length ? `<ol>${prompts.map((item) => `<li>${item}</li>`).join("")}</ol>` : ""}
         </div>`
@@ -956,7 +971,7 @@ function renderInteractiveSection(section) {
 
   return `
     <section class="section-band lesson-page-section" id="${section.id}-interactive">
-      <h2>交互实验</h2>
+      <h2>${window.LAI18n.pick("交互实验", "Interactive experiment")}</h2>
       ${promptBlock}
     </section>
   `;
@@ -965,12 +980,12 @@ function renderInteractiveSection(section) {
 function renderFormalSection(section, concepts) {
   return `
     <section class="section-band lesson-page-section" id="${section.id}-formal">
-      <h2>定理概念</h2>
+      <h2>${window.LAI18n.pick("定理概念", "Definitions and theorems")}</h2>
       ${concepts.length ? `<p>${concepts.map((concept) => `<span class="term-chip">${concept.label}</span> ${concept.text}`).join(" ")}</p>` : ""}
       ${concepts.length ? renderConceptStrip(concepts) : ""}
       <div class="script-panel textbook-panel">
-        <h3>${section.textbookSection || section.title} · ${section.textbook?.reference || "北大版《高等代数》"}</h3>
-        ${section.textbook?.page ? `<p>页码：${section.textbook.page}</p>` : ""}
+        <h3>${section.textbookSection || section.title} · ${section.textbook?.reference || window.LAI18n.pick("北大版《高等代数》", "Peking University edition of Advanced Algebra")}</h3>
+        ${section.textbook?.page ? `<p>${window.LAI18n.pick("页码：", "Page: ")}${section.textbook.page}</p>` : ""}
         <ul>${(section.textbook?.items || []).map((item) => `<li>${item}</li>`).join("")}</ul>
       </div>
     </section>
@@ -981,14 +996,14 @@ function renderExampleSection(section) {
   if (!section.example) return "";
   return `
     <section class="section-band lesson-page-section" id="${section.id}-example">
-      <h2>代表例题</h2>
+      <h2>${window.LAI18n.pick("代表例题", "Worked example")}</h2>
       <details class="example-box">
         <summary>${section.example.title}</summary>
         <div class="disclose-panel">
           <div class="disclose-panel-inner">
             <div class="example-question">${section.example.question}</div>
             <div class="example-answer">
-              <h4>答案与分析</h4>
+              <h4>${window.LAI18n.pick("答案与分析", "Solution and explanation")}</h4>
               ${renderExampleSteps(section.example)}
             </div>
           </div>
@@ -1003,7 +1018,7 @@ function renderSelfTestSection(section) {
   if (!items.length) return "";
   return `
     <section class="section-band lesson-page-section" id="${section.id}-quiz">
-      <h2>自测</h2>
+      <h2>${window.LAI18n.pick("自测", "Check your understanding")}</h2>
       <div class="self-test-list">
         ${items
           .map((item, index) =>
@@ -1153,7 +1168,7 @@ function bindCompleteButtons() {
   document.querySelectorAll("[data-complete]").forEach((button) => {
     const id = button.dataset.complete;
     button.classList.toggle("is-done", state.completed.has(id));
-    button.textContent = state.completed.has(id) ? "已掌握" : "标记掌握";
+    button.textContent = state.completed.has(id) ? window.LAI18n.pick("已掌握", "Completed") : window.LAI18n.pick("标记掌握", "Mark as complete");
     button.onclick = () => {
       if (state.completed.has(id)) state.completed.delete(id);
       else state.completed.add(id);
@@ -1174,7 +1189,7 @@ function buildPageToc() {
   }
 
   els.toc.innerHTML = `
-    <div class="page-toc-title">本页目录</div>
+    <div class="page-toc-title">${window.LAI18n.pick("本页目录", "On this page")}</div>
     ${headings
       .map((section) => {
         const title = section.querySelector("h2")?.textContent || section.id;
@@ -1287,7 +1302,7 @@ function updateProgressUI() {
     const isDone = state.completed.has(link.dataset.sectionLink);
     link.classList.toggle("is-done", isDone);
     const status = link.querySelector(".section-status");
-    if (status) status.textContent = isDone ? "已掌握" : "未掌握";
+    if (status) status.textContent = isDone ? window.LAI18n.pick("已掌握", "Completed") : window.LAI18n.pick("未掌握", "Not completed");
   });
 
   document.querySelectorAll(".chapter-group").forEach((group) => {
@@ -1303,7 +1318,7 @@ function updateProgressUI() {
     }
     badge.textContent = done ? `${done}/${links.length}` : "";
     badge.classList.toggle("is-complete", done === links.length);
-    if (done) badge.setAttribute("aria-label", `已掌握 ${done} 节，共 ${links.length} 节`);
+    if (done) badge.setAttribute("aria-label", window.LAI18n.english ? `${done} of ${links.length} sections complete` : `已掌握 ${done} 节，共 ${links.length} 节`);
     else badge.removeAttribute("aria-label");
   });
 }

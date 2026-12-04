@@ -1,0 +1,22 @@
+.topbar-language {
+  color: var(--text);
+  font-size: 0.8rem;
+  text-decoration: none;
+  white-space: nowrap;
+  padding-inline: 0.5rem;
+}
+.topbar-language:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+html[lang="en"] main { text-align: start; }
+html[lang="en"] .home-headline-fixed,
+html[lang="en"] .home-word-cn {
+  font-size: clamp(30px, 5vw, 72px);
+  letter-spacing: 0;
+  white-space: normal;
+  max-width: min(89vw, 15ch);
+}
+html[lang="en"] .home-word-en { display: none; }
+html[lang="en"] body .lesson-cover h1 {
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}

@@ -629,7 +629,7 @@
       count.append(countStrong, document.createTextNode(" 个结果"));
       const context = document.createElement("div");
       context.className = "search-results-context";
-      context.textContent = response.total > response.results.length ? `显示前 ${response.results.length} 项` : "全课程内容";
+      context.textContent = response.total > response.results.length ? (window.LAI18n.english ? `Showing the first ${response.results.length}` : `显示前 ${response.results.length} 项`) : window.LAI18n.pick("全课程内容", "Entire course");
       header.append(count, context);
       resultsBody.append(header);
 
@@ -638,9 +638,9 @@
         empty.className = "search-empty-state";
         const kicker = document.createElement("span");
         kicker.className = "search-empty-kicker";
-        kicker.textContent = "没有匹配结果";
+        kicker.textContent = window.LAI18n.pick("没有匹配结果", "No results");
         const hint = document.createElement("p");
-        hint.textContent = "换一个更短的概念或关键词试试。";
+        hint.textContent = window.LAI18n.pick("换一个更短的概念或关键词试试。", "Try a shorter term or a different keyword.");
         empty.append(kicker, hint);
         resultsBody.append(empty);
         this.setResultsTarget(true);
@@ -663,7 +663,7 @@
         const headingText = document.createElement("span");
         appendHighlightedText(headingText, items[0].chapterTitle, value);
         const headingCount = document.createElement("small");
-        headingCount.textContent = `${items.length} 项`;
+        headingCount.textContent = `${items.length} ${window.LAI18n.pick("项", "matches")}`;
         heading.append(headingText, headingCount);
 
         const list = document.createElement("ul");
@@ -682,7 +682,7 @@
           const breadcrumb = document.createElement("span");
           breadcrumb.className = "search-result-breadcrumb";
           appendHighlightedText(breadcrumb, result.chapterTitle, value);
-          if (result.sectionTitle && result.sectionTitle !== "章节导览") {
+          if (result.sectionTitle && result.sectionTitle !== window.LAI18n.pick("章节导览", "Chapter overview")) {
             breadcrumb.append(document.createTextNode(" / "));
             appendHighlightedText(
               breadcrumb,

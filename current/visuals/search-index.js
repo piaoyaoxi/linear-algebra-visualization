@@ -220,22 +220,22 @@
         chapterId: chapter.id,
         chapterTitle: cleanText(chapter.title),
         chapterIndex,
-        sectionTitle: section ? cleanText(section.navTitle || section.title || section) : "章节导览",
+        sectionTitle: section ? cleanText(section.navTitle || section.title || section) : window.LAI18n.pick("章节导览", "Chapter overview"),
         sectionNumber: section && typeof section === "object" ? cleanText(section.number) : "",
         sectionIndex,
         subIndex,
       });
     };
 
-    const guide = { id: "guide", title: "导学" };
+    const guide = { id: "guide", title: window.LAI18n.pick("导学", "Study Guide") };
     jobs.push(() => pushEntry({
       chapter: guide,
       chapterIndex: -1,
       section: null,
       sectionIndex: -1,
       kind: "chapter",
-      title: "导学",
-      text: "如何使用 学习路线 从第一节开始",
+      title: window.LAI18n.pick("导学", "Study Guide"),
+      text: window.LAI18n.pick("如何使用 学习路线 从第一节开始", "How to use this site; course outline; start at Section 1"),
       href: "#guide",
     }));
 

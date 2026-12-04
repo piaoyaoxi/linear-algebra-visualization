@@ -235,7 +235,7 @@
   }
 
   function labShell(root, { title, task }) {
-    root.innerHTML = `<h2>${window.LAI18n.pick("交互实验", "Interactive experiment")}</h2>`;
+    root.innerHTML = `<h2>交互实验</h2>`;
     const lab = el("section", "ch7l-lab");
     lab.innerHTML = `<header class="ch7l-head"><h3>${title}</h3><p>${task}</p></header>`;
     root.append(lab);
@@ -264,24 +264,24 @@
       prefix: "ch7l",
       question: spec.question,
       options: spec.options,
-      actHint: spec.actHint || window.LAI18n.pick("记下了你的猜测。现在动手操作，结论随后出现。", "Prediction recorded. Try the experiment to reveal the result."),
+      actHint: spec.actHint || "记下了你的猜测。现在动手操作，结论随后出现。",
       // the box only points to the conclusion below it, which carries the verdict
       verdict: ({ ok, unsure, lead }) =>
         unsure
-          ? `<span class="ch7l-ok">${lead}${window.LAI18n.pick("，结论见下方。", ". See the result below.")}</span>`
+          ? `<span class="ch7l-ok">${lead}，结论见下方。</span>`
           : ok
-            ? `<span class="ch7l-ok">${window.LAI18n.pick("✓ 猜对了，结论见下方。", "✓ Correct. See the result below.")}</span>`
-            : `<span class="ch7l-bad">${window.LAI18n.pick("× 再看看图，结论见下方。", "× Take another look. See the result below.")}</span>`,
+            ? `<span class="ch7l-ok">✓ 猜对了，结论见下方。</span>`
+            : `<span class="ch7l-bad">× 再看看图，结论见下方。</span>`,
       onPick: ({ index, unsure }) => memory.set(spec.question, { text: gate.options[index].text, unsure, revealed: false }),
       onReveal: ({ ok, unsure, lead, option }) => {
         const saved = memory.get(spec.question);
         if (saved) saved.revealed = true;
         const verdict = unsure
-          ? `<span class="ch7l-ok">${lead}${window.LAI18n.pick("。", ".")}</span>`
+          ? `<span class="ch7l-ok">${lead}。</span>`
           : ok
-            ? `<span class="ch7l-ok">${window.LAI18n.pick("猜对了。", "Correct.")}</span>`
-            : `<span class="ch7l-bad">${window.LAI18n.pick("再看看图。", "Take another look at the diagram.")}</span>${option.why ? ` ${option.why}` : ""}`;
-        resultBox.innerHTML = `<strong>${window.LAI18n.pick("结论", "Result")}</strong><p>${verdict}</p><p>${spec.conclusion}</p>`;
+            ? `<span class="ch7l-ok">猜对了。</span>`
+            : `<span class="ch7l-bad">再看看图。</span>${option.why ? ` ${option.why}` : ""}`;
+        resultBox.innerHTML = `<strong>结论</strong><p>${verdict}</p><p>${spec.conclusion}</p>`;
         resultBox.hidden = false;
         if (restoring) queueMicrotask(() => spec.onReveal?.());
         else spec.onReveal?.();
@@ -373,11 +373,11 @@
     const canvas = el("canvas", "ch7p-canvas");
     canvas.tabIndex = 0;
     canvas.setAttribute("role", "img");
-    canvas.setAttribute("aria-label", options.label || window.LAI18n.pick("平面上的向量图", "Vectors in the plane"));
+    canvas.setAttribute("aria-label", options.label || "平面上的向量图");
     wrap.append(canvas);
     if (options.hint !== "") {
       const hint = el("div", "ch7p-hint");
-      hint.textContent = options.hint || window.LAI18n.pick("拖动圆点", "Drag the handles");
+      hint.textContent = options.hint || "拖动圆点";
       wrap.append(hint);
     }
     if (options.title) {
@@ -850,7 +850,7 @@
         keyed = h ? handles.filter((x) => !x.hidden?.()).indexOf(h) : -1;
         render();
       },
-      help: window.LAI18n.pick("方向键移动圆点，Enter 键换下一个圆点", "Use the arrow keys to move a handle. Press Enter to select the next one."),
+      help: "方向键移动圆点，Enter 键换下一个圆点",
     });
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
@@ -902,11 +902,11 @@
       const make = window.Ch7Figures?.[key];
       return make ? `<figure class="ch7l-figure">${make()}</figure>` : "";
     };
-    root.innerHTML = `<h2>${window.LAI18n.pick("定理与方法", "Theorems and methods")}</h2><div class="ch7l-formal">${f.blocks
+    root.innerHTML = `<h2>定理与方法</h2><div class="ch7l-formal">${f.blocks
       .map(
         (b) => `<article class="ch7l-theorem"><h3>${b.title}</h3>${b.tex ? `<div class="ch7l-theorem-math">${texD(b.tex)}</div>` : ""}${b.figure ? figure(b.figure) : ""}${b.text ? `<p>${b.text}</p>` : ""}</article>`,
       )
-      .join("")}${f.pitfalls?.length ? `<div class="ch7l-pitfalls"><h3>${window.LAI18n.pick("容易错在哪里", "Common pitfalls")}</h3><ul>${f.pitfalls.map((p) => `<li>${p}</li>`).join("")}</ul></div>` : ""}</div>`;
+      .join("")}${f.pitfalls?.length ? `<div class="ch7l-pitfalls"><h3>容易错在哪里</h3><ul>${f.pitfalls.map((p) => `<li>${p}</li>`).join("")}</ul></div>` : ""}</div>`;
   }
 
   /*

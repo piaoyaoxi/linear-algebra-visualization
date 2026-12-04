@@ -194,28 +194,28 @@
     {
       host: ".ch1-section-gcd-polynomials",
       panels: [".ch1-stairs-card", ".ch1-euclid-panel", ".ch1-bezout-panel"],
-      labels: ["余式次数", "每一步", "倒着代回"],
+      labels: window.LAI18n?.english ? ["Remainder degree", "Each step", "Back-substitution"] : ["余式次数", "每一步", "倒着代回"],
       start: 1,
     },
     {
       host: ".ch1-section-polynomial-divisibility",
       panels: [".ch1-ld-focus", ".ch1-stairs-card"],
-      labels: ["这一步", "余式次数"],
+      labels: window.LAI18n?.english ? ["This step", "Remainder degree"] : ["这一步", "余式次数"],
     },
     {
       host: ".ch1-section-multiple-factors",
       panels: [".ch1-panel > .ch1-equation-grid", [".ch1-panel > h4", ".ch1-panel > .ch1-table-wrap"]],
-      labels: ["f、f′ 与 gcd", "各阶导数"],
+      labels: window.LAI18n?.english ? ["f, f′, and gcd", "Successive derivatives"] : ["f、f′ 与 gcd", "各阶导数"],
     },
     {
       host: ".ch1-section-multivariate-polynomials",
       panels: [".ch1-multivariate-inspector", ".ch1-multivariate-module"],
-      labels: ["当前格点", "按次数分层"],
+      labels: window.LAI18n?.english ? ["Selected grid point", "Group by degree"] : ["当前格点", "按次数分层"],
     },
     {
       host: ".ch3-lab:has(> .ch3-resultant-steps)",
       panels: [1, 2, 3, 4].map((i) => `.ch3-resultant-steps > section:nth-of-type(${i})`),
-      labels: ["1 整理", "2 矩阵", "3 结式", "4 候选根"],
+      labels: window.LAI18n?.english ? ["1 Arrange", "2 Matrix", "3 Resultant", "4 Candidate roots"] : ["1 整理", "2 矩阵", "3 结式", "4 候选根"],
       follow: ".is-current",
     },
   ];

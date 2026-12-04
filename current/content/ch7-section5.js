@@ -43,10 +43,10 @@
       title: en ? "Example: Compute Aⁿ by diagonalizing" : "例题：用对角化求 Aⁿ",
       question: en ? `Find ${texInline(String.raw`A^n`)} for ${texInline(String.raw`A=\begin{pmatrix}4&1\\2&3\end{pmatrix}`)}.` : `${texInline(String.raw`A=\begin{pmatrix}4&1\\2&3\end{pmatrix}`)}，求 ${texInline("A^n")}。`,
       choices: [
-        { correct: true, text: texInline(String.raw`${en ? "" : "A^n="}\tfrac13\begin{pmatrix}2\cdot5^n+2^n&5^n-2^n\\${en ? String.raw`2(5^n-2^n)` : String.raw`2\cdot5^n-2\cdot2^n`}&5^n+2\cdot2^n\end{pmatrix}`) },
+        { correct: true, text: texInline(en ? String.raw`\tfrac13\begin{pmatrix}2\cdot5^n+2^n&5^n-2^n\\2(5^n-2^n)&5^n+2\cdot2^n\end{pmatrix}` : String.raw`A^n=\tfrac13\begin{pmatrix}2\cdot5^n+2^n&5^n-2^n\\2\cdot5^n-2\cdot2^n&5^n+2\cdot2^n\end{pmatrix}`) },
         { text: texInline(String.raw`${en ? "" : "A^n="}\begin{pmatrix}4^n&1\\2&3^n\end{pmatrix}`) },
         { text: texInline(String.raw`${en ? "" : "A^n="}\begin{pmatrix}5^n&0\\0&2^n\end{pmatrix}`) },
-        { text: texInline(String.raw`${en ? "" : "A^n="}\tfrac13\begin{pmatrix}2\cdot2^n+5^n&2^n-5^n\\${en ? String.raw`2(2^n-5^n)` : String.raw`2\cdot2^n-2\cdot5^n`}&2^n+2\cdot5^n\end{pmatrix}`) },
+        { text: texInline(en ? String.raw`\tfrac13\begin{pmatrix}2\cdot2^n+5^n&2^n-5^n\\2(2^n-5^n)&2^n+2\cdot5^n\end{pmatrix}` : String.raw`A^n=\tfrac13\begin{pmatrix}2\cdot2^n+5^n&2^n-5^n\\2\cdot2^n-2\cdot5^n&2^n+2\cdot5^n\end{pmatrix}`) },
       ],
       steps: [
         en ? `Factor the characteristic polynomial: ${texInline(String.raw`|\lambda E-A|=(\lambda-4)(\lambda-3)-2=(\lambda-5)(\lambda-2)`)}.` : `${texInline(String.raw`|\lambda E-A|=(\lambda-4)(\lambda-3)-2=(\lambda-5)(\lambda-2)`)}。`,

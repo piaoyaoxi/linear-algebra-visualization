@@ -259,7 +259,7 @@ for (const viewport of viewports) {
   for (const theme of themes) {
     for (const section of sections) {
       consoleErrors.length = pageErrors.length = failed.length = 0;
-      await page.goto(`${baseUrl}/learn.html#ch1/${section}`, { waitUntil: "networkidle" });
+      await page.goto(`${baseUrl}/learn.html?lang=zh#ch1/${section}`, { waitUntil: "networkidle" });
       await page.locator(`#${section}-formal`).waitFor({ state: "visible" });
       if ((theme === "dark") !== Boolean(await page.locator("body.dark").count())) await page.locator("#themeToggle").click();
       const formal = await page.evaluate((id) => {
@@ -313,7 +313,7 @@ for (const viewport of viewports) {
 }
 
 const regression = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-await regression.goto(`${baseUrl}/learn.html#ch4/matrix-language`, { waitUntil: "networkidle" });
+await regression.goto(`${baseUrl}/learn.html?lang=zh#ch4/matrix-language`, { waitUntil: "networkidle" });
 ensure(await regression.locator("#matrix-language-formal").count(), "Chapter 4 regression failed");
 await regression.screenshot({ path: path.join(outputDir, "regression-ch4-matrix-language.png"), fullPage: true });
 await regression.close();

@@ -9,7 +9,7 @@ const plainText = (s) => s.replace(/[\u2005\u00a0]/g, " ");
 // student predicts, responds to its controls after the prediction, and opens
 // the conclusion only after predicting and acting; the page never scrolls
 // sideways; the sidebar keeps every chapter.
-const base = process.env.CH8_BASE_URL || "http://127.0.0.1:4173/learn.html";
+const base = process.env.CH8_BASE_URL || "http://127.0.0.1:4173/learn.html?lang=zh";
 const evidence = process.env.CH8_EVIDENCE || "test-results/ch8-browser-evidence";
 await mkdir(evidence, { recursive: true });
 const forbidden = ["正在开发", "占位", "即将制作", "待完善", "待补充", "原型", "观察顺序", "实验结束前回答"];

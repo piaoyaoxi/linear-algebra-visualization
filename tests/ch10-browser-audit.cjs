@@ -6,7 +6,7 @@ const { chromium } = require("playwright");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const baseURL = process.env.AUDIT_BASE_URL || "http://127.0.0.1:4173/learn.html";
+const baseURL = process.env.AUDIT_BASE_URL || "http://127.0.0.1:4173/learn.html?lang=zh";
 const outputDir = process.env.AUDIT_OUTPUT_DIR || path.join(process.cwd(), "artifacts", "ch10-browser-audit");
 fs.mkdirSync(outputDir, { recursive: true });
 

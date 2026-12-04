@@ -26,7 +26,7 @@ function browserErrors(page) {
 }
 
 async function openLesson(page, id) {
-  await page.goto(`http://127.0.0.1:4173/learn.html#ch2/${id}`, { waitUntil: "networkidle" });
+  await page.goto(`http://127.0.0.1:4173/learn.html?lang=zh#ch2/${id}`, { waitUntil: "networkidle" });
   await expect(page.locator("#mainContent .lesson-cover h1")).toBeVisible();
   await expect(page.locator(`#${id}-formal .ch2-formal`)).toBeVisible();
   await expect(page.locator(`#${id}-interactive .ch2-lab`).first()).toBeVisible();
@@ -240,7 +240,7 @@ test.describe("Chapter 2 desktop visual system", () => {
     await openLesson(page, "laplace-and-product");
     await page.locator('[data-prod-lab] .ch3l-predict-options > button').first().click();
     await page.locator('[data-prod-preset="doubleMirror"]').click();
-    await page.goto("http://127.0.0.1:4173/learn.html#ch4/matrix-language", { waitUntil: "networkidle" });
+    await page.goto("http://127.0.0.1:4173/learn.html?lang=zh#ch4/matrix-language", { waitUntil: "networkidle" });
     await expect(page.locator("#mainContent .lesson-cover h1")).toContainText("矩阵概念");
     await expect(page.locator('[class*="ch2-"], [data-prod]')).toHaveCount(0);
     expect(errors).toEqual([]);

@@ -3,7 +3,7 @@
 // after clicking a few lab buttons. Needs `npx playwright install webkit`.
 // Usage: SITE_BASE=http://127.0.0.1:PORT/learn.html [ONLY=regex] [WIDTHS=375,390] [MAX=6] node webkit-overflow-scan.mjs
 const pw = await import(process.env.PW || "playwright");
-const base = process.env.SITE_BASE || "http://127.0.0.1:4173/learn.html";
+const base = process.env.SITE_BASE || "http://127.0.0.1:4173/learn.html?lang=zh";
 const only = process.env.ONLY ? new RegExp(process.env.ONLY) : null;
 const widths = (process.env.WIDTHS || "375,390").split(",").map(Number);
 const MAX = Number(process.env.MAX || 6);

@@ -269,7 +269,7 @@
         }
 
         if (!section || typeof section !== "object") return;
-        const sectionTitle = section.navTitle || section.title || section.textbookSection || `第 ${sectionIndex + 1} 节`;
+        const sectionTitle = section.navTitle || section.title || section.textbookSection || (window.LAI18n.english ? `Section ${sectionIndex + 1}` : `第 ${sectionIndex + 1} 节`);
         // One searchable destination per real route. Nested concepts, examples and self-tests
         // still participate in the full-text match, but do not create dozens of duplicate links
         // to the same section. Each field is read by a job of its own: reading it renders its
@@ -284,6 +284,14 @@
           .filter((key) => !["number", "navTitle", "title", "textbookSection"].includes(key) && !nonStudentTextKeys.has(key))
           .forEach((key) =>
             jobs.push(() => {
+              // Section-local translations must not leak into Chinese search or index hidden answers.
+              if (key === "englishExtras") {
+                if (!window.LAI18n.english) return;
+                const extras = section[key];
+                collect(extras?.ponders?.map((entry) => entry.q), parts);
+                collect(extras?.figures?.map((entry) => entry.caption), parts);
+                return;
+              }
               // exercises stand in for the self-test only when a section has no quiz
               if (key === "exercises" && section.quiz?.length) return;
               collect(section[key], parts, key);

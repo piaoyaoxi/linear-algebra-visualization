@@ -8,7 +8,7 @@ import fs from "node:fs";
 const pw = await import(process.env.PW || "playwright");
 const { chromium } = pw;
 
-const base = process.env.SITE_BASE || "http://127.0.0.1:4173/learn.html";
+const base = process.env.SITE_BASE || "http://127.0.0.1:4173/learn.html?lang=zh";
 const only = process.env.ONLY ? new RegExp(process.env.ONLY) : null;
 const widths = (process.env.WIDTHS || "390,1280").split(",").map(Number);
 const out = process.env.OUT || "";

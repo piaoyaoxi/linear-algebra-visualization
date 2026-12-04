@@ -3,7 +3,7 @@
 // MAX visible enabled buttons of the lesson, measuring every visible formula after each click.
 // Usage: SITE_BASE=http://127.0.0.1:PORT/learn.html [ONLY=regex] [MAX=14] node contrast-scan-deep.mjs
 const { chromium } = await import(process.env.PW || "playwright");
-const base = process.env.SITE_BASE || "http://127.0.0.1:4173/learn.html";
+const base = process.env.SITE_BASE || "http://127.0.0.1:4173/learn.html?lang=zh";
 const only = process.env.ONLY ? new RegExp(process.env.ONLY) : null;
 const MAX = Number(process.env.MAX || 14);
 const b = await chromium.launch();

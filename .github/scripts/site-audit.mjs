@@ -11,7 +11,7 @@ import { chromium } from "playwright";
 //   binbreak — an inline formula that wraps right after + − × … although the part between
 //              two relations fits on a line (a part longer than the line: a warning);
 //   cjkmath  — Chinese punctuation（，。：；、！？）inside a formula: reported as a warning for now.
-const base = process.env.SITE_BASE || "http://127.0.0.1:4173/learn.html";
+const base = process.env.SITE_BASE || "http://127.0.0.1:4173/learn.html?lang=zh";
 const shots = process.env.SITE_SHOTS || "/tmp/site-audit";
 fs.mkdirSync(shots, { recursive: true });
 const forbidden = ["正在开发", "占位", "即将制作", "待完善", "待补充", "原型版本", "开发进度"];
@@ -154,7 +154,13 @@ async function auditRoute(page, route, width, errors) {
   await page.goto(`${base}#${route}`, { waitUntil: "networkidle" });
   await page.waitForTimeout(400);
   await page.evaluate(() => document.querySelectorAll("main details").forEach((d) => (d.open = true)));
-  await page.waitForTimeout(150);
+  // Opening a solution can load a new font face and schedules another typesetting
+  // batch. Measure the finished inline math rather than racing that batch on busy runners.
+  await page.waitForFunction(() => {
+    if (document.fonts?.status === "loading") return false;
+    return [...document.querySelectorAll("main .katex > .katex-html:not([data-la-grouped])")]
+      .every((html) => html.closest(".katex-display") || !html.getBoundingClientRect().width);
+  });
   const report = await page.evaluate(
     async ({ forbidden, LEAK_RATIO, checkLeaks }) => {
       const problems = [];

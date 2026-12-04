@@ -3,7 +3,7 @@ import { mkdir } from "node:fs/promises";
 // the page sets a quarter-em gap (U+2005) beside formulas and Latin words: read it as a space
 const plainText = (s) => s.replace(/[\u2005\u00a0]/g, " ");
 
-const base = "http://127.0.0.1:4173/learn.html";
+const base = "http://127.0.0.1:4173/learn.html?lang=zh";
 const shotDir = "/tmp/ch5-shots";
 const sections = [
   "quadratic-matrix",

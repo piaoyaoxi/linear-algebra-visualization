@@ -4,7 +4,7 @@
 // Usage: SITE_BASE=http://127.0.0.1:PORT/learn.html [ONLY=regex] [WAIT=ms] node contrast-scan.mjs
 // Run from the repo root after npm i --no-save playwright (or set PW to its index.mjs path).
 const { chromium } = await import(process.env.PW || "playwright");
-const base = process.env.SITE_BASE || "http://127.0.0.1:4173/learn.html";
+const base = process.env.SITE_BASE || "http://127.0.0.1:4173/learn.html?lang=zh";
 const only = process.env.ONLY ? new RegExp(process.env.ONLY) : null;
 const wait = Number(process.env.WAIT || 1500); // shorter waits catch content still fading in
 const b = await chromium.launch();

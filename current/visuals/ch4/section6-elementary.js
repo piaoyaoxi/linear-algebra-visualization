@@ -12,6 +12,7 @@
  * Overrides the step-only renderer registered in core-presentation.js.
  */
 (() => {
+  const tr = (zh, en) => window.LAI18n?.english ? en : zh;
   const tex = (s) => (window.texInline ? window.texInline(s) : s);
   const texD = (s) => (window.texDisplay ? window.texDisplay(s) : s);
   const reduceMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -51,12 +52,12 @@
 
   /* Elementary operations on 2x2. */
   function elementary(op) {
-    if (op.type === "swap") return { E: [[0, 1], [1, 0]], label: "R_1\\leftrightarrow R_2", inv: "R_1\\leftrightarrow R_2", geo: `关于直线 ${tex("y=x")} 的反射`, det: -1 };
+    if (op.type === "swap") return { E: [[0, 1], [1, 0]], label: "R_1\\leftrightarrow R_2", inv: "R_1\\leftrightarrow R_2", geo: tr(`关于直线 ${tex("y=x")} 的反射`, `Reflection across the line ${tex("y=x")}`), det: -1 };
     if (op.type === "scale") {
       const E = op.row === 0 ? [[op.k, 0], [0, 1]] : [[1, 0], [0, op.k]];
       const axis = op.row === 0 ? "x" : "y";
       const times = tex(fmt(Math.abs(op.k)));
-      return { E, label: `R_${op.row + 1}\\leftarrow ${fmt(op.k)}R_${op.row + 1}`, inv: `R_${op.row + 1}\\leftarrow ${fmt(1 / op.k)}R_${op.row + 1}`, geo: Math.abs(op.k) === 1 ? (op.k < 0 ? `沿 ${tex(axis)} 方向翻转，长度不变` : "每个点都不动") : op.k < 0 ? `沿 ${tex(axis)} 方向伸缩 ${times} 倍并翻转` : `沿 ${tex(axis)} 方向伸缩 ${times} 倍`, det: op.k };
+      return { E, label: `R_${op.row + 1}\\leftarrow ${fmt(op.k)}R_${op.row + 1}`, inv: `R_${op.row + 1}\\leftarrow ${fmt(1 / op.k)}R_${op.row + 1}`, geo: Math.abs(op.k) === 1 ? (op.k < 0 ? tr(`沿 ${tex(axis)} 方向翻转，长度不变`, `Reflect across the other axis, reversing the ${tex(axis)}-coordinate without changing lengths.`) : tr("每个点都不动", "Every point stays fixed.")) : op.k < 0 ? tr(`沿 ${tex(axis)} 方向伸缩 ${times} 倍并翻转`, `Scale the ${tex(axis)}-coordinate by ${times} and reverse its sign.`) : tr(`沿 ${tex(axis)} 方向伸缩 ${times} 倍`, `Scale the ${tex(axis)}-coordinate by ${times}.`), det: op.k };
     }
     // add: R_i <- R_i + c R_j
     const E = [[1, 0], [0, 1]];
@@ -64,7 +65,7 @@
     const moving = op.row === 0 ? "x" : "y";
     const by = op.row === 0 ? "y" : "x";
     const sign = op.c < 0 ? "-" : "+";
-    return { E, label: `R_${op.row + 1}\\leftarrow R_${op.row + 1}${sign}${Math.abs(op.c) === 1 ? "" : fmt(Math.abs(op.c))}R_${2 - op.row}`, inv: `R_${op.row + 1}\\leftarrow R_${op.row + 1}${op.c < 0 ? "+" : "-"}${Math.abs(op.c) === 1 ? "" : fmt(Math.abs(op.c))}R_${2 - op.row}`, geo: `剪切：每个点的 ${tex(moving)} 坐标加上 ${tex(coef(op.c, by))}`, det: 1 };
+    return { E, label: `R_${op.row + 1}\\leftarrow R_${op.row + 1}${sign}${Math.abs(op.c) === 1 ? "" : fmt(Math.abs(op.c))}R_${2 - op.row}`, inv: `R_${op.row + 1}\\leftarrow R_${op.row + 1}${op.c < 0 ? "+" : "-"}${Math.abs(op.c) === 1 ? "" : fmt(Math.abs(op.c))}R_${2 - op.row}`, geo: tr(`剪切：每个点的 ${tex(moving)} 坐标加上 ${tex(coef(op.c, by))}`, `Shear: add ${tex(coef(op.c, by))} to the ${tex(moving)}-coordinate of each point.`), det: 1 };
   }
 
   /*
@@ -235,10 +236,10 @@
 
   /* A = [[2,1],[1,1]] = E₄E₃E₂E₁: E₁ acts first, every later step multiplies on the left. */
   const BUILD = [
-    { op: { type: "scale", row: 1, k: 0.5 }, why: `先把 ${tex("y")} 方向压成一半` },
-    { op: { type: "scale", row: 0, k: 2 }, why: `再把 ${tex("x")} 方向拉长 2 倍` },
-    { op: { type: "add", row: 0, c: 2 }, why: `水平剪切：${tex("x")} 坐标加上 ${tex("2y")}` },
-    { op: { type: "add", row: 1, c: 0.5 }, why: `竖直剪切：${tex("y")} 坐标加上 ${tex("x/2")}` },
+    { op: { type: "scale", row: 1, k: 0.5 }, why: tr(`先把 ${tex("y")} 方向压成一半`, `First halve the ${tex("y")}-coordinate.`) },
+    { op: { type: "scale", row: 0, k: 2 }, why: tr(`再把 ${tex("x")} 方向拉长 2 倍`, `Then double the ${tex("x")}-coordinate.`) },
+    { op: { type: "add", row: 0, c: 2 }, why: tr(`水平剪切：${tex("x")} 坐标加上 ${tex("2y")}`, `Horizontal shear: add ${tex("2y")} to the ${tex("x")}-coordinate.`) },
+    { op: { type: "add", row: 1, c: 0.5 }, why: tr(`竖直剪切：${tex("y")} 坐标加上 ${tex("x/2")}`, `Vertical shear: add ${tex("x/2")} to the ${tex("y")}-coordinate.`) },
   ];
   const TARGET = [[2, 1], [1, 1]];
   // the region x ∈ [−0.6, 4], y ∈ [−0.5, 2.5] holds every image of the chain and its name
@@ -269,14 +270,14 @@
     // Picture first: the lab sits above the theorem block.
     const formal = page?.querySelector("#elementary-matrices-formal");
     if (formal && formal.compareDocumentPosition(root) & Node.DOCUMENT_POSITION_FOLLOWING) formal.before(root);
-    root.innerHTML = `<h2>交互实验</h2>
+    root.innerHTML = `<h2>${tr("交互实验", "Interactive Lab")}</h2>
       <section class="ch3l-lab el6-lab">
-        <header class="ch3l-head"><h3>初等矩阵在平面上做什么</h3><p data-el-task></p></header>
+        <header class="ch3l-head"><h3>${tr("初等矩阵在平面上做什么", "What Elementary Matrices Do to the Plane")}</h3><p data-el-task></p></header>
         <div class="ch3l-toolbar" data-el-modes></div>
         <div data-el-gate="single"></div>
         <div data-el-gate="build" hidden></div>
         <div class="ch3l-body">
-          <div class="el6-stage"><canvas class="el6-canvas" aria-label="初等矩阵作用下的网格"></canvas></div>
+          <div class="el6-stage"><canvas class="el6-canvas" aria-label="${tr("初等矩阵作用下的网格", "Grid transformed by an elementary matrix")}"></canvas></div>
           <aside class="ch3l-side" data-el-side></aside>
         </div>
       </section>`;
@@ -322,9 +323,9 @@
     function singleSide() {
       const typeBtn = (t, l) => `<button type="button" class="ch3l-chip${state.op.type === t ? " is-active" : ""}" data-type="${t}">${l}</button>`;
       let param = "";
-      if (state.op.type === "scale") param = `<label class="ch3l-range"><span>${tex("k")}</span><input type="range" min="-2" max="3" step="0.5" value="${state.op.k}" data-k /><b>${txt(state.op.k)}</b></label><div class="ch3l-actions">${[0, 1].map((r) => `<button type="button" class="ch3l-chip${state.op.row === r ? " is-active" : ""}" data-row="${r}">第 ${r + 1} 行</button>`).join("")}</div>`;
+      if (state.op.type === "scale") param = `<label class="ch3l-range"><span>${tex("k")}</span><input type="range" min="-2" max="3" step="0.5" value="${state.op.k}" data-k /><b>${txt(state.op.k)}</b></label><div class="ch3l-actions">${[0, 1].map((r) => `<button type="button" class="ch3l-chip${state.op.row === r ? " is-active" : ""}" data-row="${r}">${tr(`第 ${r + 1} 行`, `Row ${r + 1}`)}</button>`).join("")}</div>`;
       if (state.op.type === "add") param = `<label class="ch3l-range"><span>${tex("c")}</span><input type="range" min="-2" max="2" step="0.5" value="${state.op.c}" data-c /><b>${txt(state.op.c)}</b></label><div class="ch3l-actions">${[1, 0].map((r) => `<button type="button" class="ch3l-chip${state.op.row === r ? " is-active" : ""}" data-row="${r}">${tex(r === 1 ? "R_2\\leftarrow R_2+cR_1" : "R_1\\leftarrow R_1+cR_2")}</button>`).join("")}</div>`;
-      side.innerHTML = `<div class="ch3l-card"><h4>选择一次行变换</h4><div class="ch3l-actions">${typeBtn("swap", "换行")}${typeBtn("scale", "倍乘")}${typeBtn("add", "倍加")}</div>${param}</div>
+      side.innerHTML = `<div class="ch3l-card"><h4>${tr("选择一次行变换", "Choose a row operation")}</h4><div class="ch3l-actions">${typeBtn("swap", tr("换行", "Swap rows"))}${typeBtn("scale", tr("倍乘", "Scale a row"))}${typeBtn("add", tr("倍加", "Add a multiple"))}</div>${param}</div>
         <div class="ch3l-card" data-el-info></div>`;
       singleInfo();
       // every control of this view is an action: it applies the chosen P
@@ -353,9 +354,9 @@
       const e = elementary(state.op);
       // waiting at E: the effect of P stays hidden until it is applied
       const effect = waiting()
-        ? `<div class="ch3l-actions"><button type="button" class="ch3l-btn is-primary" data-apply data-la-free${single?.picked ? "" : ' disabled title="先在上方猜一猜"'}>作用 ${tex("P")}</button></div>`
-        : `<p>${e.geo}</p><p>${tex(`\\det P=${fmt(e.det)}`)}：${Math.abs(e.det) === 1 ? "单位正方形的面积不变" : `单位正方形的面积变为原来的 ${tex(fmt(Math.abs(e.det)))} 倍`}${e.det < 0 ? "，定向翻转" : ""}。</p><p class="ch3l-muted">逆变换 ${tex(e.inv)}，所以 ${tex("P")} 可逆。</p>`;
-      card.innerHTML = `<h4>对 ${tex("E")} 做 ${tex(e.label)}</h4>${texD(`E=${texM(I)}\\ \\longrightarrow\\ P=${texM(e.E)}`)}${effect}`;
+        ? `<div class="ch3l-actions"><button type="button" class="ch3l-btn is-primary" data-apply data-la-free${single?.picked ? "" : ` disabled title="${tr("先在上方猜一猜", "Make a prediction above first")}"`}>${tr("作用 ", "Apply ")}${tex("P")}</button></div>`
+        : `<p>${e.geo}</p><p>${tex(`\\det P=${fmt(e.det)}`)}${tr("：", ": ")}${Math.abs(e.det) === 1 ? tr("单位正方形的面积不变", "the unit square keeps its area") : tr(`单位正方形的面积变为原来的 ${tex(fmt(Math.abs(e.det)))} 倍`, `the unit square’s area is scaled by ${tex(fmt(Math.abs(e.det)))}`)}${e.det < 0 ? tr("，定向翻转", " and orientation reverses") : ""}${tr("。", ".")}</p><p class="ch3l-muted">${tr(`逆变换 ${tex(e.inv)}，所以 ${tex("P")} 可逆。`, `The reverse operation is ${tex(e.inv)}, so ${tex("P")} is invertible.`)}</p>`;
+      card.innerHTML = `<h4>${tr(`对 ${tex("E")} 做 ${tex(e.label)}`, `Apply ${tex(e.label)} to ${tex("E")}`)}</h4>${texD(`E=${texM(I)}\\ \\longrightarrow\\ P=${texM(e.E)}`)}${effect}`;
       card.querySelector("[data-apply]")?.addEventListener("click", () => {
         state.applied = true;
         singleInfo();
@@ -378,14 +379,14 @@
         return `<li class="${cls}">${tex(`P_${i + 1}=${texM(e.E)}`)}<small class="el6-why">${s.why}</small></li>`;
       }).join("");
       const note = k === BUILD.length
-        ? `网格到达 ${tex("A")}：${tex("A=P_4P_3P_2P_1")}，${tex("A")} 是初等矩阵的乘积。`
+        ? tr(`网格到达 ${tex("A")}：${tex("A=P_4P_3P_2P_1")}，${tex("A")} 是初等矩阵的乘积。`, `The grid has reached the image under ${tex("A")}. Since ${tex("A=P_4P_3P_2P_1")}, ${tex("A")} is a product of elementary matrices.`)
         : k === 0
-          ? `网格依次经过 ${tex("P_1")}、${tex("P_2")}、${tex("P_3")}、${tex("P_4")} 四步。`
-          : `再作用 ${BUILD.length - k} 步到达 ${tex("A")}。`;
+          ? tr(`网格依次经过 ${tex("P_1")}、${tex("P_2")}、${tex("P_3")}、${tex("P_4")} 四步。`, `The grid passes through four stages, applying ${tex("P_1")}, ${tex("P_2")}, ${tex("P_3")}, then ${tex("P_4")}.`)
+          : tr(`再作用 ${BUILD.length - k} 步到达 ${tex("A")}。`, `Steps remaining to reach ${tex("A")}: ${BUILD.length - k}.`);
       // data-la-free: this button waits for the build prediction, which this lab tracks itself
-      side.innerHTML = `<div class="ch3l-actions"><button type="button" class="ch3l-btn is-primary" data-next data-la-free${!picked || k >= BUILD.length ? " disabled" : ""}${picked ? "" : ' title="先在上方猜一猜"'}>作用下一步</button><button type="button" class="ch3l-btn" data-restart>重来</button></div>
-        <div class="ch3l-card"><h4>目标 ${tex(`A=${texM(TARGET)}`)}</h4><ol class="el6-steps">${list}</ol></div>
-        <div class="ch3l-card"><h4>当前乘积</h4>${texD(`${chainTex(k)}=${texM(chainAt(k))}`)}<p>${note}</p></div>`;
+      side.innerHTML = `<div class="ch3l-actions"><button type="button" class="ch3l-btn is-primary" data-next data-la-free${!picked || k >= BUILD.length ? " disabled" : ""}${picked ? "" : ` title="${tr("先在上方猜一猜", "Make a prediction above first")}"`}>${tr("作用下一步", "Apply Next Step")}</button><button type="button" class="ch3l-btn" data-restart>${tr("重来", "Restart")}</button></div>
+        <div class="ch3l-card"><h4>${tr("目标 ", "Target: ")}${tex(`A=${texM(TARGET)}`)}</h4><ol class="el6-steps">${list}</ol></div>
+        <div class="ch3l-card"><h4>${tr("当前乘积", "Current product")}</h4>${texD(`${chainTex(k)}=${texM(chainAt(k))}`)}<p>${note}</p></div>`;
       side.querySelector("[data-next]").addEventListener("click", () => {
         if (state.build >= BUILD.length || (buildGate && !buildGate.picked)) return;
         const done = state.build;
@@ -426,11 +427,11 @@
     }
 
     const TASKS = {
-      single: `选一种行变换，先看它把单位矩阵变成哪个 ${tex("P")}，再看 ${tex("P")} 把整张网格变成什么样。淡色网格是原来的坐标网格。`,
-      build: `可逆矩阵可以写成初等矩阵的乘积。逐步作用四个初等矩阵，看网格怎样一步步到达 ${tex("A")}。虚线是前几步的像。`,
+      single: tr(`选一种行变换，先看它把单位矩阵变成哪个 ${tex("P")}，再看 ${tex("P")} 把整张网格变成什么样。淡色网格是原来的坐标网格。`, `Choose a row operation. Apply it to the identity to get ${tex("P")}, then see how ${tex("P")} transforms the grid. The faint grid shows the original coordinates.`),
+      build: tr(`可逆矩阵可以写成初等矩阵的乘积。逐步作用四个初等矩阵，看网格怎样一步步到达 ${tex("A")}。虚线是前几步的像。`, `An invertible matrix is a product of elementary matrices. Apply four of them in turn to reach ${tex("A")}. The dashed grids show earlier stages.`),
     };
     const modes = root.querySelector("[data-el-modes]");
-    const modeDefs = [["single", "一个初等矩阵"], ["build", `用初等矩阵拼出 ${tex("A")}`]];
+    const modeDefs = [["single", tr("一个初等矩阵", "One Elementary Matrix")], ["build", tr(`用初等矩阵拼出 ${tex("A")}`, `Build ${tex("A")} from Elementary Matrices`)]];
     modes.innerHTML = modeDefs.map(([k, l]) => `<button type="button" class="ch3l-chip${k === state.mode ? " is-active" : ""}" data-mode="${k}">${l}</button>`).join("");
     modes.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => {
       modes.querySelectorAll("[data-mode]").forEach((x) => x.classList.toggle("is-active", x === b));
@@ -452,15 +453,15 @@
 
     // Prediction before the first exploration result is explained.
     const single = window.LAPredictGate.mount(root.querySelector('[data-el-gate="single"]'), {
-      question: `${tex("R_2\\leftarrow R_2+2R_1")} 对应的 ${tex("P(2,1(2))=\\begin{pmatrix}1&0\\\\2&1\\end{pmatrix}")} 会把单位正方形变成什么？`,
+      question: tr(`${tex("R_2\\leftarrow R_2+2R_1")} 对应的 ${tex("P(2,1(2))=\\begin{pmatrix}1&0\\\\2&1\\end{pmatrix}")} 会把单位正方形变成什么？`, `How does the matrix for ${tex("R_2\\leftarrow R_2+2R_1")}, namely ${tex("P(2,1(2))=\\begin{pmatrix}1&0\\\\2&1\\end{pmatrix}")}, transform the unit square?`),
       options: [
-        ["沿竖直方向剪切，面积不变", true, ""],
-        ["沿水平方向剪切，面积不变", false, "P 改变的是第 2 个坐标：(x,y) 变成 (x, 2x+y)。"],
-        ["竖直方向拉长 2 倍，面积变为 2 倍", false, "det P=1，面积不变。"],
-        ["绕原点旋转", false, "e₁ 被送到 (1,2)，e₂ 保持不动，长度变了，所以不是旋转。"],
+        [tr("沿竖直方向剪切，面积不变", "Vertical shear; area stays the same"), true, ""],
+        [tr("沿水平方向剪切，面积不变", "Horizontal shear; area stays the same"), false, tr("P 改变的是第 2 个坐标：(x,y) 变成 (x, 2x+y)。", "P changes the second coordinate: (x, y) becomes (x, 2x + y).")],
+        [tr("竖直方向拉长 2 倍，面积变为 2 倍", "Vertical stretch by 2; area doubles"), false, tr("det P=1，面积不变。", "The determinant is 1, so area stays the same.")],
+        [tr("绕原点旋转", "Rotation about the origin"), false, tr("e₁ 被送到 (1,2)，e₂ 保持不动，长度变了，所以不是旋转。", "The map sends e₁ to (1, 2) and fixes e₂. It changes length, so it is not a rotation.")],
       ],
       key: "visuals/ch4/section6-elementary.js",
-      right: `✓ 每个点的 ${tex("y")} 坐标加上 ${tex("2x")}，${tex("x")} 坐标不变：竖直方向的剪切。倍加矩阵的行列式为 1，所以面积不变，这正是第二章“倍加不改变行列式”的几何原因。`,
+      right: tr(`✓ 每个点的 ${tex("y")} 坐标加上 ${tex("2x")}，${tex("x")} 坐标不变：竖直方向的剪切。倍加矩阵的行列式为 1，所以面积不变，这正是第二章“倍加不改变行列式”的几何原因。`, `✓ The map adds ${tex("2x")} to the ${tex("y")}-coordinate and leaves the ${tex("x")}-coordinate unchanged. This is a vertical shear. Its determinant is 1, so area is preserved, just as adding a multiple of another row leaves the determinant unchanged in Chapter 2.`),
       manual: true,
       // “作用 P” opens once a guess exists
       onPick: () => {
@@ -478,7 +479,7 @@
         single.reveal();
         return;
       }
-      single.note(`题目问的是 ${tex("P(2,1(2))")}：选“倍加”中的 ${tex("R_2\\leftarrow R_2+cR_1")}，取 ${tex("c=2")}，结论随后出现。`);
+      single.note(tr(`题目问的是 ${tex("P(2,1(2))")}：选“倍加”中的 ${tex("R_2\\leftarrow R_2+cR_1")}，取 ${tex("c=2")}，结论随后出现。`, `The prediction is about ${tex("P(2,1(2))")}. Choose Add a multiple, select ${tex("R_2\\leftarrow R_2+cR_1")}, and set ${tex("c=2")} to reveal the result.`));
     };
     side.addEventListener("change", judge);
     side.addEventListener("click", (e) => { if (e.target.closest("button")) judge(); });
@@ -488,19 +489,19 @@
      * The steps open once it is picked; the verdict waits until the grid reaches A.
      */
     const buildBox = root.querySelector('[data-el-gate="build"]');
-    const wrong = `${tex("P_1P_2P_3P_4")} 算出来是 ${tex(texM(WRONG_ORDER))}`;
+    const wrong = tr(`${tex("P_1P_2P_3P_4")} 算出来是 ${tex(texM(WRONG_ORDER))}`, `The product ${tex("P_1P_2P_3P_4")} is ${tex(texM(WRONG_ORDER))}`);
     buildGate = window.LAPredictGate?.mount(buildBox, {
-      question: `按 ${tex("P_1")}、${tex("P_2")}、${tex("P_3")}、${tex("P_4")} 的次序一步步作用（${tex("P_1")} 最先），网格最后停在哪个乘积上？`,
+      question: tr(`按 ${tex("P_1")}、${tex("P_2")}、${tex("P_3")}、${tex("P_4")} 的次序一步步作用（${tex("P_1")} 最先），网格最后停在哪个乘积上？`, `Apply ${tex("P_1")}, ${tex("P_2")}, ${tex("P_3")}, and ${tex("P_4")} in that order, starting with ${tex("P_1")}. Which product represents the final image?`),
       options: [
         [tex("P_4P_3P_2P_1"), true, ""],
-        [tex("P_1P_2P_3P_4"), false, `每作用一步，新的初等矩阵乘在左边，最先作用的 ${tex("P_1")} 留在最右边。${wrong}，网格停不到 A。`],
-        ["两种次序结果一样", false, `矩阵乘法一般不能交换次序，${wrong}，不等于 A。`],
+        [tex("P_1P_2P_3P_4"), false, tr(`每作用一步，新的初等矩阵乘在左边，最先作用的 ${tex("P_1")} 留在最右边。${wrong}，网格停不到 A。`, `Each new factor multiplies on the left, so the first factor ${tex("P_1")} ends up farthest to the right. ${wrong}, which is not the target matrix.`)],
+        [tr("两种次序结果一样", "Either order gives the same result"), false, tr(`矩阵乘法一般不能交换次序，${wrong}，不等于 A。`, `Multiplication generally depends on the order. ${wrong}, which is not the target matrix.`)],
       ],
       key: "visuals/ch4/section6-elementary.js#build",
-      right: `✓ 每作用一步，新的初等矩阵就乘在左边。图中的虚线依次是 ${tex("E")}、${tex("P_1")}、${tex("P_2P_1")}、${tex("P_3P_2P_1")} 的像，最后到达 ${tex("A=P_4P_3P_2P_1")}。`,
+      right: tr(`✓ 每作用一步，新的初等矩阵就乘在左边。图中的虚线依次是 ${tex("E")}、${tex("P_1")}、${tex("P_2P_1")}、${tex("P_3P_2P_1")} 的像，最后到达 ${tex("A=P_4P_3P_2P_1")}。`, `✓ Each new factor multiplies on the left. The dashed grids are the images under ${tex("E")}, ${tex("P_1")}, ${tex("P_2P_1")}, and ${tex("P_3P_2P_1")}, in order. The final image is under ${tex("A=P_4P_3P_2P_1")}.`),
       root: buildBox,
       manual: true,
-      actHint: "记下了你的猜测。按“作用下一步”走完四步，结论随后出现。",
+      actHint: tr("记下了你的猜测。按“作用下一步”走完四步，结论随后出现。", "Prediction saved. Apply all four steps to reveal the result."),
       onPick: () => {
         if (state.mode === "build") buildSide();
       },
@@ -518,14 +519,14 @@
   function renderFormal(root) {
     if (!root) return;
     const block = (title, math, text) => `<article class="ch3l-theorem"><h3>${title}</h3>${math ? `<div class="ch3l-theorem-math">${texD(math)}</div>` : ""}<p>${text}</p></article>`;
-    root.innerHTML = `<h2>定理概念</h2><div class="ch3l-formal">
-      ${block(`对 ${tex("E")} 做一次行变换，得到初等矩阵`, "P(i,j),\\qquad P(i(k))\\ (k\\ne0),\\qquad P(i,j(k))", `三类初等矩阵分别来自交换 ${tex("E")} 的两行、用非零数 ${tex("k")} 乘 ${tex("E")} 的一行、把 ${tex("E")} 的第 ${tex("j")} 行的 ${tex("k")} 倍加到第 ${tex("i")} 行。`)}
-      ${block("左乘做行变换，右乘做列变换", "P\\,A=\\text{对 }A\\text{ 做同一行变换},\\qquad A\\,P=\\text{对 }A\\text{ 做对应的列变换}", `左乘时，${tex("P")} 的每一行组合 ${tex("A")} 的各行，所以 ${tex("P")} 记录的行规则原样作用到 ${tex("A")} 上。三类初等矩阵都可逆，逆矩阵就是逆变换对应的初等矩阵；它们的行列式分别是 ${tex("-1")}、${tex("k")}、${tex("1")}。`)}
-      ${block("可逆矩阵 = 初等矩阵的乘积", "A\\ \\text{可逆}\\iff A=P_1P_2\\cdots P_s", `可逆矩阵可以经过初等行变换化成 ${tex("E")}，把这些变换倒过来，就把 ${tex("A")} 写成了初等矩阵的乘积。几何上，任何可逆线性变换都由若干次剪切、伸缩和反射复合而成。`)}
-      <div class="ch3l-pitfalls"><h3>容易错在哪里</h3><ul>
-        <li>把 ${tex("R_2\\leftarrow R_2+2R_1")} 的 2 写到第 1 行第 2 列。对 ${tex("E")} 做这次变换，改变的是第 2 行，2 应落在 ${tex("(2,1)")} 位置。</li>
-        <li>把左乘和右乘弄反：行变换左乘，列变换右乘。</li>
-        <li>以为“一行乘 0”也是初等变换。它不可逆，不对应初等矩阵。</li>
+    root.innerHTML = `<h2>${tr("定理概念", "Definitions and Results")}</h2><div class="ch3l-formal">
+      ${block(tr(`对 ${tex("E")} 做一次行变换，得到初等矩阵`, `Apply One Row Operation to ${tex("E")}`), "P(i,j),\\qquad P(i(k))\\ (k\\ne0),\\qquad P(i,j(k))", tr(`三类初等矩阵分别来自交换 ${tex("E")} 的两行、用非零数 ${tex("k")} 乘 ${tex("E")} 的一行、把 ${tex("E")} 的第 ${tex("j")} 行的 ${tex("k")} 倍加到第 ${tex("i")} 行。`, `The three types are: swap two rows of ${tex("E")}; multiply a row of ${tex("E")} by a nonzero scalar ${tex("k")}; or, starting from ${tex("E")}, add ${tex("k")} times row ${tex("j")} to row ${tex("i")}.`))}
+      ${block(tr("左乘做行变换，右乘做列变换", "Left Multiplication Acts on Rows; Right Multiplication Acts on Columns"), tr("P\\,A=\\text{对 }A\\text{ 做同一行变换},\\qquad A\\,P=\\text{对 }A\\text{ 做对应的列变换}", "P\\,A=\\text{same row operation on }A,\\qquad A\\,P=\\text{corresponding column operation on }A"), tr(`左乘时，${tex("P")} 的每一行组合 ${tex("A")} 的各行，所以 ${tex("P")} 记录的行规则原样作用到 ${tex("A")} 上。三类初等矩阵都可逆，逆矩阵就是逆变换对应的初等矩阵；它们的行列式分别是 ${tex("-1")}、${tex("k")}、${tex("1")}。`, `When we multiply on the left, each row of ${tex("P")} supplies coefficients for combining the rows of ${tex("A")}. Thus ${tex("P")} performs its recorded row operation on ${tex("A")}. Each elementary matrix is invertible, and its inverse is the elementary matrix for the reverse operation. Their determinants are ${tex("-1")} for a swap, ${tex("k")} for scaling, and ${tex("1")} for row addition.`))}
+      ${block(tr("可逆矩阵 = 初等矩阵的乘积", "Invertible Matrices Are Products of Elementary Matrices"), tr("A\\ \\text{可逆}\\iff A=P_1P_2\\cdots P_s", "A\\ \\text{ is invertible}\\iff A=P_1P_2\\cdots P_s"), tr(`可逆矩阵可以经过初等行变换化成 ${tex("E")}，把这些变换倒过来，就把 ${tex("A")} 写成了初等矩阵的乘积。几何上，任何可逆线性变换都由若干次剪切、伸缩和反射复合而成。`, `Row-reduce an invertible matrix to ${tex("E")}. Reverse those operations to express ${tex("A")} as a product of elementary matrices. In the plane, this expresses any invertible linear map as a composition of shears, nonzero scalings, and reflections.`))}
+      <div class="ch3l-pitfalls"><h3>${tr("容易错在哪里", "Common Pitfalls")}</h3><ul>
+        <li>${tr(`把 ${tex("R_2\\leftarrow R_2+2R_1")} 的 2 写到第 1 行第 2 列。对 ${tex("E")} 做这次变换，改变的是第 2 行，2 应落在 ${tex("(2,1)")} 位置。`, `For ${tex("R_2\\leftarrow R_2+2R_1")}, do not put the 2 in row 1, column 2. The operation changes row 2 of ${tex("E")}, so the 2 goes in position ${tex("(2,1)")}.`)}</li>
+        <li>${tr("把左乘和右乘弄反：行变换左乘，列变换右乘。", "Keep track of the side: use left multiplication for row operations and right multiplication for column operations.")}</li>
+        <li>${tr("以为“一行乘 0”也是初等变换。它不可逆，不对应初等矩阵。", "Multiplying a row by zero is not an elementary operation. It cannot be reversed.")}</li>
       </ul></div></div>`;
   }
 

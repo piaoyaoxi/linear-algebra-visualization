@@ -1,4 +1,5 @@
 (() => {
+  const tr = (zh, en) => window.LAI18n?.english ? en : zh;
   const inline = (source) => (window.texInline ? window.texInline(source) : `<code>${source}</code>`);
   const IDENTITY = [1, 0, 0, 1];
   const EPSILON = 1e-9;
@@ -21,35 +22,35 @@
   const PRESETS = [
     {
       key: "shearRotate",
-      label: "先剪切再旋转",
+      label: tr("先剪切再旋转", "Shear, then rotate"),
       factors: [SHEAR_S, ROTATE_R],
       factorNames: ["S", "R"],
       matrix: [0, -1, 1, 1],
-      description: `先剪切 ${inline("S")}，再旋转 90°（${inline("R")}）：${inline("A=RS")}。两步都可逆，${inline("A")} 也可逆。`,
+      description: tr(`先剪切 ${inline("S")}，再旋转 90°（${inline("R")}）：${inline("A=RS")}。两步都可逆，${inline("A")} 也可逆。`, `Apply the shear ${inline("S")}, then the 90° rotation ${inline("R")}: ${inline("A=RS")}. Both steps are invertible, so ${inline("A")} is invertible.`),
     },
     {
       key: "shear",
-      label: "剪切",
+      label: tr("剪切", "Shear"),
       matrix: [1, 0.5, 0, 1],
-      description: "网格被剪斜，但两个基方向仍然独立，完整的二维信息被保留下来。",
+      description: tr("网格被剪斜，但两个基方向仍然独立，完整的二维信息被保留下来。", "The shear skews the grid but keeps the two basis directions independent. No information is lost."),
     },
     {
       key: "rotation",
-      label: "旋转 90°",
+      label: tr("旋转 90°", "Rotate 90°"),
       matrix: [0, -1, 1, 0],
-      description: "平面只改变方向，没有被压扁；逆变换是反向旋转 90°。",
+      description: tr("平面只改变方向，没有被压扁；逆变换是反向旋转 90°。", "The plane turns without collapsing. Rotate 90° in the opposite direction to undo it."),
     },
     {
       key: "scale",
-      label: "非零伸缩",
+      label: tr("非零伸缩", "Scale both axes"),
       matrix: [2, 0, 0, 0.5],
-      description: "横向拉长、纵向压缩，但两个方向都没有消失，变换仍然可逆。",
+      description: tr("横向拉长、纵向压缩，但两个方向都没有消失，变换仍然可逆。", "The horizontal axis stretches and the vertical axis shrinks. Both directions survive, so the transformation is invertible."),
     },
     {
       key: "collapse",
-      label: "压到直线",
+      label: tr("压到直线", "Collapse to a line"),
       matrix: [1, 1, 0, 0],
-      description: "二维平面被压到一条直线，不同输入可能得到同一个输出，信息无法恢复。",
+      description: tr("二维平面被压到一条直线，不同输入可能得到同一个输出，信息无法恢复。", "The plane collapses onto a line. Distinct inputs can give the same output, so the output does not determine the input."),
     },
   ];
 
@@ -67,10 +68,10 @@
     formal.innerHTML = `
       <div class="section4-formal-head">
         <div>
-          <span>从几何动作回到代数定义</span>
-          <h2>定理概念</h2>
+          <span>${tr("从几何动作回到代数定义", "From Geometry to Algebra")}</span>
+          <h2>${tr("定理概念", "Definitions and Criteria")}</h2>
         </div>
-        <p>先抓住“做完能够原路返回”，再整理可逆的判定与计算。</p>
+        <p>${tr("先抓住“做完能够原路返回”，再整理可逆的判定与计算。", "Start with what it means to undo a transformation, then see when an inverse exists and how to find it.")}</p>
       </div>
       <div class="section4-formal">
         <div class="definition-stack">
@@ -203,7 +204,7 @@
         aria-pressed="${first ? "true" : "false"}"
       >
         <span class="inverse-preset-copy">
-          <small><i aria-hidden="true"></i>${isInvertible ? "可逆" : "降秩"}</small>
+          <small><i aria-hidden="true"></i>${isInvertible ? tr("可逆", "Invertible") : tr("降秩", "Rank deficient")}</small>
           <strong>${preset.label}</strong>
         </span>
         <span class="inverse-preset-matrix">${inline(matrixLatex(preset.matrix))}</span>
@@ -216,26 +217,26 @@
     const defaultPreset = PRESETS[0];
 
     interactive.innerHTML = `
-      <h2>交互实验</h2>
+      <h2>${tr("交互实验", "Interactive Lab")}</h2>
       <div class="inverse-transform-lab" data-inverse-transform-lab>
         <header class="inverse-lab-head">
           <div>
-            <span class="inverse-lab-kicker">线性变换工作台</span>
-            <h3>${inline("A")} 改变平面，${inline("A^{-1}")} 把它还原</h3>
-            <p>${section?.interactive?.task || `选择一个矩阵 ${inline("A")}，观察基向量与网格如何变化；若两个方向都被保留，再应用逆矩阵回到单位变换。`}</p>
+            <span class="inverse-lab-kicker">${tr("线性变换工作台", "Transformation Explorer")}</span>
+            <h3>${tr(`${inline("A")} 改变平面，${inline("A^{-1}")} 把它还原`, `${inline("A")} transforms the plane; ${inline("A^{-1}")} restores it`)}</h3>
+            <p>${section?.interactive?.task || tr(`选择一个矩阵 ${inline("A")}，观察基向量与网格如何变化；若两个方向都被保留，再应用逆矩阵回到单位变换。`, `Choose a matrix ${inline("A")} and watch what happens to the basis vectors and the grid. If the two directions remain independent, apply the inverse to recover the original grid.`)}</p>
           </div>
-          <div class="inverse-core-rule" aria-label="二维矩阵可逆判据">
-            <span>二维可逆判据</span>
-            <strong>${inline("\\operatorname{rank}(A)=2\\iff A^{-1}\\text{ 存在}")}</strong>
+          <div class="inverse-core-rule" aria-label="${tr("二维矩阵可逆判据", "Invertibility test for a 2-by-2 matrix")}">
+            <span>${tr("二维可逆判据", "Invertibility in 2D")}</span>
+            <strong>${inline(tr("\\operatorname{rank}(A)=2\\iff A^{-1}\\text{ 存在}", "\\operatorname{rank}(A)=2\\iff A^{-1}\\text{ exists}"))}</strong>
           </div>
         </header>
 
         <div data-inverse-gate></div>
 
-        <section class="inverse-preset-section" aria-label="选择线性变换">
+        <section class="inverse-preset-section" aria-label="${tr("选择线性变换", "Choose a linear transformation")}">
           <div class="inverse-compact-heading">
-            <strong>矩阵 ${inline("A")}</strong>
-            <small>选择一个变换</small>
+            <strong>${tr(`矩阵 ${inline("A")}`, `Matrix ${inline("A")}`)}</strong>
+            <small>${tr("选择一个变换", "Select a transformation")}</small>
           </div>
           <div class="inverse-preset-grid">
             ${PRESETS.map((preset, index) => presetButtonMarkup(preset, index === 0)).join("")}
@@ -246,16 +247,16 @@
           <figure class="inverse-plane-card">
             <div class="inverse-plane-toolbar">
               <div>
-                <span data-inverse-stage-label>单位变换</span>
-                <strong data-inverse-stage-title>平面保持原样</strong>
+                <span data-inverse-stage-label>${tr("单位变换", "Identity transformation")}</span>
+                <strong data-inverse-stage-title>${tr("平面保持原样", "The plane is unchanged")}</strong>
               </div>
-              <div class="inverse-plane-legend" aria-label="图例">
-                <span><i class="is-reference"></i>原网格</span>
-                <span><i class="is-current"></i>当前网格</span>
+              <div class="inverse-plane-legend" aria-label="${tr("图例", "Legend")}">
+                <span><i class="is-reference"></i>${tr("原网格", "Original grid")}</span>
+                <span><i class="is-current"></i>${tr("当前网格", "Current grid")}</span>
               </div>
             </div>
             <div class="inverse-plane-wrap">
-              <svg class="inverse-plane" viewBox="0 0 420 320" role="img" aria-label="矩阵 A 与逆矩阵作用在二维网格上的连续变化">
+              <svg class="inverse-plane" viewBox="0 0 420 320" role="img" aria-label="${tr("矩阵 A 与逆矩阵作用在二维网格上的连续变化", "Animation of a 2D grid under A and its inverse")}">
                 <g class="inverse-reference-grid">${gridMarkup(IDENTITY, "inverse-reference-line")}</g>
                 <polygon class="inverse-reference-square" points="${polygonPoints(IDENTITY, SQUARE)}"></polygon>
                 <g data-inverse-grid></g>
@@ -273,36 +274,36 @@
                 <text class="inverse-vector-label" data-inverse-vector-label></text>
               </svg>
             </div>
-            <figcaption data-inverse-caption>起点：单位正方形的两条邻边正是 ${inline("e_1")} 与 ${inline("e_2")}。</figcaption>
+            <figcaption data-inverse-caption>${tr(`起点：单位正方形的两条邻边正是 ${inline("e_1")} 与 ${inline("e_2")}。`, `Start: ${inline("e_1")} and ${inline("e_2")} form two adjacent sides of the unit square.`)}</figcaption>
           </figure>
 
           <aside class="inverse-control-panel" aria-live="polite">
             <section class="inverse-stage-control" data-inverse-stage-control>
               <div class="inverse-control-heading">
                 <div>
-                  <span>变换路径</span>
-                  <strong>三个阶段</strong>
+                  <span>${tr("变换路径", "Transformation path")}</span>
+                  <strong>${tr("三个阶段", "Three stages")}</strong>
                 </div>
                 <div class="inverse-composition">
-                  <span>当前复合</span>
+                  <span>${tr("当前复合", "Current composition")}</span>
                   <strong data-inverse-composition>${inline("E")}</strong>
                 </div>
               </div>
 
-              <ol class="inverse-journey" aria-label="逆变换的三个阶段">
+              <ol class="inverse-journey" aria-label="${tr("逆变换的三个阶段", "Three stages of the transformation and its inverse")}">
                 <li class="is-current" data-inverse-step="0">
                   <button type="button" data-inverse-jump="0">
-                    <span>01</span><small>起点</small><strong>${inline("E")}</strong>
+                    <span>01</span><small>${tr("起点", "Start")}</small><strong>${inline("E")}</strong>
                   </button>
                 </li>
                 <li data-inverse-step="1">
                   <button type="button" data-inverse-jump="1">
-                    <span>02</span><small>应用 ${inline("A")}</small><strong>${inline("A")}</strong>
+                    <span>02</span><small>${tr(`应用 ${inline("A")}`, `Apply ${inline("A")}`)}</small><strong>${inline("A")}</strong>
                   </button>
                 </li>
                 <li data-inverse-step="2">
                   <button type="button" data-inverse-jump="2">
-                    <span>03</span><small>应用 ${inline("A^{-1}")}</small><strong>${inline("A^{-1}A=E")}</strong>
+                    <span>03</span><small>${tr(`应用 ${inline("A^{-1}")}`, `Apply ${inline("A^{-1}")}`)}</small><strong>${inline("A^{-1}A=E")}</strong>
                   </button>
                 </li>
               </ol>
@@ -316,35 +317,35 @@
                   max="2"
                   step="0.01"
                   value="0"
-                  aria-label="在单位变换、应用 A、应用 A 逆三个阶段之间拖动"
+                  aria-label="${tr("在单位变换、应用 A、应用 A 逆三个阶段之间拖动", "Scrub between the identity, applying A, and applying the inverse of A")}"
                 />
                 <div class="inverse-range-marks" aria-hidden="true"><i></i><i></i><i></i></div>
               </div>
 
               <p class="inverse-equation" data-inverse-equation>${inline("Ex=x")}</p>
               <div class="inverse-control-row">
-                <button class="button primary is-primary" type="button" data-inverse-next><span>应用 ${inline("A")}</span></button>
-                <button class="button ghost" type="button" data-inverse-reset>回到起点</button>
+                <button class="button primary is-primary" type="button" data-inverse-next><span>${tr(`应用 ${inline("A")}`, `Apply ${inline("A")}`)}</span></button>
+                <button class="button ghost" type="button" data-inverse-reset>${tr("回到起点", "Back to Start")}</button>
               </div>
             </section>
 
             <section class="inverse-state-summary" data-inverse-verdict>
               <div class="inverse-decision-heading">
                 <div>
-                  <span data-inverse-verdict-kicker>二维保留</span>
-                  <strong data-inverse-verdict-title>${inline("A")} 可逆</strong>
+                  <span data-inverse-verdict-kicker>${tr("二维保留", "Both dimensions remain")}</span>
+                  <strong data-inverse-verdict-title>${tr(`${inline("A")} 可逆`, `${inline("A")} is invertible`)}</strong>
                 </div>
                 <div class="inverse-conclusion" data-inverse-conclusion>
-                  <small data-inverse-conclusion-label>两侧逆</small>
+                  <small data-inverse-conclusion-label>${tr("两侧逆", "Two-sided inverse")}</small>
                   <strong data-inverse-conclusion-formula>${inline("A^{-1}A=E")} · ${inline("AA^{-1}=E")}</strong>
                 </div>
               </div>
 
               <dl class="inverse-facts">
-                <div class="is-matrix"><dt>矩阵 ${inline("A")}</dt><dd data-inverse-matrix>${inline(matrixLatex(defaultPreset.matrix))}</dd></div>
+                <div class="is-matrix"><dt>${tr(`矩阵 ${inline("A")}`, `Matrix ${inline("A")}`)}</dt><dd data-inverse-matrix>${inline(matrixLatex(defaultPreset.matrix))}</dd></div>
                 <div><dt>${inline("\\operatorname{rank}(A)")}</dt><dd data-inverse-rank>2</dd></div>
                 <div><dt>${inline("\\det(A)")}</dt><dd data-inverse-det>1</dd></div>
-                <div><dt>空间</dt><dd data-inverse-dimension>${inline("2\\to2")}</dd></div>
+                <div><dt>${tr("空间", "Dimensions")}</dt><dd data-inverse-dimension>${inline("2\\to2")}</dd></div>
               </dl>
               <p class="inverse-explanation" data-inverse-explanation>${defaultPreset.description}</p>
             </section>
@@ -403,14 +404,14 @@
       root: lab,
       manual: true,
       key: "visuals/ch4/section4-presentation.js#order",
-      question: `${inline("A")} 先剪切（${inline("S")}），再旋转 90°（${inline("R")}），即 ${inline("A=RS")}。要把平面还原，应该先撤销哪一步？`,
+      question: tr(`${inline("A")} 先剪切（${inline("S")}），再旋转 90°（${inline("R")}），即 ${inline("A=RS")}。要把平面还原，应该先撤销哪一步？`, `The matrix ${inline("A")} applies a shear (${inline("S")}), then a 90° rotation (${inline("R")}), so ${inline("A=RS")}. Which step should you undo first to restore the plane?`),
       options: [
-        [`先撤销旋转（${inline("R^{-1}")}），再撤销剪切（${inline("S^{-1}")}）`, true, ""],
-        [`先撤销剪切（${inline("S^{-1}")}），再撤销旋转（${inline("R^{-1}")}）`, false, "旋转是最后做的，网格此时已经转过；必须先把它转回来，剪切才能被撤销。"],
-        ["顺序无所谓，结果一样", false, "R⁻¹S⁻¹ 与 S⁻¹R⁻¹ 是两个不同的矩阵，只有后者把网格送回原位。"],
-        [`${inline("A")} 由两步合成，没有逆矩阵`, false, "剪切和旋转都可逆，合起来仍可逆，det A=1。"],
+        [tr(`先撤销旋转（${inline("R^{-1}")}），再撤销剪切（${inline("S^{-1}")}）`, `Undo the rotation (${inline("R^{-1}")}), then the shear (${inline("S^{-1}")})`), true, ""],
+        [tr(`先撤销剪切（${inline("S^{-1}")}），再撤销旋转（${inline("R^{-1}")}）`, `Undo the shear (${inline("S^{-1}")}), then the rotation (${inline("R^{-1}")})`), false, tr("旋转是最后做的，网格此时已经转过；必须先把它转回来，剪切才能被撤销。", "The rotation happened last. Rotate the grid back before undoing the shear.")],
+        [tr("顺序无所谓，结果一样", "The order makes no difference"), false, tr("R⁻¹S⁻¹ 与 S⁻¹R⁻¹ 是两个不同的矩阵，只有后者把网格送回原位。", "R⁻¹S⁻¹ and S⁻¹R⁻¹ are different here. Only S⁻¹R⁻¹ restores the grid.")],
+        [tr(`${inline("A")} 由两步合成，没有逆矩阵`, `The two-step composition ${inline("A")} has no inverse`), false, tr("剪切和旋转都可逆，合起来仍可逆，det A=1。", "The shear and the rotation are both invertible, so their product is invertible as well. Its determinant is 1.")],
       ],
-      right: `✓ 后做的先撤销：${inline("A^{-1}=(RS)^{-1}=S^{-1}R^{-1}")}，作用到 ${inline("Ax")} 上时先遇到 ${inline("R^{-1}")}。`,
+      right: tr(`✓ 后做的先撤销：${inline("A^{-1}=(RS)^{-1}=S^{-1}R^{-1}")}，作用到 ${inline("Ax")} 上时先遇到 ${inline("R^{-1}")}。`, `✓ Undo the last step first: ${inline("A^{-1}=(RS)^{-1}=S^{-1}R^{-1}")}. When this acts on ${inline("Ax")}, ${inline("R^{-1}")} acts first.`),
       onPick: () => render(),
     });
 
@@ -572,12 +573,12 @@
       lab.classList.toggle("is-singular", isSingular);
       lab.classList.toggle("is-restored", restored);
       elements.verdict.classList.toggle("is-singular", isSingular);
-      elements.verdictKicker.textContent = isSingular ? "降为一维" : "二维保留";
-      elements.verdictTitle.innerHTML = isSingular ? `${inline("A")} 不可逆` : `${inline("A")} 可逆`;
+      elements.verdictKicker.textContent = isSingular ? tr("降为一维", "Collapsed to one dimension") : tr("二维保留", "Both dimensions remain");
+      elements.verdictTitle.innerHTML = isSingular ? tr(`${inline("A")} 不可逆`, `${inline("A")} is singular`) : tr(`${inline("A")} 可逆`, `${inline("A")} is invertible`);
       elements.conclusion.classList.toggle("is-unavailable", isSingular);
-      elements.conclusionLabel.textContent = isSingular ? "逆矩阵" : "两侧逆";
+      elements.conclusionLabel.textContent = isSingular ? tr("逆矩阵", "Inverse matrix") : tr("两侧逆", "Two-sided inverse");
       elements.conclusionFormula.innerHTML = isSingular
-        ? inline("A^{-1}\\text{ 不存在}")
+        ? inline(tr("A^{-1}\\text{ 不存在}", "A^{-1}\\text{ does not exist}"))
         : `${inline("A^{-1}A=E")}<i aria-hidden="true">·</i>${inline("AA^{-1}=E")}`;
 
       elements.steps.forEach((stepElement, index) => {
@@ -597,83 +598,83 @@
         const [S, R] = two;
         const half = Math.abs(journey - 0.5) < 0.02 || Math.abs(journey - 1.5) < 0.02;
         if (restored) {
-          elements.stageLabel.textContent = "逆变换完成";
-          elements.stageTitle.textContent = "网格回到原位";
-          elements.caption.innerHTML = `先用 ${inline(`${R}^{-1}`)} 转回来，再用 ${inline(`${S}^{-1}`)} 剪回去：后做的一步先撤销。`;
+          elements.stageLabel.textContent = tr("逆变换完成", "Inverse applied");
+          elements.stageTitle.textContent = tr("网格回到原位", "The grid is restored");
+          elements.caption.innerHTML = tr(`先用 ${inline(`${R}^{-1}`)} 转回来，再用 ${inline(`${S}^{-1}`)} 剪回去：后做的一步先撤销。`, `First undo the rotation with ${inline(`${R}^{-1}`)}, then undo the shear with ${inline(`${S}^{-1}`)}. The last step is undone first.`);
           elements.composition.innerHTML = inline(`${S}^{-1}${R}^{-1}${R}${S}=E`);
           elements.equation.innerHTML = inline(`(${R}${S})^{-1}=${S}^{-1}${R}^{-1}`);
         } else if (journey > 1.02) {
           const second = journey > 1.5 + 0.02;
-          elements.stageLabel.innerHTML = half ? `已撤销 ${inline(R)}` : second ? `正在撤销 ${inline(S)}` : `正在撤销 ${inline(R)}`;
-          elements.stageTitle.innerHTML = half ? "只剩剪切" : second ? `应用 ${inline(`${S}^{-1}`)}` : `应用 ${inline(`${R}^{-1}`)}`;
-          elements.caption.innerHTML = half || second ? `${inline(`${R}^{-1}`)} 已把旋转转回，网格回到只剪切过的样子。` : `最后做的是旋转，先用 ${inline(`${R}^{-1}`)} 把它转回来。`;
+          elements.stageLabel.innerHTML = half ? tr(`已撤销 ${inline(R)}`, `${inline(R)} undone`) : second ? tr(`正在撤销 ${inline(S)}`, `Undoing ${inline(S)}`) : tr(`正在撤销 ${inline(R)}`, `Undoing ${inline(R)}`);
+          elements.stageTitle.innerHTML = half ? tr("只剩剪切", "Only the shear remains") : second ? tr(`应用 ${inline(`${S}^{-1}`)}`, `Apply ${inline(`${S}^{-1}`)}`) : tr(`应用 ${inline(`${R}^{-1}`)}`, `Apply ${inline(`${R}^{-1}`)}`);
+          elements.caption.innerHTML = half || second ? tr(`${inline(`${R}^{-1}`)} 已把旋转转回，网格回到只剪切过的样子。`, `The inverse rotation ${inline(`${R}^{-1}`)} leaves just the sheared grid.`) : tr(`最后做的是旋转，先用 ${inline(`${R}^{-1}`)} 把它转回来。`, `The rotation came last. Undo it first with ${inline(`${R}^{-1}`)}.`);
           elements.composition.innerHTML = inline(half || second ? `${R}^{-1}${R}${S}=${S}` : `${R}^{-1}A`);
           elements.equation.innerHTML = inline(half || second ? `${S}^{-1}(${S}x)\\longrightarrow x` : `${R}^{-1}(Ax)\\longrightarrow ${S}x`);
         } else {
           const second = journey > 0.5 + 0.02;
-          elements.stageLabel.innerHTML = atA ? `应用 ${inline("A")} 完成` : half ? `已应用 ${inline(S)}` : second ? `正在应用 ${inline(R)}` : `正在应用 ${inline(S)}`;
-          elements.stageTitle.textContent = atA ? "先剪切，再旋转" : half || !second ? "第一步：剪切" : "第二步：旋转 90°";
-          elements.caption.innerHTML = atA ? `${inline(`A=${R}${S}`)}：剪切后的网格又转了 90°。` : half || !second ? "剪切把竖直方向推斜。" : "剪切后的整张网格再旋转 90°。";
+          elements.stageLabel.innerHTML = atA ? tr(`应用 ${inline("A")} 完成`, `${inline("A")} applied`) : half ? tr(`已应用 ${inline(S)}`, `${inline(S)} applied`) : second ? tr(`正在应用 ${inline(R)}`, `Applying ${inline(R)}`) : tr(`正在应用 ${inline(S)}`, `Applying ${inline(S)}`);
+          elements.stageTitle.textContent = atA ? tr("先剪切，再旋转", "Shear, then rotate") : half || !second ? tr("第一步：剪切", "Step 1: Shear") : tr("第二步：旋转 90°", "Step 2: Rotate 90°");
+          elements.caption.innerHTML = atA ? tr(`${inline(`A=${R}${S}`)}：剪切后的网格又转了 90°。`, `${inline(`A=${R}${S}`)}: the sheared grid has turned by 90°.`) : half || !second ? tr("剪切把竖直方向推斜。", "The shear tilts the vertical direction.") : tr("剪切后的整张网格再旋转 90°。", "The entire sheared grid then turns 90°.");
           elements.composition.innerHTML = inline(atA ? `A=${R}${S}` : half || !second ? S : `${R}${S}`);
           elements.equation.innerHTML = inline(atA ? `x\\mapsto ${R}(${S}x)=Ax` : half || !second ? `x\\longrightarrow ${S}x` : `${S}x\\longrightarrow ${R}(${S}x)`);
         }
       } else if (atIdentity) {
-        elements.stageLabel.textContent = "单位变换";
-        elements.stageTitle.textContent = "平面保持原样";
-        elements.caption.innerHTML = `起点：${inline("e_1")}、${inline("e_2")} 的端点与单位正方形的两个相邻顶点完全重合。`;
+        elements.stageLabel.textContent = tr("单位变换", "Identity transformation");
+        elements.stageTitle.textContent = tr("平面保持原样", "The plane is unchanged");
+        elements.caption.innerHTML = tr(`起点：${inline("e_1")}、${inline("e_2")} 的端点与单位正方形的两个相邻顶点完全重合。`, `At the start, the tips of ${inline("e_1")} and ${inline("e_2")} are the two vertices adjacent to the origin in the unit square.`);
         elements.composition.innerHTML = inline("E");
         elements.equation.innerHTML = inline("Ex=x");
       } else if (restored) {
-        elements.stageLabel.textContent = "逆变换完成";
-        elements.stageTitle.textContent = "网格回到原位";
-        elements.caption.innerHTML = `恢复：${inline("A^{-1}Ae_1=e_1")}、${inline("A^{-1}Ae_2=e_2")}，单位正方形与向量 ${inline("x")} 一起回到原位。`;
+        elements.stageLabel.textContent = tr("逆变换完成", "Inverse applied");
+        elements.stageTitle.textContent = tr("网格回到原位", "The grid is restored");
+        elements.caption.innerHTML = tr(`恢复：${inline("A^{-1}Ae_1=e_1")}、${inline("A^{-1}Ae_2=e_2")}，单位正方形与向量 ${inline("x")} 一起回到原位。`, `The basis vectors are restored: ${inline("A^{-1}Ae_1=e_1")} and ${inline("A^{-1}Ae_2=e_2")}. Both the unit square and ${inline("x")} are back where they started.`);
         elements.composition.innerHTML = inline("A^{-1}A=E");
         elements.equation.innerHTML = inline("A^{-1}(Ax)=(A^{-1}A)x=Ex=x");
       } else if (isSingular && atA) {
-        elements.stageLabel.innerHTML = `应用 ${inline("A")} 完成`;
-        elements.stageTitle.textContent = "二维被压成一维";
-        elements.caption.innerHTML = `直线 ${inline("x+\\ker A")} 上的点全部落到同一点：知道 ${inline("Ax")} 也分不出原来是 ${inline("x_1")} 还是 ${inline("x_2")}。`;
+        elements.stageLabel.innerHTML = tr(`应用 ${inline("A")} 完成`, `${inline("A")} applied`);
+        elements.stageTitle.textContent = tr("二维被压成一维", "The plane collapses to a line");
+        elements.caption.innerHTML = tr(`直线 ${inline("x+\\ker A")} 上的点全部落到同一点：知道 ${inline("Ax")} 也分不出原来是 ${inline("x_1")} 还是 ${inline("x_2")}。`, `All points on ${inline("x+\\ker A")} map to the same point. From ${inline("Ax")} alone, you cannot tell whether the input was ${inline("x_1")} or ${inline("x_2")}.`);
         elements.composition.innerHTML = inline("A");
         elements.equation.innerHTML = inline("x_1\\ne x_2,\\ Ax_1=Ax_2");
       } else if (atA) {
-        elements.stageLabel.innerHTML = `应用 ${inline("A")} 完成`;
-        elements.stageTitle.textContent = "平面仍然是二维";
-        elements.caption.innerHTML = `${inline("A")} 已作用：${inline("Ae_1")}、${inline("Ae_2")} 正好构成变换后平行四边形的两条相邻边。`;
+        elements.stageLabel.innerHTML = tr(`应用 ${inline("A")} 完成`, `${inline("A")} applied`);
+        elements.stageTitle.textContent = tr("平面仍然是二维", "The image is still two-dimensional");
+        elements.caption.innerHTML = tr(`${inline("A")} 已作用：${inline("Ae_1")}、${inline("Ae_2")} 正好构成变换后平行四边形的两条相邻边。`, `${inline("A")} has acted. Now ${inline("Ae_1")} and ${inline("Ae_2")} form the two adjacent sides of the transformed parallelogram.`);
         elements.composition.innerHTML = inline("A");
         elements.equation.innerHTML = inline("x\\mapsto Ax");
       } else {
-        elements.stageLabel.innerHTML = movingBack ? `正在应用 ${inline("A^{-1}")}` : `正在应用 ${inline("A")}`;
-        elements.stageTitle.textContent = movingBack ? "变换正在被撤销" : isSingular ? "平面正在坍缩" : "平面仍保持二维";
+        elements.stageLabel.innerHTML = movingBack ? tr(`正在应用 ${inline("A^{-1}")}`, `Applying ${inline("A^{-1}")}`) : tr(`正在应用 ${inline("A")}`, `Applying ${inline("A")}`);
+        elements.stageTitle.textContent = movingBack ? tr("变换正在被撤销", "Undoing the transformation") : isSingular ? tr("平面正在坍缩", "The plane is collapsing") : tr("平面仍保持二维", "The image remains two-dimensional");
         elements.caption.innerHTML = movingBack
-          ? `${inline("A^{-1}")} 正在把 ${inline("A")} 的变化逐步撤回；彩色网格与浅色原网格重新重合。`
+          ? tr(`${inline("A^{-1}")} 正在把 ${inline("A")} 的变化逐步撤回；彩色网格与浅色原网格重新重合。`, `The inverse ${inline("A^{-1}")} is undoing the action of ${inline("A")}. The colored grid moves back into alignment with the faint original grid.`)
           : isSingular
-            ? "两个基方向逐渐合并，单位正方形的面积正在降为 0。"
-            : `${inline("A")} 同时移动两个基向量，并带动整张网格连续变形。`;
+            ? tr("两个基方向逐渐合并，单位正方形的面积正在降为 0。", "The two basis directions approach the same line. The image of the unit square is losing area.")
+            : tr(`${inline("A")} 同时移动两个基向量，并带动整张网格连续变形。`, `The matrix ${inline("A")} moves both basis vectors and transforms the entire grid.`);
         elements.composition.innerHTML = movingBack ? inline("A^{-1}A") : inline("A");
         elements.equation.innerHTML = movingBack ? inline("A^{-1}(Ax)\\longrightarrow x") : inline("x\\longrightarrow Ax");
       }
 
       let nextTarget = 1;
-      let nextLabel = journey > 0.02 ? `完成应用 ${inline("A")}` : `应用 ${inline("A")}`;
+      let nextLabel = journey > 0.02 ? tr(`完成应用 ${inline("A")}`, `Finish applying ${inline("A")}`) : tr(`应用 ${inline("A")}`, `Apply ${inline("A")}`);
       let nextDisabled = false;
       if (restored) {
         nextTarget = 0;
-        nextLabel = "重新演示";
+        nextLabel = tr("重新演示", "Start Again");
       } else if (isSingular && atA) {
         nextTarget = 1;
-        nextLabel = `${inline("A^{-1}")} 不存在`;
+        nextLabel = tr(`${inline("A^{-1}")} 不存在`, `${inline("A^{-1}")} does not exist`);
         nextDisabled = true;
       } else if (journey > 1.02) {
         nextTarget = 2;
-        nextLabel = "完成还原";
+        nextLabel = tr("完成还原", "Finish Restoring");
       } else if (atA) {
         nextTarget = 2;
-        nextLabel = `应用 ${inline("A^{-1}")}`;
+        nextLabel = tr(`应用 ${inline("A^{-1}")}`, `Apply ${inline("A^{-1}")}`);
       }
       elements.next.dataset.inverseTarget = String(nextTarget);
       elements.next.innerHTML = `<span>${nextLabel}</span>`;
       elements.next.disabled = nextDisabled || Boolean(gate && !gate.picked);
-      if (gate && !gate.picked) elements.next.title = "先在上方猜一猜";
+      if (gate && !gate.picked) elements.next.title = tr("先在上方猜一猜", "Make a prediction above first");
       else elements.next.removeAttribute("title");
       const showReset = !atIdentity && !restored;
       elements.reset.hidden = !showReset;

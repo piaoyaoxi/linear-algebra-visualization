@@ -1,4 +1,88 @@
-defineChapter1Section("multiple-factors", {
+(() => {
+const t = texInline;
+const section = window.LAI18n?.english ? {
+    englishExtras: { ponders: [{ q: `If ${texInline("f")} has no repeated factors over ${texInline(String.raw`\mathbb Q`)}, can it acquire repeated roots over ${texInline(String.raw`\mathbb C`)}?`, a: `No. Extending the field does not change the monic gcd: the Euclidean algorithm for ${texInline(String.raw`\gcd(f,f^{\prime})`)} uses the same divisions over either field and still gives 1. Thus ${texInline("f")} has no repeated complex root.` }] },
+  number: "§6",
+  textbookSection: "Repeated Factors",
+  title: "Repeated Factors",
+  navTitle: "Repeated Factors",
+  question: "How can you tell whether a polynomial has a repeated factor? What happens when two roots merge?",
+  goal: `Interpret the multiplicities of factors and roots, and use ${t("\\gcd(f,f')")} to test for repeated factors.`,
+  tags: ["Repeated factors", "Multiple roots", "Derivative"],
+  intro: `Let ${t("f")} be a nonzero polynomial over a field of numbers ${t("P")}. An irreducible factor ${t("p")} has multiplicity ${t("m")} in ${t("f")} if ${t("p^m\\mid f")} but ${t("p^{m+1}\\nmid f")}. It is repeated if ${t("m\\ge2")}. When ${t("p=x-a")}, we say that ${t("a")} is a root of multiplicity ${t("m")}. Differentiation reduces each factor's multiplicity by one, so ${t("f")} has no repeated factor if and only if ${t("\\gcd(f,f')=1")}.`,
+  textbook: {
+    reference: "Peking University textbook, Higher Algebra, Chapter 1 §6",
+    items: ["Repeated factors and multiplicity", "Testing for repeated factors"],
+  },
+  theory: {
+    title: "The Derivative and Repeated Factors",
+    equation: "\\begin{gathered}f=(x-a)^m h,\\quad h(a)\\ne0\\\\ f'=(x-a)^{m-1}\\bigl[m\\,h+(x-a)h'\\bigr]\\end{gathered}",
+    definitions: [
+      {
+        title: "Why multiplicity drops by one",
+        text: `At ${t("x=a")}, the bracket evaluates to ${t("m\\,h(a)\\ne0")}. Thus ${t("x-a")} occurs exactly ${t("m-1")} times in ${t("f'")}; it does not divide ${t("f'")} if ${t("m=1")}.`,
+      },
+      {
+        title: "The repeated-factor test",
+        text: `The polynomial ${t("f")} has no repeated factor exactly when ${t("\\gcd(f,f')=1")}. The quotient ${t("f/\\gcd(f,f')")} has the same irreducible factors as ${t("f")}, each with multiplicity 1.`,
+      },
+      {
+        title: "The graph at a real root",
+        text: `At a real root of multiplicity ${t("m\\ge2")}, the tangent line is the ${t("x")}-axis. The graph crosses the axis if ${t("m")} is odd and stays on the same side locally if ${t("m")} is even. Two distinct simple roots are two crossings, however close they are.`,
+      },
+    ],
+    pitfalls: [
+      `Judging multiplicity from the graph alone. Two nearby simple roots may look like one tangent point, even when ${t("\\gcd(f,f')=1")}.`,
+      `Expecting the gcd to preserve multiplicities. A factor of multiplicity ${t("m")} in ${t("f")} has multiplicity ${t("m-1")} in ${t("\\gcd(f,f')")}.`,
+    ],
+    note: "Up next: polynomial evaluation, the remainder theorem, and the number of roots.",
+  },
+  interactive: {
+    type: "slot",
+    title: "Merging Roots and Multiplicity",
+    description: "Merge two simple roots, then compare graphs for different multiplicities.",
+    task: `Make a prediction. Drag ${t("u")} and ${t("v")} toward each other or click “Merge roots” to set ${t("v=u")}. The lower graph shows ${t("f'")} on the same horizontal scale. Watch when its zero coincides with a root of ${t("f")}. Then switch to “Multiplicity” and compare ${t("m=1,2,3,4")}.`,
+  },
+  example: {
+    title: "Worked Example: Finding and Checking Multiplicities",
+    question: `For ${t("f(x)=x^5-2x^4+x^3")}, find each root's multiplicity and ${t("\\gcd(f,f')")}. Does the graph cross the ${t("x")}-axis at each root?`,
+    choices: [
+      { correct: true, text: `${t("f=x^3(x-1)^2")}: 0 has multiplicity 3 and 1 has multiplicity 2; ${t("\\gcd(f,f')=x^2(x-1)")}.` },
+      { text: `Both 0 and 1 are simple roots, and ${t("\\gcd(f,f')=1")}.` },
+      { text: `${t("\\gcd(f,f')=f")} because ${t("f")} and ${t("f'")} share roots.` },
+      { text: "0 has multiplicity 2, and 1 has multiplicity 3." },
+    ],
+    steps: [
+      `Factor to get ${t("f=x^3(x^2-2x+1)=x^3(x-1)^2")}, so 0 and 1 have multiplicities 3 and 2, respectively.`,
+      `Differentiate: ${t("f'=5x^4-8x^3+3x^2=x^2(x-1)(5x-3)")}.`,
+      `The monic gcd is ${t("x^2(x-1)")}; each original multiplicity drops by one.`,
+      `At 0, the multiplicity is odd: the graph has a horizontal tangent and crosses the axis. At 1, the multiplicity is even: the graph touches the axis and turns back.`,
+    ],
+  },
+  quiz: [
+    {
+      question: `What is the multiplicity of ${t("x=1")} as a root of ${t("f=x^3-3x+2")}?`,
+      answer: `It is a double root: ${t("f(1)=0")}, ${t("f'(1)=3-3=0")}, but ${t("f''(1)=6\\ne0")}. Indeed, ${t("f=(x-1)^2(x+2)")}.`,
+    },
+    {
+      question: `If ${t("\\gcd(f,f')=1")}, could ${t("f")} have a repeated complex root?`,
+      answer: "No. Extending the coefficient field to the complex numbers does not change the monic gcd; the same divisions in the Euclidean algorithm give 1.",
+    },
+    {
+      question: `If ${t("u\\ne v")} but the two numbers are very close, does ${t("(x-u)(x-v)")} have a repeated root?`,
+      answer: `No: ${t("\\gcd(f,f')=1")}. There is a double root only when ${t("u=v")}.`,
+    },
+    {
+      question: `If ${t("a")} is a root of multiplicity ${t("m")} of ${t("f")}, what are the values of its derivatives at ${t("a")}?`,
+      answer: `The first ${t("m")} values vanish: ${t("f(a)=f'(a)=\\cdots=f^{(m-1)}(a)=0")}. The derivative of order ${t("m")} satisfies ${t("f^{(m)}(a)\\ne0")}.`,
+    },
+  ],
+  summary: [
+    `An irreducible factor of multiplicity ${t("m")} in ${t("f")} has multiplicity ${t("m-1")} in ${t("f'")}.`,
+    `A nonzero polynomial ${t("f")} has no repeated factors exactly when ${t("\\gcd(f,f')=1")}.`,
+    `Distinct roots do not become a repeated root until they coincide. At a real root of multiplicity at least 2, the tangent line is the ${t("x")}-axis.`,
+  ],
+} : {
   number: "§6",
   textbookSection: "重因式",
   title: "重因式",
@@ -82,4 +166,6 @@ defineChapter1Section("multiple-factors", {
     `${texInline("f")} 没有重因式当且仅当 ${texInline("\\gcd(f,f')=1")}。`,
     `两个根只有精确重合才成为重根；实根处重数不小于 2 时曲线与 ${texInline("x")} 轴相切。`,
   ],
-});
+};
+defineChapter1Section("multiple-factors", section);
+})();

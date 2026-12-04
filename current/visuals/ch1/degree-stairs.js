@@ -23,12 +23,12 @@
     const nameY = base + (hasZero ? 36 : 20);
     const width = Math.max(280, left + bars.length * step + 100);
     const height = nameY + (highlightLabel ? 32 : 10);
-    const out = [`<svg class="ch1-stairs-svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="余式次数逐步下降">`];
+    const out = [`<svg class="ch1-stairs-svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${window.LAI18n?.english ? "Remainder degrees by step" : "余式次数逐步下降"}">`];
     for (let d = 0; d <= levels; d += 1) {
       out.push(`<line class="ch1-stairs-grid" x1="${left - 8}" x2="${width - 8}" y1="${y(d)}" y2="${y(d)}"></line>`);
       out.push(`<text class="ch1-stairs-tick" x="${left - 14}" y="${y(d) + 4}" text-anchor="end">${d}</text>`);
     }
-    out.push(`<text class="ch1-stairs-axis" x="6" y="${top - 12}">次数</text>`);
+    out.push(`<text class="ch1-stairs-axis" x="6" y="${top - 12}">${window.LAI18n?.english ? "Degree" : "次数"}</text>`);
     if (line) {
       out.push(`<line class="ch1-stairs-level" x1="${left - 8}" x2="${width - 8}" y1="${y(line.deg)}" y2="${y(line.deg)}"></line>`);
       out.push(`<text class="ch1-stairs-level-label" x="${width - 10}" y="${y(line.deg) - 6}" text-anchor="end">${svgEsc(line.label)}</text>`);
@@ -39,7 +39,7 @@
       const role = `is-${bar.role}`;
       if (bar.deg == null) {
         out.push(`<rect class="ch1-stairs-zero ${role}" x="${x}" y="${base + 3}" width="${barW}" height="14" rx="2"></rect>`);
-        out.push(`<text class="ch1-stairs-zero-label ${role}" x="${cx}" y="${base - 6}" text-anchor="middle">0 多项式</text>`);
+        out.push(`<text class="ch1-stairs-zero-label ${role}" x="${cx}" y="${base - 6}" text-anchor="middle">${window.LAI18n?.english ? "Zero" : "0 多项式"}</text>`);
       } else {
         const h = base - y(bar.deg);
         if (i === highlight) out.push(`<rect class="ch1-stairs-glow ${role}" x="${x - 4}" y="${y(bar.deg) - 4}" width="${barW + 8}" height="${h + 4}" rx="5"></rect>`);

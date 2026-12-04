@@ -288,7 +288,7 @@
       const value = P[i] || R(0);
       const monomial = i === 0 ? "1" : i === 1 ? "x" : `x^{${i}}`;
       const label = window.texInline ? window.texInline(monomial) : i === 0 ? "1" : i === 1 ? "x" : `x<sup>${i}</sup>`;
-      return `<label class="ch1-strip-cell" role="listitem"><span class="ch1-strip-deg">${label}</span>${editable ? `<input class="ch1-strip-input" type="text" inputmode="decimal" data-${key}="${i}" value="${formatR(value)}" aria-label="x 的 ${i} 次项系数">` : `<strong class="ch1-strip-val">${formatRText(value)}</strong>`}</label>`;
+      return `<label class="ch1-strip-cell" role="listitem"><span class="ch1-strip-deg">${label}</span>${editable ? `<input class="ch1-strip-input" type="text" inputmode="decimal" data-${key}="${i}" value="${formatR(value)}" aria-label="${window.LAI18n?.english ? (i === 0 ? "Constant coefficient" : `Coefficient of x to the power ${i}`) : `x 的 ${i} 次项系数`}">` : `<strong class="ch1-strip-val">${formatRText(value)}</strong>`}</label>`;
     }).join("")}</div>`;
   }
 

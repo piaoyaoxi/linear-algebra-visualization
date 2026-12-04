@@ -1,4 +1,90 @@
-defineChapter1Section("complex-real-factorization", {
+(() => {
+const t = texInline;
+const section = window.LAI18n?.english ? {
+    englishExtras: { ponders: [{
+      q: `What is the largest possible degree of an irreducible factor over ${texInline(String.raw`\mathbb R`)}?`,
+      a: "Degree 2. The irreducible polynomials of positive degree over the reals are linear polynomials and quadratics with negative discriminant. Every real polynomial of higher degree factors further.",
+    }] },
+  number: "§8",
+  textbookSection: "Factorization over the Complex and Real Numbers",
+  title: "Factorization over the Complex and Real Numbers",
+  navTitle: "Real and Complex Factorization",
+  question: "Why does every complex polynomial of positive degree split into linear factors? Why do nonreal roots of real polynomials come in pairs?",
+  goal: "Apply the fundamental theorem of algebra and use conjugate pairs of roots to factor polynomials over the real numbers.",
+  tags: ["Fundamental theorem of algebra", "Conjugate roots", "Real quadratic factors"],
+  intro: `The fundamental theorem of algebra says that every nonconstant polynomial with complex coefficients has at least one complex root. Removing one linear factor at a time, we can factor it completely into linear factors. When the coefficients are real, ${t("f(\\bar z)=\\overline{f(z)}")}. Thus a nonreal root ${t("\\alpha")} and its conjugate ${t("\\bar\\alpha")} occur together and yield a real quadratic factor.`,
+  textbook: {
+    reference: "Peking University textbook, Higher Algebra, Chapter 1 §8",
+    items: ["Fundamental theorem of algebra", "Factorization over the complex numbers", "Factorization over the real numbers"],
+  },
+  theory: {
+    title: "Conjugate Roots and Real Quadratic Factors",
+    equation: "\\begin{aligned}&\\bigl(x-(a+bi)\\bigr)\\bigl(x-(a-bi)\\bigr)\\\\ &\\quad=x^2-2ax+a^2+b^2\\end{aligned}",
+    definitions: [
+      {
+        title: "Factorization over the complex numbers",
+        text: `A complex polynomial of degree ${t("n\\ge1")} can be written as ${t("f=a_n(x-\\alpha_1)\\cdots(x-\\alpha_n)")}, where the roots ${t("\\alpha_i")} need not be distinct. Only linear polynomials are irreducible over ${t("\\mathbb{C}")}.`,
+      },
+      {
+        title: "Conjugate roots",
+        text: `If a real polynomial has a nonreal root ${t("\\alpha")}, then ${t("\\bar\\alpha")} is also a root, with the same multiplicity. In the displayed factorization, if ${t("b\\ne0")}, the quadratic has discriminant ${t("-4b^2<0")}.`,
+      },
+      {
+        title: "Factorization over the real numbers",
+        text: "The irreducible real polynomials are the linear polynomials and the quadratic polynomials with negative discriminant. Every nonconstant real polynomial factors into these types.",
+      },
+    ],
+    pitfalls: [
+      `Assuming real coefficients imply real roots. For example, ${t("x^2+1")} has roots ${t("\\pm i")}.`,
+      `Including just one nonreal root when constructing a real polynomial. If ${t("\\alpha")} is a root, its conjugate ${t("\\bar\\alpha")} must occur with the same multiplicity.`,
+    ],
+    note: "Up next: rational roots and Eisenstein’s criterion.",
+  },
+  interactive: {
+    type: "slot",
+    title: "Conjugate Roots",
+    description: "Drag roots in the complex plane and watch the coefficients of the quadratic factor.",
+    task: `Make a prediction, then drag ${t("\\beta")}. On the dashed purple horizontal line the sum of the roots is real. On the green line through the origin in the direction of ${t("\\bar\\alpha")}, their product is real. Finally, select “Real coefficients: conjugate lock” and drag ${t("\\alpha")}.`,
+  },
+  example: {
+    title: "Worked Example: From a Nonreal Root to a Real Factor",
+    question: `Suppose ${t("1+2i")} is a root of multiplicity 3 of a real polynomial. Which other root must occur? Write the monic real factor of least degree that includes these roots with the required multiplicities.`,
+    choices: [
+      { correct: true, text: `${t("1-2i")} also has multiplicity 3. The factor is ${t("(x^2-2x+5)^3")}.` },
+      { text: `${t("1-2i")} need occur only once. The factor is ${t("x^2-2x+5")}.` },
+      { text: `A real polynomial cannot have ${t("1+2i")} as a root.` },
+      { text: `${t("(x-1)^3")} is the required real factor.` },
+    ],
+    steps: [
+      `Nonreal roots of a real polynomial occur in conjugate pairs with equal multiplicity, so ${t("1-2i")} also has multiplicity 3.`,
+      `Multiply the corresponding linear factors: ${t("(x-(1+2i))(x-(1-2i))=x^2-2x+5")}.`,
+      `Each linear factor occurs three times, so the real factor is ${t("(x^2-2x+5)^3")} and has degree 6.`,
+    ],
+  },
+  quiz: [
+    {
+      question: `Which monic real quadratic has ${t("2+i")} as a root?`,
+      answer: `${t("x^2-4x+5")}.`,
+    },
+    {
+      question: "Must a real polynomial of odd degree have a real root?",
+      answer: "Yes. Nonreal roots occur in pairs, so their total multiplicity is even. An odd degree gives an odd total number of roots counted with multiplicity, leaving at least one real root.",
+    },
+    {
+      question: `Is ${t("x^4+1")} reducible over the real numbers?`,
+      answer: `Yes: ${t("x^4+1=(x^2+1)^2-2x^2=(x^2-\\sqrt2x+1)(x^2+\\sqrt2x+1)")}.`,
+    },
+    {
+      question: "What happens to the quadratic factor when you drag the imaginary part of a conjugate pair to zero?",
+      answer: `The two roots coincide at the real point ${t("a")}, and the quadratic becomes ${t("(x-a)^2")}.`,
+    },
+  ],
+  summary: [
+    "Every nonconstant complex polynomial factors into linear factors.",
+    "Nonreal roots of a real polynomial occur in conjugate pairs with equal multiplicities.",
+    "Over the real numbers, the irreducible polynomials are the linear polynomials and quadratics with negative discriminant.",
+  ],
+} : {
   number: "§8",
   textbookSection: "复系数与实系数多项式的因式分解",
   title: "复系数与实系数多项式的因式分解",
@@ -78,4 +164,6 @@ defineChapter1Section("complex-real-factorization", {
     "实系数多项式的虚根成共轭对出现，重数相同。",
     "实数域上的不可约多项式只有一次式和判别式小于 0 的二次式。",
   ],
-});
+};
+defineChapter1Section("complex-real-factorization", section);
+})();

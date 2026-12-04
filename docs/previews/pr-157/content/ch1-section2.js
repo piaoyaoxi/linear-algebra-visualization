@@ -62,8 +62,8 @@
       steps: [
         `${t("f\\leftrightarrow(2,-1,0,3)")} and ${t("g\\leftrightarrow(-2,1,1,-3)")}. The missing ${t("x^2")} term of ${t("f")} has coefficient 0.`,
         `Adding corresponding entries gives ${t("(0,0,1,0)")}. The cubic terms cancel, leaving ${t("f+g=x^2")}.`,
-        `The coefficient of ${t("x^3")} is ${t("a_0b_3+a_1b_2+a_2b_1+a_3b_0=2(-3)+(-1)(1)+0\\cdot1+3(-2)=-13")}.`,
-        `The leading coefficients give ${t("3\\cdot(-3)=-9\\ne0")}, so ${t("\\deg(fg)=3+3=6")}.`,
+        `For the coefficient of ${t("x^3")}, pair terms whose degrees add to 3. The four products are ${t("a_0b_3=2(-3)")}, ${t("a_1b_2=(-1)(1)")}, ${t("a_2b_1=0")}, and ${t("a_3b_0=3(-2)")}. They sum to ${t("-13")}.`,
+        `The leading coefficients multiply to ${t(String.raw`3\cdot\nobreak(-3)=-9`)}, which is nonzero. The degrees therefore add: ${t(String.raw`\deg(fg)=3+\nobreak3=6`)}.`,
       ],
     },
     quiz: [

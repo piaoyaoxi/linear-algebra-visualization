@@ -11,7 +11,7 @@ const section = window.LAI18n?.english ? {
   tags: ["Repeated factors", "Multiple roots", "Derivative"],
   intro: `Let ${t("f")} be a nonzero polynomial over a field of numbers ${t("P")}. An irreducible factor ${t("p")} has multiplicity ${t("m")} in ${t("f")} if ${t("p^m\\mid f")} but ${t("p^{m+1}\\nmid f")}. It is repeated if ${t("m\\ge2")}. When ${t("p=x-a")}, we say that ${t("a")} is a root of multiplicity ${t("m")}. Differentiation reduces each factor's multiplicity by one, so ${t("f")} has no repeated factor if and only if ${t("\\gcd(f,f')=1")}.`,
   textbook: {
-    reference: "Peking University textbook, Higher Algebra, Chapter 1 §6",
+    reference: "Higher Algebra (Peking University edition), Chapter 1, §6",
     items: ["Repeated factors and multiplicity", "Testing for repeated factors"],
   },
   theory: {

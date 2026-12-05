@@ -14,7 +14,7 @@
     tags: ["polynomials in one variable", "coefficients", "degree", "multiplication"],
     intro: `A polynomial in one variable over a field of numbers ${t("P")} has the form ${t("f(x)=a_0+a_1x+\\cdots+a_nx^n")}, with ${t("a_i\\in P")}. Two polynomials are equal exactly when their coefficients agree at every power. Each position corresponds to a particular power: ${t("3x^3-x+2")} has coefficient sequence ${t("(2,-1,0,3)")}, where the zero is the coefficient of ${t("x^2")}.`,
     textbook: {
-      reference: "Peking University edition, Advanced Algebra, Chapter 1 §2",
+      reference: "Higher Algebra (Peking University edition), Chapter 1, §2",
       items: ["Polynomials in one variable and equality", "Addition and multiplication", "Degree"],
     },
     theory: {

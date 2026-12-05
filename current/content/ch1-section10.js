@@ -14,7 +14,7 @@ const section = window.LAI18n?.english ? {
   tags: ["Multivariate polynomials", "Total degree", "Homogeneous components"],
   intro: `The total degree of the nonzero term ${t("a\\,x_1^{k_1}\\cdots x_n^{k_n}")} is ${t("k_1+\\cdots+k_n")}. The total degree of a nonzero polynomial is the largest total degree of any term with nonzero coefficient. In two variables, place ${t("x^iy^j")} at lattice point ${t("(i,j)")}. Like terms share a point; multiplying monomials adds their exponent vectors.`,
   textbook: {
-    reference: "Peking University textbook, Higher Algebra, Chapter 1 §10",
+    reference: "Higher Algebra (Peking University edition), Chapter 1, §10",
     items: [`Polynomials in ${t("n")} variables and their degree`, "Lexicographic order", "Homogeneous polynomials"],
   },
   theory: {

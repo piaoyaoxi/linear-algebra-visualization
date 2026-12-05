@@ -495,8 +495,15 @@
       if (term.label) { ctx.fillStyle = palette.text; ctx.fillText(term.label, x + 9, y - 7); }
     });
     ctx.fillStyle = palette.muted;
-    ctx.fillText("x 指数", width - 62, height - 12);
-    ctx.fillText("y 指数", 8, 16);
+    const english = window.LAI18n?.english;
+    if (english) {
+      const label = "x exponent";
+      ctx.fillText(label, width - ctx.measureText(label).width - 8, height - 12);
+      ctx.fillText("y exponent", 8, 16);
+    } else {
+      ctx.fillText("x 指数", width - 62, height - 12);
+      ctx.fillText("y 指数", 8, 16);
+    }
     const toIndex = (px, py) => ({ i: Math.round((px - pad) / sx), j: Math.round((height - pad - py) / sy) });
     // the lattice point nearest to (px, py), or null outside the drawn grid
     const hitTest = (px, py) => {

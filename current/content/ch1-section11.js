@@ -14,7 +14,7 @@ const section = window.LAI18n?.english ? {
   tags: ["Symmetric polynomials", "Elementary symmetric polynomials", "Roots and coefficients"],
   intro: `A polynomial ${t("f(x_1,\\ldots,x_n)")} is symmetric if it is unchanged by swapping any two variables ${t("x_i,x_j")}. The basic examples are the elementary symmetric polynomials ${t("\\sigma_1,\\ldots,\\sigma_n")}. The fundamental theorem says that every symmetric polynomial has a unique expression as a polynomial in ${t("\\sigma_1,\\ldots,\\sigma_n")}.`,
   textbook: {
-    reference: "Peking University textbook, Higher Algebra, Chapter 1 §11",
+    reference: "Higher Algebra (Peking University edition), Chapter 1, §11",
     items: ["Symmetric polynomials", "Elementary symmetric polynomials", "Fundamental theorem of symmetric polynomials"],
   },
   theory: {

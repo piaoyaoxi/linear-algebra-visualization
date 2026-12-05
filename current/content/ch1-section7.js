@@ -11,7 +11,7 @@ const section = window.LAI18n?.english ? {
   tags: ["Remainder theorem", "Root bound", "Interpolation"],
   intro: `Divide ${t("f(x)")} by ${t("x-a")}. The remainder is constant, and substituting ${t("x=a")} shows that it equals ${t("f(a)")}. Thus ${t("a")} is a root exactly when ${t("(x-a)\\mid f")}. Each root contributes a linear factor, so a nonzero polynomial of degree ${t("n")} has at most ${t("n")} roots in the field, counted with multiplicity.`,
   textbook: {
-    reference: "Peking University textbook, Higher Algebra, Chapter 1 §7",
+    reference: "Higher Algebra (Peking University edition), Chapter 1, §7",
     items: ["Remainder theorem", "Bound on the number of roots", "Equality of polynomial functions"],
   },
   theory: {

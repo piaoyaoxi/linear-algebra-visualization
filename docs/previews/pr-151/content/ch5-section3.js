@@ -10,7 +10,7 @@
     title: copy("唯一性", "Uniqueness of Canonical Form"),
     navTitle: copy("唯一性", "Uniqueness"),
     question: copy("同一个二次型可以得到许多不同的标准形。为什么正平方项、负平方项和零项的数量却不能改变？", "One quadratic form can have many standard forms. Why do the numbers of positive, negative, and zero coefficients stay fixed?"),
-    goal: copy("区分标准形与规范形；掌握正、负惯性指数、秩与符号差；理解惯性定理与实对称矩阵的合同分类。", "Distinguish standard form from canonical form. Compute the indices of inertia, rank, and signature difference, and use the law of inertia to classify real symmetric matrices up to congruence."),
+    goal: copy("区分标准形与规范形；掌握正、负惯性指数、秩与符号差；理解惯性定理与实对称矩阵的合同分类。", "Distinguish standard form from canonical form. Compute the indices of inertia, rank, and signature, and use the law of inertia to classify real symmetric matrices up to congruence."),
     tags: [copy("惯性定理", "law of inertia"), copy("规范形", "canonical form"), copy("正负惯性指数", "indices of inertia"), copy("合同分类", "congruence classification")],
     intro:
       copy("标准形的具体系数可以缩放改变，但实二次型的正平方项个数与负平方项个数是合同不变量。这就是惯性定理：它把“形状类型”从具体数字中抽离出来，并给出实对称矩阵合同分类的完整标签。", "Scaling variables changes the sizes of the coefficients in standard form. Over the real numbers, the numbers of positive and negative coefficients stay fixed under congruence. This law of inertia gives a complete classification of real symmetric matrices of the same size."),
@@ -46,7 +46,7 @@
       },
     ],
     textbook: {
-      reference: copy("北大版《高等代数》第五章", "Peking University edition of Advanced Algebra, Chapter 5"),
+      reference: copy("北大版《高等代数》第五章", "Higher Algebra (Peking University edition), Chapter 5"),
       page: "",
       items: [copy("标准形的唯一性", "Uniqueness of canonical form"), copy("复、实规范形", "Real and complex canonical forms"), copy("惯性定理", "Sylvester\u2019s law of inertia"), copy("合同分类", "Classification up to congruence")],
     },
@@ -58,11 +58,11 @@
     },
     example: {
       title: copy("例题：从标准形读惯性", "Worked example: Read the inertia from standard form"),
-      question: copy(`设 ${texInline("f=3y_1^2-2y_2^2+7y_3^2")}。求秩、正惯性指数、负惯性指数、符号差，并写出实规范形。`, `Let ${texInline("f=3y_1^2-2y_2^2+7y_3^2")}. Find the rank, positive and negative indices of inertia, and signature difference. Write the real canonical form.`),
+      question: copy(`设 ${texInline("f=3y_1^2-2y_2^2+7y_3^2")}。求秩、正惯性指数、负惯性指数、符号差，并写出实规范形。`, `Let ${texInline("f=3y_1^2-2y_2^2+7y_3^2")}. Find the rank, positive and negative indices of inertia, and signature. Write the real canonical form.`),
       choices: [
         {
           correct: true,
-          text: copy(`秩 3；${texInline("p=2")}，${texInline("q=1")}；符号差 1；规范形 ${texInline("z_1^2+z_2^2-z_3^2")}。`, `Rank 3, with ${texInline("p=2")} and ${texInline("q=1")}. The signature difference is 1 and the canonical form is ${texInline("z_1^2+z_2^2-z_3^2")}.`),
+          text: copy(`秩 3；${texInline("p=2")}，${texInline("q=1")}；符号差 1；规范形 ${texInline("z_1^2+z_2^2-z_3^2")}。`, `Rank 3, with ${texInline("p=2")} and ${texInline("q=1")}. The signature is 1 and the canonical form is ${texInline("z_1^2+z_2^2-z_3^2")}.`),
         },
         {
           text: copy(`秩 3；${texInline("p=3")}，${texInline("q=0")}，因为绝对值都非零。`, `Rank 3, with ${texInline("p=3")} and ${texInline("q=0")}, because all three coefficients have nonzero absolute values.`),
@@ -71,12 +71,12 @@
           text: copy("秩 2；只统计不同的系数绝对值种类。", "Rank 2, because rank counts the number of distinct absolute values of the coefficients."),
         },
         {
-          text: copy(`符号差等于三个系数之和 ${texInline("3-2+7")}。`, `The signature difference is the sum of the coefficients, ${texInline("3-2+7")}.`),
+          text: copy(`符号差等于三个系数之和 ${texInline("3-2+7")}。`, `The signature is the sum of the coefficients, ${texInline("3-2+7")}.`),
         },
       ],
       steps: [
         copy(`正系数两项，负系数一项，故 ${texInline("p=2")}，${texInline("q=1")}。`, `Two coefficients are positive and one is negative, so ${texInline("p=2")} and ${texInline("q=1")}.`),
-        copy(`秩 ${texInline("=p+q=3")}；符号差 ${texInline("=p-q=1")}。`, `Rank ${texInline("=p+q=3")}; signature difference ${texInline("=p-q=1")}.`),
+        copy(`秩 ${texInline("=p+q=3")}；符号差 ${texInline("=p-q=1")}。`, `Rank ${texInline("=p+q=3")}; signature ${texInline("=p-q=1")}.`),
         copy(`实规范形把正项缩为 ${texInline("+1")}、负项缩为 ${texInline("-1")}：${texInline("z_1^2+z_2^2-z_3^2")}。`, `Normalize the positive coefficients to ${texInline("+1")} and the negative coefficient to ${texInline("-1")}, then reorder the variables: ${texInline("z_1^2+z_2^2-z_3^2")}.`),
         copy(`具体系数 3、2、7 可被缩放改变，但 ${texInline("(p,q)")} 不变。`, `Rescaling can change the magnitudes 3, 2, and 7, but ${texInline("(p,q)")} stays fixed.`),
       ],

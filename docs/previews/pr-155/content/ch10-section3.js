@@ -14,7 +14,7 @@
       { label: copy("度量矩阵", "Matrix of a bilinear form"), text: texInline(String.raw`f(\alpha,\beta)=X^TAY,\ a_{ij}=f(\varepsilon_i,\varepsilon_j)`) },
       { label: copy("换基", "Change of basis"), text: texInline(String.raw`(\eta)=(\varepsilon)C\Rightarrow B=C^TAC`) },
     ],
-    textbook: { reference: copy("北大版《高等代数》第十章 §3", "Peking University edition of Advanced Algebra, Chapter 10 §3"), items: [copy("双线性函数与度量矩阵", "Bilinear forms and their matrices"), copy("换基与合同", "Change of basis and congruence"), copy("非退化双线性函数", "Nondegenerate bilinear forms"), copy("对称与反对称双线性函数", "Symmetric and skew-symmetric forms")] },
+    textbook: { reference: copy("北大版《高等代数》第十章 §3", "Higher Algebra (Peking University edition), Chapter 10, §3"), items: [copy("双线性函数与度量矩阵", "Bilinear forms and their matrices"), copy("换基与合同", "Change of basis and congruence"), copy("非退化双线性函数", "Nondegenerate bilinear forms"), copy("对称与反对称双线性函数", "Symmetric and skew-symmetric forms")] },
     interactive: { type: "slot", title: copy("固定一个变量，得到一个线性函数", "Fix one argument to get a linear functional") },
     theory: {
       blocks: [

@@ -14,7 +14,7 @@
       { label: copy("线性函数", "Linear functional"), text: texInline(String.raw`f(k\alpha+l\beta)=kf(\alpha)+lf(\beta)`) },
       { label: copy("坐标表示", "Coordinate representation"), text: texInline(String.raw`f(x)=a_1x_1+\cdots+a_nx_n,\ a_i=f(\varepsilon_i)`) },
     ],
-    textbook: { reference: copy("北大版《高等代数》第十章 §1", "Peking University edition of Advanced Algebra, Chapter 10 §1"), items: [copy("线性函数的定义与例", "Definition and examples of linear functionals"), copy("线性函数由基上的值唯一决定", "Determining a linear functional from its basis values")] },
+    textbook: { reference: copy("北大版《高等代数》第十章 §1", "Higher Algebra (Peking University edition), Chapter 10, §1"), items: [copy("线性函数的定义与例", "Definition and examples of linear functionals"), copy("线性函数由基上的值唯一决定", "Determining a linear functional from its basis values")] },
     interactive: { type: "slot", title: copy("等值线读出 f(x)", "Read f(x) from its level line") },
     theory: {
       blocks: [
@@ -72,7 +72,7 @@
     quiz: [
       {
         question: copy(`${texInline("f(x_1,x_2)=x_1x_2")} 是线性函数吗？`, `Is ${texInline("f(x_1,x_2)=x_1x_2")} a linear functional?`),
-        answer: copy(`不是。${texInline("f(2x)=4f(x)")}，不满足 ${texInline(String.raw`f(k\alpha)=kf(\alpha)`)}，例如在 x = (1, 1) 处。在实平面上，非零等值集是双曲线。`, `No. For example, ${texInline("f(2x)=4f(x)")}, so homogeneity ${texInline(String.raw`f(k\alpha)=kf(\alpha)`)} fails at x = (1, 1). In the real plane, nonzero level sets are hyperbolas.`),
+        answer: copy(`不是。${texInline("f(2x)=4f(x)")}，不满足 ${texInline(String.raw`f(k\alpha)=kf(\alpha)`)}，例如在 x = (1, 1) 处。在实平面上，非零等值集是双曲线。`, `No. For example, ${texInline("f(2x)=4f(x)")}, so homogeneity ${texInline(String.raw`f(k\alpha)=kf(\alpha)`)} fails at ${texInline("x=(1,1)")}. In the real plane, nonzero level sets are hyperbolas.`),
       },
       {
         question: copy(`${texInline("V")} 是 ${texInline("n")} 维空间，${texInline(String.raw`f\ne0`)}。${texInline(String.raw`\ker f`)} 是几维的？${texInline("f=1")} 的全体向量构成子空间吗？`, `Let ${texInline("V")} be an ${texInline("n")}-dimensional space and assume ${texInline(String.raw`f\ne0`)}. What is the dimension of ${texInline(String.raw`\ker f`)}? Is the level set ${texInline("f=1")} a subspace?`),

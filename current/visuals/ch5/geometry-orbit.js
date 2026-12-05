@@ -5,6 +5,10 @@
  * and owns the camera: drag, arrow keys, Home / double-click to reset.
  */
 (() => {
+  const s4Text = (zh, en) => window.LAI18n?.english ? en : zh;
+  const s3Text = (zh, en) => window.LAI18n?.english ? en : zh;
+  const s2Text = (zh, en) => window.LAI18n?.english ? en : zh;
+  const s1Text = (zh, en) => window.LAI18n?.english ? en : zh;
   const M = () => window.Ch5Math;
   const inline = (source) => (window.texInline ? window.texInline(source) : source);
   const $ = (root, selector) => root.querySelector(selector);
@@ -329,7 +333,7 @@
       ctx.save();
       ctx.fillStyle = color;
       ctx.font = "600 13px 'LA Serif Latin', 'LA Serif SC', 'Songti SC', serif";
-      ctx.fillText(lambda > EPS ? "向上" : lambda < -EPS ? "向下" : "平坦", end.x + 6, end.y + (lambda < -EPS ? 14 : -6));
+      ctx.fillText(lambda > EPS ? s3Text("向上", "Up") : lambda < -EPS ? s3Text("向下", "Down") : s3Text("平坦", "Flat"), end.x + 6, end.y + (lambda < -EPS ? 14 : -6));
       ctx.restore();
     });
 
@@ -465,7 +469,7 @@
     }
   }
 
-  function wrapCanvas(canvas, titleHtml) {
+  function wrapCanvas(canvas, titleHtml, helperText = "拖动旋转 · 双击复位") {
     if (!canvas || canvas.parentElement?.classList.contains("qv-orbit-shell")) return canvas?.parentElement;
     const shell = document.createElement("div");
     shell.className = "qv-orbit-shell";
@@ -476,21 +480,21 @@
     title.innerHTML = titleHtml;
     const hint = document.createElement("div");
     hint.className = "qv-orbit-hint";
-    hint.textContent = "拖动旋转 · 双击复位";
+    hint.textContent = helperText;
     shell.append(title, hint);
     return shell;
   }
 
-  function addViewTools(reference, reset, linked) {
+  function addViewTools(reference, reset, linked, labels) {
     if (!reference || reference.previousElementSibling?.classList.contains("qv-orbit-tools")) return;
     const tools = document.createElement("div");
     tools.className = "qv-orbit-tools";
-    tools.innerHTML = `<span>${linked ? "拖动任一曲面，左右视角同步" : "在曲面的空白区域拖动，可从不同方向观察"}</span><button type="button">复位视角</button>`;
+    tools.innerHTML = `<span>${labels?.drag || (linked ? "拖动任一曲面，左右视角同步" : "在曲面的空白区域拖动，可从不同方向观察")}</span><button type="button">${labels?.reset || "复位视角"}</button>`;
     tools.querySelector("button").addEventListener("click", reset);
     reference.before(tools);
   }
 
-  function bindOrbit(canvases, camera, redraw, controller, home = HOME) {
+  function bindOrbit(canvases, camera, redraw, controller, home = HOME, labels) {
     const drag = { active: false, id: null, x: 0, y: 0, yaw: 0, pitch: 0 };
     const reset = () => {
       camera.yaw = home.yaw;
@@ -500,7 +504,7 @@
     canvases.forEach((canvas) => {
       canvas.tabIndex = 0;
       canvas.setAttribute("role", "application");
-      canvas.setAttribute("aria-label", "可拖动旋转的三维二次型曲面；方向键也可调整视角，Home 键复位");
+      canvas.setAttribute("aria-label", labels?.canvas || "可拖动旋转的三维二次型曲面；方向键也可调整视角，Home 键复位");
       canvas.addEventListener("pointerdown", (event) => {
         drag.active = true;
         drag.id = event.pointerId;
@@ -559,12 +563,18 @@
     let linked = false;
     let home = HOME;
 
+    const orbitLabels = ["quadratic-matrix", "quadratic-standard-form", "quadratic-uniqueness", "positive-definite"].includes(section.id) && window.LAI18n?.english ? {
+      drag: section.id !== "quadratic-standard-form" ? "Drag either surface to rotate both views together." : "Drag the surface to view it from another angle.",
+      reset: "Reset view",
+      canvas: "3D plot of a quadratic form. Drag or use the arrow keys to rotate. Press Home to reset.",
+    } : undefined;
+
     if (section.id === "quadratic-matrix") {
       const left = $(root, "[data-s1-a-canvas]");
       const right = $(root, "[data-s1-b-canvas]");
       canvases = [left, right];
-      wrapCanvas(left, `${inline("A")} · 原坐标`);
-      wrapCanvas(right, `${inline("B=C^TAC")} · 新坐标`);
+      wrapCanvas(left, `${inline("A")} · ${s1Text("原坐标", "Original coordinates")}`, s1Text("拖动旋转 · 双击复位", "Drag to rotate · Double-click to reset"));
+      wrapCanvas(right, `${inline("B=C^TAC")} · ${s1Text("新坐标", "New coordinates")}`, s1Text("拖动旋转 · 双击复位", "Drag to rotate · Double-click to reset"));
       reference = $(root, ".qv-same");
       linked = true;
       redraw = () => {
@@ -582,8 +592,8 @@
         drawSurface(right, B, camera, { point: y, half, frameMatrices: [A, B], level, stemLabel: open ? `yᵀBy = ${shown}` : "yᵀBy", pointLabel: "y", axisLabels: ["y₁", "y₂"] });
       };
       const captions = $$(root, ".qv-same figcaption");
-      if (captions[0]) captions[0].innerHTML = `先算 ${inline("x=Cy")}，再看 ${inline("x^TAx")}`;
-      if (captions[1]) captions[1].innerHTML = `在 ${inline("y")} 坐标中直接看 ${inline("y^TBy")}`;
+      if (captions[0]) captions[0].innerHTML = (window.LAI18n?.english ? `Compute ${inline("x=Cy")}, then read ${inline("x^TAx")}.` : `先算 ${inline("x=Cy")}，再看 ${inline("x^TAx")}`);
+      if (captions[1]) captions[1].innerHTML = (window.LAI18n?.english ? `Read ${inline("y^TBy")} directly in the ${inline("y")} coordinates.` : `在 ${inline("y")} 坐标中直接看 ${inline("y^TBy")}`);
       const labels = $$(root, ".qv-values > span");
       replaceLabel(labels[0], "\\det C");
       replaceLabel(labels[1], "x=Cy");
@@ -594,15 +604,15 @@
     if (section.id === "quadratic-standard-form") {
       const canvas = $(root, "[data-s2-canvas]");
       canvases = [canvas];
-      reference = wrapCanvas(canvas, "当前二次型");
+      reference = wrapCanvas(canvas, s2Text("当前二次型", "Current quadratic form"), s2Text("拖动旋转 · 双击复位", "Drag to rotate · Double-click to reset"));
       redraw = () => {
         const D = matrixFrom(root, "[data-s2-d]");
         if (!D) return;
         const y = root.querySelector(".qv-lab")?.dataset.s2Vars === "y";
         drawSurface(canvas, D, camera, { frameMatrices: [D], axisLabels: y ? ["y₁", "y₂"] : ["x₁", "x₂"] });
-        const final = $(root, "[data-s2-status]")?.textContent.includes("完成");
+        const final = $(root, "[data-s2-status]")?.classList.contains("is-ok");
         const title = reference?.querySelector(".qv-orbit-title");
-        if (title) title.innerHTML = final ? `标准形 · 新变量 ${inline("y")}` : "当前二次型";
+        if (title) title.innerHTML = final ? (window.LAI18n?.english ? `Standard form · new variables ${inline("y")}` : `标准形 · 新变量 ${inline("y")}`) : s2Text("当前二次型", "Current quadratic form");
       };
     }
 
@@ -610,8 +620,8 @@
       const left = $(root, "[data-s3-a-canvas]");
       const right = $(root, "[data-s3-b-canvas]");
       canvases = [left, right];
-      wrapCanvas(left, `${inline("A")} · 原曲面`);
-      wrapCanvas(right, `${inline("B=C^TAC")} · 变换后`);
+      wrapCanvas(left, `${inline("A")} · ${s3Text("原曲面", "Original surface")}`, s3Text("拖动旋转 · 双击复位", "Drag to rotate · Double-click to reset"));
+      wrapCanvas(right, `${inline("B=C^TAC")} · ${s3Text("变换后", "Transformed surface")}`, s3Text("拖动旋转 · 双击复位", "Drag to rotate · Double-click to reset"));
       reference = $(root, ".qv-same");
       linked = true;
       redraw = () => {
@@ -641,7 +651,7 @@
       title.innerHTML = `${inline("q_t(x)")}<span data-orbit-class></span>`;
       const hint = document.createElement("div");
       hint.className = "qv-orbit-hint";
-      hint.textContent = "拖动旋转 · 双击复位";
+      hint.textContent = s4Text("拖动旋转 · 双击复位", "Drag to rotate · Double-click to reset");
       hero?.append(title, hint);
       reference = hero;
       redraw = () => {
@@ -664,13 +674,13 @@
         });
         // the type joins the title once a prediction is picked
         const clsNode = $(root, "[data-orbit-class]");
-        if (clsNode) clsNode.textContent = open ? ` · ${k < 4 ? "正定" : k === 4 ? "半正定" : "不定"}` : "";
+        if (clsNode) clsNode.textContent = open ? ` · ${k < 4 ? s4Text("正定", "Positive definite") : k === 4 ? s4Text("半正定", "Positive semidefinite") : s4Text("不定", "Indefinite")}` : "";
       };
     }
 
     if (!canvases.length || canvases.some((canvas) => !canvas)) return undefined;
-    const reset = bindOrbit(canvases, camera, redraw, controller, home);
-    addViewTools(reference, reset, linked);
+    const reset = bindOrbit(canvases, camera, redraw, controller, home, orbitLabels);
+    addViewTools(reference, reset, linked, orbitLabels);
     const schedule = () => requestAnimationFrame(redraw);
     root.addEventListener("click", schedule, { signal: controller.signal });
     root.addEventListener("input", schedule, { signal: controller.signal });

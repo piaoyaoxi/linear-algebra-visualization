@@ -35,7 +35,7 @@
             <div class="ch5-card"><h4>${window.LAI18n?.english ? `${inline("p")}: positive index of inertia` : `${inline("p")}：正惯性指数`}</h4><p>${s3Text("二次型能够在一个子空间上恒正的最大维数。", "The maximum dimension of a subspace on which the form is positive on every nonzero vector.")}</p></div>
             <div class="ch5-card"><h4>${window.LAI18n?.english ? `${inline("q")}: negative index of inertia` : `${inline("q")}：负惯性指数`}</h4><p>${s3Text("二次型能够在一个子空间上恒负的最大维数。", "The maximum dimension of a subspace on which the form is negative on every nonzero vector.")}</p></div>
           </div>
-          <p class="ch5-muted">${window.LAI18n?.english ? `The number of zero coefficients is ${inline("n-p-q")}. The rank is ${inline("p+q")} and the signature difference is ${inline("p-q")}.` : `零项数量为 ${inline("n-p-q")}；秩为 ${inline("p+q")}；符号差为 ${inline("p-q")}。`}</p>`,
+          <p class="ch5-muted">${window.LAI18n?.english ? `The number of zero coefficients is ${inline("n-p-q")}. The rank is ${inline("p+q")} and the signature is ${inline("p-q")}.` : `零项数量为 ${inline("n-p-q")}；秩为 ${inline("p+q")}；符号差为 ${inline("p-q")}。`}</p>`,
         )}
 
         ${module(

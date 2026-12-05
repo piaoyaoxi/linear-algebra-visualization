@@ -50,7 +50,7 @@
       },
     ],
     textbook: {
-      reference: copy("北大版《高等代数》第五章", "Peking University edition of Advanced Algebra, Chapter 5"),
+      reference: copy("北大版《高等代数》第五章", "Higher Algebra (Peking University edition), Chapter 5"),
       page: "",
       items: [copy("正定二次型与正定矩阵", "Positive definite forms and matrices"), copy("用标准形判断正定", "Positive definiteness in standard form"), copy("顺序主子式判别法", "Sylvester’s criterion"), copy("正定矩阵的性质", "Properties of positive definite matrices")],
     },
@@ -106,7 +106,7 @@
       },
       {
         question: copy(`为什么 ${texInline("B^TB")} 半正定？`, `Why is ${texInline("B^TB")} positive semidefinite?`),
-        answer: copy(`因为 ${texInline("x^T(B^TB)x=\\|Bx\\|^2\\ge0")}。`, `Because ${texInline("x^T(B^TB)x=\\|Bx\\|^2\\ge0")} for every x.`),
+        answer: copy(`因为 ${texInline("x^T(B^TB)x=\\|Bx\\|^2\\ge0")}。`, `Because ${texInline("x^T(B^TB)x=\\|Bx\\|^2\\ge0")} for every ${texInline("x")}.`),
       },
     ],
     summary: [

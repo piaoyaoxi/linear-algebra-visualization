@@ -46,7 +46,7 @@
       },
     ],
     textbook: {
-      reference: copy("北大版《高等代数》第五章", "Peking University edition of Advanced Algebra, Chapter 5"),
+      reference: copy("北大版《高等代数》第五章", "Higher Algebra (Peking University edition), Chapter 5"),
       page: "",
       items: [copy("二次型的标准形", "Standard form of a quadratic form"), copy("配方法", "Completing the square"), copy("矩阵形式的合同变换", "Congruence transformations in matrix form"), copy("标准形与秩", "Standard form and rank")],
     },

@@ -11,7 +11,7 @@ defineChapter6Section("intersection-sum", window.LAI18n?.english ? {
     { label: "Sum", text: `${texInline("V_1+V_2=\\{\\alpha_1+\\alpha_2:\\alpha_1\\in V_1,\\ \\alpha_2\\in V_2\\}")}.` },
     { label: "Dimension formula", text: `${texInline(String.raw`\dim V_1+\dim V_2=\dim(V_1+V_2)+\dim(V_1\cap V_2)`)}.` },
   ],
-  textbook: { reference: "Peking University Advanced Algebra, Chapter 6 §6", items: ["Intersections and sums", "Sums of spans", "The dimension formula", `Nonzero intersection when the dimensions add to more than ${texInline("n")}`] },
+  textbook: { reference: "Higher Algebra (Peking University edition), Chapter 6, §6", items: ["Intersections and sums", "Sums of spans", "The dimension formula", `Nonzero intersection when the dimensions add to more than ${texInline("n")}`] },
   interactive: { type: "slot", title: "How large is the sum of two subspaces?" },
   theory: {
     figure: "intersection-curves",

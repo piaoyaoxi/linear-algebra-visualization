@@ -11,7 +11,7 @@ defineChapter6Section("basis-coordinates", window.LAI18n?.english ? {
     { label: "Basis", text: "A linearly independent list of vectors spanning the whole space." },
     { label: "Coordinates", text: "The unique coefficients that express a vector as a linear combination of an ordered basis." },
   ],
-  textbook: { reference: "Peking University Advanced Algebra, Chapter 6 §3", items: ["Linear independence and span", "Bases and dimension", "Coordinates", "Finite- and infinite-dimensional spaces"] },
+  textbook: { reference: "Higher Algebra (Peking University edition), Chapter 6, §3", items: ["Linear independence and span", "Bases and dimension", "Coordinates", "Finite- and infinite-dimensional spaces"] },
   interactive: { type: "slot", title: "Polynomials and their coordinate points" },
   theory: {
     blocks: [
@@ -28,7 +28,7 @@ defineChapter6Section("basis-coordinates", window.LAI18n?.english ? {
       {
         title: "Testing dependence in coordinates",
         tex: String.raw`k_1\alpha_1+\cdots+k_s\alpha_s=0\iff k_1X_1+\cdots+k_sX_s=0`,
-        text: `Here ${texInline("X_i")} is the coordinate vector of ${texInline("\\alpha_i")} in one fixed basis. The coordinate map preserves linear combinations and is one-to-one. Thus the original vectors are linearly dependent exactly when their coordinate vectors are. To test whether a list of polynomials or matrices is a basis, check the rank and the number of columns, or the determinant if the coordinate matrix is square.`,
+        text: `Here ${texInline("X_i")} is the coordinate vector of ${texInline("\\alpha_i")} in one fixed basis. The coordinate map preserves linear combinations and is one-to-one. Thus the original vectors are linearly dependent exactly when their coordinate vectors are. In an ${texInline("n")}-dimensional space, a list is a basis exactly when it has ${texInline("n")} vectors and its coordinate matrix has rank ${texInline("n")}. For this square matrix, a nonzero determinant is an equivalent test.`,
       },
     ],
     pitfalls: [

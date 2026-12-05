@@ -11,7 +11,7 @@ defineChapter6Section("sets-maps", window.LAI18n?.english ? {
     { label: "Injective map", text: "Distinct inputs have distinct images." },
     { label: "Surjective map", text: "Every element of the codomain has a preimage." },
   ],
-  textbook: { reference: "Peking University Advanced Algebra, Chapter 6 §1", items: ["Sets and set operations", "Maps, images, and preimages", "Injections, surjections, and bijections", "Composition and inverse maps"] },
+  textbook: { reference: "Higher Algebra (Peking University edition), Chapter 6, §1", items: ["Sets and set operations", "Maps, images, and preimages", "Injections, surjections, and bijections", "Composition and inverse maps"] },
   interactive: false,
   theory: {
     figure: "maps",
@@ -28,7 +28,7 @@ defineChapter6Section("sets-maps", window.LAI18n?.english ? {
       },
       {
         title: "Finite and infinite sets",
-        text: `If ${texInline("X")} and ${texInline("Y")} are finite sets of the same size, a map ${texInline("f:X\\to Y")} is injective exactly when it is surjective. This can fail for infinite sets: on ${texInline("P[x]")} over a number field, differentiation ${texInline("D")} is surjective, but ${texInline("D(1)=D(2)=0")}, so it is not injective. Multiplication by ${texInline("x")} is injective, but the constant polynomial 1 has no preimage. Chapter 7 returns to this equivalence for linear operators on finite-dimensional spaces.`,
+        text: `If ${texInline("X")} and ${texInline("Y")} are finite sets of the same size, a map ${texInline("f:X\\to Y")} is injective exactly when it is surjective. This can fail for infinite sets: on ${texInline("P[x]")} over the field of numbers ${texInline("P")}, differentiation ${texInline("D")} is surjective, but ${texInline("D(1)=D(2)=0")}, so it is not injective. Multiplication by ${texInline("x")} is injective, but the constant polynomial 1 has no preimage. Chapter 7 returns to this equivalence for linear operators on finite-dimensional spaces.`,
       },
     ],
     pitfalls: [

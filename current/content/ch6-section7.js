@@ -8,7 +8,7 @@ defineChapter6Section("direct-sum", window.LAI18n?.english ? {
     { label: "Direct sum", text: `If each vector in a sum has a unique decomposition, write it as ${texInline("V_1\\oplus V_2")}.` },
     { label: "Complement", text: `A subspace ${texInline("W")} is a complement of ${texInline("U")} in ${texInline("V")} if ${texInline("V=U\\oplus W")}.` },
   ],
-  textbook: { reference: "Peking University Advanced Algebra, Chapter 6 §7", items: ["Definition and equivalent tests", "Complementary subspaces", "Direct sums of several subspaces"] },
+  textbook: { reference: "Higher Algebra (Peking University edition), Chapter 6, §7", items: ["Definition and equivalent tests", "Complementary subspaces", "Direct sums of several subspaces"] },
   interactive: { type: "slot", title: "When is the decomposition unique?" },
   theory: {
     figure: "even-odd", figureLast: true,

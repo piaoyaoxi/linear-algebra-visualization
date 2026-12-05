@@ -11,7 +11,7 @@ defineChapter6Section("change-of-basis", window.LAI18n?.english ? {
     { label: "Transition matrix", text: `The transition matrix ${texInline("A")} from ${texInline("\\varepsilon")} to ${texInline("\\eta")} satisfies ${texInline("(\\eta)=(\\varepsilon)A")}. Column ${texInline("j")} gives the coordinates of ${texInline("\\eta_j")} in ${texInline("\\varepsilon")}.` },
     { label: "Coordinate change", text: `The old coordinates ${texInline("X")} and new coordinates ${texInline("Y")} satisfy ${texInline("X=AY")}.` },
   ],
-  textbook: { reference: "Peking University Advanced Algebra, Chapter 6 §4", items: ["Changes of basis and transition matrices", "Invertibility of transition matrices", `The coordinate formula ${texInline("X=AY")}`] },
+  textbook: { reference: "Higher Algebra (Peking University edition), Chapter 6, §4", items: ["Changes of basis and transition matrices", "Invertibility of transition matrices", `The coordinate formula ${texInline("X=AY")}`] },
   interactive: { type: "slot", title: "Same curve, different basis" },
   theory: {
     blocks: [

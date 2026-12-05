@@ -1,4 +1,77 @@
-defineChapter3Section("solution-structure", {
+defineChapter3Section("solution-structure", window.LAI18n?.english ? {
+  number: "§6",
+  textbookSection: "The Structure of Solutions to Linear Systems",
+  title: "The Structure of the Solution Set",
+  navTitle: "Solution Structure",
+  question: `Why does one particular solution plus the null space give every solution? What happens to the solution set when you change ${texInline("b")}?`,
+  goal: `Find a basis for the null space, explain why its dimension is ${texInline("n-r")}, and write the general solution of a consistent system as ${texInline("x=x_0+k_1\\eta_1+\\cdots+k_s\\eta_s")}.`,
+  tags: ["null space", "null-space basis", "particular solution", "general solution"],
+  intro: "Subtracting two solutions of the same system gives a solution of the homogeneous system. Once you know one particular solution, adding the homogeneous solutions to it gives all the others. Geometrically, this translates the whole null space.",
+  concepts: [
+    { label: "Null-space basis", text: `A basis for the solution space of the homogeneous system, consisting of ${texInline("n-r")} vectors.` },
+    { label: "General solution", text: `${texInline("x=x_0+k_1\\eta_1+\\cdots+k_s\\eta_s")}.` },
+  ],
+  textbook: { reference: "Higher Algebra (Peking University edition), Chapter 3, §6", items: ["Bases for homogeneous solution spaces", "The structure of solutions to nonhomogeneous systems"] },
+  interactive: { type: "slot", title: "The solution set is a translate of the null space" },
+  theory: {
+    blocks: [
+      {
+        title: "Homogeneous systems: The solutions form a subspace",
+        tex: String.raw`\dim\{x: Ax=0\}=n-\operatorname{rank}A`,
+        text: "Sums and scalar multiples of homogeneous solutions are still solutions, so they form a subspace: the null space. In echelon form, construct one basis vector for each free variable. Set that variable to 1 and all other free variables to 0, then solve for the pivot variables.",
+      },
+      {
+        title: "Nonhomogeneous systems: A particular solution plus the null space",
+        ponder: {
+          q: "Why is the homogeneous solution space a subspace, while a nonhomogeneous solution set is not?",
+          a: `When ${texInline("b\\ne0")}, the solution set does not contain the zero vector. If the system is consistent, its solutions form a translate of the null space that misses the origin.`,
+        },
+        tex: String.raw`Ax_0=b\ \Longrightarrow\ \{x:Ax=b\}=\{x_0+\eta:\ A\eta=0\}`,
+        text: `If ${texInline("Ax=b")}, then ${texInline("A(x-x_0)=0")}, so ${texInline("x-x_0")} is in the null space. Conversely, if ${texInline("A\\eta=0")}, then ${texInline("A(x_0+\\eta)=b+0=b")}. Thus the solution set is the ${texInline("n-r")}-dimensional null space translated by ${texInline("x_0")}. In three variables, a consistent nonhomogeneous system can therefore have a point, a line, or a plane as its solution set.`,
+      },
+    ],
+    pitfalls: [
+      "Do not attach a free coefficient to the particular solution. Only the null-space basis vectors get arbitrary coefficients.",
+      `Do not assume the nonhomogeneous solution set is closed under addition. The sum of two solutions satisfies ${texInline("Ax=2b")}.`,
+      "Different parameterizations can describe the same solution set.",
+    ],
+  },
+  example: {
+    title: "Worked example: How does changing the right-hand side move the solutions?",
+    question: `Find all solutions to ${texInline("x+y+z=3")} and ${texInline("x+2y-z=4")}. What changes if the right-hand side becomes ${texInline("(3,5)")}?`,
+    choices: [
+      { correct: true, text: `The original set is ${texInline("(2,1,0)+t(-3,2,1)")}; the new set is ${texInline("(1,2,0)+t(-3,2,1)")}. The line shifts without changing direction.` },
+      { text: `The original set is ${texInline("t(2,1,0)")}; the line rotates about the origin when the right-hand side changes.` },
+      { text: `The original set is ${texInline("(2,1,0)+t(-3,2,1)")}; the new solution set is a plane.` },
+      { text: "Two equations in three unknowns are not enough to describe all the solutions." },
+    ],
+    steps: [
+      `Eliminate with ${texInline(String.raw`R_2\leftarrow R_2-R_1`)} to obtain ${texInline("y-2z=1")}. The variable ${texInline("z")} is free.`,
+      `Set ${texInline("z=0")} to get the particular solution ${texInline("x_0=(2,1,0)")}.`,
+      `In the homogeneous system, setting ${texInline("z=1")} gives the basis vector ${texInline("\\eta=(-3,2,1)")}. The general solution is ${texInline("(2,1,0)+t(-3,2,1)")} for arbitrary ${texInline("t")}.`,
+      `With right-hand side ${texInline("(3,5)")}, the particular solution becomes ${texInline("(1,2,0)")}. The direction vector remains ${texInline("(-3,2,1)")}, so both solution lines are parallel to the null space.`,
+    ],
+  },
+  quiz: [
+    {
+      question: `Let ${texInline("x_1,x_2")} solve ${texInline("Ax=b")}, where ${texInline("b\\ne0")}. Which of ${texInline("x_1+x_2")}, ${texInline("2x_1-x_2")}, ${texInline("\\tfrac12(x_1+x_2)")}, and ${texInline("x_1-x_2")} also solve that system?`,
+      answer: `Only ${texInline("2x_1-x_2")} and ${texInline("\\tfrac12(x_1+x_2)")}: their coefficients sum to 1. The difference ${texInline("x_1-x_2")} solves the homogeneous system, and ${texInline("x_1+x_2")} solves ${texInline("Ax=2b")}.`,
+    },
+    {
+      question: `A ${texInline("5\\times7")} matrix ${texInline("A")} has rank 4. How many vectors are in a null-space basis? If ${texInline("Ax=b")} is consistent, what is the dimension of its solution set?`,
+      answer: "Three basis vectors. The solution set is a translate of the three-dimensional null space.",
+    },
+    {
+      question: `Do ${texInline("(2,1,0)+t(-3,2,1)")} and ${texInline("(-1,3,1)+u(6,-4,-2)")} describe the same solution set?`,
+      answer: `Yes. Their base points differ by ${texInline("(3,-2,-1)")}, which lies in the null space, and their direction vectors are nonzero multiples of one another.`,
+    },
+  ],
+  summary: [
+    `The homogeneous solutions form an ${texInline("n-r")}-dimensional null space. A null-space basis spans this space and is linearly independent.`,
+    `For a fixed matrix ${texInline("A")}, changing ${texInline("b")} to another consistent right-hand side translates the solution set without changing its direction.`,
+    "Optional §7 extends elimination to higher-degree equations in two variables.",
+  ],
+} : {
   number: "§6",
   textbookSection: "线性方程组解的结构",
   title: "线性方程组解的结构",

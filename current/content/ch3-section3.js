@@ -1,4 +1,80 @@
-defineChapter3Section("linear-dependence", {
+defineChapter3Section("linear-dependence", window.LAI18n?.english ? {
+  number: "§3",
+  textbookSection: "Linear Dependence",
+  title: "Linear Dependence",
+  navTitle: "Linear Dependence",
+  question: "Which vectors add a new direction to the span? Why must a longer list be dependent if a shorter list spans it?",
+  goal: "Connect linear dependence, linear independence, and span. Find explicit dependence relations, and use maximal linearly independent sublists to find rank.",
+  tags: ["linear dependence", "linear independence", "span", "maximal linearly independent sublist", "rank"],
+  intro: "A vector adds a direction exactly when it lies outside the span of the preceding vectors. Here the first two vectors span a plane. When the third vector enters that plane, the parallelepiped flattens and its volume vanishes.",
+  concepts: [
+    { label: "Linear dependence", text: `There are scalars ${texInline("k_1,\\dots,k_s")}, not all zero, such that ${texInline("k_1\\alpha_1+\\cdots+k_s\\alpha_s=0")}.` },
+    { label: "Maximal linearly independent sublist", text: "A linearly independent sublist to which no further vector from the list can be added while preserving independence. Equivalently, it is independent and spans every vector in the original list." },
+  ],
+  textbook: { reference: "Higher Algebra (Peking University edition), Chapter 3, §3", items: ["Linear dependence and independence", "Expressing vectors as linear combinations", "Maximal linearly independent sublists and rank"] },
+  interactive: { type: "slot", title: "Does the third vector add a direction?" },
+  theory: {
+    blocks: [
+      {
+        title: "Dependence occurs when some vector lies in the preceding span",
+        tex: String.raw`\begin{gathered}k_1\alpha_1+\cdots+k_s\alpha_s=0\\ \text{for some }(k_1,\ldots,k_s)\ne 0\\ \Updownarrow\\ \alpha_j\in\operatorname{span}\{\alpha_1,\ldots,\alpha_{j-1}\}\ \text{for some }j\end{gathered}`,
+        text: `Given a nontrivial relation, take the largest index with a nonzero coefficient and solve for that vector. Conversely, move a spanning expression to one side to get a relation with coefficient 1 on that vector. For ${texInline("j=1")} the preceding span is ${texInline("\\{0\\}")}. In a dependent list, only some vectors need to lie in the span of the others: if ${texInline("w")} lies outside the span of ${texInline("u")}, the list ${texInline("\\{u,2u,w\\}")} is dependent even though ${texInline("w")} cannot be obtained from the first two.`,
+      },
+      {
+        title: "A longer list spanned by a shorter list is dependent",
+        ponder: {
+          q: `Are any four vectors in ${texInline("\\mathbb R^3")} linearly dependent?`,
+          a: `Yes. All four are in the span of ${texInline("e_1,e_2,e_3")}, and ${texInline("4>3")}.`,
+        },
+        text: `Suppose every vector ${texInline("\\alpha_1,\\dots,\\alpha_r")} lies in the span of ${texInline("\\beta_1,\\dots,\\beta_s")}, with ${texInline("r>s")}. Then the ${texInline("\\alpha")} list is linearly dependent (textbook §3, Theorem 2). Write the ${texInline("r")} coefficient columns in an ${texInline("s\\times r")} matrix. Its homogeneous system has a free variable because there are more columns than rows. A nonzero solution supplies a dependence relation among the ${texInline("\\alpha")} vectors. In particular, any ${texInline("n+1")} vectors in ${texInline("P^n")} are dependent.`,
+      },
+      {
+        title: "Maximal independent sublists and rank",
+        text: "Any two maximal linearly independent sublists span the original list, hence span each other. The previous theorem therefore forces them to have the same length. This common length is the rank of the original list. Different choices of sublist are possible.",
+      },
+    ],
+    pitfalls: [
+      "Three vectors can be dependent even if no two are collinear: they may all lie in the same plane.",
+      "A small nonzero volume still means the three vectors are independent. Use exact arithmetic whenever possible.",
+      "A maximal independent sublist need not be unique.",
+    ],
+  },
+  example: {
+    title: "Example: Find the rank and all maximal independent sublists",
+    question: `Let ${texInline("v_1=(1,0,1)")}, ${texInline("v_2=(0,1,1)")}, ${texInline("v_3=(1,1,2)")}, and ${texInline("v_4=(1,-1,0)")}. What is the rank of this list? Which sublists are maximal and linearly independent?`,
+    choices: [
+      { correct: true, text: `The rank is 2. All four vectors lie in the plane ${texInline("x+y=z")}. Every pair is a maximal independent sublist, so there are six.` },
+      { text: `The rank is 3, and ${texInline("\\{v_1,v_2,v_4\\}")} is the only maximal independent sublist.` },
+      { text: `The rank is 2, and only ${texInline("\\{v_1,v_2\\}")} is a maximal independent sublist.` },
+      { text: "The rank is 4, since no two vectors are collinear." },
+    ],
+    steps: [
+      `Since ${texInline("v_3=v_1+v_2")} and ${texInline("v_4=v_1-v_2")}, the first two vectors span the entire list.`,
+      `The vectors ${texInline("v_1,v_2")} are not collinear, so they are independent and the rank is 2.`,
+      `All four vectors satisfy ${texInline("x+y=z")}, so they lie in the same plane through the origin.`,
+      "No two vectors are collinear. Any pair therefore spans this plane, so all six two-vector sublists are maximal and linearly independent.",
+    ],
+  },
+  quiz: [
+    {
+      question: `Let ${texInline("v_1,v_2,v_3")} be linearly independent over ${texInline("P")}. Is the list ${texInline("v_1+v_2,\\ v_2+v_3,\\ v_3+v_1")} independent? What about ${texInline("v_1-v_2,\\ v_2-v_3,\\ v_3-v_1")}?`,
+      answer: `The first list is independent since its coefficient matrix has determinant ${texInline("2\\ne0")}. The second list is dependent since its three vectors sum to zero.`,
+    },
+    {
+      question: `Each of ${texInline("\\alpha_1,\\dots,\\alpha_4")} lies in the span of ${texInline("\\beta_1,\\beta_2,\\beta_3")}. Must the ${texInline("\\alpha")} list be dependent?`,
+      answer: "Yes. Its four vectors lie in a space spanned by three vectors.",
+    },
+    {
+      question: `In the experiment, drag ${texInline("v_3")} to ${texInline("(1,1,\\tfrac32)")}. The signed volume is ${texInline("-\\tfrac12")}. Are the three vectors dependent?`,
+      answer: `They are independent. The signed volume is nonzero, so ${texInline("v_3")} lies outside the plane of the first two vectors.`,
+    },
+  ],
+  summary: [
+    "A list is dependent exactly when it has a nontrivial relation summing to zero, or equivalently when some vector lies in the span of the preceding vectors.",
+    "A longer list spanned by a shorter one is dependent. Consequently, all maximal independent sublists have the same length, which is the rank.",
+    "Next: Why do the rows and columns of a matrix have the same rank?",
+  ],
+} : {
   number: "§3",
   textbookSection: "线性相关性",
   title: "线性相关性",

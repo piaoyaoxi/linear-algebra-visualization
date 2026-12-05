@@ -1,4 +1,82 @@
-defineChapter3Section("elimination", {
+defineChapter3Section("elimination", window.LAI18n?.english ? {
+  number: "§1",
+  textbookSection: "Elimination",
+  title: "Elimination",
+  navTitle: "Elimination",
+  question: "Why do the elementary row operations preserve the solution set? What does eliminating a variable do to the picture?",
+  goal: "Explain why each elementary row operation is reversible. Use an augmented matrix to eliminate variables and back-substitute, and read off whether the system has one solution, no solution, or infinitely many solutions.",
+  tags: ["elementary row operations", "augmented matrix", "row echelon form", "back substitution", "planes"],
+  intro: "A linear equation in three variables with a nonzero coefficient vector describes a plane in space. A solution to the system lies on every plane. Elimination replaces equations with new combinations: the planes can move, but their common points stay put.",
+  concepts: [
+    { label: "Elementary row operations", text: "Swap two rows, multiply a row by a nonzero scalar, or add a multiple of another row to a row. Each operation has an inverse." },
+    { label: "Row echelon form", text: "Each pivot is strictly to the right of the one in the row above. Start back substitution at the last pivot." },
+  ],
+  textbook: { reference: "Higher Algebra (Peking University edition), Chapter 3, §1", items: ["Elementary operations and equivalent systems", "Row echelon form and back substitution"] },
+  interactive: { type: "slot", title: "Elimination: Rotate planes without changing the solution set" },
+  theory: {
+    blocks: [
+      {
+        title: "The three elementary operations are reversible",
+        tex: String.raw`R_i\leftrightarrow R_j,\qquad R_i\leftarrow kR_i\ (k\ne0),\qquad R_i\leftarrow R_i+cR_j\ (i\ne j)`,
+        text: `To undo these operations, swap the rows again, multiply by ${texInline("1/k")}, or subtract ${texInline("cR_j")}, respectively. Any solution of the original equations satisfies their linear combinations, and applying the inverse operation gives the reverse implication. Multiplication by zero has no inverse and can discard a constraint.`,
+      },
+      {
+        title: "The geometry of adding a multiple of another row",
+        ponder: {
+          q: `Planes 1 and 2 have the same normal but distinct right-hand sides ${texInline("d_1\\ne d_2")}. What results from ${texInline("R_2\\leftarrow R_2-R_1")}?`,
+          a: `The result is ${texInline("0=d_2-d_1\\ne0")}. The planes are parallel and disjoint, so the result is a contradictory equation. The system has no solution.`,
+        },
+        text: `When the planes for ${texInline("R_i")} and ${texInline("R_j")} meet in a line, every point on it satisfies ${texInline("R_i+cR_j")}. As ${texInline("c")} varies, the new plane rotates through that line. When the coefficient of a variable becomes zero, the corresponding coordinate direction is parallel to the new plane.`,
+      },
+      {
+        title: "Read the solution set from row echelon form",
+        figure: "three-planes",
+        tex: String.raw`\begin{array}{l}[0\ \cdots\ 0\mid d],\ d\ne0\ \Rightarrow\ \text{no solution}\\ \text{Consistent, all variable columns have pivots}\\ \qquad\Rightarrow\ \text{one solution}\\ \text{Consistent, a variable column has no pivot}\\ \qquad\Rightarrow\ \text{infinitely many solutions}\end{array}`,
+      },
+    ],
+    pitfalls: [
+      "A system can be inconsistent even when no two planes are parallel. The planes may intersect in pairs and still have no point common to all three.",
+      "Apply each row operation to the right-hand side as well as to the coefficients.",
+      "Having as many equations as unknowns does not guarantee a unique solution.",
+    ],
+  },
+  example: {
+    title: "Example: Geometric meaning of an elimination step",
+    question: `Solve ${texInline("x+y+z=2")}, ${texInline("2x+2y+3z=5")}, and ${texInline("x-y+z=0")}. Which coordinate axes are parallel to the new second plane after ${texInline(String.raw`R_2\leftarrow R_2-2R_1`)}?`,
+    choices: [
+      { correct: true, text: `The solution is ${texInline("(0,1,1)")}. The plane ${texInline("z=1")} is parallel to the ${texInline("x")}- and ${texInline("y")}-axes.` },
+      { text: `The solution is ${texInline("(1,1,0)")}. The new plane is parallel only to the ${texInline("x")}-axis.` },
+      { text: `The solution is ${texInline("(0,1,1)")}. The new plane is parallel to the ${texInline("z")}-axis.` },
+      { text: "The system has infinitely many solutions because only one variable remains in the second equation." },
+    ],
+    steps: [
+      `The augmented matrix is ${texInline(String.raw`\left[\begin{array}{ccc|c}1&1&1&2\\2&2&3&5\\1&-1&1&0\end{array}\right]`)}.`,
+      `The operation ${texInline(String.raw`R_2\leftarrow R_2-2R_1`)} gives ${texInline("z=1")}. Both other coefficients vanish, so the plane is parallel to the ${texInline("x")}- and ${texInline("y")}-axes.`,
+      `The operation ${texInline(String.raw`R_3\leftarrow R_3-R_1`)} gives ${texInline("-2y=-2")}. To put the pivot in column two above the pivot in column three, swap the second and third rows.`,
+      `Back-substitute: ${texInline("z=1")}, ${texInline("y=1")}, and ${texInline("x=2-1-1=0")}.`,
+      `Check the original equations: ${texInline(String.raw`0+\nobreak1+\nobreak1=2`)}, ${texInline(String.raw`0+\nobreak2+\nobreak3=5`)}, and ${texInline(String.raw`0-\nobreak1+\nobreak1=0`)}.`,
+    ],
+  },
+  quiz: [
+    {
+      question: `Apply ${texInline(String.raw`R_3\leftarrow R_3-4R_1`)}. If planes 1 and 3 meet in a line, which line must the new third plane contain?`,
+      answer: "The line where the original planes 1 and 3 meet. Every solution to the system lies on that line.",
+    },
+    {
+      question: "Three planes meet pairwise in lines, but share no common point. What does the final row echelon form show?",
+      answer: `There is a contradictory row ${texInline(String.raw`[0\ 0\ 0\mid d]`)} with ${texInline(String.raw`d\ne0`)}. In this case ${texInline(String.raw`\operatorname{rank}A=2<\operatorname{rank}[A\mid b]=3`)}.`,
+    },
+    {
+      question: "Suppose the lab's three-equation system has a unique solution. What happens if you multiply one whole row by zero? Why is this disallowed?",
+      answer: "The solution set grows from a point to a line: in this three-by-three system the distinct pivot constraints were independent. Multiplication by zero cannot be undone and fails to preserve the solution set.",
+    },
+  ],
+  summary: [
+    "Each elementary row operation is reversible, so elimination preserves the solution set.",
+    "When two planes meet in a line, adding a multiple of one equation to the other rotates a plane through that line. The resulting plane is parallel to the coordinate direction of any variable eliminated.",
+    "A contradictory row rules out solutions. If there is no contradiction, a pivot in every variable column gives a unique solution; a missing pivot gives a free variable.",
+  ],
+} : {
   number: "§1",
   textbookSection: "消元法",
   title: "消元法",

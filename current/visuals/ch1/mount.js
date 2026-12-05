@@ -11,13 +11,27 @@
   // One section-specific conclusion per lab, shown after the lab itself.
   const t = (source) => (window.texInline ? window.texInline(source) : source);
   const takeaways = {
-    "univariate-polynomials": () => `加减按同次位置对齐；乘积中 ${t("x^k")} 的系数是所有满足 ${t("i+j=k")} 的 ${t("a_ib_j")} 之和。`,
-    "polynomial-divisibility": () => `每一步用首项相除得到唯一的商项，余式次数严格下降；停止时 ${t("f=qg+r")}，且 ${t("r=0")} 或 ${t("\\deg r<\\deg g")}。`,
-    "gcd-polynomials": () => `取余不改变公因式；最后一个非零余式首一化就是 ${t("\\gcd(f,g)")}，回代得到的 ${t("s,t")} 满足 ${t("sf+tg=\\gcd(f,g)")}。`,
-    "multiple-factors": () => `两根相距再近也是两个单根；只有精确重合时才成为二重根，此时曲线与横轴相切，${t("\\gcd(f,f')")} 也不再是 1。`,
-    "polynomial-functions": () => `${t("f")} 除以 ${t("x-a")} 的余式就是 ${t("f(a)")}；非零 ${t("n")} 次多项式至多有 ${t("n")} 个根；${t("n+1")} 个横坐标互异的点唯一确定次数不超过 ${t("n")} 的多项式。`,
-    "complex-real-factorization": () => "实系数多项式的非实根成共轭对出现；一对共轭根合成一个判别式小于 0 的实二次因式。",
-    "multivariate-polynomials": () => `${t("x^iy^j")} 对应格点 ${t("(i,j)")}；单项式相乘时指数向量相加，总次数相同的项组成一个齐次部分。`,
+    "univariate-polynomials": () => window.LAI18n?.english
+      ? `Add or subtract coefficients at each power. The coefficient of ${t("x^k")} in the product is the sum of all ${t("a_ib_j")} with ${t("i+j=k")}.`
+      : `加减按同次位置对齐；乘积中 ${t("x^k")} 的系数是所有满足 ${t("i+j=k")} 的 ${t("a_ib_j")} 之和。`,
+    "polynomial-divisibility": () => window.LAI18n?.english
+      ? `Dividing leading terms determines the next quotient term. Each subtraction leaves zero or strictly lowers the remainder's degree. At the end, ${t("f=qg+r")} and either ${t("r=0")} or ${t("\\deg r<\\deg g")}.`
+      : `每一步用首项相除得到唯一的商项，余式次数严格下降；停止时 ${t("f=qg+r")}，且 ${t("r=0")} 或 ${t("\\deg r<\\deg g")}。`,
+    "gcd-polynomials": () => window.LAI18n?.english
+      ? `Taking remainders preserves common divisors. Normalize the last nonzero polynomial to get ${t("\\gcd(f,g)")}. Back-substitution gives ${t("s,t")} with ${t("sf+tg=\\gcd(f,g)")}.`
+      : `取余不改变公因式；最后一个非零余式首一化就是 ${t("\\gcd(f,g)")}，回代得到的 ${t("s,t")} 满足 ${t("sf+tg=\\gcd(f,g)")}。`,
+    "multiple-factors": () => window.LAI18n?.english
+      ? `Two distinct roots stay simple, however close they are. Only when they coincide do they form a double root: the graph is tangent to the axis and ${t("\\gcd(f,f')\\ne1")}.`
+      : `两根相距再近也是两个单根；只有精确重合时才成为二重根，此时曲线与横轴相切，${t("\\gcd(f,f')")} 也不再是 1。`,
+    "polynomial-functions": () => window.LAI18n?.english
+      ? `The remainder on dividing ${t("f")} by ${t("x-a")} is ${t("f(a)")}. A nonzero polynomial of degree ${t("n")} has at most ${t("n")} roots, and ${t("n+1")} points with distinct x-coordinates determine a unique polynomial of degree at most ${t("n")}.`
+      : `${t("f")} 除以 ${t("x-a")} 的余式就是 ${t("f(a)")}；非零 ${t("n")} 次多项式至多有 ${t("n")} 个根；${t("n+1")} 个横坐标互异的点唯一确定次数不超过 ${t("n")} 的多项式。`,
+    "complex-real-factorization": () => window.LAI18n?.english
+      ? "Nonreal roots of real polynomials occur in conjugate pairs. Each pair gives a real quadratic factor with negative discriminant."
+      : "实系数多项式的非实根成共轭对出现；一对共轭根合成一个判别式小于 0 的实二次因式。",
+    "multivariate-polynomials": () => window.LAI18n?.english
+      ? `The monomial ${t("x^iy^j")} corresponds to ${t("(i,j)")}. Multiplication adds exponent vectors; terms of the same total degree form one homogeneous component.`
+      : `${t("x^iy^j")} 对应格点 ${t("(i,j)")}；单项式相乘时指数向量相加，总次数相同的项组成一个齐次部分。`,
   };
 
   function moduleHeading(number, title) {
@@ -84,6 +98,7 @@
 
   function restructureCoefficientLab(lab) {
     if (lab.dataset.coefficientLayout === "true") return;
+    const text = (zh, en) => window.LAI18n?.english ? en : zh;
     const controls = lab.querySelector(":scope > .ch1-controls");
     const pairs = [...lab.querySelectorAll(":scope > .ch1-two-col")];
     const sourcePair = pairs[0];
@@ -108,7 +123,7 @@
 
     const editor = document.createElement("section");
     editor.className = "ch1-learning-module ch1-coeff-editor";
-    editor.append(moduleHeading(n(1), "输入系数"));
+    editor.append(moduleHeading(n(1), text("输入系数", "Enter coefficients")));
     const editorGrid = document.createElement("div");
     editorGrid.className = "ch1-coeff-pair-grid";
     fBlock.classList.add("ch1-coeff-card", "is-f");
@@ -118,7 +133,7 @@
 
     const operation = document.createElement("section");
     operation.className = "ch1-learning-module ch1-coeff-operation";
-    operation.append(moduleHeading(n(2), "选择运算"));
+    operation.append(moduleHeading(n(2), text("选择运算", "Choose an operation")));
     operation.append(controls);
     const parameterRow = document.createElement("div");
     parameterRow.className = "ch1-coeff-parameters";
@@ -127,12 +142,12 @@
 
     const result = document.createElement("section");
     result.className = "ch1-learning-module ch1-coeff-result";
-    result.append(moduleHeading(n(3), "结果"));
+    result.append(moduleHeading(n(3), text("结果", "Result")));
     result.append(resultBand);
 
     const explanation = document.createElement("section");
     explanation.className = "ch1-learning-module ch1-coeff-analysis";
-    explanation.append(moduleHeading(n(4), "乘积中指定次数的全部贡献"));
+    explanation.append(moduleHeading(n(4), text("乘积中指定次数的全部贡献", "Contributions to one coefficient")));
     // the k slider sits above the table it drives (it was under the operation buttons, a
     // screen away from the table on a phone)
     if (kBox) {
@@ -149,7 +164,7 @@
     const graph = document.createElement("details");
     graph.className = "ch1-graph-details";
     graph.open = false;
-    graph.innerHTML = `<summary><span>结果的函数图像</span></summary>`;
+    graph.innerHTML = `<summary><span>${text("结果的函数图像", "Graph of the result")}</span></summary>`;
     graph.append(stage);
 
     // the graph of the result follows the result; the product's k-th coefficient comes last
@@ -157,7 +172,7 @@
     // the section's question is the middle 0; the operations workbench folds away under it
     const more = document.createElement("details");
     more.className = "ch1-more-ops";
-    more.innerHTML = `<summary><span>更多运算</span><small>加、减、数乘与乘法：输入两组系数，读出结果的每一项</small></summary>`;
+    more.innerHTML = `<summary><span>${text("更多运算", "More operations")}</span><small>${text("加、减、数乘与乘法：输入两组系数，读出结果的每一项", "Add, subtract, scale, or multiply. Enter two sets of coefficients to see each term of the result.")}</small></summary>`;
     more.append(workflow);
     more.addEventListener("toggle", () => { if (more.open) window.dispatchEvent(new Event("resize")); });
     (opener || lab.querySelector(":scope > .ch1-lab-head")).after(more);

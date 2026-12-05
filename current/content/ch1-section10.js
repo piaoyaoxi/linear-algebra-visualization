@@ -1,4 +1,93 @@
-defineChapter1Section("multivariate-polynomials", {
+(() => {
+const t = texInline;
+const section = window.LAI18n?.english ? {
+    englishExtras: { ponders: [{
+      q: "In lexicographic order, what is the leading term of the product of two nonzero polynomials?",
+      a: "It is the product of their leading terms, so the product is nonzero. Total degrees also add for nonzero multivariate polynomials over a field.",
+    }] },
+  number: "§10",
+  textbookSection: "Multivariate Polynomials",
+  title: "Multivariate Polynomials",
+  navTitle: "Multivariate Polynomials",
+  question: "How do you order terms in several variables, and what does degree mean?",
+  goal: `Work with polynomials in ${t("n")} variables, distinguish total degree from lexicographic order, and find homogeneous components.`,
+  tags: ["Multivariate polynomials", "Total degree", "Homogeneous components"],
+  intro: `The total degree of the nonzero term ${t("a\\,x_1^{k_1}\\cdots x_n^{k_n}")} is ${t("k_1+\\cdots+k_n")}. The total degree of a nonzero polynomial is the largest total degree of any term with nonzero coefficient. In two variables, place ${t("x^iy^j")} at lattice point ${t("(i,j)")}. Like terms share a point; multiplying monomials adds their exponent vectors.`,
+  textbook: {
+    reference: "Higher Algebra (Peking University edition), Chapter 1, §10",
+    items: [`Polynomials in ${t("n")} variables and their degree`, "Lexicographic order", "Homogeneous polynomials"],
+  },
+  theory: {
+    title: "Total Degree and Homogeneous Components",
+    equation: "x^iy^j\\cdot x^ky^\\ell=x^{i+k}y^{j+\\ell}",
+    definitions: [
+      {
+        title: "Like terms and degree",
+        text: `Terms with identical exponent vectors are like terms. In ${t("x^3y^2+x^2y^5")}, the total degree is 7, the degree in ${t("x")} is 3, and the degree in ${t("y")} is 5.`,
+      },
+      {
+        title: "Homogeneous components",
+        text: `A polynomial is homogeneous of degree ${t("m")} if every term with nonzero coefficient has total degree ${t("m")}. Grouping terms by total degree gives the unique decomposition ${t("f=f_0+f_1+\\cdots+f_d")}, where ${t("f_i")} is the homogeneous component of degree ${t("i")}; a component may be zero.`,
+      },
+      {
+        title: "Lexicographic order",
+        text: `Compare the exponent of ${t("x_1")} first, then that of ${t("x_2")} if there is a tie, and so on. In descending order, the first term is the leading term. Over a field, the leading term of a product of nonzero polynomials equals the product of their leading terms, so the product is nonzero.`,
+      },
+    ],
+    pitfalls: [
+      "Confusing degree in a single variable with total degree.",
+      "Assuming the lexicographic leading term has the largest total degree. These are different comparisons.",
+    ],
+    note: "Up next: symmetric polynomials, which are invariant under permutations of the variables.",
+  },
+  interactive: {
+    type: "slot",
+    title: "The Exponent Lattice",
+    description: "Select points to read off monomials, group by total degree, and explore multiplication.",
+    task: `Select lattice points to read each monomial and its degree. Choose ${t("d=0,1,2,3")} to see homogeneous components. Make a prediction, then switch to “Multiply monomials” and see where the two exponent vectors land when placed tip to tail.`,
+  },
+  example: {
+    title: "Worked Example: A Homogeneous Decomposition",
+    question: `Find the total degree and all homogeneous components of ${t("f=x^3+2x^2y-xy^2+4y^3+x-1")}.`,
+    choices: [
+      {
+        correct: true,
+        text: `Total degree 3: ${t("f_3=x^3+2x^2y-xy^2+4y^3")}, ${t("f_2=0")}, ${t("f_1=x")}, and ${t("f_0=-1")}.`,
+      },
+      { text: `The total degree is 6, the sum of the exponents in ${t("x^3")} and ${t("y^3")}.` },
+      { text: `${t("f_3=x^3+4y^3")}, because mixed terms do not belong to the degree-3 component.` },
+      { text: "Multivariate polynomials do not have a degree." },
+    ],
+    steps: [
+      "The terms have total degrees 3, 3, 3, 3, 1, and 0. The maximum is 3.",
+      `The four terms of degree 3 give ${t("f_3")}. There are no terms of degree 2, so ${t("f_2=0")}.`,
+      `The remaining components are ${t("f_1=x")} and ${t("f_0=-1")}.`,
+    ],
+  },
+  quiz: [
+    {
+      question: `What is the coefficient of ${t("x^2y")} in ${t("(x+y+z)^3")}?`,
+      answer: `It is 3: choose which factor contributes ${t("y")}, and the other two contribute ${t("x")}.`,
+    },
+    {
+      question: `With ${t("x")} before ${t("y")} in lexicographic order, what are the leading term and total degree of ${t("xy^5+x^3y^2-y")}?`,
+      answer: `The leading term is ${t("x^3y^2")}, which has the largest exponent of ${t("x")}. The total degree is 6, from ${t("xy^5")}.`,
+    },
+    {
+      question: "What is the product of two nonzero homogeneous polynomials of degree 2?",
+      answer: "A nonzero homogeneous polynomial of degree 4. Every term in the expansion has degree 4, and the leading terms multiply to a nonzero term.",
+    },
+    {
+      question: `Are ${t("x^2y")} and ${t("xy^2")} like terms?`,
+      answer: `No. Their exponent vectors are ${t("(2,1)")} and ${t("(1,2)")}, respectively.`,
+    },
+  ],
+  summary: [
+    "The exponent vector determines a monomial’s powers, and its entries sum to its total degree.",
+    "Multiplying monomials adds their exponent vectors. Grouping terms by total degree gives the unique homogeneous components.",
+    "In lexicographic order, the leading term of a product of nonzero polynomials is the product of their leading terms.",
+  ],
+} : {
   number: "§10",
   textbookSection: "多元多项式",
   title: "多元多项式",
@@ -81,4 +170,6 @@ defineChapter1Section("multivariate-polynomials", {
     "单项式相乘，指数向量相加；按次数分组得到唯一的齐次成分。",
     "字典排列法下，非零多项式乘积的首项等于首项之积。",
   ],
-});
+};
+defineChapter1Section("multivariate-polynomials", section);
+})();

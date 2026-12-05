@@ -1,4 +1,89 @@
-defineChapter1Section("rational-polynomials", {
+(() => {
+const t = texInline;
+const section = window.LAI18n?.english ? {
+    englishExtras: { ponders: [{
+      q: `Is ${texInline("2x+4")} primitive?`,
+      a: `No. Its coefficients have common divisor 2. In ${texInline("2x+4=2(x+2)")}, the polynomial ${texInline("x+2")} is primitive.`,
+    }] },
+  number: "§9",
+  textbookSection: "Polynomials with Rational Coefficients",
+  title: "Polynomials with Rational Coefficients",
+  navTitle: "Rational Coefficients",
+  question: "How do you find the rational roots of a polynomial, or prove that it is irreducible over the rationals?",
+  goal: "Recognize primitive polynomials, use Gauss’s lemma, and apply the rational root theorem and Eisenstein’s criterion.",
+  tags: ["Primitive polynomials", "Rational roots", "Eisenstein’s criterion"],
+  intro: "Clear denominators to replace a rational polynomial by an integer polynomial without changing its reducibility over the rationals. An integer polynomial is primitive if the greatest common divisor of its coefficients is 1. By Gauss’s lemma, if an integer polynomial factors into two polynomials of smaller degree over the rationals, it also factors into two polynomials of smaller degree with integer coefficients.",
+  textbook: {
+    reference: "Higher Algebra (Peking University edition), Chapter 1, §9",
+    items: ["Primitive polynomials and Gauss’s lemma", "Rational roots", "Eisenstein’s criterion"],
+  },
+  theory: {
+    title: "Rational Roots and Tests for Irreducibility",
+    equation: "\\begin{gathered}\\tfrac rs\\ \\text{is a root of}\\ a_nx^n+\\cdots+a_0,\\quad\\gcd(r,s)=1\\\\ \\Longrightarrow\\quad s\\mid a_n,\\quad r\\mid a_0\\end{gathered}",
+    definitions: [
+      {
+        title: "Gauss’s lemma",
+        text: "The product of two primitive polynomials is primitive.",
+      },
+      {
+        title: "The rational root theorem",
+        text: `A rational root ${t("r/s")} in lowest terms of a polynomial with integer coefficients satisfies these divisibility conditions. If the constant term is nonzero, there are only finitely many candidates; test each by substitution. If the constant term is zero, first factor out the powers of ${t("x")}.`,
+      },
+      {
+        title: "Eisenstein’s criterion",
+        text: `Let ${t("f=a_nx^n+\\cdots+a_0")} have integer coefficients and positive degree. If a prime ${t("p")} satisfies ${t("p\\nmid a_n")}, divides every coefficient ${t("a_{n-1},\\ldots,a_0")}, and satisfies ${t("p^2\\nmid a_0")}, then ${t("f")} is irreducible over ${t("\\mathbb{Q}")}. If the test fails, it gives no verdict.`,
+      },
+    ],
+    pitfalls: [
+      `Assuming no rational roots means irreducible. For degrees 2 and 3, the absence of a rational root does prove irreducibility, but ${t("x^4+4")} has no rational roots and is reducible over ${t("\\mathbb{Q}")}.`,
+      "Leaving the negative candidates off the list.",
+    ],
+    note: "Up next: monomials, degrees, and homogeneous components in several variables.",
+  },
+  interactive: false,
+  example: {
+    title: "Worked Example: Eisenstein’s Criterion and Rational Roots",
+    question: `(1) Prove ${t("x^5+10x+5")} irreducible over ${t("\\mathbb{Q}")}. (2) List every rational-root candidate for ${t("2x^3+x^2-x-1")} and decide whether it is reducible over ${t("\\mathbb{Q}")}.`,
+    choices: [
+      {
+        correct: true,
+        text: `(1) Eisenstein’s criterion applies with ${t("p=5")}. (2) None of the candidates ${t("\\pm1,\\pm\\frac12")} is a root. The polynomial is cubic, so it is irreducible over ${t("\\mathbb{Q}")}.`,
+      },
+      { text: `(1) No integer roots, so it is irreducible. (2) The only candidates are ${t("\\pm1")}.` },
+      { text: `(1) Take ${t("p=2")}. (2) The candidates are ${t("\\pm2")}.` },
+      { text: "(2) The candidates depend only on the constant term, not on the leading coefficient." },
+    ],
+    steps: [
+      `(1) We have ${t("5\\nmid1")} and ${t("25\\nmid5")}, while 5 divides the remaining coefficients 0, 0, 0, 10, and 5. Eisenstein’s criterion proves irreducibility.`,
+      `(2) A root ${t("r/s")} in lowest terms satisfies ${t("r\\mid-1")} and ${t("s\\mid2")}, giving candidates ${t("\\pm1,\\pm\\frac12")}.`,
+      `Test them: ${t("f(1)=1")}, ${t("f(-1)=-1")}, ${t("f(\\tfrac12)=-1")}, and ${t("f(-\\tfrac12)=-\\tfrac12")}. None is zero.`,
+      "A reducible cubic must have a linear factor, hence a rational root. Since there is no rational root, the cubic is irreducible over the rationals.",
+    ],
+  },
+  quiz: [
+    {
+      question: `Is ${t("x^3-2")} reducible over ${t("\\mathbb{Q}")}?`,
+      answer: `No. Eisenstein’s criterion applies with ${t("p=2")}. You can also check that the cubic has no rational root.`,
+    },
+    {
+      question: `Find the rational roots of ${t("2x^3-3x^2+1")}.`,
+      answer: `The candidates are ${t("\\pm1,\\pm\\frac12")}. Substitution gives roots 1 and ${t("-\\frac12")}. The factorization ${t("2x^3-3x^2+1=(x-1)^2(2x+1)")} shows that 1 is a double root.`,
+    },
+    {
+      question: "Why is a cubic with rational coefficients and no rational root irreducible over the rationals?",
+      answer: "A factorization into two polynomials of smaller degree would have a linear factor, giving a rational root.",
+    },
+    {
+      question: `Can you apply Eisenstein’s criterion directly to ${t("x^4+1")}?`,
+      answer: `No, but substituting ${t("x=y+1")} gives ${t("y^4+4y^3+6y^2+4y+2")}, to which Eisenstein’s criterion applies with ${t("p=2")}. This shift preserves reducibility over ${t("\\mathbb{Q}")}, so the original polynomial is irreducible.`,
+    },
+  ],
+  summary: [
+    "Clear denominators to work with integer coefficients. Gauss’s lemma lets you test for factors of smaller degree using integer polynomials.",
+    `For a rational root ${t("r/s")} in lowest terms, ${t("s\\mid a_n")} and ${t("r\\mid a_0")}. Test the candidates by substitution.`,
+    "Eisenstein’s criterion proves irreducibility when its conditions hold. A failed test gives no conclusion.",
+  ],
+} : {
   number: "§9",
   textbookSection: "有理系数多项式",
   title: "有理系数多项式",
@@ -77,4 +162,6 @@ defineChapter1Section("rational-polynomials", {
     `有理根 ${texInline("r/s")} 满足 ${texInline("s\\mid a_n")}、${texInline("r\\mid a_0")}，候选要逐个检验。`,
     "艾森斯坦判别法给出不可约的充分条件；条件不满足时不能断定可约。",
   ],
-});
+};
+defineChapter1Section("rational-polynomials", section);
+})();

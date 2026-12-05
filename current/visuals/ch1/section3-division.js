@@ -2,6 +2,7 @@
 (() => {
   "use strict";
 
+  const L = (zh, en) => window.LAI18n?.english ? en : zh;
   const M = () => window.Ch1Math;
   const U = () => window.Ch1UI;
   const tex = (value) => U().tex(String(value));
@@ -184,7 +185,7 @@
     const presets = {
       default: { f: M().poly([-1, 0, 0, 0, 1]), g: M().poly([1, 1, 1]), name: "x^4-1\\div(x^2+x+1)", math: true },
       divides: { f: M().poly([-1, 0, 0, 1]), g: M().poly([-1, 1]), name: "x^3-1\\div(x-1)", math: true },
-      fraction: { f: M().poly(["1/2", "-1/2", 0, 1]), g: M().poly(["1/2", 1]), name: "分数系数示例" },
+      fraction: { f: M().poly(["1/2", "-1/2", 0, 1]), g: M().poly(["1/2", 1]), name: L("分数系数示例", "Fractional coefficients") },
     };
     // a preset name is a formula (rendered by KaTeX) or plain words
     const nameHtml = (example) => (example.math ? tex(example.name) : svgEscape(example.name));
@@ -217,7 +218,7 @@
         maxDeg: M().deg(example.f),
         line: { deg: degG, label: `deg g = ${degG}` },
         highlight: done ? bars.length - 1 : -1,
-        highlightLabel: done ? (last.deg == null ? "r = 0，停止" : `${last.deg} < ${degG}，停止`) : "",
+        highlightLabel: done ? (last.deg == null ? L("r = 0，停止", "r = 0: stop") : (window.LAI18n?.english ? `${last.deg} < ${degG}: stop` : `${last.deg} < ${degG}，停止`)) : "",
       });
     }
     /*
@@ -228,7 +229,7 @@
       const mine = stairs(index);
       const other = divides ? presets.default : presets.divides;
       const otherSteps = M().divisionSteps(other.f, other.g);
-      const caption = (d, example) => `<figcaption><b>${d ? "整除" : "不整除"}</b> ${nameHtml(example)}</figcaption>`;
+      const caption = (d, example) => `<figcaption><b>${d ? L("整除", "Exact division") : L("不整除", "Non-exact division")}</b> ${nameHtml(example)}</figcaption>`;
       const otherDivides = M().isZeroPoly(otherSteps.at(-1).r);
       return `<div class="ch1-stairs-pair"><figure>${caption(divides, state.example)}${mine}</figure><figure class="is-compare">${caption(otherDivides, other)}${stairs(otherSteps.length - 1, other, otherSteps)}</figure></div>`;
     }
@@ -268,12 +269,12 @@
       });
 
       // stacked fractions are no wider than whole numbers, so the glyphs keep their size on phones
-      return `<svg data-division-svg data-animation-progress="0" viewBox="0 0 ${width} ${height}" role="img" aria-label="标准多项式长除法">
-        <text class="ch1-ld-label" x="174" y="57" text-anchor="end">商</text>
+      return `<svg data-division-svg data-animation-progress="0" viewBox="0 0 ${width} ${height}" role="img" aria-label="${L("标准多项式长除法", "Polynomial long division")}">
+        <text class="ch1-ld-label" x="174" y="57" text-anchor="end">${L("商", "Quotient")}</text>
         ${state.steps[index]?.kind === "start" ? "" : termRow(quotient, maxDegree, 59, { x0, columnWidth, newDegree: newQuotientDegree })}
         <path class="ch1-ld-bracket" d="M188 91 H${width - 34} M188 91 V154"></path>
-        <text class="ch1-ld-label is-role" x="174" y="113" text-anchor="end">除式</text>
-        <text class="ch1-ld-label is-role" x="${x0 - 10}" y="113">被除式</text>
+        <text class="ch1-ld-label is-role" x="174" y="113" text-anchor="end">${L("除式", "Divisor")}</text>
+        <text class="ch1-ld-label is-role" x="${x0 - 10}" y="113">${L("被除式", "Dividend")}</text>
         ${svgText('class="ch1-ld-divisor-text" x="174" y="141"', svgPolynomial(state.example.g), true)}
         ${termRow(state.example.f, maxDegree, 141, { x0, columnWidth, focusDegree: activeDegree })}
         ${rows.join("")}
@@ -293,24 +294,24 @@
       root.querySelector("[data-invariant]").innerHTML = tex(`${M().formatPolyTex(state.example.f)}=(${M().formatPolyTex(step.q)})(${M().formatPolyTex(state.example.g)})+(${M().formatPolyTex(step.r)})`);
       const status = root.querySelector("[data-status]");
       status.className = `ch1-status ${done ? (divides ? "is-ok" : "is-bad") : "is-warn"}`;
-      status.textContent = done ? (divides ? "余式为 0，整除成立" : "余式非零，不整除") : "长除法进行中";
+      status.textContent = done ? (divides ? L("余式为 0，整除成立", "Zero remainder: exact division") : L("余式非零，不整除", "Nonzero remainder: division is not exact")) : L("长除法进行中", "Division in progress");
       if (step.kind === "start") {
-        root.querySelector("[data-focus]").textContent = "先比较被除式和除式的最高次项。";
+        root.querySelector("[data-focus]").textContent = L("先比较被除式和除式的最高次项。", "First, compare the leading terms of the dividend and divisor.");
         const lead = M().deg(state.example.f) - M().deg(state.example.g);
-        root.querySelector("[data-note]").innerHTML = `用 ${tex(lead > 1 ? `x^{${lead}}` : "x")} 消去当前最高次项。`;
+        root.querySelector("[data-note]").innerHTML = (window.LAI18n?.english ? `Use ${tex(M().formatPolyTex(eliminations()[0].step.term))} as the first quotient term to cancel the leading term.` : `用 ${tex(lead > 1 ? `x^{${lead}}` : "x")} 消去当前最高次项。`);
       } else if (step.kind === "eliminate") {
-        root.querySelector("[data-focus]").innerHTML = `商中加入 ${tex(M().formatPolyTex(step.term))}，乘回除式并在同次项下方对齐。`;
-        root.querySelector("[data-note]").innerHTML = M().isZeroPoly(step.r) ? "相减后余式归零。" : `相减后得到 ${tex(M().formatPolyTex(step.r))}，余式次数降为 ${M().deg(step.r)}。`;
+        root.querySelector("[data-focus]").innerHTML = (window.LAI18n?.english ? `Add ${tex(M().formatPolyTex(step.term))} to the quotient. Multiply by the divisor and align like powers.` : `商中加入 ${tex(M().formatPolyTex(step.term))}，乘回除式并在同次项下方对齐。`);
+        root.querySelector("[data-note]").innerHTML = M().isZeroPoly(step.r) ? L("相减后余式归零。", "Subtracting leaves zero remainder.") : (window.LAI18n?.english ? `Subtract to obtain ${tex(M().formatPolyTex(step.r))}, now of degree ${M().deg(step.r)}.` : `相减后得到 ${tex(M().formatPolyTex(step.r))}，余式次数降为 ${M().deg(step.r)}。`);
       } else {
-        root.querySelector("[data-focus]").textContent = divides ? "余式归零，除法结束。" : "余式次数已经低于除式次数，除法结束。";
-        root.querySelector("[data-note]").innerHTML = divides ? `因此 ${tex("f(x)=q(x)g(x)")}。` : `最终 ${tex(`\\deg r=${M().deg(step.r)}<\\deg g=${M().deg(state.example.g)}`)}。`;
+        root.querySelector("[data-focus]").textContent = divides ? L("余式归零，除法结束。", "The remainder is zero. Stop.") : L("余式次数已经低于除式次数，除法结束。", "The remainder has smaller degree than the divisor. Stop.");
+        root.querySelector("[data-note]").innerHTML = divides ? (window.LAI18n?.english ? `Thus ${tex("f(x)=q(x)g(x)")}.` : `因此 ${tex("f(x)=q(x)g(x)")}。`) : (window.LAI18n?.english ? `At the last step, ${tex(`\\deg r=${M().deg(step.r)}<\\deg g=${M().deg(state.example.g)}`)}.` : `最终 ${tex(`\\deg r=${M().deg(step.r)}<\\deg g=${M().deg(state.example.g)}`)}。`);
       }
       root.querySelector("[data-stairs]").innerHTML = done ? stairsPair(index, divides) : stairs(index);
       root.querySelector("[data-stairs-note]").innerHTML = done
-        ? (divides ? `余式降成 0 多项式，${tex("g")} 整除 ${tex("f")}。` : `余式次数降到 ${M().deg(step.r)}，低于 ${tex(`\\deg g=${M().deg(state.example.g)}`)}，不能再用 ${tex("g")} 的首项去除了。`)
-        : "每一步消去当前最高次项，余式次数严格下降。";
+        ? (divides ? (window.LAI18n?.english ? `The remainder is zero, so ${tex("g")} divides ${tex("f")}.` : `余式降成 0 多项式，${tex("g")} 整除 ${tex("f")}。`) : (window.LAI18n?.english ? `The remainder has degree ${M().deg(step.r)}, below ${tex(`\\deg g=${M().deg(state.example.g)}`)}. There is no further polynomial quotient term.` : `余式次数降到 ${M().deg(step.r)}，低于 ${tex(`\\deg g=${M().deg(state.example.g)}`)}，不能再用 ${tex("g")} 的首项去除了。`))
+        : L("每一步消去当前最高次项，余式次数严格下降。", "Each step cancels the leading term, leaving zero or a remainder of smaller degree.");
       if (done) gate?.acted();
-      root.querySelector("[data-progress]").innerHTML = state.steps.map((_, stepIndex) => `<span class="${stepIndex < index ? "is-done" : stepIndex === index ? "is-current" : ""}" aria-label="第 ${stepIndex + 1} 步"></span>`).join("");
+      root.querySelector("[data-progress]").innerHTML = state.steps.map((_, stepIndex) => `<span class="${stepIndex < index ? "is-done" : stepIndex === index ? "is-current" : ""}" aria-label="${L(`第 ${stepIndex + 1} 步`, `Step ${stepIndex + 1}`)}"></span>`).join("");
     }
 
     function updateButtons() {
@@ -318,7 +319,7 @@
       root.querySelector("[data-prev]").disabled = busy || state.index === 0;
       root.querySelector("[data-next]").disabled = busy || state.index === state.steps.length - 1;
       root.querySelector("[data-reset]").disabled = busy || state.index === 0;
-      root.querySelector("[data-play]").textContent = state.playing ? "暂停" : "自动播放";
+      root.querySelector("[data-play]").textContent = state.playing ? L("暂停", "Pause") : L("自动播放", "Play");
       // stepping waits for a prediction; the gate itself unlocks the primary button
       if (gate && !gate.picked) root.querySelector("[data-play]").disabled = true;
       else if (!busy) root.querySelector("[data-play]").disabled = false;
@@ -450,62 +451,62 @@
       manual: true,
       // the shuffle key keeps the old file name so the options stay in the same order
       key: "visuals/ch1/repair-pass-v2.js#stop",
-      question: `用 ${tex("g=x^2+x+1")} 去除 ${tex("f=x^4-1")}，每一步余式次数都下降。长除法做到什么时候停？`,
+      question: (window.LAI18n?.english ? `Divide ${tex("f=x^4-1")} by ${tex("g=x^2+x+1")}. When should long division stop?` : `用 ${tex("g=x^2+x+1")} 去除 ${tex("f=x^4-1")}，每一步余式次数都下降。长除法做到什么时候停？`),
       options: [
-        [`余式次数低于 ${tex("\\deg g=2")}，或余式为 0`, true, ""],
-        ["只有余式变成 0 才停", false, `不整除时余式永远不会是 0：这里停在 ${tex("r=x-1")}。`],
-        ["余式变成常数时才停", false, `${tex("x-1")} 的次数是 1，已经低于 2，不必等到常数。`],
-        [`一共做 ${tex("\\deg f=4")} 步`, false, `商 ${tex("x^2-x")} 只有两项，消去两次就停了。`],
+        [(window.LAI18n?.english ? `When the remainder is zero or has degree less than ${tex("\\deg g=2")}` : `余式次数低于 ${tex("\\deg g=2")}，或余式为 0`), true, ""],
+        [L("只有余式变成 0 才停", "Stop only when the remainder is zero"), false, (window.LAI18n?.english ? `Non-exact division ends with a nonzero remainder: here, ${tex("r=x-1")}.` : `不整除时余式永远不会是 0：这里停在 ${tex("r=x-1")}。`)],
+        [L("余式变成常数时才停", "Stop only when the remainder is constant"), false, (window.LAI18n?.english ? `${tex("x-1")} already has degree 1, less than 2. There is no need to reach a constant remainder.` : `${tex("x-1")} 的次数是 1，已经低于 2，不必等到常数。`)],
+        [(window.LAI18n?.english ? `After exactly ${tex("\\deg f=4")} steps` : `一共做 ${tex("\\deg f=4")} 步`), false, (window.LAI18n?.english ? `The quotient ${tex("x^2-x")} has only two terms. The algorithm stops after two subtractions.` : `商 ${tex("x^2-x")} 只有两项，消去两次就停了。`)],
       ],
-      right: `✓ 每次用余式首项除以 ${tex("g")} 的首项；一旦 ${tex("\\deg r<\\deg g")}，就无法再除。停下时 ${tex("f=qg+r")}，且 ${tex("r=0")} 或 ${tex("\\deg r<\\deg g")}。`,
+      right: (window.LAI18n?.english ? `✓ Divide the leading terms of the remainder and ${tex("g")}. At termination, ${tex("f=qg+r")} with ${tex("r=0")} or ${tex("\\deg r<\\deg g")}.` : `✓ 每次用余式首项除以 ${tex("g")} 的首项；一旦 ${tex("\\deg r<\\deg g")}，就无法再除。停下时 ${tex("f=qg+r")}，且 ${tex("r=0")} 或 ${tex("\\deg r<\\deg g")}。`),
       onPick: () => updateButtons(),
     });
     choose("default", root.querySelector('[data-preset="default"]'));
   }
 
   function interactive(el, section) {
-    el.innerHTML = `<h2>交互实验</h2>
+    el.innerHTML = `<h2>${L("交互实验", "Interactive Lab")}</h2>
       <div class="ch1-lab ch1-long-division-lab">
         <div class="ch1-lab-head">
-          <h3>长除法：余式次数降到哪里停</h3>
+          <h3>${L("长除法：余式次数降到哪里停", "Long Division: When to Stop")}</h3>
           <p>${section.interactive.description}</p>
         </div>
         <div data-division-gate></div>
-        <div class="ch1-controls" role="group" aria-label="长除法示例与播放控制">
-          <button type="button" data-preset="default" class="is-active" aria-pressed="true">非整除</button>
-          <button type="button" data-preset="divides" aria-pressed="false">整除</button>
-          <button type="button" data-preset="fraction" aria-pressed="false">分数系数</button>
+        <div class="ch1-controls" role="group" aria-label="${L("长除法示例与播放控制", "Long-division presets and playback controls")}">
+          <button type="button" data-preset="default" class="is-active" aria-pressed="true">${L("非整除", "Non-exact division")}</button>
+          <button type="button" data-preset="divides" aria-pressed="false">${L("整除", "Exact division")}</button>
+          <button type="button" data-preset="fraction" aria-pressed="false">${L("分数系数", "Fractional coefficients")}</button>
           <span class="ch1-control-separator"></span>
-          <button type="button" data-prev>上一步</button>
-          <button type="button" data-play>自动播放</button>
-          <button type="button" class="is-primary" data-next>下一步</button>
-          <button type="button" data-reset>重置</button>
+          <button type="button" data-prev>${L("上一步", "Previous")}</button>
+          <button type="button" data-play>${L("自动播放", "Play")}</button>
+          <button type="button" class="is-primary" data-next>${L("下一步", "Next")}</button>
+          <button type="button" data-reset>${L("重置", "Reset")}</button>
         </div>
-        <div class="ch1-ld-progress" data-progress aria-label="长除法步骤进度"></div>
+        <div class="ch1-ld-progress" data-progress aria-label="${L("长除法步骤进度", "Long-division progress")}"></div>
         <div class="ch1-long-division-layout">
           <section class="ch1-long-division-stage">
             <div class="ch1-long-division-scroll">
-              <svg data-division-svg data-animation-progress="0" viewBox="0 0 900 320" role="img" aria-label="标准多项式长除法"></svg>
+              <svg data-division-svg data-animation-progress="0" viewBox="0 0 900 320" role="img" aria-label="${L("标准多项式长除法", "Polynomial long division")}"></svg>
             </div>
-            <p class="ch1-ld-caption">商写在横线上方；乘回结果写在当前余式下方；同次项纵向对齐后相减。</p>
+            <p class="ch1-ld-caption">${L("商写在横线上方；乘回结果写在当前余式下方；同次项纵向对齐后相减。", "Write the quotient above the bar. Place each product below the current remainder, align like powers, and subtract.")}</p>
           </section>
           <aside class="ch1-ld-side">
             <div class="ch1-ld-summary">
-              <div><span>示例</span><strong data-title></strong></div>
-              <div><span>步骤</span><strong data-step></strong></div>
+              <div><span>${L("示例", "Example")}</span><strong data-title></strong></div>
+              <div><span>${L("步骤", "Step")}</span><strong data-step></strong></div>
               <div><span>${tex("f(x)")}</span><strong data-f></strong></div>
               <div><span>${tex("g(x)")}</span><strong data-g></strong></div>
               <div><span>${tex("q(x)")}</span><strong data-q></strong></div>
               <div><span>${tex("r(x)")}</span><strong data-r></strong></div>
             </div>
             <section class="ch1-stairs-card">
-              <h4>余式次数</h4>
+              <h4>${L("余式次数", "Degree of the remainder")}</h4>
               <div class="ch1-stairs" data-stairs></div>
               <p class="ch1-stairs-note" data-stairs-note></p>
             </section>
             <div data-status class="ch1-status"></div>
-            <div class="ch1-ld-focus"><span>当前只看这一件事</span><strong data-focus></strong><p data-note></p></div>
-            <div class="ch1-ld-invariant"><span>全过程保持不变</span><strong data-invariant></strong></div>
+            <div class="ch1-ld-focus"><span>${L("当前只看这一件事", "Focus for this step")}</span><strong data-focus></strong><p data-note></p></div>
+            <div class="ch1-ld-invariant"><span>${L("全过程保持不变", "Invariant throughout")}</span><strong data-invariant></strong></div>
           </aside>
         </div>
       </div>`;

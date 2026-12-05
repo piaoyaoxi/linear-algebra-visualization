@@ -1,4 +1,87 @@
-defineChapter1Section("polynomial-functions", {
+(() => {
+const t = texInline;
+const section = window.LAI18n?.english ? {
+    englishExtras: { ponders: [{ q: `Why is ${texInline("f(a)")} exactly the remainder when ${texInline("f")} is divided by ${texInline("x-a")}?`, a: `Division with remainder gives ${texInline("f=(x-a)q+r")}, with constant remainder ${texInline("r")}. Substituting ${texInline("x=a")} gives ${texInline("f(a)=r")}.` }] },
+  number: "§7",
+  textbookSection: "Polynomial Functions",
+  title: "Polynomial Functions",
+  navTitle: "Polynomial Functions",
+  question: `How do we evaluate a polynomial? Why can a polynomial of degree ${t("n")} have at most ${t("n")} roots?`,
+  goal: "Apply the remainder and factor theorems, explain the bound on the number of roots, and construct polynomials by Lagrange interpolation.",
+  tags: ["Remainder theorem", "Root bound", "Interpolation"],
+  intro: `Divide ${t("f(x)")} by ${t("x-a")}. The remainder is constant, and substituting ${t("x=a")} shows that it equals ${t("f(a)")}. Thus ${t("a")} is a root exactly when ${t("(x-a)\\mid f")}. Each root contributes a linear factor, so a nonzero polynomial of degree ${t("n")} has at most ${t("n")} roots in the field, counted with multiplicity.`,
+  textbook: {
+    reference: "Higher Algebra (Peking University edition), Chapter 1, §7",
+    items: ["Remainder theorem", "Bound on the number of roots", "Equality of polynomial functions"],
+  },
+  theory: {
+    title: "The Remainder Theorem and Roots",
+    equation: "f(x)=(x-a)\\,q(x)+f(a)",
+    definitions: [
+      {
+        title: "Synthetic division",
+        text: `Start with the leading coefficient. Repeatedly multiply by ${t("a")} and add the next coefficient, including zeros for missing terms. The final value is ${t("f(a)")}; the preceding values are the coefficients of the quotient ${t("q(x)")}, in descending degree.`,
+      },
+      {
+        title: "When equal values imply equal polynomials",
+        text: `Suppose ${t("f,g")} have degree at most ${t("n")} and agree at ${t("n+1")} distinct inputs. Then ${t("f=g")}, because otherwise ${t("f-g")} would be a nonzero polynomial with too many roots. Over a field of numbers, which is infinite, equality as functions is therefore equivalent to equality as polynomials.`,
+      },
+      {
+        title: "Lagrange interpolation",
+        text: `Given ${t("n+1")} points with distinct ${t("x")}-coordinates, there is exactly one polynomial of degree at most ${t("n")} through them: ${t("L(x)=\\sum_i y_i\\prod_{j\\ne i}\\dfrac{x-x_j}{x_i-x_j}")}.`,
+      },
+    ],
+    pitfalls: [
+      `Assuming that a polynomial of degree ${t("n")} must have ${t("n")} roots in the field. For example, ${t("x^2+1")} has no real roots. The theorem gives an upper bound.`,
+      "Using the interpolation formula with repeated x-coordinates. That makes a denominator zero.",
+    ],
+    note: "Up next: factorization over the complex and real numbers.",
+  },
+  interactive: {
+    type: "slot",
+    title: "Evaluation, Root Bound, and Interpolation",
+    description: "Explore synthetic division, the bound on the number of roots, and Lagrange interpolation.",
+    task: `Make a prediction, then drag the number of distinct roots ${t("m")} above the degree ${t("n")}. Can the curve still pass through every marked root? In “Evaluation / synthetic division,” move ${t("a")} to see when ${t("f(a)=0")}. In “Lagrange interpolation,” edit the three nodes.`,
+  },
+  example: {
+    title: "Worked Example: Interpolating at Three Points",
+    question: `Find the polynomial of degree at most 2 satisfying ${t("f(0)=1,\\ f(1)=2,\\ f(2)=5")}.`,
+    choices: [
+      { correct: true, text: `${t("f(x)=x^2+1")}.` },
+      { text: `${t("f(x)=x+1")}.` },
+      { text: `${t("f(x)=2x^2+1")}.` },
+      { text: "There is more than one such polynomial of degree at most 2." },
+    ],
+    steps: [
+      `The Lagrange basis polynomials are ${t("L_0=\\tfrac{(x-1)(x-2)}{2}")}, ${t("L_1=-x(x-2)")}, and ${t("L_2=\\tfrac{x(x-1)}{2}")}.`,
+      `Combine them as ${t(String.raw`f= L_0+\nobreak2L_1+\nobreak5L_2`)}. This simplifies to ${t("f=x^2+1")}.`,
+      `Check: ${t("f(0)=1,\\ f(1)=2,\\ f(2)=5")}. No other polynomial of degree at most 2 has these values.`,
+    ],
+  },
+  quiz: [
+    {
+      question: `What is the remainder when ${t("x^4-3x^2+2x+5")} is divided by ${t("x-2")}?`,
+      answer: `It is ${t("f(2)=16-12+4+5=13")}.`,
+    },
+    {
+      question: `If ${t("f,g")} have degree at most 3 and agree at 0, 1, 2, and 3, what follows?`,
+      answer: `${t("f=g")}. Otherwise ${t("f-g")} would be nonzero with degree at most 3 and four roots, a contradiction.`,
+    },
+    {
+      question: `Is ${t("x^2+1")} the only polynomial through ${t("(0,1),(1,2),(2,5)")}?`,
+      answer: `It is the only one of degree at most 2. Without the degree bound, infinitely many fit, for example ${t("x^2+1+c\\,x(x-1)(x-2)")} as ${t("c")} varies.`,
+    },
+    {
+      question: `What are the intermediate values in the synthetic division used to compute ${t("f(a)")}?`,
+      answer: `The intermediate values are the coefficients of the quotient ${t("q(x)")}, in descending degree. The last value is the remainder ${t("f(a)")}.`,
+    },
+  ],
+  summary: [
+    `The remainder on dividing ${t("f")} by ${t("x-a")} is ${t("f(a)")}; thus ${t("f(a)=0\\iff(x-a)\\mid f")}.`,
+    `A nonzero polynomial of degree ${t("n")} has at most ${t("n")} roots. Over a field of numbers, equal polynomial functions come from equal polynomials.`,
+    `Exactly one polynomial of degree at most ${t("n")} interpolates ${t("n+1")} points with distinct ${t("x")}-coordinates.`,
+  ],
+} : {
   number: "§7",
   textbookSection: "多项式函数",
   title: "多项式函数",
@@ -78,4 +161,6 @@ defineChapter1Section("polynomial-functions", {
     `${texInline("n")} 次多项式在数域中至多有 ${texInline("n")} 个根，所以多项式函数相等与多项式相等是一回事。`,
     `横坐标互异的 ${texInline("n+1")} 个点唯一确定次数不超过 ${texInline("n")} 的多项式。`,
   ],
-});
+};
+defineChapter1Section("polynomial-functions", section);
+})();

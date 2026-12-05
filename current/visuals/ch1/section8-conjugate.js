@@ -2,6 +2,7 @@
 (() => {
   "use strict";
 
+  const L = (zh, en) => window.LAI18n?.english ? en : zh;
   const M = () => window.Ch1Math;
   const U = () => window.Ch1UI;
   const tex = (value) => U().tex(String(value));
@@ -264,7 +265,11 @@
       const halo = (text, x, y, color, align = "left") => {
         ctx.save(); ctx.font = "600 12.5px 'LA Serif Latin', 'LA Serif SC', 'Songti SC', serif"; ctx.textAlign = align; ctx.textBaseline = "middle";
         ctx.lineWidth = 4; ctx.strokeStyle = palette.paper; ctx.fillStyle = color;
-        fillBarText(ctx, text, x, y, true); ctx.restore();
+        const labelWidth = ctx.measureText(text).width;
+        const offset = align === "right" ? labelWidth : align === "center" ? labelWidth / 2 : 0;
+        const lx = Math.max(4 + offset, Math.min(width - 4 - (labelWidth - offset), x));
+        const ly = Math.max(9, Math.min(height - 9, y));
+        fillBarText(ctx, text, lx, ly, true); ctx.restore();
       };
 
       if (open) {
@@ -302,7 +307,7 @@
         if (realAlpha) {
           // α real: both lines are the real axis
           strokeLine(cam.toScreen(bounds.xMin, 0), cam.toScreen(bounds.xMax, 0), palette.subspace, [], sumReal);
-          endLabel([cam.toScreen(bounds.xMin + 0.2, 0), cam.toScreen(bounds.xMax - 0.2, 0)], "β 为实数：和、积都是实数", palette.subspace);
+          endLabel([cam.toScreen(bounds.xMin + 0.2, 0), cam.toScreen(bounds.xMax - 0.2, 0)], L("β 为实数：和、积都是实数", "Both real on this axis"), palette.subspace);
         } else {
           const h0 = cam.toScreen(bounds.xMin, -b);
           const h1 = cam.toScreen(bounds.xMax, -b);
@@ -310,10 +315,10 @@
           const len = Math.hypot(a, b);
           const reach = 9 / len;
           strokeLine(cam.toScreen(-reach * a, reach * b), cam.toScreen(reach * a, -reach * b), palette.subspace, [], productReal);
-          endLabel([cam.toScreen(bounds.xMin + 0.15, -b), cam.toScreen(bounds.xMax - 0.15, -b)], "α+β 为实数", palette.image);
+          endLabel([cam.toScreen(bounds.xMin + 0.15, -b), cam.toScreen(bounds.xMax - 0.15, -b)], L("α+β 为实数", "Real sum"), palette.image);
           // the product label sits where the green line leaves the plotted square
           const k = Math.min(Math.abs(2.75 / a) || Infinity, Math.abs(2.75 / b));
-          endLabel([cam.toScreen(k * a, -k * b), cam.toScreen(-k * a, k * b)], "αβ 为实数（β = tᾱ）", palette.subspace);
+          endLabel([cam.toScreen(k * a, -k * b), cam.toScreen(-k * a, k * b)], L("αβ 为实数（β = tᾱ）", "Real product"), palette.subspace);
           // their only common point, marked once the prediction has been checked
           if (gate?.revealed || locked) {
             const c = cam.toScreen(a, -b);
@@ -338,7 +343,7 @@
         }
         ctx.save(); ctx.fillStyle = palette.image; ctx.strokeStyle = palette.paper; ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.arc(mid.x, mid.y, 5.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore();
-        const midText = locked ? "(α+ᾱ)/2 = a" : midOnAxis ? "(α+β)/2 在实轴上" : "(α+β)/2 离开实轴";
+        const midText = locked ? "(α+ᾱ)/2 = a" : midOnAxis ? L("(α+β)/2 在实轴上", "Midpoint on axis") : L("(α+β)/2 离开实轴", "Midpoint off axis");
         // label on the side away from α, so it never sits on the root
         const leftSide = alpha.x > mid.x + 6;
         halo(midText, mid.x + (leftSide ? -12 : 12), mid.y + (mid.y >= origin.y - 4 ? 16 : -14), palette.image, leftSide ? "right" : "left");
@@ -395,12 +400,12 @@
     };
     const alphaTex = tex("\\alpha");
     const betaTex = tex("\\beta");
-    const geometryReal = `${tex("\\bar\\alpha")} 同时在两条线上：在紫色虚线上，根之和 ${tex("2a")} 是实数；在过原点的绿线上，根之积 ${tex("|\\alpha|^2")} 是实数。`;
-    const geometryFree = `紫色虚线上 ${tex("\\alpha+\\beta")} 是实数，过原点的绿线上 ${tex("\\alpha\\beta")} 是实数。把 ${betaTex} 拖到两条线上看看。`;
+    const geometryReal = window.LAI18n?.english ? `The conjugate ${tex("\\bar\\alpha")} lies on both guides. The purple dashes mark a real sum ${tex("2a")}; the green line marks a real product ${tex("|\\alpha|^2")}.` : `${tex("\\bar\\alpha")} 同时在两条线上：在紫色虚线上，根之和 ${tex("2a")} 是实数；在过原点的绿线上，根之积 ${tex("|\\alpha|^2")} 是实数。`;
+    const geometryFree = window.LAI18n?.english ? `The sum ${tex("\\alpha+\\beta")} is real on the dashed purple line, and the product ${tex("\\alpha\\beta")} is real on the green line through the origin. Drag ${betaTex} onto the guides to check.` : `紫色虚线上 ${tex("\\alpha+\\beta")} 是实数，过原点的绿线上 ${tex("\\alpha\\beta")} 是实数。把 ${betaTex} 拖到两条线上看看。`;
     const hints = {
-      closed: `先在上方猜一猜，再拖动 ${betaTex}`,
-      real: `拖动 ${alphaTex}：共轭根关于实轴镜像跟随，两条线始终交在共轭根处`,
-      free: "拖动离指针最近的根，看它何时落到两条线上",
+      closed: window.LAI18n?.english ? `Make a prediction above, then drag ${betaTex}.` : `先在上方猜一猜，再拖动 ${betaTex}`,
+      real: window.LAI18n?.english ? `Drag ${alphaTex}; its conjugate follows as a reflection across the real axis.` : `拖动 ${alphaTex}：共轭根关于实轴镜像跟随，两条线始终交在共轭根处`,
+      free: L("拖动离指针最近的根，看它何时落到两条线上", "Drag either root to see when it lies on the guide lines."),
     };
 
     function updateDom() {
@@ -417,18 +422,22 @@
       status.className = `ch1-status ${state.locking ? "is-warn" : exactReal ? "is-ok" : "is-bad"}`;
       const statusKey = state.locking ? "locking" : exactReal ? "real" : `im:${text(c.sum.im)}:${text(c.product.im)}`;
       setHtml(status, statusKey, () => (state.locking
-        ? `${betaTex} 正在移到 ${alphaTex} 关于实轴的对称点`
+        ? (window.LAI18n?.english ? `${betaTex} is moving to the reflection of ${alphaTex} across the real axis.` : `${betaTex} 正在移到 ${alphaTex} 关于实轴的对称点`)
         : exactReal
-          ? "根之和与根之积都是实数"
-          : `系数出现虚部：${tex(`\\operatorname{Im}(\\alpha+\\beta)=${rtex(c.sum.im)}`)}，${tex(`\\operatorname{Im}(\\alpha\\beta)=${rtex(c.product.im)}`)}`));
+          ? L("根之和与根之积都是实数", "The sum and product of the roots are real.")
+          : (window.LAI18n?.english ? `The coefficients are not all real: ${tex(`\\operatorname{Im}(\\alpha+\\beta)=${rtex(c.sum.im)}`)}, ${tex(`\\operatorname{Im}(\\alpha\\beta)=${rtex(c.product.im)}`)}.` : `系数出现虚部：${tex(`\\operatorname{Im}(\\alpha+\\beta)=${rtex(c.sum.im)}`)}，${tex(`\\operatorname{Im}(\\alpha\\beta)=${rtex(c.product.im)}`)}`)));
       setTex(root.querySelector("[data-factor]"), exactReal
         ? realQuadraticTex(c.sum.re, c.product.re)
         : `x^2-\\left(${complexTex(c.sum)}\\right)x+\\left(${complexTex(c.product)}\\right)`);
-      const geometryCopy = state.mode === "R" ? geometryReal : geometryFree;
+      const geometryCopy = window.LAI18n?.english && M().rIsZero(c.alpha.im)
+        ? (M().rIsZero(c.alpha.re)
+          ? `When ${alphaTex} is zero, the product is always zero. The sum is real exactly when ${betaTex} is on the real axis.`
+          : `When ${alphaTex} is nonzero and real, both the sum and the product are real exactly when ${betaTex} is on the real axis.`)
+        : state.mode === "R" ? geometryReal : geometryFree;
       const geometryNode = root.querySelector("[data-geometry-copy]");
       if (geometryNode.dataset.copy !== geometryCopy) { geometryNode.dataset.copy = geometryCopy; geometryNode.innerHTML = geometryCopy; }
       if (!open) {
-        setText(root.querySelector("[data-beta]"), "猜过之后显示");
+        setText(root.querySelector("[data-beta]"), L("猜过之后显示", "Shown after you predict"));
         setText(root.querySelector("[data-sum]"), "—");
         setText(root.querySelector("[data-product]"), "—");
         setText(root.querySelector("[data-factor]"), "—");
@@ -573,14 +582,14 @@
       manual: true,
       // the shuffle key keeps the old file name so the options stay in the same order
       key: "visuals/ch1/motion-upgrade.js#conjugate",
-      question: `实系数二次多项式 ${tex("x^2+px+q")} 有一个根 ${tex("\\alpha=1+\\tfrac32 i")}。另一个根 ${tex("\\beta")} 在哪里？`,
+      question: window.LAI18n?.english ? `A real quadratic ${tex("x^2+px+q")} has the root ${tex("\\alpha=1+\\tfrac32 i")}. Where is its other root ${tex("\\beta")}?` : `实系数二次多项式 ${tex("x^2+px+q")} 有一个根 ${tex("\\alpha=1+\\tfrac32 i")}。另一个根 ${tex("\\beta")} 在哪里？`,
       options: [
-        [`${tex("\\bar\\alpha=1-\\tfrac32 i")}：与 ${tex("\\alpha")} 关于实轴对称`, true, ""],
-        [`${tex("-\\alpha=-1-\\tfrac32 i")}：与 ${tex("\\alpha")} 关于原点对称`, false, `若 ${tex("\\beta=-\\alpha")}，则 ${tex("\\alpha\\beta=-\\alpha^2=\\tfrac54-3i")}，常数项不是实数。`],
-        ["实轴上的某一点", false, `β 是实数时 ${tex("\\alpha+\\beta")} 的虚部仍是 ${tex("\\tfrac32")}，一次项系数不是实数。`],
-        [`${tex("-\\bar\\alpha=-1+\\tfrac32 i")}：与 ${tex("\\alpha")} 关于虚轴对称`, false, `若 ${tex("\\beta=-\\bar\\alpha")}，则 ${tex("\\alpha+\\beta=3i")}，一次项系数不是实数。`],
+        [(window.LAI18n?.english ? `${tex("\\bar\\alpha=1-\\tfrac32 i")}, the reflection across the real axis.` : `${tex("\\bar\\alpha=1-\\tfrac32 i")}：与 ${tex("\\alpha")} 关于实轴对称`), true, ""],
+        [(window.LAI18n?.english ? `${tex("-\\alpha=-1-\\tfrac32 i")}, the reflection through the origin.` : `${tex("-\\alpha=-1-\\tfrac32 i")}：与 ${tex("\\alpha")} 关于原点对称`), false, (window.LAI18n?.english ? `If ${tex("\\beta=-\\alpha")}, then ${tex("\\alpha\\beta=-\\alpha^2=\\tfrac54-3i")}, so the constant term is not real.` : `若 ${tex("\\beta=-\\alpha")}，则 ${tex("\\alpha\\beta=-\\alpha^2=\\tfrac54-3i")}，常数项不是实数。`)],
+        [L("实轴上的某一点", "Some point on the real axis"), false, (window.LAI18n?.english ? `With real ${tex("\\beta")}, the sum ${tex("\\alpha+\\beta")} still has imaginary part ${tex("\\tfrac32")}. The linear coefficient is not real.` : `β 是实数时 ${tex("\\alpha+\\beta")} 的虚部仍是 ${tex("\\tfrac32")}，一次项系数不是实数。`)],
+        [(window.LAI18n?.english ? `${tex("-\\bar\\alpha=-1+\\tfrac32 i")}, the reflection across the imaginary axis.` : `${tex("-\\bar\\alpha=-1+\\tfrac32 i")}：与 ${tex("\\alpha")} 关于虚轴对称`), false, (window.LAI18n?.english ? `If ${tex("\\beta=-\\bar\\alpha")}, then ${tex("\\alpha+\\beta=3i")}, so the linear coefficient is not real.` : `若 ${tex("\\beta=-\\bar\\alpha")}，则 ${tex("\\alpha+\\beta=3i")}，一次项系数不是实数。`)],
       ],
-      right: `✓ 根之和 ${tex("-p")} 是实数，${tex("\\beta")} 在水平线 ${tex("\\operatorname{Im}\\beta=-\\tfrac32")} 上；根之积 ${tex("q")} 是实数，${tex("\\beta")} 在过原点、方向为 ${tex("\\bar\\alpha")} 的直线上（${tex("\\beta=t\\bar\\alpha")}，${tex("t")} 为实数）。两条线只交于 ${tex("\\bar\\alpha")}，此时 ${tex("q=\\alpha\\bar\\alpha=|\\alpha|^2")}。`,
+      right: window.LAI18n?.english ? `✓ The real sum ${tex("-p")} puts ${tex("\\beta")} on the horizontal line ${tex("\\operatorname{Im}\\beta=-\\tfrac32")}. The real product ${tex("q")} puts it on the line ${tex("\\beta=t\\bar\\alpha")}, with ${tex("t")} real. These guides meet only at ${tex("\\bar\\alpha")}, where ${tex("q=\\alpha\\bar\\alpha=|\\alpha|^2")}.` : `✓ 根之和 ${tex("-p")} 是实数，${tex("\\beta")} 在水平线 ${tex("\\operatorname{Im}\\beta=-\\tfrac32")} 上；根之积 ${tex("q")} 是实数，${tex("\\beta")} 在过原点、方向为 ${tex("\\bar\\alpha")} 的直线上（${tex("\\beta=t\\bar\\alpha")}，${tex("t")} 为实数）。两条线只交于 ${tex("\\bar\\alpha")}，此时 ${tex("q=\\alpha\\bar\\alpha=|\\alpha|^2")}。`,
       onPick: () => { lockables.forEach((node) => { node.disabled = false; }); updateDom(); },
     });
     if (gate) lockables.forEach((node) => { node.disabled = true; });
@@ -604,29 +613,29 @@
   }
 
   function interactiveConjugate(el, section) {
-    el.innerHTML = `<h2>交互实验</h2>
+    el.innerHTML = `<h2>${L("交互实验", "Interactive Lab")}</h2>
       <div class="ch1-lab ch1-motion-lab ch1-conjugate-motion">
         <header class="ch1-motion-head ch1-lab-head">
-          <h3>另一个根放在哪里，系数才是实数</h3>
+          <h3>${L("另一个根放在哪里，系数才是实数", "Where Does the Other Root Go?")}</h3>
           <p>${section.interactive.description}</p>
         </header>
         <div data-conj-gate></div>
-        <div class="ch1-controls ch1-motion-toolbar" role="group" aria-label="选择系数模式与根的预设">
-          <button type="button" data-mode="C" class="is-active" aria-pressed="true">自由移动 ${tex("\\beta")}</button>
-          <button type="button" data-mode="R" aria-pressed="false">实系数：共轭锁</button>
+        <div class="ch1-controls ch1-motion-toolbar" role="group" aria-label="${L("选择系数模式与根的预设", "Coefficient modes and root presets")}">
+          <button type="button" data-mode="C" class="is-active" aria-pressed="true">${L("自由移动 ", "Move ")}${tex("\\beta")}</button>
+          <button type="button" data-mode="R" aria-pressed="false">${L("实系数：共轭锁", "Real coefficients: conjugate lock")}</button>
           <span class="ch1-control-separator"></span>
-          <button type="button" data-preset="pair">一般共轭对</button>
-          <button type="button" data-preset="imag">纯虚根</button>
-          <button type="button" data-preset="real">虚部为 0</button>
+          <button type="button" data-preset="pair">${L("一般共轭对", "Conjugate pair")}</button>
+          <button type="button" data-preset="imag">${L("纯虚根", "Pure imaginary roots")}</button>
+          <button type="button" data-preset="real">${L("虚部为 0", "Zero imaginary part")}</button>
         </div>
         <div class="ch1-motion-grid ch1-complex-grid">
           <section class="ch1-complex-canvas-shell">
-            <canvas data-complex-canvas tabindex="0" aria-label="可拖动的复根共轭平面"></canvas>
+            <canvas data-complex-canvas tabindex="0" aria-label="${L("可拖动的复根共轭平面", "Complex plane with draggable roots")}"></canvas>
             <p class="ch1-canvas-caption" data-canvas-hint></p>
           </section>
           <aside class="ch1-motion-aside">
             <div class="ch1-focus-note">
-              <span>图上真正要看懂的关系</span>
+              <span>${L("图上真正要看懂的关系", "What the guides show")}</span>
               <strong data-geometry-copy></strong>
             </div>
             <label class="ch1-slider-row"><span>${tex("\\operatorname{Re}(\\alpha)")}</span><input data-re type="range" min="-2.5" max="2.5" step="0.25"><output data-re-value></output></label>
@@ -637,13 +646,13 @@
             </div>
             <div class="ch1-equation-grid is-compact">
               <div><span>${tex("\\alpha")}</span><strong data-alpha></strong></div>
-              <div><span>第二个根</span><strong data-beta></strong></div>
-              <div><span>根之和</span><strong data-sum></strong></div>
-              <div><span>根之积</span><strong data-product></strong></div>
+              <div><span>${L("第二个根", "Second root")}</span><strong data-beta></strong></div>
+              <div><span>${L("根之和", "Sum of roots")}</span><strong data-sum></strong></div>
+              <div><span>${L("根之积", "Product of roots")}</span><strong data-product></strong></div>
             </div>
             <div data-real-status class="ch1-status"></div>
             <div class="ch1-result-band is-compact">
-              <div><span>由根得到的二次因式</span><strong data-factor></strong></div>
+              <div><span>${L("由根得到的二次因式", "Quadratic factor")}</span><strong data-factor></strong></div>
             </div>
           </aside>
         </div>

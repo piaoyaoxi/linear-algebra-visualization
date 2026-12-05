@@ -1,6 +1,7 @@
 (() => {
   "use strict";
   const M = () => window.Ch1Math;
+  const sectionTwoText = (zh, en) => window.LAI18n?.english ? en : zh;
   const tex = (value) => (window.texInline ? window.texInline(String(value)) : String(value));
   const display = (value) => (window.texDisplay ? window.texDisplay(String(value)) : String(value));
   const esc = (value) => String(value).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
@@ -8,20 +9,21 @@
   function renderFormal(el, section) {
     if (!el) return;
     const f = section.theory || {};
+    const english = window.LAI18n?.english;
     const definitions = (f.definitions || []).slice(0, 3).map((item) => `<article class="definition-row"><strong>${item.title}</strong><p>${item.text}</p></article>`).join("");
-    const pitfalls = (f.pitfalls || []).length ? `<div class="ch1-pitfalls"><strong>常见误区</strong><ul>${f.pitfalls.slice(0, 3).map((item) => `<li>${item}</li>`).join("")}</ul></div>` : "";
-    el.innerHTML = `<h2>${f.title || "定理与概念"}</h2>
+    const pitfalls = (f.pitfalls || []).length ? `<div class="ch1-pitfalls"><strong>${english ? "Common pitfalls" : "常见误区"}</strong><ul>${f.pitfalls.slice(0, 3).map((item) => `<li>${item}</li>`).join("")}</ul></div>` : "";
+    el.innerHTML = `<h2>${f.title || (english ? "Definitions and theorems" : "定理与概念")}</h2>
       <div class="lesson-formal-layout ch1-formal">
         ${f.intro ? `<p class="lesson-formal-intro">${f.intro}</p>` : ""}
         ${f.equation ? `<div class="ch1-formal-equation">${display(f.equation)}</div>` : ""}
         ${definitions ? `<div class="definition-stack">${definitions}</div>` : ""}
         ${pitfalls}
-        ${f.note ? `<p class="ch1-next-note"><strong>${f.noteLabel || "下一节"}</strong>${f.note}</p>` : ""}
+        ${f.note ? `<p class="ch1-next-note"><strong>${f.noteLabel || (english ? "Next section" : "下一节")}</strong>${f.note}</p>` : ""}
       </div>`;
   }
 
   function lab(el, title, description, controls, body) {
-    el.innerHTML = `<h2>交互实验</h2><div class="ch1-lab">
+    el.innerHTML = `<h2>${window.LAI18n?.english ? "Interactive experiment" : "交互实验"}</h2><div class="ch1-lab">
       <div class="ch1-lab-head"><h3>${title}</h3><p>${description}</p></div>
       ${controls ? `<div class="ch1-controls">${controls}</div>` : ""}
       ${body}
@@ -36,7 +38,7 @@
     const inputs = [...root.querySelectorAll(`[data-${key}]`)];
     const values = inputs.map((input) => {
       try { input.setCustomValidity(""); return M().parseR(input.value); }
-      catch (error) { input.setCustomValidity("请输入整数、小数或分数，如 -3/2"); return M().R(0); }
+      catch (error) { input.setCustomValidity(sectionTwoText("请输入整数、小数或分数，如 -3/2", "Enter an integer, decimal, or fraction such as -3/2.")); return M().R(0); }
     });
     return M().normalizePoly(values);
   }
@@ -74,14 +76,14 @@
       root.querySelector("[data-f-tex]").innerHTML = tex(M().formatPolyTex(state.f));
       root.querySelector("[data-g-tex]").innerHTML = tex(M().formatPolyTex(state.g));
       root.querySelector("[data-out-tex]").innerHTML = tex(M().formatPolyTex(out));
-      const degreeLine = (p, name) => (M().isZeroPoly(p) ? `${tex(`\\deg ${name}`)} 未定义（零多项式）` : tex(`\\deg ${name}=${M().deg(p)}`));
+      const degreeLine = (p, name) => (M().isZeroPoly(p) ? `${tex(`\\deg ${name}`)} ${sectionTwoText("未定义（零多项式）", "is undefined (zero polynomial)")}` : tex(`\\deg ${name}=${M().deg(p)}`));
       root.querySelector("[data-deg-f]").innerHTML = degreeLine(state.f, "f");
       root.querySelector("[data-deg-g]").innerHTML = degreeLine(state.g, "g");
-      root.querySelector("[data-deg-out]").textContent = M().isZeroPoly(out) ? "未定义（零多项式）" : M().deg(out);
+      root.querySelector("[data-deg-out]").textContent = M().isZeroPoly(out) ? sectionTwoText("未定义（零多项式）", "Undefined (zero polynomial)") : M().deg(out);
       root.querySelector("[data-k-value]").textContent = state.k;
       root.querySelector("[data-k-eq]").innerHTML = tex(`k=${state.k}`);
       const rows = contributions();
-      root.querySelector("[data-contributions]").innerHTML = state.mode === "mul" ? (rows.length ? rows.map((row) => `<tr><td>${tex(`a_${row.i}`)}</td><td>${tex(`b_${row.j}`)}</td><td>${tex(M().formatRTex(row.value))}</td></tr>`).join("") : `<tr><td colspan="3">该次数没有配对</td></tr>`) : `<tr><td colspan="3">切换到乘法后查看 ${tex("i+j=k")} 的完整配对。</td></tr>`;
+      root.querySelector("[data-contributions]").innerHTML = state.mode === "mul" ? (rows.length ? rows.map((row) => `<tr><td>${tex(`a_${row.i}`)}</td><td>${tex(`b_${row.j}`)}</td><td>${tex(M().formatRTex(row.value))}</td></tr>`).join("") : `<tr><td colspan="3">${sectionTwoText("该次数没有配对", "No pairs for this power")}</td></tr>`) : `<tr><td colspan="3">${window.LAI18n?.english ? `Switch to multiplication to see every pair with ${tex("i+j=k")}.` : `切换到乘法后查看 ${tex("i+j=k")} 的完整配对。`}</td></tr>`;
       const coefficient = out[state.k] || M().R(0);
       root.querySelector("[data-k-coeff]").innerHTML = tex(M().formatRTex(coefficient));
       root.querySelector("[data-scale-box]").hidden = state.mode !== "scale";
@@ -89,7 +91,7 @@
       // the i+j=k contributions only describe a product; hide them for f±g and λf
       const analysis = root.querySelector(".ch1-coeff-analysis");
       if (analysis) analysis.hidden = state.mode !== "mul";
-      M().drawPolynomial(root.querySelector(".ch1-stage:not(.ch1-zero-stage) canvas"), out, { bounds, caption: "结果多项式的图像" });
+      M().drawPolynomial(root.querySelector(".ch1-stage:not(.ch1-zero-stage) canvas"), out, { bounds, caption: sectionTwoText("结果多项式的图像", "Resulting polynomial") });
     }
     root.addEventListener("change", (event) => {
       const target = event.target;
@@ -99,7 +101,7 @@
       }
     });
     root.querySelector("[data-k]").addEventListener("input", (event) => { state.k = Number(event.target.value); paint(false); });
-    root.querySelector("[data-scale]").addEventListener("change", (event) => { try { state.scale = M().parseR(event.target.value); event.target.setCustomValidity(""); } catch { event.target.setCustomValidity("请输入整数、小数或分数"); } paint(false); });
+    root.querySelector("[data-scale]").addEventListener("change", (event) => { try { state.scale = M().parseR(event.target.value); event.target.setCustomValidity(""); } catch { event.target.setCustomValidity(sectionTwoText("请输入整数、小数或分数", "Enter an integer, decimal, or fraction.")); } paint(false); });
     root.querySelectorAll("[data-mode]").forEach((button) => button.addEventListener("click", () => { state.mode = button.dataset.mode; selectButtons(root, "[data-mode]", button); paint(false); }));
     root.querySelectorAll("[data-preset]").forEach((button) => button.addEventListener("click", () => {
       if (button.dataset.preset === "cancel") { state.f = M().poly([1, 0, 0, 2]); state.g = M().poly([0, 1, 0, -2]); state.mode = "add"; }
@@ -163,7 +165,7 @@
 
     function paint() {
       after.hidden = !dropped;
-      toggle.textContent = dropped ? "恢复中间的 0" : "删去中间的 0";
+      toggle.textContent = dropped ? sectionTwoText("恢复中间的 0", "Restore the middle 0") : sectionTwoText("删去中间的 0", "Remove the middle 0");
       readout.hidden = !dropped || !gate?.revealed;
       draw();
     }
@@ -172,14 +174,14 @@
       root: box,
       manual: true,
       key: "visuals/ch1/section1-4-presentation.js#middle-zero",
-      question: `${tex("f(x)=3x^3-x+2")} 的系数序列是 ${tex("(2,-1,0,3)")}。删去中间的 0，写成 ${tex("(2,-1,3)")}，还是同一个多项式吗？`,
+      question: (window.LAI18n?.english ? `The coefficient sequence of ${tex("f(x)=3x^3-x+2")} is ${tex("(2,-1,0,3)")}. If you remove the middle zero to get ${tex("(2,-1,3)")}, does the sequence still represent the same polynomial?` : `${tex("f(x)=3x^3-x+2")} 的系数序列是 ${tex("(2,-1,0,3)")}。删去中间的 0，写成 ${tex("(2,-1,3)")}，还是同一个多项式吗？`),
       options: [
-        [`不是：3 挪到了 ${tex("x^2")} 的位置，变成 ${tex("3x^2-x+2")}`, true, ""],
-        ["是：系数为 0 的项本来就不存在", false, `0 本身不贡献，但它占着 ${tex("x^2")} 的位置；删掉后，后面的系数都往前挪一位。`],
-        ["是：只是写法更短", false, `${tex("(2,-1,3)")} 读作 ${tex("2-x+3x^2")}，在 x=2 处的值是 12，而 f(2)=24。`],
-        ["只有次数变了，图像不变", false, "两条曲线只在 x=0 和 x=1 处相交，其他地方都分开了。"],
+        [(window.LAI18n?.english ? `No. The 3 moves to the ${tex("x^2")} position, giving ${tex("3x^2-x+2")}.` : `不是：3 挪到了 ${tex("x^2")} 的位置，变成 ${tex("3x^2-x+2")}`), true, ""],
+        [sectionTwoText("是：系数为 0 的项本来就不存在", "Yes. A term with coefficient zero is already absent."), false, (window.LAI18n?.english ? `The zero marks the position for ${tex("x^2")}. Removing it shifts every subsequent coefficient by one position.` : `0 本身不贡献，但它占着 ${tex("x^2")} 的位置；删掉后，后面的系数都往前挪一位。`)],
+        [sectionTwoText("是：只是写法更短", "Yes. This is just a shorter way to write it."), false, (window.LAI18n?.english ? `${tex("(2,-1,3)")} represents ${tex("2-x+3x^2")}, which equals 12 at x = 2, whereas f(2) = 24.` : `${tex("(2,-1,3)")} 读作 ${tex("2-x+3x^2")}，在 x=2 处的值是 12，而 f(2)=24。`)],
+        [sectionTwoText("只有次数变了，图像不变", "Only the degree changes; the graph stays the same."), false, sectionTwoText("两条曲线只在 x=0 和 x=1 处相交，其他地方都分开了。", "The curves intersect only at x = 0 and x = 1.")],
       ],
-      right: `✓ 系数序列的第 ${tex("k")} 位就是 ${tex("x^k")} 的系数，位置本身就是次数。中间的 0 必须保留；两个多项式相等，指每个同次项的系数都相等。`,
+      right: (window.LAI18n?.english ? `✓ Entry ${tex("k")} (starting at 0) is the coefficient of ${tex("x^k")}. Keep the zero to preserve the positions of later coefficients. Two polynomials are equal precisely when coefficients at every power agree.` : `✓ 系数序列的第 ${tex("k")} 位就是 ${tex("x^k")} 的系数，位置本身就是次数。中间的 0 必须保留；两个多项式相等，指每个同次项的系数都相等。`),
     });
 
     toggle.addEventListener("click", () => {
@@ -192,24 +194,24 @@
   }
 
   function interactive2(el, section) {
-    lab(el, "系数带工作台", section.interactive.description,
-      `<button type="button" data-mode="mul" class="is-active">${tex("fg")}</button><button type="button" data-mode="add">${tex("f+g")}</button><button type="button" data-mode="sub">${tex("f-g")}</button><button type="button" data-mode="scale">${tex("\\lambda f")}</button><span class="ch1-control-separator"></span><button type="button" data-preset="default">默认</button><button type="button" data-preset="cancel">首项抵消</button><button type="button" data-preset="fraction">分数系数</button><button type="button" data-preset="zero">零多项式</button>`,
+    lab(el, sectionTwoText("系数带工作台", "Coefficient workbench"), section.interactive.description,
+      `<button type="button" data-mode="mul" class="is-active">${tex("fg")}</button><button type="button" data-mode="add">${tex("f+g")}</button><button type="button" data-mode="sub">${tex("f-g")}</button><button type="button" data-mode="scale">${tex("\\lambda f")}</button><span class="ch1-control-separator"></span><button type="button" data-preset="default">${sectionTwoText("默认", "Default")}</button><button type="button" data-preset="cancel">${sectionTwoText("首项抵消", "Leading terms cancel")}</button><button type="button" data-preset="fraction">${sectionTwoText("分数系数", "Fractional coefficients")}</button><button type="button" data-preset="zero">${sectionTwoText("零多项式", "Zero polynomial")}</button>`,
       `<section class="ch1-learning-module ch1-zero-module" data-zero-module>
-         <div class="ch1-module-heading"><span>01</span><div><h4>中间的 0 能不能省掉</h4></div></div>
+         <div class="ch1-module-heading"><span>01</span><div><h4>${sectionTwoText("中间的 0 能不能省掉", "Can you drop the middle zero?")}</h4></div></div>
          <div data-zero-gate></div>
          <div class="ch1-zero-body">
            <div class="ch1-zero-strips">
-             <div class="ch1-zero-strip is-f"><b>${tex("f")} 的系数</b>${M().coefficientStrip(M().poly([2, -1, 0, 3]))}</div>
-             <div class="ch1-zero-strip is-h" data-zero-after hidden><b>删去 0 后</b>${M().coefficientStrip(M().poly([2, -1, 3]))}</div>
-             <div class="ch1-zero-actions"><button type="button" class="ch3l-btn is-primary" data-zero-toggle>删去中间的 0</button></div>
-             <p class="ch1-zero-readout" data-zero-readout hidden>${tex("x=2")} 时，${tex("f(2)=24")}，而 ${tex("3\\cdot2^2-2+2=12")}。两者之差 ${tex("3x^2(x-1)")}，只在 ${tex("x=0")}、${tex("x=1")} 处为 0。</p>
+             <div class="ch1-zero-strip is-f"><b>${tex("f")}${sectionTwoText(" 的系数", " coefficients")}</b>${M().coefficientStrip(M().poly([2, -1, 0, 3]))}</div>
+             <div class="ch1-zero-strip is-h" data-zero-after hidden><b>${sectionTwoText("删去 0 后", "After removing the zero")}</b>${M().coefficientStrip(M().poly([2, -1, 3]))}</div>
+             <div class="ch1-zero-actions"><button type="button" class="ch3l-btn is-primary" data-zero-toggle>${sectionTwoText("删去中间的 0", "Remove the middle 0")}</button></div>
+             <p class="ch1-zero-readout" data-zero-readout hidden>${window.LAI18n?.english ? `At ${tex("x=2")}, ${tex("f(2)=24")}, while ${tex("3\\cdot2^2-2+2=12")}. The difference is ${tex("3x^2(x-1)")}, which vanishes only at ${tex("x=0")} and ${tex("x=1")}.` : `${tex("x=2")} 时，${tex("f(2)=24")}，而 ${tex("3\\cdot2^2-2+2=12")}。两者之差 ${tex("3x^2(x-1)")}，只在 ${tex("x=0")}、${tex("x=1")} 处为 0。`}</p>
            </div>
-           <div class="ch1-stage ch1-zero-stage"><canvas aria-label="3x³−x+2 与 3x²−x+2 的图像"></canvas></div>
+           <div class="ch1-stage ch1-zero-stage"><canvas aria-label="${sectionTwoText("3x³−x+2 与 3x²−x+2 的图像", "Graphs of 3x³−x+2 and 3x²−x+2")}"></canvas></div>
          </div>
        </section>
-       <div class="ch1-two-col"><div class="ch1-panel"><div><h4>${tex("f")} 的系数带</h4><div data-f-strip></div><div class="ch1-inline-equation">${tex("f=")}<span data-f-tex></span> · <span data-deg-f></span></div></div><div><h4>${tex("g")} 的系数带</h4><div data-g-strip></div><div class="ch1-inline-equation">${tex("g=")}<span data-g-tex></span> · <span data-deg-g></span></div></div><div data-scale-box hidden><label class="ch1-field">${tex("\\lambda")}（支持分数）<input type="text" value="2" data-scale></label></div><div data-k-box hidden><label class="ch1-slider-row"><span>结果次数 ${tex("k")}</span><input type="range" min="0" max="8" value="3" data-k><output data-k-value>3</output></label></div></div><div class="ch1-stage"><canvas aria-label="结果多项式固定坐标图像"></canvas></div></div>
-       <div class="ch1-result-band"><div><span>结果</span><strong data-out-tex></strong><small>次数：<span data-deg-out></span></small></div><div data-out-strip></div></div>
-       <div class="ch1-two-col"><div><h4>指定次数贡献</h4><div class="ch1-table-wrap"><table class="ch1-table"><thead><tr><th>${tex("f")} 项</th><th>${tex("g")} 项</th><th>乘积</th></tr></thead><tbody data-contributions></tbody></table></div></div><div class="ch1-callout"><strong>${tex("[x^k](fg)")} 的当前值</strong><p>当 <span data-k-eq></span> 时，系数为 <span data-k-coeff></span>。</p><p class="ch1-muted">输入允许整数、小数与分数，例如 −3/2；计算在有理数上精确完成。</p></div></div>`);
+       <div class="ch1-two-col"><div class="ch1-panel"><div><h4>${tex("f")}${sectionTwoText(" 的系数带", " coefficients")}</h4><div data-f-strip></div><div class="ch1-inline-equation">${tex("f=")}<span data-f-tex></span> · <span data-deg-f></span></div></div><div><h4>${tex("g")}${sectionTwoText(" 的系数带", " coefficients")}</h4><div data-g-strip></div><div class="ch1-inline-equation">${tex("g=")}<span data-g-tex></span> · <span data-deg-g></span></div></div><div data-scale-box hidden><label class="ch1-field">${tex("\\lambda")}${sectionTwoText("（支持分数）", " (fractions allowed)")}<input type="text" value="2" data-scale></label></div><div data-k-box hidden><label class="ch1-slider-row"><span>${sectionTwoText("结果次数 ", "Power in product: ")}${tex("k")}</span><input type="range" min="0" max="8" value="3" data-k><output data-k-value>3</output></label></div></div><div class="ch1-stage"><canvas aria-label="${sectionTwoText("结果多项式固定坐标图像", "Graph of the resulting polynomial on fixed axes")}"></canvas></div></div>
+       <div class="ch1-result-band"><div><span>${sectionTwoText("结果", "Result")}</span><strong data-out-tex></strong><small>${sectionTwoText("次数：", "Degree: ")}<span data-deg-out></span></small></div><div data-out-strip></div></div>
+       <div class="ch1-two-col"><div><h4>${sectionTwoText("指定次数贡献", "Contributing pairs")}</h4><div class="ch1-table-wrap"><table class="ch1-table"><thead><tr><th>${tex("f")}${sectionTwoText(" 项", " term")}</th><th>${tex("g")}${sectionTwoText(" 项", " term")}</th><th>${sectionTwoText("乘积", "Product")}</th></tr></thead><tbody data-contributions></tbody></table></div></div><div class="ch1-callout"><strong>${tex("[x^k](fg)")}${sectionTwoText(" 的当前值", "")}</strong><p>${sectionTwoText("当 ", "For ")}<span data-k-eq></span>${sectionTwoText(" 时，系数为 ", " the coefficient is ")}<span data-k-coeff></span>${sectionTwoText("。", ".")}</p><p class="ch1-muted">${sectionTwoText("输入允许整数、小数与分数，例如 −3/2；计算在有理数上精确完成。", "Enter integers, decimals, or fractions such as −3/2. All calculations are exact over the rationals.")}</p></div></div>`);
     mountCoefficients(el);
     mountZeroModule(el);
   }

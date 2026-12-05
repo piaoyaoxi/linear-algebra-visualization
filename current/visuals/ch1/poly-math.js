@@ -288,7 +288,7 @@
       const value = P[i] || R(0);
       const monomial = i === 0 ? "1" : i === 1 ? "x" : `x^{${i}}`;
       const label = window.texInline ? window.texInline(monomial) : i === 0 ? "1" : i === 1 ? "x" : `x<sup>${i}</sup>`;
-      return `<label class="ch1-strip-cell" role="listitem"><span class="ch1-strip-deg">${label}</span>${editable ? `<input class="ch1-strip-input" type="text" inputmode="decimal" data-${key}="${i}" value="${formatR(value)}" aria-label="x 的 ${i} 次项系数">` : `<strong class="ch1-strip-val">${formatRText(value)}</strong>`}</label>`;
+      return `<label class="ch1-strip-cell" role="listitem"><span class="ch1-strip-deg">${label}</span>${editable ? `<input class="ch1-strip-input" type="text" inputmode="decimal" data-${key}="${i}" value="${formatR(value)}" aria-label="${window.LAI18n?.english ? (i === 0 ? "Constant coefficient" : `Coefficient of x to the power ${i}`) : `x 的 ${i} 次项系数`}">` : `<strong class="ch1-strip-val">${formatRText(value)}</strong>`}</label>`;
     }).join("")}</div>`;
   }
 
@@ -495,8 +495,15 @@
       if (term.label) { ctx.fillStyle = palette.text; ctx.fillText(term.label, x + 9, y - 7); }
     });
     ctx.fillStyle = palette.muted;
-    ctx.fillText("x 指数", width - 62, height - 12);
-    ctx.fillText("y 指数", 8, 16);
+    const english = window.LAI18n?.english;
+    if (english) {
+      const label = "x exponent";
+      ctx.fillText(label, width - ctx.measureText(label).width - 8, height - 12);
+      ctx.fillText("y exponent", 8, 16);
+    } else {
+      ctx.fillText("x 指数", width - 62, height - 12);
+      ctx.fillText("y 指数", 8, 16);
+    }
     const toIndex = (px, py) => ({ i: Math.round((px - pad) / sx), j: Math.round((height - pad - py) / sy) });
     // the lattice point nearest to (px, py), or null outside the drawn grid
     const hitTest = (px, py) => {

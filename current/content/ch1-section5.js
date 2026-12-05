@@ -1,4 +1,86 @@
-defineChapter1Section("factorization-theorem", {
+(() => {
+const t = texInline;
+const section = window.LAI18n?.english ? {
+  englishExtras: { ponders: [{ q: `If ${texInline("p")} is irreducible and ${texInline(String.raw`p\mid fg`)}, then ${texInline(String.raw`p\mid f`)} or ${texInline(String.raw`p\mid g`)}. Does the conclusion still hold without irreducibility?`, a: `No. For example, ${texInline(String.raw`x^2\mid x\cdot x`)} but ${texInline(String.raw`x^2\nmid x`)}. This divisibility property of irreducible polynomials is what gives uniqueness of factorization.` }] },
+  number: "§5",
+  textbookSection: "Unique Factorization",
+  title: "Unique Factorization",
+  navTitle: "Unique Factorization",
+  question: "Can every nonconstant polynomial be broken into irreducible factors? If you factor it a different way, do you get the same factors?",
+  goal: "Recognize irreducible polynomials, explain why factorization is unique, and write the factorization in standard form.",
+  tags: ["Irreducibility", "Factorization", "Uniqueness"],
+  intro: "A nonconstant polynomial is irreducible over a field if it cannot be written as a product of two nonconstant polynomials over that field. Every nonconstant polynomial is a product of irreducible polynomials; the factors are unique up to order and multiplication by nonzero constants.",
+  textbook: {
+    reference: "Higher Algebra (Peking University edition), Chapter 1, §5",
+    items: ["Irreducible polynomials", "Unique factorization theorem", "Standard form of the factorization"],
+  },
+  theory: {
+    title: "The Unique Factorization Theorem",
+    equation: "f(x)=c\\,p_1(x)^{r_1}p_2(x)^{r_2}\\cdots p_s(x)^{r_s}",
+    definitions: [
+      {
+        title: "Irreducible polynomial",
+        text: `A nonconstant polynomial ${t("p\\in P[x]")} is irreducible over ${t("P")} if it is not a product of two polynomials in ${t("P[x]")} of smaller degree. Every linear polynomial is irreducible.`,
+      },
+      {
+        title: "An irreducible divisor of a product",
+        text: `If ${t("p")} is irreducible and ${t("p\\mid fg")}, then ${t("p\\mid f")} or ${t("p\\mid g")}. Indeed, if ${t("p\\nmid f")}, then ${t("\\gcd(p,f)=1")}, and the relatively prime case from §4 gives ${t("p\\mid g")}. This property is the key to uniqueness.`,
+      },
+      {
+        title: "Factoring in standard form",
+        text: `Here ${t("c")} is the leading coefficient of ${t("f")}, the polynomials ${t("p_1,\\ldots,p_s")} are distinct monic irreducibles over ${t("P")}, and each ${t("r_i")} is a positive integer.`,
+      },
+    ],
+    pitfalls: [
+      `Forgetting to specify the field. For example, ${t("x^2+1")} is irreducible over ${t("\\mathbb{R}")} but factors as ${t("(x-i)(x+i)")} over ${t("\\mathbb{C}")}.`,
+      `Assuming that a polynomial with no roots must be irreducible. The polynomial ${t("x^4+4")} has no real roots, yet it factors as ${t("(x^2-2x+2)(x^2+2x+2)")} over ${t("\\mathbb{R}")}.`,
+    ],
+    note: `Up next: repeated factors, those with ${t("r_i>1")} in the standard factorization.`,
+  },
+  interactive: false,
+  example: {
+    title: "Worked Example: Factoring x⁴ + 4 over Three Fields",
+    question: `Find the standard factorization of ${t("x^4+4")} over each of ${t("\\mathbb{Q}")}, ${t("\\mathbb{R}")}, and ${t("\\mathbb{C}")}.`,
+    choices: [
+      {
+        correct: true,
+        text: `Over ${t("\\mathbb{Q}")} and ${t("\\mathbb{R}")}: ${t("(x^2-2x+2)(x^2+2x+2)")}. Over ${t("\\mathbb{C}")}: ${t("(x-1-i)(x-1+i)\\allowbreak(x+1-i)(x+1+i)")}.`,
+      },
+      { text: "The factorization is the same over all three fields." },
+      { text: `Since ${t("x^4+4")} has no real roots, it is irreducible over ${t("\\mathbb{R}")}.` },
+      { text: `It splits into four linear factors over ${t("\\mathbb{R}")}.` },
+    ],
+    steps: [
+      `Write the polynomial as a difference of squares: ${t("x^4+4=(x^2+2)^2-(2x)^2=(x^2-2x+2)(x^2+2x+2)")}.`,
+      `Both quadratics have discriminant ${t("4-8=-4<0")}. Neither has a real root, so both are irreducible over ${t("\\mathbb{R}")} and hence over ${t("\\mathbb{Q}")}.`,
+      `Over ${t("\\mathbb{C}")}, the roots of ${t("x^2-2x+2")} are ${t("1\\pm i")}; the roots of ${t("x^2+2x+2")} are ${t("-1\\pm i")}.`,
+      "Thus the complex factorization consists of four linear factors.",
+    ],
+  },
+  quiz: [
+    {
+      question: `Write the standard factorization of ${t("x^4-1")} over ${t("\\mathbb{R}")} and over ${t("\\mathbb{C}")}.`,
+      answer: `Over ${t("\\mathbb{R}")}: ${t("(x-1)(x+1)(x^2+1)")}. Over ${t("\\mathbb{C}")}: ${t("(x-1)(x+1)(x-i)(x+i)")}.`,
+    },
+    {
+      question: `When is a polynomial of degree 2 or 3 reducible over ${t("P")}?`,
+      answer: `Exactly when it has a root in ${t("P")}. A nontrivial factorization in degree 2 or 3 must include a linear factor, which gives a root. Conversely, a root gives a linear factor and hence a nontrivial factorization.`,
+    },
+    {
+      question: `If ${t("p")} is irreducible and ${t("f")} is any polynomial, what are the possibilities for ${t("\\gcd(p,f)")}?`,
+      answer: `Either 1, in which case ${t("p,f")} are relatively prime, or the monic associate of ${t("p")}, in which case ${t("p\\mid f")}.`,
+    },
+    {
+      question: "Why is every linear polynomial irreducible?",
+      answer: "A factorization into two polynomials of smaller degree would use two constants, whose product cannot have degree 1.",
+    },
+  ],
+  summary: [
+    "Every nonconstant polynomial factors into irreducibles, uniquely up to order and multiplication of the factors by nonzero constants.",
+    `The key to uniqueness: if the irreducible polynomial ${t("p")} divides ${t("fg")}, it divides ${t("f")} or ${t("g")}.`,
+    "Irreducibility depends on the field. A polynomial of degree at least four can be reducible even if it has no roots in the field.",
+  ],
+} : {
   number: "§5",
   textbookSection: "因式分解定理",
   title: "因式分解定理",
@@ -77,4 +159,6 @@ defineChapter1Section("factorization-theorem", {
     `唯一性的关键：不可约的 ${texInline("p")} 整除 ${texInline("fg")} 时，必整除其中一个。`,
     "不可约与否取决于数域；高次多项式没有根也可能可约。",
   ],
-});
+};
+defineChapter1Section("factorization-theorem", section);
+})();

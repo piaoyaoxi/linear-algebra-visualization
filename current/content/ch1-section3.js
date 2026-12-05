@@ -1,4 +1,91 @@
-defineChapter1Section("polynomial-divisibility", {
+(() => {
+const t = texInline;
+const section = window.LAI18n?.english ? {
+    englishExtras: { ponders: [{
+ q: `If ${texInline(String.raw`g\mid f`)} and ${texInline(String.raw`f\mid g`)}, how are ${texInline("f")} and ${texInline("g")} related?`,
+ a: `If either is zero, both are zero. Otherwise the two divisibilities give equal degrees, so the quotient ${texInline("q")} in ${texInline("f=qg")} is a nonzero constant.`,
+}] },
+  number: "§3",
+  textbookSection: "Polynomial Divisibility",
+  title: "Polynomial Divisibility",
+  navTitle: "Polynomial Divisibility",
+  question: `How does polynomial long division produce the quotient and remainder? When does ${t("g")} divide ${t("f")}?`,
+  goal: "Use division with remainder, prove the uniqueness of the quotient and remainder, and apply the basic properties of divisibility.",
+  tags: ["Division with remainder", "Divisibility", "Quotient and remainder"],
+  intro: `To divide ${t("f(x)")} by a nonzero polynomial ${t("g(x)")}, divide the leading term of the current remainder by the leading term of ${t("g")}. This gives the next term of the quotient. Multiply that term by ${t("g")} and subtract: the leading term cancels. Stop when ${t("r=0")} or ${t("\\deg r<\\deg g")}.`,
+  textbook: {
+    reference: "Higher Algebra (Peking University edition), Chapter 1, §3",
+    items: ["Division with remainder", "Definition and properties of divisibility"],
+  },
+  theory: {
+    title: "Division with Remainder and Divisibility",
+    equation: "\\begin{gathered}f(x)=q(x)g(x)+r(x)\\\\ r(x)=0\\ \\ \\text{or}\\ \\ \\deg r<\\deg g\\end{gathered}",
+    definitions: [
+      {
+        title: "Divisibility",
+        text: `If there is a polynomial ${t("h(x)")} such that ${t("f=gh")}, we say that ${t("g")} divides ${t("f")} and write ${t("g\\mid f")}. If ${t("g\\ne0")}, this holds exactly when division of ${t("f")} by ${t("g")} leaves zero remainder.`,
+      },
+      {
+        title: "Uniqueness of the quotient and remainder",
+        text: `Suppose ${t("f=q_1g+r_1=q_2g+r_2")} are two divisions with remainder. Then ${t("(q_1-q_2)g=r_2-r_1")}. If ${t("q_1\\ne q_2")}, the left side has degree at least ${t("\\deg g")}, whereas the right side is zero or has degree less than ${t("\\deg g")}. This is impossible. Thus the quotients agree, and so do the remainders.`,
+      },
+      {
+        title: "Basic properties",
+        text: `Divisibility is transitive. If ${t("h\\mid f")} and ${t("h\\mid g")}, then ${t("h\\mid uf+vg")} for all polynomials ${t("u,v")}. If ${t("f\\mid g")} and ${t("g\\mid f")}, then ${t("f=cg")} for some nonzero constant ${t("c")}.`,
+      },
+    ],
+    pitfalls: [
+      "Leaving out zero coefficients and subtracting terms of different degrees.",
+      "Continuing after the remainder is zero or has degree less than the divisor.",
+    ],
+    note: "Up next: use repeated division to find a greatest common divisor.",
+  },
+  interactive: {
+    type: "slot",
+    title: "Polynomial Long Division",
+    description: "Divide the leading terms, multiply by the divisor, and subtract. Follow one step at a time.",
+    task: `Make a prediction, then click “Next” to divide ${t("x^4-1")} by ${t("x^2+x+1")}. Watch how the remainder's degree drops at each step and when it falls below ${t("\\deg g")}. Then switch to “Exact division” and compare the final remainders.`,
+  },
+  example: {
+    title: "Worked Example: Division with Remainder",
+    question: `Find the quotient and remainder when ${t("x^4-1")} is divided by ${t("x^2+x+1")}. Does the divisor divide the dividend exactly?`,
+    choices: [
+      { correct: true, text: `The quotient is ${t("x^2-x")} and the remainder is ${t("x-1")}. The division is not exact.` },
+      { text: `The quotient is ${t("x^2+1")} and the remainder is 0.` },
+      { text: `The quotient is ${t("x^2-x")} and the remainder is 0.` },
+      { text: "The quotient and remainder are not unique; another pair also works." },
+    ],
+    steps: [
+      `Divide the leading terms: ${t("x^4\\div x^2=x^2")}. Subtract ${t("x^2(x^2+x+1)=x^4+x^3+x^2")} to obtain ${t("-x^3-x^2-1")}.`,
+      `Next, ${t("-x^3\\div x^2=-x")}. Subtract ${t("-x(x^2+x+1)=-x^3-x^2-x")} to obtain ${t("x-1")}.`,
+      `Since ${t("\\deg(x-1)=1<2")}, stop.`,
+      `Thus ${t("x^4-1=(x^2-x)(x^2+x+1)+(x-1)")}. The remainder is nonzero, so the division is not exact.`,
+    ],
+  },
+  quiz: [
+    {
+      question: `Find the quotient and remainder when ${t("x^3+x^2+x+1")} is divided by ${t("x^2+1")}.`,
+      answer: `The quotient is ${t("x+1")} and the remainder is 0, so ${t("x^2+1\\mid x^3+x^2+x+1")}.`,
+    },
+    {
+      question: "Why must long division terminate after finitely many steps?",
+      answer: "At every step the remainder either becomes zero or has strictly smaller degree. The degrees of nonzero remainders are nonnegative integers, so they cannot decrease indefinitely.",
+    },
+    {
+      question: `Which polynomials does a nonzero constant ${t("c")} divide?`,
+      answer: `Every polynomial: ${t("f=c\\cdot(c^{-1}f)")}.`,
+    },
+    {
+      question: `If ${t("h\\mid f")} and ${t("h\\mid g")}, does ${t("h")} divide ${t("f-qg")}?`,
+      answer: `Yes. This is a polynomial combination of ${t("f")} and ${t("g")}. The Euclidean algorithm in the next section relies on this property.`,
+    },
+  ],
+  summary: [
+    `For ${t("g\\ne0")}, there are unique polynomials ${t("q,r")} with ${t("f=qg+r")} and either ${t("r=0")} or ${t("\\deg r<\\deg g")}.`,
+    `For ${t("g\\ne0")}, ${t("g\\mid f")} if and only if the remainder is zero.`,
+    "A nonzero constant divides every polynomial. If two polynomials divide each other, one is a nonzero constant multiple of the other.",
+  ],
+} : {
   number: "§3",
   textbookSection: "整除的概念",
   title: "整除的概念",
@@ -79,4 +166,6 @@ defineChapter1Section("polynomial-divisibility", {
     `${texInline("g\\mid f")} 当且仅当余式为 0。`,
     "非零常数整除一切多项式；互相整除的两个多项式只差一个非零常数因子。",
   ],
-});
+};
+defineChapter1Section("polynomial-divisibility", section);
+})();

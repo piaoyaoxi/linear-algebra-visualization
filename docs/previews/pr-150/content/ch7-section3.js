@@ -14,7 +14,7 @@
       { label: en ? "Matrix representation" : "矩阵", text: `${texInline(String.raw`\sigma(\varepsilon_1,\dots,\varepsilon_n)=(\varepsilon_1,\dots,\varepsilon_n)A`)}` },
       { label: en ? "Change of basis" : "换基", text: `${texInline(String.raw`(\eta)=(\varepsilon)X\Rightarrow B=X^{-1}AX`)}` },
     ],
-    textbook: en ? { reference: "Advanced Algebra (Peking University edition), Chapter 7, §3", items: ["Matrix representation in a basis", "Coordinate formula", "Matrix similarity"] } : { reference: "北大版《高等代数》第七章 §3", items: ["线性变换在一组基下的矩阵", "坐标公式", "相似矩阵"] },
+    textbook: en ? { reference: "Higher Algebra (Peking University edition), Chapter 7, §3", items: ["Matrix representation in a basis", "Coordinate formula", "Matrix similarity"] } : { reference: "北大版《高等代数》第七章 §3", items: ["线性变换在一组基下的矩阵", "坐标公式", "相似矩阵"] },
     interactive: { type: "slot", title: en ? "One transformation, two bases" : "同一个 σ，换一组基记录" },
     theory: {
       blocks: [

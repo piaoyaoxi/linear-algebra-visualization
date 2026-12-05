@@ -14,7 +14,7 @@
       { label: (en ? "Invariant subspace" : "不变子空间"), text: (en ? `${texInline(String.raw`\sigma W\subseteq W`)} means the image of every vector in ${texInline("W")} still lies in ${texInline("W")}.` : `${texInline(String.raw`\sigma W\subseteq W`)}，即 ${texInline("W")} 中每个向量的像仍在 ${texInline("W")} 中。`) },
       { label: (en ? "Block diagonal form" : "准对角"), text: (en ? `If ${texInline("V")} is a direct sum of invariant subspaces, then the matrix of ${texInline(String.raw`\sigma`)} is block diagonal in a basis formed from bases of the summands.` : `${texInline("V")} 分解成不变子空间的直和时，适配基下 ${texInline(String.raw`\sigma`)} 的矩阵是准对角矩阵。`) },
     ],
-    textbook: { reference: (en ? "Peking University, Higher Algebra, Chapter 7 §7" : "北大版《高等代数》第七章 §7"), items: [(en ? "Definition and examples of invariant subspaces" : "不变子空间的定义与例"), (en ? "Invariant subspaces and matrix simplification" : "不变子空间与矩阵化简"), (en ? "Direct-sum decomposition by eigenvalue" : "按特征值分解为不变子空间的直和")] },
+    textbook: { reference: (en ? "Higher Algebra (Peking University edition), Chapter 7, §7" : "北大版《高等代数》第七章 §7"), items: [(en ? "Definition and examples of invariant subspaces" : "不变子空间的定义与例"), (en ? "Invariant subspaces and matrix simplification" : "不变子空间与矩阵化简"), (en ? "Direct-sum decomposition by eigenvalue" : "按特征值分解为不变子空间的直和")] },
     interactive: { type: "slot", title: (en ? "Does σW stay inside W?" : "σW 有没有离开 W") },
     theory: {
       blocks: [

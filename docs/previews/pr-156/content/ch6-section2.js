@@ -11,7 +11,7 @@ defineChapter6Section("vector-space-definition", window.LAI18n?.english ? {
     { label: "Vector space", text: `A set with addition and scalar multiplication over the field ${texInline("P")}, satisfying eight axioms.` },
     { label: "Zero vector", text: `The additive identity: the element for which ${texInline("\\alpha+0=\\alpha")} holds for every vector ${texInline("\\alpha")}.` },
   ],
-  textbook: { reference: "Peking University Advanced Algebra, Chapter 6 §2", items: ["Vector-space axioms", "Examples", "Uniqueness of zero and additive inverses", "Basic properties"] },
+  textbook: { reference: "Higher Algebra (Peking University edition), Chapter 6, §2", items: ["Vector-space axioms", "Examples", "Uniqueness of zero and additive inverses", "Basic properties"] },
   interactive: false,
   theory: {
     figure: "gallery",

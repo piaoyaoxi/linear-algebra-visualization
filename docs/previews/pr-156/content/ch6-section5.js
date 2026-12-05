@@ -11,7 +11,7 @@ defineChapter6Section("subspaces", window.LAI18n?.english ? {
     { label: "Subspace", text: "A nonempty subset closed under the addition and scalar multiplication of the parent space." },
     { label: "Span", text: `${texInline("L(\\alpha_1,\\dots,\\alpha_s)")} is the set of all linear combinations of ${texInline("\\alpha_1,\\dots,\\alpha_s")}.` },
   ],
-  textbook: { reference: "Peking University Advanced Algebra, Chapter 6 §5", items: ["The subspace test", "Solution spaces of homogeneous systems", "Span", "The basis extension theorem"] },
+  textbook: { reference: "Higher Algebra (Peking University edition), Chapter 6, §5", items: ["The subspace test", "Solution spaces of homogeneous systems", "Span", "The basis extension theorem"] },
   interactive: false,
   theory: {
     figure: "curve-families",

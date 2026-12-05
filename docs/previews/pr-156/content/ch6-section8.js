@@ -14,14 +14,14 @@
       { label: copy("同构映射", "Isomorphism"), text: copy("保持加法与数乘的双射。", "A bijection preserving addition and scalar multiplication.") },
       { label: copy("维数定理", "Classification by dimension"), text: copy(`数域 ${texInline("P")} 上有限维空间同构 ${texInline("\\Leftrightarrow")} 维数相同。`, `Finite-dimensional vector spaces over ${texInline("P")} are isomorphic ${texInline("\\Leftrightarrow")} their dimensions agree.`) },
     ],
-    textbook: { reference: copy("北大版《高等代数》第六章 §8", "Peking University edition of Higher Algebra, Chapter 6 §8"), items: [copy("同构映射的定义", "Definition of an isomorphism"), copy("坐标映射是同构", "Coordinate maps as isomorphisms"), copy("同构的基本性质", "Properties of isomorphisms"), copy("同构当且仅当维数相同", "Classification by dimension")] },
+    textbook: { reference: copy("北大版《高等代数》第六章 §8", "Higher Algebra (Peking University edition), Chapter 6, §8"), items: [copy("同构映射的定义", "Definition of an isomorphism"), copy("坐标映射是同构", "Coordinate maps as isomorphisms"), copy("同构的基本性质", "Properties of isomorphisms"), copy("同构当且仅当维数相同", "Classification by dimension")] },
     interactive: { type: "slot", title: copy("两张“坐标”，同一套运算", "Two coordinate maps, the same linear operations") },
     theory: {
       blocks: [
         {
           title: copy("同构映射", "Isomorphisms"),
           tex: String.raw`\sigma(\alpha+\beta)=\sigma(\alpha)+\sigma(\beta),\qquad \sigma(k\alpha)=k\sigma(\alpha)`,
-          text: copy(`数域 ${texInline("P")} 上线性空间 ${texInline("V")} 到 ${texInline("V'")} 的双射 ${texInline("\\sigma")} 满足上式时，称为同构映射，记 ${texInline("V\\cong V'")}。取定 ${texInline("V")} 的一组基，把向量对应到它的坐标，就是 ${texInline("V")} 到 ${texInline("P^n")} 的同构。`, `Let ${texInline("V")} and ${texInline("V'")} be vector spaces over the same field ${texInline("P")}. A bijection ${texInline("\\sigma")} satisfying the identities above is an isomorphism, and we write ${texInline("V\\cong V'")}. Choosing a basis of ${texInline("V")} gives an isomorphism from ${texInline("V")} to ${texInline("P^n")} by taking coordinate vectors.`),
+          text: copy(`数域 ${texInline("P")} 上线性空间 ${texInline("V")} 到 ${texInline("V'")} 的双射 ${texInline("\\sigma")} 满足上式时，称为同构映射，记 ${texInline("V\\cong V'")}。取定 ${texInline("V")} 的一组基，把向量对应到它的坐标，就是 ${texInline("V")} 到 ${texInline("P^n")} 的同构。`, `Let ${texInline("V")} and ${texInline("V'")} be vector spaces over the same field ${texInline("P")}. A bijection ${texInline("\\sigma")} satisfying the identities above is an isomorphism, and we write ${texInline("V\\cong V'")}. If ${texInline("V")} has dimension ${texInline("n")}, taking coordinates in a chosen basis gives an isomorphism from ${texInline("V")} to ${texInline("P^n")}.`),
         },
         {
           title: copy("同构保持什么", "What does an isomorphism preserve?"),

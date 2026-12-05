@@ -11,7 +11,7 @@ defineChapter3Section("solvability", window.LAI18n?.english ? {
     { label: "Consistency", text: `${texInline("Ax=b")} has a solution exactly when ${texInline("\\operatorname{rank}A=\\operatorname{rank}[A\\mid b]")}.` },
     { label: "Uniqueness", text: "If a solution exists, it is unique exactly when the rank equals the number of unknowns." },
   ],
-  textbook: { reference: "Peking University Advanced Algebra, Chapter 3 §5", items: ["The consistency theorem", "The number of solutions"] },
+  textbook: { reference: "Higher Algebra (Peking University edition), Chapter 3, §5", items: ["The consistency theorem", "The number of solutions"] },
   interactive: { type: "slot", title: "Move b out of the column space" },
   theory: {
     blocks: [
@@ -27,7 +27,7 @@ defineChapter3Section("solvability", window.LAI18n?.english ? {
       {
         title: "How many solutions?",
         tex: String.raw`\operatorname{rank}A=\operatorname{rank}[A\mid b]=r`,
-        text: `For a consistent system with ${texInline("n")} unknowns over a number field, ${texInline("r=n")} gives a unique solution. If ${texInline("r<n")}, there are infinitely many solutions, with ${texInline("n-r")} free variables.`,
+        text: `For a consistent system with ${texInline("n")} unknowns over the field of numbers ${texInline("P")}, ${texInline("r=n")} gives a unique solution. If ${texInline("r<n")}, there are infinitely many solutions, with ${texInline("n-r")} free variables.`,
       },
       {
         title: "Where does the offset come from?",

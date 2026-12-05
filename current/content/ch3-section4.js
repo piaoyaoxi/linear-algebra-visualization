@@ -11,7 +11,7 @@ defineChapter3Section("matrix-rank", window.LAI18n?.english ? {
     { label: "Rank", text: "Row rank and column rank agree with the largest order of a nonzero minor. The zero matrix has rank zero." },
     { label: "Elementary row operations", text: "They preserve the row space and all linear relations among the columns." },
   ],
-  textbook: { reference: "Peking University edition of Advanced Algebra, Chapter 3 §4", items: ["Row rank and column rank", "Rank and minors", "Computing rank by elementary operations"] },
+  textbook: { reference: "Higher Algebra (Peking University edition), Chapter 3, §4", items: ["Row rank and column rank", "Rank and minors", "Computing rank by elementary operations"] },
   interactive: { type: "slot", title: "What row operations preserve" },
   theory: {
     blocks: [

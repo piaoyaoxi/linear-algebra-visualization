@@ -11,7 +11,7 @@ defineChapter3Section("elimination", window.LAI18n?.english ? {
     { label: "Elementary row operations", text: "Swap two rows, multiply a row by a nonzero scalar, or add a multiple of another row to a row. Each operation has an inverse." },
     { label: "Row echelon form", text: "Each pivot is strictly to the right of the one in the row above. Start back substitution at the last pivot." },
   ],
-  textbook: { reference: "Peking University edition of Advanced Algebra, Chapter 3 §1", items: ["Elementary operations and equivalent systems", "Row echelon form and back substitution"] },
+  textbook: { reference: "Higher Algebra (Peking University edition), Chapter 3, §1", items: ["Elementary operations and equivalent systems", "Row echelon form and back substitution"] },
   interactive: { type: "slot", title: "Elimination: Rotate planes without changing the solution set" },
   theory: {
     blocks: [

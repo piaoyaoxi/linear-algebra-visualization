@@ -11,7 +11,7 @@ defineChapter3Section("solution-structure", window.LAI18n?.english ? {
     { label: "Null-space basis", text: `A basis for the solution space of the homogeneous system, consisting of ${texInline("n-r")} vectors.` },
     { label: "General solution", text: `${texInline("x=x_0+k_1\\eta_1+\\cdots+k_s\\eta_s")}.` },
   ],
-  textbook: { reference: "Peking University Advanced Algebra, Chapter 3 §6", items: ["Bases for homogeneous solution spaces", "The structure of solutions to nonhomogeneous systems"] },
+  textbook: { reference: "Higher Algebra (Peking University edition), Chapter 3, §6", items: ["Bases for homogeneous solution spaces", "The structure of solutions to nonhomogeneous systems"] },
   interactive: { type: "slot", title: "The solution set is a translate of the null space" },
   theory: {
     blocks: [

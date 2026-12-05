@@ -11,7 +11,7 @@ defineChapter3Section("n-vector-space", window.LAI18n?.english ? {
     { label: texInline("P^n"), text: `The set of all ordered ${texInline("n")}-tuples over the field ${texInline("P")}, with addition and scalar multiplication defined componentwise.` },
     { label: "Linear combination", text: `A sum of scalar multiples, such as ${texInline("k_1a_1+\\cdots+k_na_n")}.` },
   ],
-  textbook: { reference: "Peking University edition of Advanced Algebra, Chapter 3 §2", items: ["n-dimensional vectors and their operations", "Linear combinations"] },
+  textbook: { reference: "Higher Algebra (Peking University edition), Chapter 3, §2", items: ["n-dimensional vectors and their operations", "Linear combinations"] },
   interactive: { type: "slot", title: "One system, two pictures" },
   theory: {
     blocks: [

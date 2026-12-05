@@ -39,7 +39,7 @@
       { label: p("一般对换", "Transposition"), text: p("交换任意两个位置会使逆序数改变一个奇数，因此排列符号翻转。", "Swapping the entries at any two distinct positions changes the inversion count by an odd number, so the sign reverses.") },
     ],
     textbook: {
-      reference: p("北大版《高等代数》第二章 §2", "Peking University edition of Advanced Algebra, Chapter 2 §2"),
+      reference: p("北大版《高等代数》第二章 §2", "Higher Algebra (Peking University edition), Chapter 2, §2"),
       page: "",
       items: [p("排列", "Permutations"), p("逆序数", "Inversion count"), p("奇偶性", "Parity"), p("对换改变奇偶性", "Why a transposition reverses parity")],
     },

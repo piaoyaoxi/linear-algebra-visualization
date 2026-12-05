@@ -48,7 +48,7 @@
       { label: detIntroText("可逆性", "Invertibility"), text: detIntroText(`${texInline("\\det(A)\\ne0")} 时二维变换保留完整维度，可以唯一撤回。`, `${texInline("\\det(A)\\ne0")} means the transformation is invertible: every output has exactly one preimage.`) },
     ],
     textbook: {
-      reference: detIntroText("北大版《高等代数》第二章 §1", "Peking University edition of Advanced Algebra, Chapter 2 §1"),
+      reference: detIntroText("北大版《高等代数》第二章 §1", "Higher Algebra (Peking University edition), Chapter 2, §1"),
       page: "",
       items: [detIntroText("二阶行列式", "2 × 2 determinants"), detIntroText("有向面积", "Signed area"), detIntroText("符号与零值", "Sign and zero determinant"), detIntroText("与可逆性及方程组的连接", "Invertibility and linear systems")],
     },

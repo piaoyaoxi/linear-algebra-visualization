@@ -51,7 +51,7 @@ defineChapter2Section("cramer-rule", {
     { label: ch2s7("奇异边界", "Singular case"), text: ch2s7(`${texInline("\\det(A)=0")} 时公式不可用；方程组可能无解，也可能有无穷多解。`, `If ${texInline("\\det(A)=0")}, the ratio is undefined. Over the reals, the system has either no solution or infinitely many solutions.`) },
   ],
   textbook: {
-    reference: ch2s7("北大版《高等代数》第二章 §7", "Advanced Algebra (Peking University edition), Chapter 2 §7"),
+    reference: ch2s7("北大版《高等代数》第二章 §7", "Higher Algebra (Peking University edition), Chapter 2, §7"),
     page: "",
     items: [ch2s7("克拉默法则", "Cramer's rule"), ch2s7("列线性证明", "Proof by linearity in one column"), ch2s7("齐次方程组推论", "Consequence for homogeneous systems"), ch2s7("适用边界与相容性", "Singular and consistent systems")],
   },

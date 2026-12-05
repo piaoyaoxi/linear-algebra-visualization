@@ -1,4 +1,78 @@
-defineChapter6Section("sets-maps", {
+defineChapter6Section("sets-maps", window.LAI18n?.english ? {
+  number: "§1",
+  textbookSection: "Sets and Maps",
+  title: "Sets and Maps",
+  navTitle: "Sets and Maps",
+  question: "When does a rule define a map? When can you reverse it and recover a unique input?",
+  goal: "Distinguish domain, codomain, and image. Identify injections, surjections, and bijections. Explain why bijections have inverses and how finite sets differ from infinite sets.",
+  tags: ["maps", "injectivity", "surjectivity", "bijections", "inverse maps"],
+  intro: "A map assigns exactly one output to each input. Two things can prevent you from reversing it: two different inputs give the same output, or some element of the codomain is never reached. The first rules out injectivity; the second rules out surjectivity. A map is invertible precisely when neither occurs.",
+  concepts: [
+    { label: "Injective map", text: "Distinct inputs have distinct images." },
+    { label: "Surjective map", text: "Every element of the codomain has a preimage." },
+  ],
+  textbook: { reference: "Higher Algebra (Peking University edition), Chapter 6, §1", items: ["Sets and set operations", "Maps, images, and preimages", "Injections, surjections, and bijections", "Composition and inverse maps"] },
+  interactive: false,
+  theory: {
+    figure: "maps",
+    blocks: [
+      {
+        title: "Maps, images, and preimages",
+        tex: String.raw`f:X\to Y,\qquad f(X)=\{f(x):x\in X\}\subseteq Y`,
+        text: `Each ${texInline("x\\in X")} has exactly one image ${texInline("f(x)")}. The image ${texInline("f(X)")} may be a proper subset of the codomain ${texInline("Y")}. The preimage of an element ${texInline("y\\in Y")} is the set ${texInline("\\{x:f(x)=y\\}")}; it may be empty or contain several elements. Two maps are equal when their domains, codomains, and assignments all agree.`,
+      },
+      {
+        title: "Injections, surjections, bijections, and inverses",
+        tex: String.raw`g\circ f=1_X,\qquad f\circ g=1_Y`,
+        text: `Injectivity means ${texInline("x_1\\ne x_2\\Rightarrow f(x_1)\\ne f(x_2)")}. Surjectivity means ${texInline("f(X)=Y")}. A bijection satisfies both conditions. An inverse ${texInline("g=f^{-1}:Y\\to X")} satisfying the two identities exists exactly when ${texInline("f")} is bijective. In the composition ${texInline("(g\\circ f)(x)=g(f(x))")}, apply ${texInline("f")} first.`,
+      },
+      {
+        title: "Finite and infinite sets",
+        text: `If ${texInline("X")} and ${texInline("Y")} are finite sets of the same size, a map ${texInline("f:X\\to Y")} is injective exactly when it is surjective. This can fail for infinite sets: on ${texInline("P[x]")} over the field of numbers ${texInline("P")}, differentiation ${texInline("D")} is surjective, but ${texInline("D(1)=D(2)=0")}, so it is not injective. Multiplication by ${texInline("x")} is injective, but the constant polynomial 1 has no preimage. Chapter 7 returns to this equivalence for linear operators on finite-dimensional spaces.`,
+      },
+    ],
+    pitfalls: [
+      `The codomain is part of the map. The rule ${texInline("f(x)=x^2")} is not surjective as a map ${texInline("\\mathbb R\\to\\mathbb R")}, but it is surjective as a map ${texInline("\\mathbb R\\to[0,+\\infty)")}.`,
+      `The preimage set ${texInline("f^{-1}(y)")}, shorthand here for ${texInline("f^{-1}(\\{y\\})")}, is defined for any map. Only a bijection has an inverse map ${texInline("f^{-1}")}.`,
+      `In ${texInline("g\\circ f")}, apply ${texInline("f")} before ${texInline("g")}. Even when both compositions are defined, they need not agree.`,
+    ],
+  },
+  example: {
+    title: "Worked example: Counting maps, surjections, and injections",
+    question: `Let ${texInline("X=\\{1,2,3\\}")} and ${texInline("Y=\\{a,b\\}")}. How many maps are there from ${texInline("X")} to ${texInline("Y")}? How many are surjective or injective?`,
+    choices: [
+      { text: "6 maps, 6 surjections, 0 injections" },
+      { correct: true, text: "8 maps, 6 surjections, 0 injections" },
+      { text: "8 maps, 8 surjections, 2 injections" },
+      { text: "9 maps, 6 surjections, 3 injections" },
+    ],
+    steps: [
+      `For each input, independently choose ${texInline("a")} or ${texInline("b")}; there are ${texInline("2^3=8")} maps.`,
+      `Only the two constant maps miss a codomain element: one sends everything to ${texInline("a")}, the other to ${texInline("b")}. This leaves ${texInline("8-2=6")} surjections.`,
+      "Assign three inputs to two outputs and at least two inputs must share an output. So there are no injections.",
+      `In the other direction, from ${texInline("Y")} to ${texInline("X")}, there are ${texInline("3^2=9")} maps, including ${texInline("3\\times2=6")} injections and no surjections.`,
+    ],
+  },
+  quiz: [
+    {
+      question: `If ${texInline("g\\circ f")} is injective, which of ${texInline("f")} and ${texInline("g")} must be injective?`,
+      answer: `The map ${texInline("f")} must be injective. If ${texInline("f(x_1)=f(x_2)")}, then ${texInline("g(f(x_1))=g(f(x_2))")}, and injectivity of the composition gives ${texInline("x_1=x_2")}. The map ${texInline("g")} need only be injective on the image of ${texInline("f")}.`,
+    },
+    {
+      question: `If ${texInline("g\\circ f")} is surjective, which map must be surjective?`,
+      answer: `The map ${texInline("g")} must be surjective: every element ${texInline("z")} in its codomain equals ${texInline("g(f(x))")} for some ${texInline("x")}, so it is in the image of ${texInline("g")}. The map ${texInline("f")} need not be surjective.`,
+    },
+    {
+      question: `Must an injective map from a finite set ${texInline("X")} to itself be surjective? What if the set is ${texInline("\\mathbb N")}?`,
+      answer: `Yes for finite sets: ${texInline("n")} distinct images exhaust a set of ${texInline("n")} elements. Not for ${texInline("\\mathbb N")}: with 0 included among the natural numbers, ${texInline("n\\mapsto n+1")} is injective but does not reach 0.`,
+    },
+  ],
+  summary: [
+    "A map assigns exactly one output to each input; its codomain is part of its specification.",
+    "Injectivity rules out shared images; surjectivity rules out missed outputs. A map has an inverse exactly when it is bijective.",
+    "For finite sets of equal size, injectivity and surjectivity are equivalent. This equivalence can fail for infinite sets.",
+  ],
+} : {
   number: "§1",
   textbookSection: "集合·映射",
   title: "集合·映射",

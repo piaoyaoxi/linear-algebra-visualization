@@ -1,4 +1,83 @@
-defineChapter6Section("vector-space-definition", {
+defineChapter6Section("vector-space-definition", window.LAI18n?.english ? {
+  number: "§2",
+  textbookSection: "Vector Spaces: Definition and Basic Properties",
+  title: "Vector Spaces: Definition and Basic Properties",
+  navTitle: "Vector Space Definition",
+  question: "If we keep just the laws of addition and scalar multiplication, what kinds of objects can count as vectors?",
+  goal: "State the vector-space axioms and derive their basic consequences. Identify zero vectors and additive inverses for polynomials, matrices, and functions. Disprove a proposed vector-space structure by finding a failed axiom.",
+  tags: ["vector spaces", "eight axioms", "zero vector", "additive inverse", "field"],
+  intro: "In a vector space, what matters is how vectors add and how scalars act on them. Polynomials, matrices, and functions all qualify when their operations satisfy the eight axioms. The zero vector is determined by addition; it need not be the number 0.",
+  concepts: [
+    { label: "Vector space", text: `A set with addition and scalar multiplication over the field ${texInline("P")}, satisfying eight axioms.` },
+    { label: "Zero vector", text: `The additive identity: the element for which ${texInline("\\alpha+0=\\alpha")} holds for every vector ${texInline("\\alpha")}.` },
+  ],
+  textbook: { reference: "Higher Algebra (Peking University edition), Chapter 6, §2", items: ["Vector-space axioms", "Examples", "Uniqueness of zero and additive inverses", "Basic properties"] },
+  interactive: false,
+  theory: {
+    figure: "gallery",
+    blocks: [
+      {
+        title: "The vector-space axioms",
+        tex: String.raw`\alpha+\beta\in V,\qquad k\alpha\in V\qquad(\alpha,\beta\in V,\ k\in P)`,
+        text: `Addition is commutative and associative, has an identity ${texInline("0")}, and gives each vector ${texInline("\\alpha")} an additive inverse ${texInline("-\\alpha")}. Scalar multiplication satisfies ${texInline("1\\alpha=\\alpha")} and ${texInline("k(l\\alpha)=(kl)\\alpha")}. The two distributive laws are ${texInline("(k+l)\\alpha=k\\alpha+l\\alpha")} and ${texInline("k(\\alpha+\\beta)=k\\alpha+k\\beta")}. The scalar field is part of the structure: ${texInline("\\mathbb C")} over ${texInline("\\mathbb R")} and ${texInline("\\mathbb C")} over itself are different vector spaces.`,
+      },
+      {
+        title: "Familiar examples",
+        tex: String.raw`P[x]_n=\{a_0+a_1x+\cdots+a_{n-1}x^{n-1}:a_i\in P\}`,
+        text: `In the textbook's notation, ${texInline("P[x]_n")} contains the zero polynomial and all polynomials of degree less than ${texInline("n")}. It is a vector space under the usual operations. So are the polynomial space ${texInline("P[x]")} with coefficientwise operations, the matrix space ${texInline("P^{m\\times n}")} with entrywise operations, and the space of all real-valued functions on an interval with pointwise operations.`,
+      },
+      {
+        title: "Basic consequences",
+        tex: String.raw`0\alpha=0,\qquad k0=0,\qquad (-1)\alpha=-\alpha`,
+        text: `The zero vector is unique: ${texInline("0_1=0_1+0_2=0_2")}. Each vector also has a unique additive inverse. The equation ${texInline("k\\alpha=0")} holds exactly when ${texInline("k=0")} or ${texInline("\\alpha=0")}. These properties follow from the axioms, regardless of what the vectors are.`,
+      },
+    ],
+    pitfalls: [
+      `The vector zero depends on addition. In the worked example on ${texInline("\\mathbb R^+")}, it is the number 1.`,
+      `Closure alone is not enough. Keep ordinary addition on ${texInline("\\mathbb R^2")} but set ${texInline("k\\circ(a,b)=(ka,0)")}. The operations are closed, but ${texInline("1\\circ\\alpha=\\alpha")} fails in general.`,
+      `Polynomials of degree exactly ${texInline("n")} do not form a vector space: the set omits the zero polynomial, and the sum ${texInline("x^n+(-x^n)=0")} lies outside it.`,
+    ],
+  },
+  example: {
+    title: "Worked example: Addition and scalar multiplication on positive reals",
+    question: `On ${texInline("\\mathbb R^+")}, define ${texInline("a\\oplus b=ab")} and ${texInline("k\\circ a=a^k\\ (k\\in\\mathbb R)")}. Do these operations make ${texInline("\\mathbb R^+")} a vector space over ${texInline("\\mathbb R")}? If so, what are its zero vector and the additive inverse of ${texInline("a")}?`,
+    choices: [
+      { text: `No, because ${texInline("\\mathbb R^+")} does not contain 0.` },
+      { text: `No, because ${texInline("(-1)\\circ a")} lies outside ${texInline("\\mathbb R^+")}.` },
+      { correct: true, text: `Yes. The zero vector is 1, and the additive inverse of ${texInline("a")} is ${texInline("1/a")}.` },
+      { text: `Yes. The zero vector is 0, and the additive inverse of ${texInline("a")} is ${texInline("-a")}.` },
+    ],
+    steps: [
+      `Closure: if ${texInline("a,b>0")}, then ${texInline("ab>0")} and ${texInline("a^k>0")} for every real scalar ${texInline("k")}.`,
+      `Addition: ${texInline("ab=ba")} and ${texInline("(ab)c=a(bc)")}. Since ${texInline("a\\oplus1=a")}, the zero vector is 1. Since ${texInline("a\\oplus\\frac1a=1")}, the additive inverse of ${texInline("a")} is ${texInline("\\frac1a")}.`,
+      `Scalar multiplication: ${texInline("1\\circ a=a")} and ${texInline("k\\circ(l\\circ a)=(a^l)^k=a^{kl}=(kl)\\circ a")}.`,
+      `Distributive laws: ${texInline("(k+l)\\circ a=a^{k+l}=a^ka^l")} and ${texInline("k\\circ(a\\oplus b)=(ab)^k=a^kb^k")}. All eight axioms hold. On a logarithmic scale, ${texInline("\\oplus")} adds directed lengths. In §8, ${texInline("\\ln")} will give an isomorphism from this space to ${texInline("\\mathbb R")}.`,
+    ],
+  },
+  quiz: [
+    {
+      question: `Keep ordinary addition on ${texInline("\\mathbb R^2")} and define ${texInline("k\\circ(a,b)=(ka,0)")}. Which axiom fails?`,
+      answer: `Only ${texInline("1\\circ\\alpha=\\alpha")} fails: ${texInline("1\\circ(a,b)=(a,0)")} loses the second coordinate. The other seven axioms hold, so they do not imply this one.`,
+    },
+    {
+      question: `In the positive-real example, what is ${texInline("0\\circ a")}? Is this consistent with ${texInline("0\\alpha=0")}?`,
+      answer: `Yes. ${texInline("0\\circ a=a^0=1")}, and 1 is the zero vector in this space.`,
+    },
+    {
+      question: "Why is the zero vector unique?",
+      answer: `If ${texInline("0_1,0_2")} are both additive identities, then ${texInline("0_1=0_1+0_2=0_2")}.`,
+    },
+    {
+      question: "Do the invertible real 2 × 2 matrices form a vector space under ordinary matrix addition and scalar multiplication?",
+      answer: `No. The zero matrix is not invertible, and ${texInline("E+(-E)=O")} also shows why addition is not closed.`,
+    },
+  ],
+  summary: [
+    "A vector space consists of a set, a scalar field, and operations of addition and scalar multiplication satisfying the eight axioms.",
+    "Polynomials, matrices, and functions can be vectors. The operations determine the zero vector and the additive inverses.",
+    "To disprove a proposed vector-space structure, one failed axiom is enough.",
+  ],
+} : {
   number: "§2",
   textbookSection: "线性空间的定义与简单性质",
   title: "线性空间的定义与简单性质",

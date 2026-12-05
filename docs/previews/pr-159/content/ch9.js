@@ -265,7 +265,7 @@
             {
               title: tr("四个等价条件", "Four Equivalent Conditions"),
               tex: String.raw`(\mathcal A\alpha,\mathcal A\beta)=(\alpha,\beta)\iff|\mathcal A\alpha|=|\alpha|\iff Q^TQ=E`,
-              text: tr(`对欧氏空间 ${t("V")} 的线性变换 ${t(String.raw`\mathcal A`)}，下列条件等价：${t(String.raw`\mathcal A`)} 是正交变换；${t(String.raw`\mathcal A`)} 保持向量长度；${t(String.raw`\mathcal A`)} 把标准正交基变成标准正交基；${t(String.raw`\mathcal A`)} 在任一组标准正交基下的矩阵 ${t("Q")} 是正交矩阵。核心计算是 ${t("|Qx|^2=x^TQ^TQx=x^Tx")}。`, `For a linear transformation of a finite-dimensional Euclidean space ${t("V")}, with map ${t(String.raw`\mathcal A`)}, the following are equivalent: ${t(String.raw`\mathcal A`)} is orthogonal; ${t(String.raw`\mathcal A`)} preserves all vector lengths; ${t(String.raw`\mathcal A`)} sends an orthonormal basis to an orthonormal basis; and ${t(String.raw`\mathcal A`)} has an orthogonal matrix ${t("Q")} in an orthonormal basis. The key calculation is ${t("|Qx|^2=x^TQ^TQx=x^Tx")}. If the condition holds in one orthonormal basis, it holds in every orthonormal basis.`),
+              text: tr(`对欧氏空间 ${t("V")} 的线性变换 ${t(String.raw`\mathcal A`)}，下列条件等价：${t(String.raw`\mathcal A`)} 是正交变换；${t(String.raw`\mathcal A`)} 保持向量长度；${t(String.raw`\mathcal A`)} 把标准正交基变成标准正交基；${t(String.raw`\mathcal A`)} 在任一组标准正交基下的矩阵 ${t("Q")} 是正交矩阵。核心计算是 ${t("|Qx|^2=x^TQ^TQx=x^Tx")}。`, `For a linear transformation ${t(String.raw`\mathcal A`)} of a finite-dimensional Euclidean space ${t("V")}, the following are equivalent: ${t(String.raw`\mathcal A`)} is orthogonal; ${t(String.raw`\mathcal A`)} preserves all vector lengths; ${t(String.raw`\mathcal A`)} sends an orthonormal basis to an orthonormal basis; and ${t(String.raw`\mathcal A`)} has an orthogonal matrix ${t("Q")} in an orthonormal basis. The key calculation is ${t("|Qx|^2=x^TQ^TQx=x^Tx")}. If the condition holds in one orthonormal basis, it holds in every orthonormal basis.`),
             },
             {
               title: tr("第一类与第二类", "Orientation-Preserving and Orientation-Reversing Transformations"),
@@ -406,7 +406,7 @@
         { label: "Self-adjoint operator", text: `An operator satisfying ${t("(\\mathcal A\\alpha,\\beta)=(\\alpha,\\mathcal A\\beta)")}. Its matrix in a real orthonormal basis is symmetric.` },
         { label: "Diagonal form", text: `There is an orthogonal matrix ${t("T")} such that ${t("T^TAT=T^{-1}AT=\\operatorname{diag}(\\lambda_1,\\dots,\\lambda_n)")}.` },
       ],
-      textbook: { reference: "Peking University Advanced Algebra, Chapter 9", items: ["Eigenvalues of real symmetric matrices", "Self-adjoint operators", "Orthogonal diagonalization", "Principal axes"] },
+      textbook: { reference: "Higher Algebra (Peking University edition), Chapter 9", items: ["Eigenvalues of real symmetric matrices", "Self-adjoint operators", "Orthogonal diagonalization", "Principal axes"] },
       interactive: lab("A = TΛTᵀ: Change axes, scale, change back"),
       theory: {
         blocks: [
@@ -446,7 +446,7 @@
       quiz: [
         { question: `A real symmetric ${t("3\\times3")} matrix has eigenvalues ${t(String.raw`1,\ 1,\ 4`)} and eigenvector ${t("(1,1,1)")} for 4. What is the eigenspace for 1?`, answer: `It is the plane ${t("x_1+\\nobreak x_2+\\nobreak x_3=0")}. The eigenspace for 1 is two-dimensional and orthogonal to ${t("(1,1,1)")}.` },
         { question: `Can ${t(String.raw`A=\begin{bmatrix}2&1\\0&1\end{bmatrix}`)} be diagonalized by an orthogonal matrix?`, answer: `No. If ${t(String.raw`T^TAT=\Lambda`)}, then ${t(String.raw`A=T\Lambda T^T`)} is symmetric, but this matrix is not. Its eigenvector directions ${t("(1,0)")} and ${t("(1,-1)")} meet at ${t(String.raw`45^\circ`)}.` },
-        { question: "In the lab's symmetric presets, what determines the principal axes and semiaxis lengths of the ellipse?", answer: `The eigenvector lines give principal axes and ${t(String.raw`|\lambda_i|`)} gives each semiaxis length. A negative eigenvalue also reverses its eigenvector direction.` },
+        { question: "In the lab's symmetric presets, what determines the principal axes and semiaxis lengths of the ellipse?", answer: `The eigenvector lines give principal axes and ${t(String.raw`|\lambda_i|`)} gives each semiaxis length. A negative eigenvalue also reverses the direction of its eigenvectors.` },
       ],
       summary: [
         "Real symmetric matrices have real eigenvalues and orthogonal eigenspaces for distinct eigenvalues.",
@@ -540,7 +540,7 @@
         { label: "Distance", text: `${t("d(\\alpha,\\beta)=|\\alpha-\\beta|")}. The distance from ${t("\\alpha")} to ${t("W")} is ${t("|\\alpha-\\alpha_1|")}, where ${t("\\alpha_1")} is its orthogonal projection onto ${t("W")}.` },
         { label: "Least-squares solution", text: `A vector ${t("x")} minimizes ${t("|b-Ax|^2")} exactly when it satisfies ${t("A^TAx=A^Tb")}.` },
       ],
-      textbook: { reference: "Peking University textbook, Higher Algebra, Chapter 9", items: ["Distance from a vector to a subspace", "Least squares and the normal equations"] },
+      textbook: { reference: "Higher Algebra (Peking University edition), Chapter 9", items: ["Distance from a vector to a subspace", "Least squares and the normal equations"] },
       interactive: lab("The Closest Fit: Projection and Line Fitting"),
       theory: {
         blocks: [
@@ -699,7 +699,7 @@
         { label: "Complex inner product", text: `In ${t("\\mathbb C^n")}, the standard inner product is ${t("(\\alpha,\\beta)=a_1\\bar b_1+\\cdots+a_n\\bar b_n")}.` },
         { label: "Unitary matrix", text: `A square matrix ${t("A")} is unitary if ${t("\\bar A^TA=E")}.` },
       ],
-      textbook: { reference: "Peking University textbook, Higher Algebra, Chapter 9", items: ["Complex inner products", "Unitary and Hermitian matrices"] },
+      textbook: { reference: "Higher Algebra (Peking University edition), Chapter 9", items: ["Complex inner products", "Unitary and Hermitian matrices"] },
       theory: {
         figure: "conjugate",
         blocks: [

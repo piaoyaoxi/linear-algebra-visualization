@@ -36,7 +36,7 @@ defineChapter2Section("determinant-computation", {
     { label: ch2s5("验证", "Check the result"), text: ch2s5("用另一条路线、数值计算或结构判断核对结果。", "Verify the result with a different route, a numerical computation, or an observation about the matrix structure.") },
   ],
   textbook: {
-    reference: ch2s5("北大版《高等代数》第二章 §5", "Advanced Algebra (Peking University edition), Chapter 2 §5"),
+    reference: ch2s5("北大版《高等代数》第二章 §5", "Higher Algebra (Peking University edition), Chapter 2, §5"),
     page: "",
     items: [ch2s5("计算策略", "Computation strategies"), ch2s5("行列变换", "Row and column operations"), ch2s5("三角化", "Triangular reduction"), ch2s5("特殊结构与路线比较", "Special structures and ways to compare methods")],
   },

@@ -40,7 +40,7 @@ defineChapter2Section("determinant-properties", {
     { label: ch2s4("整体数乘", "Scaling the entire matrix"), text: ch2s4(`${texInline("\\det(\\lambda A)=\\lambda^n\\det(A)")}，因为 n 行各自提出一个 λ。`, `${texInline("\\det(\\lambda A)=\\lambda^n\\det(A)")} because each of the n rows contributes one factor of λ.`) },
   ],
   textbook: {
-    reference: ch2s4("北大版《高等代数》第二章 §4", "Advanced Algebra (Peking University edition), Chapter 2 §4"),
+    reference: ch2s4("北大版《高等代数》第二章 §4", "Higher Algebra (Peking University edition), Chapter 2, §4"),
     page: "",
     items: [ch2s4("基本性质", "Basic properties"), ch2s4("派生结论", "Consequences"), ch2s4("初等行列变换", "Elementary row and column operations"), ch2s4("转置、三角与整体数乘", "Transpose, triangular matrices, and scaling")],
   },

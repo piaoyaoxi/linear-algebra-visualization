@@ -36,7 +36,7 @@ defineChapter2Section("cofactor-expansion", {
     { label: ch2s6("递归结构", "Recursive structure"), text: ch2s6("n 阶行列式被拆成若干 (n−1) 阶行列式，因此展开可以递归进行。", "The determinant of order n is expressed using determinants of order n−1, so expansion can be applied recursively.") },
   ],
   textbook: {
-    reference: ch2s6("北大版《高等代数》第二章 §6", "Advanced Algebra (Peking University edition), Chapter 2 §6"),
+    reference: ch2s6("北大版《高等代数》第二章 §6", "Higher Algebra (Peking University edition), Chapter 2, §6"),
     page: "",
     items: [ch2s6("余子矩阵与余子式", "Minor submatrices and minors"), ch2s6("代数余子式", "Cofactors"), ch2s6("按行列展开", "Row and column expansions"), ch2s6("交叉恒等式", "Cross identity")],
   },

@@ -52,7 +52,7 @@ defineChapter2Section("n-order-determinant", {
     { label: ch2s3("三角结构", "Triangular structure"), text: ch2s3("上三角矩阵中只有恒等排列项可能非零，因此行列式等于主对角线乘积。", "For an upper triangular matrix, only the identity-permutation term can be nonzero, so the determinant is the product of the main diagonal entries.") },
   ],
   textbook: {
-    reference: ch2s3("北大版《高等代数》第二章 §3", "Advanced Algebra (Peking University edition), Chapter 2 §3"),
+    reference: ch2s3("北大版《高等代数》第二章 §3", "Higher Algebra (Peking University edition), Chapter 2, §3"),
     page: "",
     items: [ch2s3("n 阶定义", "Definition for order n"), ch2s3("二阶与三阶特例", "The 2×2 and 3×3 cases"), ch2s3("三角行列式", "Triangular determinants"), ch2s3("n 维有向体积定位", "Connection to signed n-dimensional volume")],
   },

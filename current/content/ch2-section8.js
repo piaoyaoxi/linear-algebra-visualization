@@ -52,7 +52,7 @@ defineChapter2Section("laplace-and-product", {
     { label: ch2s8("推论", "Consequences"), text: ch2s8(`${texInline("\\det(A^{-1})=1/\\det(A)")}、${texInline("\\det(A^m)=\\det(A)^m")}，相似矩阵行列式相同。`, `For invertible A, ${texInline("\\det(A^{-1})=1/\\det(A)")}. For positive integers m, ${texInline("\\det(A^m)=\\det(A)^m")}. Similar matrices have the same determinant.`) },
   ],
   textbook: {
-    reference: ch2s8("北大版《高等代数》第二章 §8", "Advanced Algebra (Peking University edition), Chapter 2 §8"),
+    reference: ch2s8("北大版《高等代数》第二章 §8", "Higher Algebra (Peking University edition), Chapter 2, §8"),
     page: "",
     items: [ch2s8("广义 Laplace 定理", "Generalized Laplace expansion"), ch2s8("子式与互补子式", "Minors and complementary minors"), ch2s8("行列式乘法规则", "Multiplicativity of the determinant"), ch2s8("逆、幂与相似不变性", "Inverses, powers, and similarity invariance")],
   },

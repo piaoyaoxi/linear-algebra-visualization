@@ -345,7 +345,7 @@
                 <div class="is-matrix"><dt>${tr(`矩阵 ${inline("A")}`, `Matrix ${inline("A")}`)}</dt><dd data-inverse-matrix>${inline(matrixLatex(defaultPreset.matrix))}</dd></div>
                 <div><dt>${inline("\\operatorname{rank}(A)")}</dt><dd data-inverse-rank>2</dd></div>
                 <div><dt>${inline("\\det(A)")}</dt><dd data-inverse-det>1</dd></div>
-                <div><dt>${tr("空间", "Dimensions")}</dt><dd data-inverse-dimension>${inline("2\\to2")}</dd></div>
+                <div><dt>${tr("空间", "Space")}</dt><dd data-inverse-dimension>${inline("2\\to2")}</dd></div>
               </dl>
               <p class="inverse-explanation" data-inverse-explanation>${defaultPreset.description}</p>
             </section>

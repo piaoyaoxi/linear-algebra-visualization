@@ -41,6 +41,7 @@
    * add first, then translate (one β₀); translate first, then add (two β₀). Same α, β, β₀ in both.
    */
   function translationGap() {
+    const en = window.LAI18n?.english;
     const s = 56;
     const O = [30, 176];
     const P = ([x, y]) => [O[0] + x * s, O[1] - y * s];
@@ -62,7 +63,7 @@
     for (let j = 0; j <= 2; j += 1) grid += `<line x1="${P([-0.3, j])[0]}" y1="${P([0, j])[1]}" x2="${P([5.4, j])[0]}" y2="${P([0, j])[1]}" class="ch7f-grid"/>`;
     grid += `<line x1="${P([-0.3, 0])[0]}" y1="${O[1]}" x2="${P([5.4, 0])[0]}" y2="${O[1]}" class="ch7f-axis"/><line x1="${O[0]}" y1="${P([0, 2.7])[1]}" x2="${O[0]}" y2="${P([0, -0.55])[1]}" class="ch7f-axis"/>`;
     const svg = (label, body) => `<svg class="ch7f-svg" viewBox="0 16 340 199" role="img" aria-label="${label}">${grid}${body}</svg>`;
-    const left = svg("先相加再平移：α+β 平移一次 β₀，得到 τ(α+β)", `
+    const left = svg((en ? "Add, then translate: add β₀ once to α+β to obtain τ(α+β)." : "先相加再平移：α+β 平移一次 β₀，得到 τ(α+β)"), `
       ${L(al, ab, "is-muted is-dash")}${L(be, ab, "is-muted is-dash")}
       ${A([0, 0], al, "is-muted is-thin")}${A([0, 0], be, "is-muted is-thin")}
       ${A([0, 0], ab, "is-text is-mid")}
@@ -73,7 +74,7 @@
       ${T([(ab[0] + tab[0]) / 2, (ab[1] + tab[1]) / 2], "β_0", "is-gold", 8, -2)}
       ${T(tab, "τ(α+β)", "is-accent", 9, 5)}
     `);
-    const right = svg("先平移再相加：α、β 各平移一次 β₀，相加后得到 τ(α)+τ(β)，比 τ(α+β) 多一个 β₀", `
+    const right = svg((en ? "Translate, then add: add β₀ to each of α and β. The sum τ(α)+τ(β) is one β₀ beyond τ(α+β)." : "先平移再相加：α、β 各平移一次 β₀，相加后得到 τ(α)+τ(β)，比 τ(α+β) 多一个 β₀"), `
       ${A([0, 0], al, "is-muted is-faint is-thin")}${A([0, 0], be, "is-muted is-faint is-thin")}
       ${A(al, ta, "is-gold is-thin", 8)}${A(be, tb, "is-gold is-thin", 8)}
       ${L(ta, sum, "is-coral is-dash")}${L(tb, sum, "is-coral is-dash")}
@@ -83,21 +84,22 @@
       ${T(ta, "τ(α)", "is-coral", 6, 16)}${T(tb, "τ(β)", "is-coral", -8, -9, "end")}
       ${T(tab, "τ(α+β)", "is-accent", -6, -9, "end")}
       ${T(sum, "τ(α)+τ(β)", "is-coral", 20, 25, "middle")}
-      ${mathText(P([(tab[0] + sum[0]) / 2, (tab[1] + sum[1]) / 2])[0] + 10, P([(tab[0] + sum[0]) / 2, (tab[1] + sum[1]) / 2])[1] - 6, "差 β_0", "is-gold is-strong")}
+      ${mathText(P([(tab[0] + sum[0]) / 2, (tab[1] + sum[1]) / 2])[0] + 10, P([(tab[0] + sum[0]) / 2, (tab[1] + sum[1]) / 2])[1] - 6, (en ? "Gap: β_0" : "差 β_0"), "is-gold is-strong")}
     `);
     return `<div class="ch7f-pair">
-      <div class="ch7f-panel"><p class="ch7f-cap">先相加，再平移</p>${left}</div>
-      <div class="ch7f-panel"><p class="ch7f-cap">先平移，再相加</p>${right}</div>
+      <div class="ch7f-panel"><p class="ch7f-cap">${en ? "Add, then translate" : "先相加，再平移"}</p>${left}</div>
+      <div class="ch7f-panel"><p class="ch7f-cap">${en ? "Translate, then add" : "先平移，再相加"}</p>${right}</div>
     </div>`;
   }
 
   /* §8: J(λ,3)⊕J(λ,1) drawn as two chains pushed by σ−λE. */
   function jordanChain() {
+    const en = window.LAI18n?.english;
     const box = (x, y, w, label, cls = "") => `<rect x="${x}" y="${y - 17}" width="${w}" height="34" rx="9" class="ch7f-box ${cls}"/><text x="${x + w / 2}" y="${y + 5}" text-anchor="middle" class="ch7f-text ${cls}">${label}</text>`;
     const link = (x1, x2, y, label) => `${arrow(x1 + 4, y, x2 - 4, y, "is-text", 8)}${label ? `<text x="${(x1 + x2) / 2}" y="${y - 24}" text-anchor="middle" class="ch7f-small">${label}</text>` : ""}`;
     const r1 = 56;
     const r2 = 150;
-    return `<svg class="ch7f-svg" viewBox="0 0 440 200" role="img" aria-label="若尔当形 J(λ,3)⊕J(λ,1) 对应的两条链">
+    return `<svg class="ch7f-svg" viewBox="0 0 440 200" role="img" aria-label="${en ? "Two Jordan chains for J(λ,3) ⊕ J(λ,1). Every arrow applies σ − λE, and the last vector in each chain is an eigenvector." : "若尔当形 J(λ,3)⊕J(λ,1) 对应的两条链"}">
       <text x="6" y="${r1 + 5}" class="ch7f-small">J(λ,3)</text>
       ${box(66, r1, 46, "ε₁", "is-accent")}${link(112, 168, r1, "σ−λE")}
       ${box(168, r1, 46, "ε₂", "is-accent")}${link(214, 270, r1, "σ−λE")}
@@ -106,8 +108,8 @@
       <text x="6" y="${r2 + 5}" class="ch7f-small">J(λ,1)</text>
       ${box(270, r2, 46, "ε₄", "is-gold")}${link(316, 372, r2, "σ−λE")}
       <text x="384" y="${r2 + 5}" class="ch7f-text">0</text>
-      <text x="293" y="${(r1 + r2) / 2 + 5}" text-anchor="middle" class="ch7f-small is-gold">链尾：特征向量</text>
-      <text x="66" y="${r2 + 5}" class="ch7f-small">两条链 · 两个块</text>
+      <text x="293" y="${(r1 + r2) / 2 + 5}" text-anchor="middle" class="ch7f-small is-gold">${en ? "Eigenvectors at the ends" : "链尾：特征向量"}</text>
+      <text x="66" y="${r2 + 5}" class="ch7f-small">${en ? "Two chains, two blocks" : "两条链 · 两个块"}</text>
     </svg>`;
   }
 

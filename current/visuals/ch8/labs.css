@@ -9,6 +9,11 @@
 }
 
 /* §2 standard-form workbench */
+/* The SVG trail scrolls within this grid item; it must not expand the workbench column. */
+#smith-form-interactive .ch8l-trail {
+  min-width: 0;
+}
+
 .ch8l-board {
   display: grid;
   grid-template-columns: auto repeat(var(--n, 2), minmax(0, 1fr));

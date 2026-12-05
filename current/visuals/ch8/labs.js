@@ -81,61 +81,63 @@
 
   /* ================= §1 λ-矩阵 ================= */
 
+  const scanText = (zh, en) => window.LAI18n?.english ? en : zh;
+
   const SCAN_PRESETS = {
     jordan: {
-      label: `${tex(String.raw`\lambda E-A`)}，${tex("A")} 有一个 2 阶若尔当块`,
+      label: scanText(`${tex(String.raw`\lambda E-A`)}，${tex("A")} 有一个 2 阶若尔当块`, `${tex(String.raw`\lambda E-A`)} for ${tex("A")} with one 2 × 2 Jordan block`),
       M: () => P.charMatrix([[2, 0], [1, 2]]),
       predict: {
-        question: `${tex("A=\\begin{pmatrix}2&0\\\\1&2\\end{pmatrix}")}，${tex("|\\lambda E-A|=(\\lambda-2)^2")}。${tex(String.raw`\lambda`)} 扫到 2 时，数字矩阵 ${tex("2E-A")} 的秩是多少？`,
+        question: scanText(`${tex("A=\\begin{pmatrix}2&0\\\\1&2\\end{pmatrix}")}，${tex("|\\lambda E-A|=(\\lambda-2)^2")}。${tex(String.raw`\lambda`)} 扫到 2 时，数字矩阵 ${tex("2E-A")} 的秩是多少？`, `Let ${tex("A=\\begin{pmatrix}2&0\\\\1&2\\end{pmatrix}")} with ${tex("|\\lambda E-A|=(\\lambda-2)^2")}. When ${tex(String.raw`\lambda`)} reaches 2, what is the rank of the numerical matrix ${tex("2E-A")}?`),
         options: [
           { text: "1", correct: true },
-          { text: "0", why: "2E−A 的左下角是 −1，不是零矩阵。" },
-          { text: "2", why: "|2E−A|=0，秩必须小于 2。" },
-          { text: "由二重根决定，必为 0", why: "二重根只说明行列式在 λ=2 处有二重零点，秩要看 2E−A 本身。" },
+          { text: "0", why: scanText("2E−A 的左下角是 −1，不是零矩阵。", "The bottom-left entry of 2E − A is −1, so the matrix is not zero.") },
+          { text: "2", why: scanText("|2E−A|=0，秩必须小于 2。", "Since |2E − A| = 0, its rank must be less than 2.") },
+          { text: scanText("由二重根决定，必为 0", "0, because the root is double"), why: scanText("二重根只说明行列式在 λ=2 处有二重零点，秩要看 2E−A 本身。", "The double root gives the multiplicity of the zero at λ = 2. To find the rank, inspect 2E − A itself.") },
         ],
-        conclusion: `${tex("2E-A")} 的秩是 1，所以属于 2 的特征向量只有一个方向。换成 ${tex("A=2E")}，特征多项式同样是 ${tex(String.raw`(\lambda-2)^2`)}，${tex(String.raw`\lambda=2`)} 处秩却降到 0。行列式只记录在哪里降秩，${tex(String.raw`\lambda E-A`)} 本身还记录降多少。`,
+        conclusion: scanText(`${tex("2E-A")} 的秩是 1，所以属于 2 的特征向量只有一个方向。换成 ${tex("A=2E")}，特征多项式同样是 ${tex(String.raw`(\lambda-2)^2`)}，${tex(String.raw`\lambda=2`)} 处秩却降到 0。行列式只记录在哪里降秩，${tex(String.raw`\lambda E-A`)} 本身还记录降多少。`, `The rank of ${tex("2E-A")} is 1, so the eigenspace for 2 is a line. For ${tex("A=2E")}, the characteristic polynomial is still ${tex(String.raw`(\lambda-2)^2`)}, but the rank drops to 0 at ${tex(String.raw`\lambda=2`)}. The determinant locates the drop; the matrix ${tex(String.raw`\lambda E-A`)} tells you its size.`),
       },
     },
     scalar: {
-      label: `${tex(String.raw`\lambda E-A`)}，${tex("A=2E")}`,
+      label: `${tex(String.raw`\lambda E-A`)}${scanText("，", ", ")}${tex("A=2E")}`,
       M: () => P.charMatrix([[2, 0], [0, 2]]),
       predict: {
-        question: `${tex("A=2E")}，${tex("|\\lambda E-A|=(\\lambda-2)^2")}。${tex(String.raw`\lambda`)} 扫到 2 时，${tex("2E-A")} 的秩是多少？`,
+        question: scanText(`${tex("A=2E")}，${tex("|\\lambda E-A|=(\\lambda-2)^2")}。${tex(String.raw`\lambda`)} 扫到 2 时，${tex("2E-A")} 的秩是多少？`, `Let ${tex("A=2E")} with ${tex("|\\lambda E-A|=(\\lambda-2)^2")}. When ${tex(String.raw`\lambda`)} reaches 2, what is the rank of ${tex("2E-A")}?`),
         options: [
           { text: "0", correct: true },
-          { text: "1", why: "这是 A 有若尔当块时的情形，这里 2E−A 是零矩阵。" },
-          { text: "2", why: "|2E−A|=0，秩必须小于 2。" },
-          { text: "无法确定", why: "λ₀=2 代入后是一个具体的数字矩阵，它的秩是确定的。" },
+          { text: "1", why: scanText("这是 A 有若尔当块时的情形，这里 2E−A 是零矩阵。", "That is the rank for the nonscalar Jordan block. Here 2E − A is the zero matrix.") },
+          { text: "2", why: scanText("|2E−A|=0，秩必须小于 2。", "Since |2E − A| = 0, its rank must be less than 2.") },
+          { text: scanText("无法确定", "Cannot be determined"), why: scanText("λ₀=2 代入后是一个具体的数字矩阵，它的秩是确定的。", "Substituting λ₀ = 2 gives a numerical matrix whose rank can be computed.") },
         ],
-        conclusion: `${tex("2E-A")} 是零矩阵，秩为 0，平面上每个非零向量都是特征向量。和上一组比较：两个特征多项式完全相同，${tex(String.raw`\lambda=2`)} 处降秩的幅度不同。`,
+        conclusion: scanText(`${tex("2E-A")} 是零矩阵，秩为 0，平面上每个非零向量都是特征向量。和上一组比较：两个特征多项式完全相同，${tex(String.raw`\lambda=2`)} 处降秩的幅度不同。`, `Here ${tex("2E-A")} is the zero matrix and has rank 0. Every nonzero vector in the plane is an eigenvector. The two presets have the same characteristic polynomial, but the size of their rank drop differs at ${tex(String.raw`\lambda=2`)}.`),
       },
     },
     unimodular: {
-      label: `${tex(String.raw`U(\lambda)`)}，行列式为 1`,
+      label: scanText(`${tex(String.raw`U(\lambda)`)}，行列式为 1`, `${tex(String.raw`U(\lambda)`)}, determinant 1`),
       M: () => P.matrix([[1, [0, 1]], [0, 1]]),
       predict: {
-        question: `${tex("U(\\lambda)=\\begin{pmatrix}1&\\lambda\\\\0&1\\end{pmatrix}")} 是可逆的 ${tex(String.raw`\lambda`)}-矩阵吗？即是否有 ${tex(String.raw`\lambda`)}-矩阵 ${tex(String.raw`V(\lambda)`)} 使 ${tex("UV=VU=E")}？`,
+        question: scanText(`${tex("U(\\lambda)=\\begin{pmatrix}1&\\lambda\\\\0&1\\end{pmatrix}")} 是可逆的 ${tex(String.raw`\lambda`)}-矩阵吗？即是否有 ${tex(String.raw`\lambda`)}-矩阵 ${tex(String.raw`V(\lambda)`)} 使 ${tex("UV=VU=E")}？`, `Is ${tex("U(\\lambda)=\\begin{pmatrix}1&\\lambda\\\\0&1\\end{pmatrix}")} invertible as a ${tex(String.raw`\lambda`)}-matrix? That is, does a ${tex(String.raw`\lambda`)}-matrix ${tex(String.raw`V(\lambda)`)} satisfy ${tex("UV=VU=E")}?`),
         options: [
-          { text: "可逆", correct: true },
-          { text: `不可逆，因为元素里有 ${tex(String.raw`\lambda`)}`, why: "V(λ)=(1 −λ; 0 1) 就满足 UV=VU=E。" },
-          { text: `只在 ${tex(String.raw`\lambda\ne0`)} 时可逆`, why: "λ-矩阵的可逆是一个整体性质；这里 |U(λ)|=1，对每个 λ 都不降秩。" },
-          { text: `需要先代入 ${tex(String.raw`\lambda`)} 的值才能判断`, why: "可逆 λ-矩阵要求逆矩阵的元素也是 λ 的多项式，这可以直接判断。" },
+          { text: scanText("可逆", "Invertible"), correct: true },
+          { text: scanText(`不可逆，因为元素里有 ${tex(String.raw`\lambda`)}`, `Not invertible because an entry contains ${tex(String.raw`\lambda`)}`), why: scanText("V(λ)=(1 −λ; 0 1) 就满足 UV=VU=E。", "The matrix with rows (1, −λ) and (0, 1) satisfies UV = VU = E.") },
+          { text: scanText(`只在 ${tex(String.raw`\lambda\ne0`)} 时可逆`, `Invertible only when ${tex(String.raw`\lambda\ne0`)}`), why: scanText("λ-矩阵的可逆是一个整体性质；这里 |U(λ)|=1，对每个 λ 都不降秩。", "Invertibility here is a property of the polynomial matrix. The determinant is the constant 1.") },
+          { text: scanText(`需要先代入 ${tex(String.raw`\lambda`)} 的值才能判断`, `We need to substitute a value for ${tex(String.raw`\lambda`)} first`), why: scanText("可逆 λ-矩阵要求逆矩阵的元素也是 λ 的多项式，这可以直接判断。", "Test directly whether an inverse with polynomial entries exists.") },
         ],
-        conclusion: `${tex(String.raw`|U(\lambda)|=1`)} 是非零常数，伴随矩阵除以 1 仍是多项式矩阵，所以 ${tex(String.raw`U(\lambda)^{-1}=\begin{pmatrix}1&-\lambda\\0&1\end{pmatrix}`)}。扫遍整条数轴，${tex(String.raw`U(\lambda_0)`)} 的秩始终是 2，行列式曲线是一条水平线。`,
+        conclusion: scanText(`${tex(String.raw`|U(\lambda)|=1`)} 是非零常数，伴随矩阵除以 1 仍是多项式矩阵，所以 ${tex(String.raw`U(\lambda)^{-1}=\begin{pmatrix}1&-\lambda\\0&1\end{pmatrix}`)}。扫遍整条数轴，${tex(String.raw`U(\lambda_0)`)} 的秩始终是 2，行列式曲线是一条水平线。`, `Since ${tex(String.raw`|U(\lambda)|=1`)} is a nonzero constant, dividing the adjugate by it gives a polynomial matrix: ${tex(String.raw`U(\lambda)^{-1}=\begin{pmatrix}1&-\lambda\\0&1\end{pmatrix}`)}. Across the entire real line, ${tex(String.raw`U(\lambda_0)`)} has rank 2 and the determinant graph is horizontal.`),
       },
     },
     rotation: {
-      label: `${tex(String.raw`\lambda E-A`)}，${tex(String.raw`|\lambda E-A|=\lambda^2+1`)}`,
+      label: `${tex(String.raw`\lambda E-A`)}${scanText("，", ", ")}${tex(String.raw`|\lambda E-A|=\lambda^2+1`)}`,
       M: () => P.charMatrix([[0, -1], [1, 0]]),
       predict: {
-        question: `${tex("|\\lambda E-A|=\\lambda^2+1")}，对每个实数 ${tex(String.raw`\lambda_0`)}，${tex("\\lambda_0E-A")} 都满秩。${tex("\\lambda E-A")} 是可逆的 ${tex(String.raw`\lambda`)}-矩阵吗？`,
+        question: scanText(`${tex("|\\lambda E-A|=\\lambda^2+1")}，对每个实数 ${tex(String.raw`\lambda_0`)}，${tex("\\lambda_0E-A")} 都满秩。${tex("\\lambda E-A")} 是可逆的 ${tex(String.raw`\lambda`)}-矩阵吗？`, `Since ${tex("|\\lambda E-A|=\\lambda^2+1")}, for each real ${tex(String.raw`\lambda_0`)} the matrix ${tex("\\lambda_0E-A")} has full rank. Is ${tex("\\lambda E-A")} invertible as a ${tex(String.raw`\lambda`)}-matrix?`),
         options: [
-          { text: "不可逆", correct: true },
-          { text: `可逆，因为实数 ${tex(String.raw`\lambda`)} 处都不降秩`, why: "逆矩阵的元素会带分母 λ²+1，不是多项式。" },
-          { text: "可逆，因为行列式不是零多项式", why: "不是零多项式只说明秩为 2；可逆要求行列式是非零常数。" },
-          { text: "取决于数域", why: "无论在哪个数域上，λ²+1 都不是非零常数。" },
+          { text: scanText("不可逆", "Not invertible"), correct: true },
+          { text: scanText(`可逆，因为实数 ${tex(String.raw`\lambda`)} 处都不降秩`, `Invertible because the rank never drops at real ${tex(String.raw`\lambda`)}`), why: scanText("逆矩阵的元素会带分母 λ²+1，不是多项式。", "The inverse has entries with denominator λ² + 1 and is not a polynomial matrix.") },
+          { text: scanText("可逆，因为行列式不是零多项式", "Invertible because the determinant is not the zero polynomial"), why: scanText("不是零多项式只说明秩为 2；可逆要求行列式是非零常数。", "A nonzero polynomial determinant gives rank 2, but invertibility requires a nonzero constant determinant.") },
+          { text: scanText("取决于数域", "It depends on the field"), why: scanText("无论在哪个数域上，λ²+1 都不是非零常数。", "The polynomial λ² + 1 is nonconstant over every field.") },
         ],
-        conclusion: `${tex(String.raw`(\lambda E-A)^{-1}`)} 的元素是 ${tex(String.raw`\lambda/(\lambda^2+1)`)} 一类分式，不在 ${tex(String.raw`P[\lambda]`)} 中，所以 ${tex(String.raw`\lambda E-A`)} 不可逆。在复数 ${tex(String.raw`\lambda=\pm\mathrm{i}`)} 处它会降秩。一般地，${tex(String.raw`\lambda E-A`)} 的行列式是 ${tex("n")} 次多项式，${tex(String.raw`\lambda E-A`)} 从来不是可逆的 ${tex(String.raw`\lambda`)}-矩阵。`,
+        conclusion: scanText(`${tex(String.raw`(\lambda E-A)^{-1}`)} 的元素是 ${tex(String.raw`\lambda/(\lambda^2+1)`)} 一类分式，不在 ${tex(String.raw`P[\lambda]`)} 中，所以 ${tex(String.raw`\lambda E-A`)} 不可逆。在复数 ${tex(String.raw`\lambda=\pm\mathrm{i}`)} 处它会降秩。一般地，${tex(String.raw`\lambda E-A`)} 的行列式是 ${tex("n")} 次多项式，${tex(String.raw`\lambda E-A`)} 从来不是可逆的 ${tex(String.raw`\lambda`)}-矩阵。`, `The rational inverse ${tex(String.raw`(\lambda E-A)^{-1}`)} has entries such as ${tex(String.raw`\lambda/(\lambda^2+1)`)}, which are not in ${tex(String.raw`P[\lambda]`)}, so ${tex(String.raw`\lambda E-A`)} is not invertible as a polynomial matrix. At the complex values ${tex(String.raw`\lambda=\pm\mathrm{i}`)} its rank drops. More generally, ${tex(String.raw`\lambda E-A`)} has a determinant of degree ${tex("n")} for positive matrix size, so ${tex(String.raw`\lambda E-A`)} is never invertible as a ${tex(String.raw`\lambda`)}-matrix.`),
       },
     },
   };
@@ -146,8 +148,8 @@
 
   function scanLab(root) {
     const ui = skeleton(root, {
-      title: `沿数轴扫描 ${tex(String.raw`\lambda`)}`,
-      task: `把 ${tex(String.raw`\lambda`)} 换成一个数 ${tex(String.raw`\lambda_0`)}，${tex(String.raw`\lambda`)}-矩阵就变成数字矩阵。拖动数轴上的 ${tex(String.raw`\lambda_0`)}，看行列式曲线与秩怎样随 ${tex(String.raw`\lambda_0`)} 变化；切换上方的矩阵比较。`,
+      title: scanText(`沿数轴扫描 ${tex(String.raw`\lambda`)}`, `Sweep ${tex(String.raw`\lambda`)} along the number line`),
+      task: scanText(`把 ${tex(String.raw`\lambda`)} 换成一个数 ${tex(String.raw`\lambda_0`)}，${tex(String.raw`\lambda`)}-矩阵就变成数字矩阵。拖动数轴上的 ${tex(String.raw`\lambda_0`)}，看行列式曲线与秩怎样随 ${tex(String.raw`\lambda_0`)} 变化；切换上方的矩阵比较。`, `Substitute a scalar for ${tex(String.raw`\lambda`)}, say ${tex(String.raw`\lambda_0`)}, to turn a ${tex(String.raw`\lambda`)}-matrix into a numerical matrix. Drag ${tex(String.raw`\lambda_0`)} along the number line and watch how the determinant and rank depend on ${tex(String.raw`\lambda_0`)}. Switch matrices above to compare.`),
     });
     const [matCard, readCard] = ui.cards;
     // swept: the λ₀ interval already visited; rank strips are drawn only there
@@ -158,7 +160,7 @@
     const HI = 5;
     const MID = 2;
     const AXIS = -1.5;
-    const plane = K.plane2d(ui.stage, { extent: 3.1, hint: "拖动 λ₀（每次四分之一）", label: "λ₀ 沿数轴移动时的行列式与秩" });
+    const plane = K.plane2d(ui.stage, { extent: 3.1, hint: scanText("拖动 λ₀（每次四分之一）", "Drag λ₀ in steps of ¼"), label: scanText("λ₀ 沿数轴移动时的行列式与秩", "Determinant and rank as λ₀ moves on the number line") });
 
     function data() {
       const Mx = SCAN_PRESETS[state.key].M();
@@ -188,7 +190,7 @@
         }
         d.text([X(HI) + 0.3, AXIS], "λ₀", "muted", { dy: -12, align: "right", font: "650 13px 'LA Serif Latin', 'LA Serif SC', 'Songti SC', serif" });
         if (!open) {
-          d.text([0, 0.6], "先在上方猜一猜", "faint", { align: "center", font: "650 14px 'LA Serif Latin', 'LA Serif SC', 'Songti SC', serif" });
+          d.text([0, 0.6], scanText("先在上方猜一猜", "Make a prediction first"), "faint", { align: "center", font: "650 14px 'LA Serif Latin', 'LA Serif SC', 'Songti SC', serif" });
           return;
         }
         const pts = [];
@@ -219,16 +221,16 @@
           const style = { align: "left", dy: 16, font: font(now ? 700 : 600) };
           const ink = now ? "text" : "muted";
           // name at the left end; the full rank at the left end of the swept part
-          if ((state.lo - LO) * d.scale < 64) d.text([X(LO), t.y], `${t.name ? `${t.name} · ` : ""}秩 ${n}`, ink, style);
+          if ((state.lo - LO) * d.scale < 64) d.text([X(LO), t.y], `${t.name ? `${t.name} · ` : ""}${scanText("秩", "Rank")} ${n}`, ink, style);
           else {
             if (t.name) d.text([X(LO), t.y], t.name, ink, style);
-            d.text([X(state.lo), t.y], `秩 ${n}`, ink, style);
+            d.text([X(state.lo), t.y], `${scanText("秩", "Rank")} ${n}`, ink, style);
           }
           seen.forEach((root) => {
             const rr = M().rankOf(P.evalMatrix(t.M, root));
             const rx = X(M().toNumber(root));
             d.point([rx, t.y], "v2", { r: now ? 5 : 4, alpha: now ? 1 : 0.6 });
-            d.text([rx, t.y], `秩 ${rr}`, "v2", { dy: 16, align: "center", font: font(now ? 700 : 600) });
+            d.text([rx, t.y], `${scanText("秩", "Rank")} ${rr}`, "v2", { dy: 16, align: "center", font: font(now ? 700 : 600) });
           });
         });
         if (tracks.length > 1 && seen.length) d.segment([X(2), AXIS], [X(2), tracks[tracks.length - 1].y], "v2", { width: 1, dash: [2, 3], alpha: 0.6 });
@@ -241,23 +243,23 @@
         const near = Math.abs(yv - AXIS) * d.scale < 30;
         d.text([xv, yv], `|M(λ₀)|=${minus(M().formatF(P.evalAt(det, x0)))}`, "drag", { dx: (right ? -1 : 1) * (near ? 18 : 12), dy: near ? -28 : -12, align: right ? "right" : "left" });
       });
-      matCard.innerHTML = `<h4>${tex(String.raw`\lambda`)}-矩阵</h4><div>${texD(`M(\\lambda)=${P.latexMatrix(Mx)}`)}</div>${
+      matCard.innerHTML = `<h4>${tex(String.raw`\lambda`)}-${scanText("矩阵", "matrix")}</h4><div>${texD(`M(\\lambda)=${P.latexMatrix(Mx)}`)}</div>${
         open ? `<p>${tex(`|M(\\lambda)|=${pfac(det)}`)}</p>` : ""
       }`;
       if (!open) {
-        readCard.innerHTML = `<h4>代入 ${tex(String.raw`\lambda_0`)}</h4>${waitNote("行列式曲线与秩")}`;
+        readCard.innerHTML = `<h4>${scanText("代入", "Substitute")} ${tex(String.raw`\lambda_0`)}</h4>${window.LAI18n?.english ? "<p class='ch7l-muted'>Predict first to reveal the determinant curve and rank.</p>" : waitNote("行列式曲线与秩")}`;
         return;
       }
       const drop = r < n;
-      let html = `<h4>代入 ${tex(`\\lambda_0=${lf(x0)}`)}</h4><div>${texD(`M(${lf(x0)})=${numMatrix(val)}`)}</div>
-        <p>秩 ${tex(`${r}`)}${drop ? `，<span class="ch7l-bad">比 ${n} 少 ${n - r}</span>` : "，满秩"}</p>`;
+      let html = `<h4>${scanText("代入", "Substitute")} ${tex(`\\lambda_0=${lf(x0)}`)}</h4><div>${texD(`M(${lf(x0)})=${numMatrix(val)}`)}</div>
+        <p>${scanText("秩", "Rank")} ${tex(`${r}`)}${drop ? scanText(`，<span class="ch7l-bad">比 ${n} 少 ${n - r}</span>`, ` · <span class="ch7l-bad">drop of ${n - r}</span>`) : scanText("，满秩", " · full rank")}</p>`;
       if (PAIRED.includes(state.key)) {
         const other = PAIRED.find((k) => k !== state.key);
         const ro = M().rankOf(P.evalMatrix(SCAN_PRESETS[other].M(), x0));
-        html += `<p class="ch7l-muted">对照 ${tex(PAIR_NAMES[other])}：行列式同为 ${tex("(\\lambda-2)^2")}，这里秩 ${tex(`${ro}`)}。</p>`;
+        html += `<p class="ch7l-muted">${scanText(`对照 ${tex(PAIR_NAMES[other])}：行列式同为 ${tex("(\\lambda-2)^2")}，这里秩 ${tex(`${ro}`)}。`, `Compare ${tex(PAIR_NAMES[other])}: same determinant ${tex("(\\lambda-2)^2")}, rank ${tex(`${ro}`)} here.`)}</p>`;
       }
-      if (state.key === "unimodular") html += `<p class="ch7l-muted">${tex("U(\\lambda)^{-1}=\\begin{pmatrix}1&-\\lambda\\\\0&1\\end{pmatrix}")} 也是 ${tex(String.raw`\lambda`)}-矩阵。</p>`;
-      if (state.key === "rotation") html += `<p class="ch7l-muted">实轴上没有降秩点；在复数 ${tex(String.raw`\lambda=\pm\mathrm{i}`)} 处秩降为 1。</p>`;
+      if (state.key === "unimodular") html += `<p class="ch7l-muted">${tex("U(\\lambda)^{-1}=\\begin{pmatrix}1&-\\lambda\\\\0&1\\end{pmatrix}")}${scanText(` 也是 ${tex(String.raw`\lambda`)}-矩阵。`, ` is again a ${tex(String.raw`\lambda`)}-matrix.`)}</p>`;
+      if (state.key === "rotation") html += `<p class="ch7l-muted">${scanText(`实轴上没有降秩点；在复数 ${tex(String.raw`\lambda=\pm\mathrm{i}`)} 处秩降为 1。`, `The rank stays full on the real line. At the complex values ${tex(String.raw`\lambda=\pm\mathrm{i}`)}, it drops to 1.`)}</p>`;
       readCard.innerHTML = html;
     }
 
@@ -287,7 +289,7 @@
       state.x = 0.5;
       state.lo = 0.5;
       state.hi = 0.5;
-      const hint = data().roots.length ? "记下了你的猜测。拖动 λ₀ 一直扫到行列式的零点，看秩条在那里怎样变化，结论随后出现。" : "记下了你的猜测。拖动 λ₀ 扫过数轴，结论随后出现。";
+      const hint = data().roots.length ? scanText("记下了你的猜测。拖动 λ₀ 一直扫到行列式的零点，看秩条在那里怎样变化，结论随后出现。", "Prediction recorded. Drag λ₀ to the determinant zero and look for the rank drop to reveal the result.") : scanText("记下了你的猜测。拖动 λ₀ 扫过数轴，结论随后出现。", "Prediction recorded. Drag λ₀ along the number line to reveal the result.");
       flow = gate(ui.gateHost, ui.result, { ...SCAN_PRESETS[state.key].predict, actHint: hint });
     }
 
@@ -317,37 +319,39 @@
     addC: (i, j, q) => `\\{${i + 1}+${j + 1}(${ptex(q)})\\}`,
   };
 
+  const smithText = (zh, en) => window.LAI18n?.english ? en : zh;
+
   const SMITH_PRESETS = {
     diag: {
       label: tex(String.raw`\operatorname{diag}(\lambda,\lambda+1)`),
       A: () => P.matrix([[[0, 1], 0], [0, [1, 1]]]),
       predict: {
-        question: `把 ${tex("\\begin{pmatrix}\\lambda&0\\\\0&\\lambda+1\\end{pmatrix}")} 化成标准形，左上角的 ${tex("d_1(\\lambda)")} 是什么？`,
+        question: smithText(`把 ${tex("\\begin{pmatrix}\\lambda&0\\\\0&\\lambda+1\\end{pmatrix}")} 化成标准形，左上角的 ${tex("d_1(\\lambda)")} 是什么？`, `Reduce ${tex("\\begin{pmatrix}\\lambda&0\\\\0&\\lambda+1\\end{pmatrix}")} to Smith normal form. What is the first diagonal entry ${tex("d_1(\\lambda)")}?`),
         options: [
           { text: tex("1"), correct: true },
-          { text: tex("\\lambda"), why: "λ 不整除 λ+1，标准形要求 d₁ 整除其余每个元素。" },
-          { text: tex("\\lambda+1"), why: "λ+1 也不整除 λ。" },
-          { text: tex("\\lambda(\\lambda+1)"), why: "这是 d₂。两个对角元之积要等于行列式 λ(λ+1)。" },
+          { text: tex("\\lambda"), why: smithText("λ 不整除 λ+1，标准形要求 d₁ 整除其余每个元素。", "λ does not divide λ + 1. In Smith normal form, d₁ must divide all the later entries.") },
+          { text: tex("\\lambda+1"), why: smithText("λ+1 也不整除 λ。", "λ + 1 does not divide λ either.") },
+          { text: tex("\\lambda(\\lambda+1)"), why: smithText("这是 d₂。两个对角元之积要等于行列式 λ(λ+1)。", "This is d₂. After making the entries monic, their product here is the determinant λ(λ + 1).") },
         ],
-        conclusion: `${tex(String.raw`\lambda`)} 与 ${tex(String.raw`\lambda+1`)} 互素，带余除法在角上留下余式 1，标准形是 ${tex(String.raw`\operatorname{diag}(1,\lambda(\lambda+1))`)}。一个对角 ${tex(String.raw`\lambda`)}-矩阵不一定是标准形：标准形还要求对角元首一，并且每一个整除下一个。`,
+        conclusion: smithText(`${tex(String.raw`\lambda`)} 与 ${tex(String.raw`\lambda+1`)} 互素，带余除法在角上留下余式 1，标准形是 ${tex(String.raw`\operatorname{diag}(1,\lambda(\lambda+1))`)}。一个对角 ${tex(String.raw`\lambda`)}-矩阵不一定是标准形：标准形还要求对角元首一，并且每一个整除下一个。`, `Since ${tex(String.raw`\lambda`)} and ${tex(String.raw`\lambda+1`)} are coprime, division leaves a remainder 1 as the new pivot. The Smith normal form is ${tex(String.raw`\operatorname{diag}(1,\lambda(\lambda+1))`)}. A diagonal ${tex(String.raw`\lambda`)}-matrix is in Smith normal form only if its nonzero diagonal entries are monic and each divides the next.`),
       },
     },
     jordan: {
       label: `${tex(String.raw`\lambda E-A`)}，${tex(String.raw`A=\left(\begin{smallmatrix}2&0\\1&2\end{smallmatrix}\right)`)}`,
       A: () => P.charMatrix([[2, 0], [1, 2]]),
       predict: {
-        question: `${tex("A=\\begin{pmatrix}2&0\\\\1&2\\end{pmatrix}")}。${tex("\\lambda E-A")} 的标准形是什么？`,
+        question: smithText(`${tex("A=\\begin{pmatrix}2&0\\\\1&2\\end{pmatrix}")}。${tex("\\lambda E-A")} 的标准形是什么？`, `For ${tex("A=\\begin{pmatrix}2&0\\\\1&2\\end{pmatrix}")}, what is the Smith normal form of ${tex("\\lambda E-A")}?`),
         options: [
           { text: tex("\\operatorname{diag}(1,(\\lambda-2)^2)"), correct: true },
-          { text: tex("\\operatorname{diag}(\\lambda-2,\\lambda-2)"), why: "这是 A=2E 的情形。这里左下角是非零常数 −1，它能整除一切，d₁=1。" },
-          { text: tex("\\operatorname{diag}(1,\\lambda-2)"), why: "对角元之积要等于行列式 (λ−2)²（相差一个非零常数）。" },
-          { text: tex("\\operatorname{diag}(-1,(\\lambda-2)^2)"), why: "标准形的对角元取首项系数为 1 的多项式。" },
+          { text: tex("\\operatorname{diag}(\\lambda-2,\\lambda-2)"), why: smithText("这是 A=2E 的情形。这里左下角是非零常数 −1，它能整除一切，d₁=1。", "That is the case A = 2E. Here the bottom-left entry −1 divides every entry, so d₁ = 1.") },
+          { text: tex("\\operatorname{diag}(1,\\lambda-2)"), why: smithText("对角元之积要等于行列式 (λ−2)²（相差一个非零常数）。", "The product of the diagonal entries must agree with the determinant (λ − 2)² up to a nonzero constant.") },
+          { text: tex("\\operatorname{diag}(-1,(\\lambda-2)^2)"), why: smithText("标准形的对角元取首项系数为 1 的多项式。", "The nonzero entries on the Smith diagonal must be monic.") },
         ],
-        conclusion: `${tex("-1")} 是非零常数，换到角上就能清掉整行整列，标准形是 ${tex(String.raw`\operatorname{diag}(1,(\lambda-2)^2)`)}。${tex("A=2E")} 时 ${tex(String.raw`\lambda E-A`)} 的标准形是 ${tex(String.raw`\operatorname{diag}(\lambda-2,\lambda-2)`)}：两个特征多项式相同的矩阵，标准形不同。`,
+        conclusion: smithText(`${tex("-1")} 是非零常数，换到角上就能清掉整行整列，标准形是 ${tex(String.raw`\operatorname{diag}(1,(\lambda-2)^2)`)}。${tex("A=2E")} 时 ${tex(String.raw`\lambda E-A`)} 的标准形是 ${tex(String.raw`\operatorname{diag}(\lambda-2,\lambda-2)`)}：两个特征多项式相同的矩阵，标准形不同。`, `The constant ${tex("-1")} is nonzero, so using it as the pivot lets you clear its row and column. The Smith normal form is ${tex(String.raw`\operatorname{diag}(1,(\lambda-2)^2)`)}. For ${tex("A=2E")}, the Smith normal form of ${tex(String.raw`\lambda E-A`)} is ${tex(String.raw`\operatorname{diag}(\lambda-2,\lambda-2)`)}. The characteristic polynomials agree, but the Smith forms differ.`),
       },
     },
     pku: {
-      label: `三阶 ${tex("\\lambda")}-矩阵`,
+      label: smithText(`三阶 ${tex("\\lambda")}-矩阵`, `3 × 3 ${tex("\\lambda")}-matrix`),
       A: () =>
         P.matrix([
           [[1, -1], [-1, 2], [0, 1]],
@@ -355,22 +359,22 @@
           [[1, 0, 1], [-1, 1, 0, 1], [0, 0, -1]],
         ]),
       predict: {
-        question: `这个三阶 ${tex(String.raw`\lambda`)}-矩阵的行列式是 ${tex(String.raw`-\lambda^3-\lambda^2`)}。化成标准形 ${tex(String.raw`\operatorname{diag}(d_1,d_2,d_3)`)} 后，${tex(String.raw`d_3(\lambda)`)} 是什么？`,
+        question: smithText(`这个三阶 ${tex(String.raw`\lambda`)}-矩阵的行列式是 ${tex(String.raw`-\lambda^3-\lambda^2`)}。化成标准形 ${tex(String.raw`\operatorname{diag}(d_1,d_2,d_3)`)} 后，${tex(String.raw`d_3(\lambda)`)} 是什么？`, `This 3 × 3 ${tex(String.raw`\lambda`)}-matrix has determinant ${tex(String.raw`-\lambda^3-\lambda^2`)}. In its Smith normal form ${tex(String.raw`\operatorname{diag}(d_1,d_2,d_3)`)}, what is ${tex(String.raw`d_3(\lambda)`)}?`),
         options: [
           { text: tex("\\lambda(\\lambda+1)"), correct: true },
-          { text: tex("\\lambda^2(\\lambda+1)"), why: "这是 d₁d₂d₃。d₂=λ 已经分走了一个因子 λ。" },
-          { text: tex("\\lambda+1"), why: "d₂=λ 必须整除 d₃。" },
-          { text: tex("\\lambda^3+\\lambda^2"), why: "这是行列式（乘以 −1），三个对角元之积才等于它。" },
+          { text: tex("\\lambda^2(\\lambda+1)"), why: smithText("这是 d₁d₂d₃。d₂=λ 已经分走了一个因子 λ。", "This is d₁d₂d₃. The factor d₂ = λ already accounts for one λ.") },
+          { text: tex("\\lambda+1"), why: smithText("d₂=λ 必须整除 d₃。", "d₂ = λ must divide d₃.") },
+          { text: tex("\\lambda^3+\\lambda^2"), why: smithText("这是行列式（乘以 −1），三个对角元之积才等于它。", "This is the determinant up to a sign, so it equals the product of all three entries, not just d₃.") },
         ],
-        conclusion: `标准形是 ${tex(String.raw`\operatorname{diag}(1,\lambda,\lambda(\lambda+1))`)}。三个对角元之积是 ${tex(String.raw`\lambda^2(\lambda+1)`)}，与行列式只差常数 ${tex("-1")}；整除链 ${tex(String.raw`1\mid\lambda\mid\lambda(\lambda+1)`)} 成立。`,
+        conclusion: smithText(`标准形是 ${tex(String.raw`\operatorname{diag}(1,\lambda,\lambda(\lambda+1))`)}。三个对角元之积是 ${tex(String.raw`\lambda^2(\lambda+1)`)}，与行列式只差常数 ${tex("-1")}；整除链 ${tex(String.raw`1\mid\lambda\mid\lambda(\lambda+1)`)} 成立。`, `The Smith normal form is ${tex(String.raw`\operatorname{diag}(1,\lambda,\lambda(\lambda+1))`)}. The product of the three diagonal entries is ${tex(String.raw`\lambda^2(\lambda+1)`)}, which differs from the determinant by the constant factor ${tex("-1")}. The divisibility chain ${tex(String.raw`1\mid\lambda\mid\lambda(\lambda+1)`)} holds.`),
       },
     },
   };
 
   function smithLab(root) {
     const ui = skeleton(root, {
-      title: "标准形工作台",
-      task: "每一步由你决定：点一个元素把它换到左上角，再用它做带余除法清掉同行同列。角上留下的余式次数会越来越低，直到它整除剩下的每个元素。",
+      title: smithText("标准形工作台", "Smith Form Workbench"),
+      task: smithText("每一步由你决定：点一个元素把它换到左上角，再用它做带余除法清掉同行同列。角上留下的余式次数会越来越低，直到它整除剩下的每个元素。", "Choose an entry to swap it into the pivot position. Divide the entries in its row and column by it, and use a nonzero remainder as a lower-degree pivot. Continue until the pivot divides every remaining entry."),
     });
     const [stepCard, logCard] = ui.cards;
     const state = { key: "diag", A: null, k: 0, log: [], history: [], changed: new Set(), trail: [] };
@@ -549,18 +553,18 @@
       for (let dg = 0; dg <= top; dg += 1) {
         svg += `<line class="ch8l-stair-grid" x1="${left}" x2="${x}" y1="${y(dg)}" y2="${y(dg)}"/><text class="ch8l-stair-tick" x="${left - 6}" y="${y(dg) + 4}" text-anchor="end">${dg}</text>`;
       }
-      svg += `<text class="ch8l-stair-tick" x="${left - 6}" y="14" text-anchor="end">次数</text>`;
+      svg += `<text class="ch8l-stair-tick" x="${left - 6}" y="14" text-anchor="end">${smithText(`次数`, `Deg.`)}</text>`;
       const stages = [...new Set(t.map((b) => b.k))];
       stages.forEach((k) => {
         const idx = t.map((b, i) => (b.k === k ? i : -1)).filter((i) => i >= 0);
         const x0 = xs[idx[0]];
         const x1 = xs[idx[idx.length - 1]] + bw;
         const done = k < state.k || finished;
-        svg += `<text class="ch8l-stair-stage" x="${(x0 + x1) / 2}" y="${base + 36}" text-anchor="middle">第 ${k + 1} 个角</text>`;
+        svg += `<text class="ch8l-stair-stage" x="${(x0 + x1) / 2}" y="${base + 36}" text-anchor="middle">${smithText(`第 ${k + 1} 个角`, `Pivot ${k + 1}`)}</text>`;
         if (!done) {
           const rest = t[idx[idx.length - 1]].rest;
           if (rest != null) {
-            svg += `<line class="ch8l-stair-rest" x1="${x0 - 4}" x2="${x1 + 10}" y1="${y(rest)}" y2="${y(rest)}"/><text class="ch8l-stair-rest-label" x="${x1 + 14}" y="${y(rest) + 4}">其余元素最低 ${rest} 次</text>`;
+            svg += `<line class="ch8l-stair-rest" x1="${x0 - 4}" x2="${x1 + 10}" y1="${y(rest)}" y2="${y(rest)}"/><text class="ch8l-stair-rest-label" x="${x1 + 14}" y="${y(rest) + 4}">${smithText(`其余元素最低 ${rest} 次`, `Other entries: min. ${rest}`)}</text>`;
           }
         }
       });
@@ -572,11 +576,11 @@
         svg += b.deg == null
           ? `<line class="ch8l-stair-zero" x1="${xs[i]}" x2="${xs[i] + bw}" y1="${base}" y2="${base}"/>`
           : `<rect class="${cls}" x="${xs[i]}" y="${base - h}" width="${bw}" height="${h}" rx="3"/>`;
-        svg += `<text class="ch8l-stair-val" x="${xs[i] + bw / 2}" y="${base - h - 6}" text-anchor="middle">${b.deg == null ? "0 多项式" : b.deg}</text>`;
+        svg += `<text class="ch8l-stair-val" x="${xs[i] + bw / 2}" y="${base - h - 6}" text-anchor="middle">${b.deg == null ? smithText("0 多项式", "zero") : b.deg}</text>`;
         svg += `<text class="ch8l-stair-step" x="${xs[i] + bw / 2}" y="${base + 16}" text-anchor="middle">${i}</text>`;
       });
       svg += `<line class="ch8l-stair-axis" x1="${left}" x2="${x}" y1="${base}" y2="${base}"/>`;
-      return `<p class="ch8l-trail-title">角元的次数：每根柱是一步之后的角元（横轴是步数）</p><div class="ch8l-stair-wrap"><svg class="ch8l-stair" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="每一步之后角元的次数">${svg}</svg></div>`;
+      return `<p class="ch8l-trail-title">${smithText(`角元的次数：每根柱是一步之后的角元（横轴是步数）`, `Pivot degree after each step`)}</p><div class="ch8l-stair-wrap"><svg class="ch8l-stair" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${smithText(`每一步之后角元的次数`, `Pivot degree by step; dashed guide shows the minimum degree of the other nonzero entries`)}">${svg}</svg></div>`;
     }
 
     function redraw() {
@@ -585,11 +589,11 @@
       const N = n();
       const k = state.k;
       const corner = k < N ? cell(k, k) : null;
-      const head = `<span class="ch8l-axis"></span>${Array.from({ length: N }, (_, j) => `<span class="ch8l-axis">第 ${j + 1} 列</span>`).join("")}`;
+      const head = `<span class="ch8l-axis"></span>${Array.from({ length: N }, (_, j) => `<span class="ch8l-axis">${smithText(`第 ${j + 1} 列`, `Col. ${j + 1}`)}</span>`).join("")}`;
       const finished = info.phase === "done";
       const rows = state.A.map(
         (row, i) =>
-          `<span class="ch8l-axis is-row">第 ${i + 1} 行</span>${row
+          `<span class="ch8l-axis is-row">${smithText(`第 ${i + 1} 行`, `Row ${i + 1}`)}</span>${row
             .map((p, j) => {
               const done = i < k || j < k || finished;
               const cls = ["ch8l-tile"];
@@ -600,7 +604,7 @@
               if (open && info.phase === "lift" && i === info.bad[0] && j === info.bad[1]) cls.push("is-bad");
               if (state.changed.has(`${i},${j}`)) cls.push("is-changed");
               const clickable = open && !done && !P.isZero(p) && !(i === k && j === k);
-              const degree = P.isZero(p) ? "" : P.deg(p) === 0 ? "常数" : `${P.deg(p)} 次`;
+              const degree = P.isZero(p) ? "" : P.deg(p) === 0 ? smithText("常数", "Constant") : smithText(`${P.deg(p)} 次`, `Deg. ${P.deg(p)}`);
               // one pip per degree (a hollow pip for a nonzero constant), so degrees compare at a glance
               const pips = P.isZero(p) ? "" : P.deg(p) === 0 ? `<i class="ch8l-pip is-zero-deg"></i>` : `<i class="ch8l-pip"></i>`.repeat(P.deg(p));
               return `<button type="button" class="${cls.join(" ")}" data-cell="${i},${j}"${clickable ? "" : " disabled"}><b>${tex(ptex(p))}</b><i class="ch8l-pips" aria-hidden="true">${pips}</i><small>${degree}</small></button>`;
@@ -618,32 +622,32 @@
       );
 
       if (!open) {
-        stepCard.innerHTML = `<h4>下一步</h4>${waitNote("操作按钮")}`;
-        logCard.innerHTML = `<h4>已做的初等变换</h4><p class="ch7l-muted">还没有。</p>`;
+        stepCard.innerHTML = `<h4>${smithText(`下一步`, `Next move`)}</h4>${window.LAI18n?.english ? "<p class='ch7l-muted'>Predict first to enable the controls.</p>" : waitNote("操作按钮")}`;
+        logCard.innerHTML = `<h4>${smithText(`已做的初等变换`, `Elementary operations applied`)}</h4><p class="ch7l-muted">${smithText(`还没有。`, `None yet.`)}</p>`;
         return;
       }
-      let html = "<h4>下一步</h4>";
+      let html = `<h4>${smithText(`下一步`, `Next move`)}</h4>`;
       const btn = (key, label, enabled) => `<button type="button" class="ch7l-btn${enabled ? " is-primary" : ""}" data-act="${key}"${enabled ? "" : " disabled"}>${label}</button>`;
       if (info.phase === "done") {
         const diag = state.A.map((row, i) => row[i]).filter((p) => !P.isZero(p));
         const chain = diag.map((p) => pfac(p)).join("\\mid ");
-        html += `<p class="ch7l-ok">化成标准形了。</p><div>${texD(`\\operatorname{diag}(${diag.map(pfac).join(",")})`)}</div><p>整除链 ${tex(chain)}</p>`;
+        html += `<p class="ch7l-ok">${smithText(`化成标准形了。`, `Smith normal form reached.`)}</p><div>${texD(`\\operatorname{diag}(${diag.map(pfac).join(",")})`)}</div><p>${smithText(`整除链`, `Divisibility chain:`)} ${tex(chain)}</p>`;
       } else if (info.phase === "pick") {
-        html += `<p>左上角是 0。点一个非零元素，把它换到左上角。</p>`;
+        html += `<p>${smithText(`左上角是 0。点一个非零元素，把它换到左上角。`, `The pivot is zero. Choose a nonzero entry to swap into its place.`)}</p>`;
       } else if (info.phase === "lower") {
-        html += `<p>同行同列里有比角元 ${tex(ptex(corner))} 次数更低的元素，带余除法消不动它。点它，把它换到左上角。</p>`;
+        html += `<p>${smithText(`同行同列里有比角元 ${tex(ptex(corner))} 次数更低的元素，带余除法消不动它。点它，把它换到左上角。`, `A nonzero entry in the pivot row or column has smaller degree than ${tex(ptex(corner))}. Choose it as the new pivot.`)}</p>`;
       } else if (info.phase === "clear") {
-        html += `<p>用角元 ${tex(ptex(corner))} 对同行同列的元素做带余除法，减去商的倍数。余式的次数会低于角元。</p>`;
+        html += `<p>${smithText(`用角元 ${tex(ptex(corner))} 对同行同列的元素做带余除法，减去商的倍数。余式的次数会低于角元。`, `Divide the other entries in the pivot row and column by ${tex(ptex(corner))}. Subtract the quotient multiples to leave remainders of lower degree, or zero.`)}</p>`;
       } else if (info.phase === "lift") {
         const [i, j] = info.bad;
-        html += `<p>同行同列已清零，但角元 ${tex(ptex(corner))} 不能整除 ${tex(ptex(cell(i, j)))}。把第 ${i + 1} 行加到第 ${k + 1} 行，再做带余除法。</p>`;
+        html += `<p>${smithText(`同行同列已清零，但角元 ${tex(ptex(corner))} 不能整除 ${tex(ptex(cell(i, j)))}。把第 ${i + 1} 行加到第 ${k + 1} 行，再做带余除法。`, `The pivot row and column are clear, but ${tex(ptex(corner))} does not divide ${tex(ptex(cell(i, j)))}. Add row ${i + 1} to row ${k + 1}, then divide again.`)}</p>`;
       } else {
-        html += `<p>角元 ${tex(ptex(corner))} 整除剩下的每个元素。把它化成首一多项式，进入右下角的子矩阵。</p>`;
+        html += `<p>${smithText(`角元 ${tex(ptex(corner))} 整除剩下的每个元素。把它化成首一多项式，进入右下角的子矩阵。`, `The pivot ${tex(ptex(corner))} divides every remaining entry. Make it monic, then move to the lower-right submatrix.`)}</p>`;
       }
-      const moves = info.phase === "done" ? "" : `${btn("clear", "带余除法清同行同列", info.phase === "clear")}${
-        info.phase === "lift" ? btn("lift", `第 ${info.bad[0] + 1} 行加到第 ${k + 1} 行`, true) : ""
-      }${btn("next", "首一化，进入下一阶", info.phase === "next")}`;
-      html += `<div class="ch7l-actions">${moves}<button type="button" class="ch7l-btn" data-act="undo"${state.history.length ? "" : " disabled"}>撤销</button><button type="button" class="ch7l-btn" data-act="reset">重来</button></div>`;
+      const moves = info.phase === "done" ? "" : `${btn("clear", smithText("带余除法清同行同列", "Divide in pivot row and column"), info.phase === "clear")}${
+        info.phase === "lift" ? btn("lift", smithText(`第 ${info.bad[0] + 1} 行加到第 ${k + 1} 行`, `Add row ${info.bad[0] + 1} to row ${k + 1}`), true) : ""
+      }${btn("next", smithText("首一化，进入下一阶", "Make monic and advance"), info.phase === "next")}`;
+      html += `<div class="ch7l-actions">${moves}<button type="button" class="ch7l-btn" data-act="undo"${state.history.length ? "" : " disabled"}>${smithText("撤销", "Undo")}</button><button type="button" class="ch7l-btn" data-act="reset">${smithText("重来", "Reset")}</button></div>`;
       stepCard.innerHTML = html;
       stepCard.querySelectorAll("[data-act]").forEach((b) =>
         b.addEventListener("click", () => {
@@ -658,13 +662,13 @@
           }
         }),
       );
-      logCard.innerHTML = `<h4>已做的初等变换（${state.log.length} 步）</h4>${
-        state.log.length ? `<p class="ch8l-log">${state.log.map((s) => tex(s)).join(" ")}</p>` : `<p class="ch7l-muted">还没有。</p>`
+      logCard.innerHTML = `<h4>${smithText(`已做的初等变换（${state.log.length} 步）`, `Elementary operations applied (${state.log.length})`)}</h4>${
+        state.log.length ? `<p class="ch8l-log">${state.log.map((s) => tex(s)).join(" ")}</p>` : `<p class="ch7l-muted">${smithText(`还没有。`, `None yet.`)}</p>`
       }`;
     }
 
     function newFlow() {
-      flow = gate(ui.gateHost, ui.result, { ...SMITH_PRESETS[state.key].predict, actHint: "记下了你的猜测。动手把矩阵化成标准形，结论随后出现。" });
+      flow = gate(ui.gateHost, ui.result, { ...SMITH_PRESETS[state.key].predict, actHint: smithText("记下了你的猜测。动手把矩阵化成标准形，结论随后出现。", "Prediction recorded. Complete the Smith reduction to reveal the result.") });
     }
 
     K.chips(
@@ -686,20 +690,22 @@
 
   /* ================= §3 不变因子 ================= */
 
+  const minorText = (zh, en) => window.LAI18n?.english ? en : zh;
+
   const MINOR_PRESETS = {
     pku: {
-      label: `三阶 ${tex("\\lambda")}-矩阵`,
+      label: minorText(`三阶 ${tex("\\lambda")}-矩阵`, `3 × 3 ${tex("\\lambda")}-matrix`),
       k: 2,
       A: SMITH_PRESETS.pku.A,
       predict: {
-        question: `对这个 ${tex(String.raw`\lambda`)}-矩阵做一次初等变换，矩阵的元素和 2 阶子式都会变。2 阶行列式因子 ${tex("D_2(\\lambda)")} 会怎样？`,
+        question: minorText(`对这个 ${tex(String.raw`\lambda`)}-矩阵做一次初等变换，矩阵的元素和 2 阶子式可能改变。2 阶行列式因子 ${tex("D_2(\\lambda)")} 会怎样？`, `An elementary operation on this ${tex(String.raw`\lambda`)}-matrix may change its entries and its 2 × 2 minors. What happens to the second determinantal divisor ${tex("D_2(\\lambda)")}?`),
         options: [
-          { text: "不变", correct: true },
-          { text: "可能变成它的一个因式", why: "变换可以撤回：新子式都是旧子式的组合，旧子式也是新子式的组合，两组子式的公因式互相整除。" },
-          { text: `加上 ${tex(String.raw`\varphi(\lambda)`)} 倍时会多出因子 ${tex(String.raw`\varphi(\lambda)`)}`, why: "新子式等于旧子式加上 φ(λ) 乘另一个旧子式，公因式不会多出 φ(λ)。" },
-          { text: "取决于做了哪一种变换", why: "三种初等变换都不改变 D₂；换行换列只改变一些子式的符号。" },
+          { text: minorText("不变", "It stays the same"), correct: true },
+          { text: minorText("可能变成它的一个因式", "It may become a proper factor of itself"), why: minorText("变换可以撤回：新子式都是旧子式的组合，旧子式也是新子式的组合，两组子式的公因式互相整除。", "The move is reversible. Each set of minors consists of polynomial linear combinations of the other, so the two monic gcds divide each other.") },
+          { text: minorText(`加上 ${tex(String.raw`\varphi(\lambda)`)} 倍时会多出因子 ${tex(String.raw`\varphi(\lambda)`)}`, `Adding ${tex(String.raw`\varphi(\lambda)`)} times another row introduces a factor ${tex(String.raw`\varphi(\lambda)`)}`), why: minorText("新子式等于旧子式加上 φ(λ) 乘另一个旧子式，公因式不会多出 φ(λ)。", "An affected minor is a sum of the old minor and φ(λ) times another, up to sign. Reversing the move shows why the gcd gains no new factor.") },
+          { text: minorText("取决于做了哪一种变换", "It depends on the operation"), why: minorText("三种初等变换都不改变 D₂；换行换列会重新排列子式或改变它们的符号。", "All three elementary operations preserve D₂. Row and column swaps reorder minors up to sign.") },
         ],
-        conclusion: `每做一次初等变换，子式的值在变，它们的最大公因式不变，所以 ${tex("D_1")}、${tex("D_2")}、${tex("D_3")} 都不变，${tex("d_k=D_k/D_{k-1}")} 也不变。标准形的对角元就是 ${tex("d_k")}，因此标准形是唯一的。`,
+        conclusion: minorText(`每做一次初等变换，子式的值在变，它们的最大公因式不变，所以 ${tex("D_1")}、${tex("D_2")}、${tex("D_3")} 都不变，${tex("d_k=D_k/D_{k-1}")} 也不变。标准形的对角元就是 ${tex("d_k")}，因此标准形是唯一的。`, `An elementary operation can change individual minors, but not their monic gcd. Thus ${tex("D_1")}, ${tex("D_2")}, and ${tex("D_3")} stay fixed, as does ${tex("d_k=D_k/D_{k-1}")}. The Smith diagonal entries ${tex("d_k")} are fixed, so the Smith form is unique.`),
       },
     },
     diag: {
@@ -708,30 +714,30 @@
       asksValue: true,
       A: () => P.matrix([[[0, 1], 0, 0], [0, [1, 1], 0], [0, 0, [0, 1, 1]]]),
       predict: {
-        question: `${tex("A(\\lambda)=\\operatorname{diag}(\\lambda,\\ \\lambda+1,\\ \\lambda(\\lambda+1))")}。它的 2 阶行列式因子 ${tex("D_2(\\lambda)")} 是什么？`,
+        question: minorText(`${tex("A(\\lambda)=\\operatorname{diag}(\\lambda,\\ \\lambda+1,\\ \\lambda(\\lambda+1))")}。它的 2 阶行列式因子 ${tex("D_2(\\lambda)")} 是什么？`, `What is the second determinantal divisor ${tex("D_2(\\lambda)")} of ${tex("A(\\lambda)=\\operatorname{diag}(\\lambda,\\ \\lambda+1,\\ \\lambda(\\lambda+1))")}?`),
         options: [
           { text: tex("\\lambda(\\lambda+1)"), correct: true },
-          { text: tex("\\lambda^2(\\lambda+1)"), why: "这只是其中一个 2 阶子式。D₂ 是全部 2 阶子式的最大公因式。" },
-          { text: tex("\\lambda"), why: "λ+1 也整除每一个非零的 2 阶子式。" },
-          { text: tex("1"), why: "三个非零 2 阶子式都含有因式 λ(λ+1)。" },
+          { text: tex("\\lambda^2(\\lambda+1)"), why: minorText("这只是其中一个 2 阶子式。D₂ 是全部 2 阶子式的最大公因式。", "This is just one 2 × 2 minor. D₂ is the monic gcd of all such minors.") },
+          { text: tex("\\lambda"), why: minorText("λ+1 也整除每一个非零的 2 阶子式。", "λ + 1 also divides each nonzero 2 × 2 minor.") },
+          { text: tex("1"), why: minorText("三个非零 2 阶子式都含有因式 λ(λ+1)。", "All three nonzero 2 × 2 minors have λ(λ + 1) as a factor.") },
         ],
-        conclusion: `非零的 2 阶子式是 ${tex(String.raw`\lambda(\lambda+1)`)}、${tex(String.raw`\lambda^2(\lambda+1)`)}、${tex(String.raw`\lambda(\lambda+1)^2`)}，最大公因式 ${tex(String.raw`D_2=\lambda(\lambda+1)`)}。又 ${tex("D_1=1")}，${tex(String.raw`D_3=\lambda^2(\lambda+1)^2`)}，所以不变因子是 ${tex(String.raw`1,\ \lambda(\lambda+1),\ \lambda(\lambda+1)`)}，标准形是 ${tex(String.raw`\operatorname{diag}(1,\lambda(\lambda+1),\lambda(\lambda+1))`)}。原来的对角矩阵不是标准形。`,
+        conclusion: minorText(`非零的 2 阶子式是 ${tex(String.raw`\lambda(\lambda+1)`)}、${tex(String.raw`\lambda^2(\lambda+1)`)}、${tex(String.raw`\lambda(\lambda+1)^2`)}，最大公因式 ${tex(String.raw`D_2=\lambda(\lambda+1)`)}。又 ${tex("D_1=1")}，${tex(String.raw`D_3=\lambda^2(\lambda+1)^2`)}，所以不变因子是 ${tex(String.raw`1,\ \lambda(\lambda+1),\ \lambda(\lambda+1)`)}，标准形是 ${tex(String.raw`\operatorname{diag}(1,\lambda(\lambda+1),\lambda(\lambda+1))`)}。原来的对角矩阵不是标准形。`, `The nonzero 2 × 2 minors are ${tex(String.raw`\lambda(\lambda+1)`)}, ${tex(String.raw`\lambda^2(\lambda+1)`)}, and ${tex(String.raw`\lambda(\lambda+1)^2`)}. Their monic gcd is ${tex(String.raw`D_2=\lambda(\lambda+1)`)}. Also, ${tex("D_1=1")} and ${tex(String.raw`D_3=\lambda^2(\lambda+1)^2`)}, so the invariant factors are ${tex(String.raw`1,\ \lambda(\lambda+1),\ \lambda(\lambda+1)`)}. The Smith normal form is ${tex(String.raw`\operatorname{diag}(1,\lambda(\lambda+1),\lambda(\lambda+1))`)}. The original diagonal matrix was not in Smith normal form.`),
       },
     },
     jordan: {
-      label: `${tex(String.raw`\lambda E-A`)}，${tex("A")} 是 3 阶若尔当块`,
+      label: minorText(`${tex(String.raw`\lambda E-A`)}，${tex("A")} 是 3 阶若尔当块`, `${tex(String.raw`\lambda E-A`)} for a 3 × 3 Jordan block ${tex("A")}`),
       k: 2,
       asksValue: true,
       A: () => P.charMatrix([[2, 0, 0], [1, 2, 0], [0, 1, 2]]),
       predict: {
-        question: `${tex("A=\\begin{pmatrix}2&0&0\\\\1&2&0\\\\0&1&2\\end{pmatrix}")}。${tex("\\lambda E-A")} 的 2 阶行列式因子 ${tex("D_2(\\lambda)")} 是什么？`,
+        question: minorText(`${tex("A=\\begin{pmatrix}2&0&0\\\\1&2&0\\\\0&1&2\\end{pmatrix}")}。${tex("\\lambda E-A")} 的 2 阶行列式因子 ${tex("D_2(\\lambda)")} 是什么？`, `For ${tex("A=\\begin{pmatrix}2&0&0\\\\1&2&0\\\\0&1&2\\end{pmatrix}")}, what is the second determinantal divisor of ${tex("\\lambda E-A")}, denoted by ${tex("D_2(\\lambda)")}?`),
         options: [
           { text: tex("1"), correct: true },
-          { text: tex("(\\lambda-2)^2"), why: "取第 2、3 行与第 1、2 列，这个 2 阶子式等于 1。" },
-          { text: tex("\\lambda-2"), why: "有一个 2 阶子式等于 1，λ−2 不能整除它。" },
-          { text: tex("(\\lambda-2)^3"), why: "这是 D₃，即 |λE−A|。" },
+          { text: tex("(\\lambda-2)^2"), why: minorText("取第 2、3 行与第 1、2 列，这个 2 阶子式等于 1。", "The minor using rows 2 and 3 and columns 1 and 2 is 1.") },
+          { text: tex("\\lambda-2"), why: minorText("有一个 2 阶子式等于 1，λ−2 不能整除它。", "One 2 × 2 minor equals 1, so λ − 2 cannot divide every minor.") },
+          { text: tex("(\\lambda-2)^3"), why: minorText("这是 D₃，即 |λE−A|。", "That is D₃, the determinant |λE − A|.") },
         ],
-        conclusion: `第 2、3 行与第 1、2 列的子式是 1，所以 ${tex("D_1=D_2=1")}，${tex(String.raw`D_3=(\lambda-2)^3`)}，不变因子是 ${tex(String.raw`1,\ 1,\ (\lambda-2)^3`)}。若尔当块的特征矩阵只有最后一个不变因子不是 1。`,
+        conclusion: minorText(`第 2、3 行与第 1、2 列的子式是 1，所以 ${tex("D_1=D_2=1")}，${tex(String.raw`D_3=(\lambda-2)^3`)}，不变因子是 ${tex(String.raw`1,\ 1,\ (\lambda-2)^3`)}。若尔当块的特征矩阵只有最后一个不变因子不是 1。`, `The minor using rows 2 and 3 and columns 1 and 2 equals 1. Thus ${tex("D_1=D_2=1")}, and ${tex(String.raw`D_3=(\lambda-2)^3`)}, so the invariant factors are ${tex(String.raw`1,\ 1,\ (\lambda-2)^3`)}. The last invariant factor is the only nonunit one for the characteristic matrix of a Jordan block.`),
       },
     },
   };
@@ -740,8 +746,8 @@
 
   function minorLab(root) {
     const ui = skeleton(root, {
-      title: "子式墙",
-      task: `墙上是全部 ${tex("k")} 阶子式。点一块，上方矩阵会标出它取的行与列。${tex(String.raw`D_k(\lambda)`)} 是这些子式的最大公因式。做几次初等变换，看哪些在变、哪些不变。`,
+      title: minorText("子式墙", "Grid of Minors"),
+      task: minorText(`墙上是全部 ${tex("k")} 阶子式。点一块，上方矩阵会标出它取的行与列。${tex(String.raw`D_k(\lambda)`)} 是这些子式的最大公因式。做几次初等变换，看哪些在变、哪些不变。`, `This grid lists all minors of order ${tex("k")}. Choose a tile to highlight the rows and columns it uses. Their monic gcd is ${tex(String.raw`D_k(\lambda)`)}. Apply some elementary operations and compare what changes with what stays fixed.`),
       toolbars: 2,
     });
     const [factorCard, opCard] = ui.cards;
@@ -826,7 +832,7 @@
           })
           .join(""),
       ).join("");
-      wallHead.textContent = `全部 ${list.length} 个 ${state.k} 阶子式（点一块，看它取的行与列）`;
+      wallHead.textContent = minorText(`全部 ${list.length} 个 ${state.k} 阶子式（点一块，看它取的行与列）`, `All ${list.length} minors of order ${state.k}. Choose a tile to see its rows and columns.`);
       wall.style.setProperty("--cols", Math.min(list.length, N === 3 && state.k !== 3 ? 3 : list.length));
       /*
        * After a transformation, every nonzero tile is written as (its cofactor)·Dₖ
@@ -849,14 +855,14 @@
       wall.innerHTML = list
         .map(
           (x, idx) =>
-            `<button type="button" class="ch8l-minor${open && P.isZero(x.value) ? " is-zero" : ""}${idx === state.picked ? " is-picked" : ""}" data-minor="${idx}"><small>行 ${x.rows.map((r) => r + 1).join(",")}　列 ${x.cols.map((c) => c + 1).join(",")}</small><b>${open ? tileTex(x.value) : "?"}</b></button>`,
+            `<button type="button" class="ch8l-minor${open && P.isZero(x.value) ? " is-zero" : ""}${idx === state.picked ? " is-picked" : ""}" data-minor="${idx}"><small>${minorText(`行 ${x.rows.map((r) => r + 1).join(",")}　列 ${x.cols.map((c) => c + 1).join(",")}`, `Rows ${x.rows.map((r) => r + 1).join(",")} · Cols ${x.cols.map((c) => c + 1).join(",")}`)}</small><b>${open ? tileTex(x.value) : "?"}</b></button>`,
         )
         .join("");
       // a factor wider than a tile of three columns: two columns instead
       const tooWide = [...wall.querySelectorAll(".ch8l-minor > b")].some((b) => [...b.querySelectorAll(".ch8l-fac")].some((f) => f.getBoundingClientRect().width > b.clientWidth + 0.5));
       if (tooWide) wall.style.setProperty("--cols", 2);
       wall.dataset.common = showCommon ? P.text(Dk) : "";
-      if (showCommon) wallHead.innerHTML = `全部 ${list.length} 个 ${state.k} 阶子式：变换后每个非零子式仍含公因式 ${tex(`D_${state.k}=${pfac(Dk)}`)}（高亮）`;
+      if (showCommon) wallHead.innerHTML = minorText(`全部 ${list.length} 个 ${state.k} 阶子式：变换后每个非零子式仍含公因式 ${tex(`D_${state.k}=${pfac(Dk)}`)}（高亮）`, `All ${list.length} minors of order ${state.k}: each nonzero minor still contains the highlighted factor ${tex(`D_${state.k}=${pfac(Dk)}`)}.`);
       wall.querySelectorAll("[data-minor]").forEach((b) =>
         b.addEventListener("click", () => {
           state.picked = Number(b.dataset.minor);
@@ -875,25 +881,25 @@
         const Dk1 = P.determinantFactors(state.A)[state.k - 1] || P.make([0]);
         const same = P.eq(Dk0, Dk1);
         const dk = (x) => K.hlHtml(tex(K.hlTex(`D_${state.k}=${pfac(x)}`)), "subspace");
-        compare.innerHTML = `<div class="ch8l-compare-cell"><small>变换前</small><b>${dk(Dk0)}</b><p>${state.k} 阶子式</p><ul class="ch8l-minor-list">${before.map((x) => `<li>${facHtml(pfac(x.value))}</li>`).join("")}</ul></div>
-          <div class="ch8l-compare-cell"><small>做了 ${state.ops.length} 次变换后</small><b>${dk(Dk1)}</b><p>${list.length} 个 ${state.k} 阶子式中 ${changed} 个变了${same ? `，${tex(`D_${state.k}`)} 没有变` : ""}</p></div>`;
+        compare.innerHTML = `<div class="ch8l-compare-cell"><small>${minorText(`变换前`, `Before the operations`)}</small><b>${dk(Dk0)}</b><p>${minorText(`${state.k} 阶子式`, `Minors of order ${state.k}`)}</p><ul class="ch8l-minor-list">${before.map((x) => `<li>${facHtml(pfac(x.value))}</li>`).join("")}</ul></div>
+          <div class="ch8l-compare-cell"><small>${minorText(`做了 ${state.ops.length} 次变换后`, `After ${state.ops.length} ${state.ops.length === 1 ? "operation" : "operations"}`)}</small><b>${dk(Dk1)}</b><p>${minorText(`${list.length} 个 ${state.k} 阶子式中 ${changed} 个变了${same ? `，${tex(`D_${state.k}`)} 没有变` : ""}`, `${changed} of ${list.length} minors changed${same ? `; ${tex(`D_${state.k}`)} stayed the same` : ""}.`)}</p></div>`;
       }
       if (!open) {
-        factorCard.innerHTML = `<h4>行列式因子</h4>${waitNote(`${tex("D_k")} 与 ${tex("d_k")}`)}`;
-        opCard.innerHTML = `<h4>初等变换</h4>${waitNote("操作按钮")}`;
+        factorCard.innerHTML = `<h4>${minorText(`行列式因子`, `Determinantal divisors`)}</h4>${window.LAI18n?.english ? `<p class="ch7l-muted">Predict first to see ${tex("D_k")} and ${tex("d_k")}.</p>` : waitNote(`${tex("D_k")} 与 ${tex("d_k")}`)}`;
+        opCard.innerHTML = `<h4>${minorText(`初等变换`, `Elementary operations`)}</h4>${window.LAI18n?.english ? `<p class="ch7l-muted">Predict first to enable the controls.</p>` : waitNote("操作按钮")}`;
         return;
       }
       const D = P.determinantFactors(state.A);
       const d = P.invariantFactors(state.A);
       // when the question asks for the value of D₂, the list waits until the student has acted
       factorCard.innerHTML = MINOR_PRESETS[state.key].asksValue && !flow?.revealed
-        ? `<h4>行列式因子与不变因子</h4><p class="ch7l-muted">从墙上的子式找出公因式，或做一次初等变换，${tex("D_k")} 与 ${tex("d_k")} 随后出现。</p>`
-        : `<h4>行列式因子与不变因子</h4><ul class="ch8l-list">${D.map(
+        ? `<h4>${minorText(`行列式因子与不变因子`, `Determinantal Divisors and Invariant Factors`)}</h4><p class="ch7l-muted">${minorText(`从墙上的子式找出公因式，或做一次初等变换，${tex("D_k")} 与 ${tex("d_k")} 随后出现。`, `Inspect the requested minors or apply an elementary operation to reveal ${tex("D_k")} and ${tex("d_k")}.`)}</p>`
+        : `<h4>${minorText(`行列式因子与不变因子`, `Determinantal Divisors and Invariant Factors`)}</h4><ul class="ch8l-list">${D.map(
         (x, i) => `<li class="${i + 1 === state.k ? "is-on" : ""}">${tex(`D_${i + 1}=${pfac(x)}`)}</li>`,
       ).join("")}</ul><ul class="ch8l-list">${d.map((x, i) => `<li>${tex(`d_${i + 1}=${pfac(x)}`)}</li>`).join("")}</ul>`;
-      opCard.innerHTML = `<h4>初等变换</h4><div class="ch7l-actions"><button type="button" class="ch7l-btn is-primary" data-op>随机做一次初等变换</button><button type="button" class="ch7l-btn" data-reset${state.ops.length ? "" : " disabled"}>还原</button></div>${
-        state.ops.length ? `<p class="ch8l-log">已做：${state.ops.map((s) => tex(s)).join(" ")}</p>` : `<p class="ch7l-muted">还没有做变换。</p>`
-      }${!flow?.revealed && !asked() ? `<p class="ch7l-muted">题目问的是 ${MINOR_PRESETS[state.key].k} 阶子式。</p>` : ""}`;
+      opCard.innerHTML = `<h4>${minorText(`初等变换`, `Elementary operations`)}</h4><div class="ch7l-actions"><button type="button" class="ch7l-btn is-primary" data-op>${minorText("随机做一次初等变换", "Apply random operation")}</button><button type="button" class="ch7l-btn" data-reset${state.ops.length ? "" : " disabled"}>${minorText("还原", "Reset")}</button></div>${
+        state.ops.length ? `<p class="ch8l-log">${minorText(`已做：`, `Applied: `)}${state.ops.map((s) => tex(s)).join(" ")}</p>` : `<p class="ch7l-muted">${minorText(`还没有做变换。`, `No operations yet.`)}</p>`
+      }${!flow?.revealed && !asked() ? `<p class="ch7l-muted">${minorText(`题目问的是 ${MINOR_PRESETS[state.key].k} 阶子式。`, `The question concerns minors of order ${MINOR_PRESETS[state.key].k}.`)}</p>` : ""}`;
       opCard.querySelector("[data-op]").addEventListener("click", () => {
         randomOp();
         redraw();
@@ -908,14 +914,14 @@
     }
 
     function newFlow() {
-      flow = gate(ui.gateHost, ui.result, { ...MINOR_PRESETS[state.key].predict, actHint: "记下了你的猜测。做一次初等变换，结论随后出现。", onReveal: () => redraw() });
+      flow = gate(ui.gateHost, ui.result, { ...MINOR_PRESETS[state.key].predict, actHint: minorText("记下了你的猜测。做一次初等变换，结论随后出现。", "Prediction recorded. Apply an elementary operation or inspect the requested minors to reveal the result."), onReveal: () => redraw() });
     }
 
     function orderChips() {
       const N = MINOR_PRESETS[state.key].A().length;
       K.chips(
         ui.bars[1],
-        Array.from({ length: N }, (_, i) => [String(i + 1), `${i + 1} 阶子式`]),
+        Array.from({ length: N }, (_, i) => [String(i + 1), minorText(`${i + 1} 阶子式`, `${i + 1} × ${i + 1} minors`)]),
         (k) => {
           state.k = Number(k);
           state.picked = 0;
@@ -947,52 +953,53 @@
   /* ================= §5 初等因子 ================= */
 
   /* the lab's model (blocks over a field, the two views, the invariant factors): divisor-blocks.js */
+  const divisorCopy = (zh, en) => window.LAI18n?.english ? en : zh;
   const { PRIMES, SUPS, ROW_GAP } = window.Ch8Blocks;
 
   const DIVISOR_PRESETS = {
     split: {
-      label: "由不变因子求初等因子",
+      label: divisorCopy("由不变因子求初等因子", "Find elementary divisors"),
       rows: [{}, {}, { a: 1 }, { a: 2, b: 1 }],
       start: "inv",
       predict: {
-        question: `四阶矩阵 ${tex("A")} 的不变因子是 ${tex("1,\\ 1,\\ \\lambda-1,\\ (\\lambda-1)^2(\\lambda+2)")}。${tex("A")} 的初等因子是哪些？`,
+        question: divisorCopy(`四阶矩阵 ${tex("A")} 的不变因子是 ${tex("1,\\ 1,\\ \\lambda-1,\\ (\\lambda-1)^2(\\lambda+2)")}。${tex("A")} 的初等因子是哪些？`, `The invariant factors of a 4×4 matrix ${tex("A")} are ${tex("1,\\ 1,\\ \\lambda-1,\\ (\\lambda-1)^2(\\lambda+2)")}. What are its elementary divisors?`),
         options: [
           { text: tex("\\lambda-1,\\ (\\lambda-1)^2,\\ \\lambda+2"), correct: true },
-          { text: tex("(\\lambda-1)^3,\\ \\lambda+2"), why: "每个不变因子各自分解，出现在不同不变因子中的同一个素因式方幂分别计数，不相乘合并。" },
-          { text: tex("\\lambda-1,\\ (\\lambda-1)^2(\\lambda+2)"), why: "(λ−1)²(λ+2) 还要拆成 (λ−1)² 与 λ+2 两个方幂。" },
-          { text: tex("\\lambda-1,\\ \\lambda+2"), why: "初等因子是带重数、带幂次的，(λ−1)² 与 λ−1 都要列出。" },
+          { text: tex("(\\lambda-1)^3,\\ \\lambda+2"), why: divisorCopy("每个不变因子各自分解，出现在不同不变因子中的同一个素因式方幂分别计数，不相乘合并。", "Factor each invariant factor on its own. Powers of the same irreducible polynomial in different invariant factors count separately.") },
+          { text: tex("\\lambda-1,\\ (\\lambda-1)^2(\\lambda+2)"), why: divisorCopy("(λ−1)²(λ+2) 还要拆成 (λ−1)² 与 λ+2 两个方幂。", "Split (λ−1)²(λ+2) into the two powers (λ−1)² and λ+2.") },
+          { text: tex("\\lambda-1,\\ \\lambda+2"), why: divisorCopy("初等因子是带重数、带幂次的，(λ−1)² 与 λ−1 都要列出。", "Keep exponents and multiplicities: both (λ−1)² and λ−1 appear.") },
         ],
-        conclusion: `把每个次数大于零的不变因子分解成素因式的方幂：${tex(String.raw`d_3=\lambda-1`)}，${tex(String.raw`d_4=(\lambda-1)^2\cdot(\lambda+2)`)}。全部方幂合在一起就是初等因子 ${tex(String.raw`\lambda-1,\ (\lambda-1)^2,\ \lambda+2`)}，次数之和 ${tex("1+2+1=4")} 等于 ${tex("A")} 的阶数。同一个素因式在不同的 ${tex("d_k")} 里出现，就各算一个初等因子。`,
+        conclusion: divisorCopy(`把每个次数大于零的不变因子分解成素因式的方幂：${tex(String.raw`d_3=\lambda-1`)}，${tex(String.raw`d_4=(\lambda-1)^2\cdot(\lambda+2)`)}。全部方幂合在一起就是初等因子 ${tex(String.raw`\lambda-1,\ (\lambda-1)^2,\ \lambda+2`)}，次数之和 ${tex("1+2+1=4")} 等于 ${tex("A")} 的阶数。同一个素因式在不同的 ${tex("d_k")} 里出现，就各算一个初等因子。`, `Factor the nonconstant invariant factors separately: ${tex(String.raw`d_3=\lambda-1`)} and ${tex(String.raw`d_4=(\lambda-1)^2\cdot(\lambda+2)`)}. This gives the elementary divisors ${tex(String.raw`\lambda-1,\ (\lambda-1)^2,\ \lambda+2`)}. Their degrees sum to ${tex("1+2+1=4")}, the order of ${tex("A")}. Keep each occurrence of a power in a different ${tex("d_k")} separate.`),
       },
     },
     field: {
-      label: "数域的影响",
+      label: divisorCopy("数域的影响", "Change the field"),
       rows: [{}, {}, {}, { q: 1 }, { a: 1, q: 1 }],
       start: "inv",
       predict: {
-        question: `五阶矩阵的不变因子是 ${tex("1,1,1,\\ \\lambda^2+1,\\ (\\lambda-1)(\\lambda^2+1)")}。在复数域上，它有几个初等因子？`,
+        question: divisorCopy(`五阶矩阵的不变因子是 ${tex("1,1,1,\\ \\lambda^2+1,\\ (\\lambda-1)(\\lambda^2+1)")}。在复数域上，它有几个初等因子？`, `A 5×5 matrix has invariant factors ${tex("1,1,1,\\ \\lambda^2+1,\\ (\\lambda-1)(\\lambda^2+1)")}. How many elementary divisors does it have over the complex numbers?`),
         options: [
-          { text: "5 个", correct: true },
-          { text: "3 个", why: "这是实数域上的个数。在复数域上 λ²+1=(λ−i)(λ+i)，一块要拆成两块。" },
-          { text: "4 个", why: "两个 λ²+1 各拆成两个一次因式，共多出 2 个。" },
-          { text: "2 个", why: "初等因子是逐个方幂计数的，不是逐个不变因子计数。" },
+          { text: divisorCopy("5 个", "5"), correct: true },
+          { text: divisorCopy("3 个", "3"), why: divisorCopy("这是实数域上的个数。在复数域上 λ²+1=(λ−i)(λ+i)，一块要拆成两块。", "Three is the count over the reals. Over the complex numbers, λ²+1 = (λ−i)(λ+i), so each quadratic block becomes two linear blocks.") },
+          { text: divisorCopy("4 个", "4"), why: divisorCopy("两个 λ²+1 各拆成两个一次因式，共多出 2 个。", "Each of the two quadratic blocks splits into two, raising the count from three to five.") },
+          { text: divisorCopy("2 个", "2"), why: divisorCopy("初等因子是逐个方幂计数的，不是逐个不变因子计数。", "Count the individual irreducible powers, not the nonconstant invariant factors.") },
         ],
-        conclusion: `实数域上 ${tex(String.raw`\lambda^2+1`)} 不可约，初等因子是 ${tex(String.raw`\lambda^2+1,\ \lambda-1,\ \lambda^2+1`)}，共 3 个；复数域上 ${tex(String.raw`\lambda^2+1=(\lambda-\mathrm{i})(\lambda+\mathrm{i})`)}，初等因子是 ${tex(String.raw`\lambda-\mathrm{i},\ \lambda+\mathrm{i},\ \lambda-1,\ \lambda-\mathrm{i},\ \lambda+\mathrm{i}`)}，共 5 个。初等因子依赖于所在的数域，讨论若尔当标准形时取复数域。`,
+        conclusion: divisorCopy(`实数域上 ${tex(String.raw`\lambda^2+1`)} 不可约，初等因子是 ${tex(String.raw`\lambda^2+1,\ \lambda-1,\ \lambda^2+1`)}，共 3 个；复数域上 ${tex(String.raw`\lambda^2+1=(\lambda-\mathrm{i})(\lambda+\mathrm{i})`)}，初等因子是 ${tex(String.raw`\lambda-\mathrm{i},\ \lambda+\mathrm{i},\ \lambda-1,\ \lambda-\mathrm{i},\ \lambda+\mathrm{i}`)}，共 5 个。初等因子依赖于所在的数域，讨论若尔当标准形时取复数域。`, `Over the reals, ${tex(String.raw`\lambda^2+1`)} is irreducible and the three divisors are ${tex(String.raw`\lambda^2+1,\ \lambda-1,\ \lambda^2+1`)}. Over the complex numbers, ${tex(String.raw`\lambda^2+1=(\lambda-\mathrm{i})(\lambda+\mathrm{i})`)}, giving five elementary divisors: ${tex(String.raw`\lambda-\mathrm{i},\ \lambda+\mathrm{i},\ \lambda-1,\ \lambda-\mathrm{i},\ \lambda+\mathrm{i}`)}. The field determines the factorization. We work over the complex numbers when we introduce Jordan form.`),
       },
     },
     rebuild: {
-      label: "由初等因子还原不变因子",
+      label: divisorCopy("由初等因子还原不变因子", "Rebuild invariant factors"),
       rows: [{}, {}, {}, { a: 1 }, { a: 2, c: 2 }],
       start: "ed",
       predict: {
-        question: `五阶矩阵的初等因子是 ${tex("(\\lambda-1)^2,\\ \\lambda-1,\\ (\\lambda+1)^2")}。最后一个不变因子 ${tex("d_5(\\lambda)")} 是什么？`,
+        question: divisorCopy(`五阶矩阵的初等因子是 ${tex("(\\lambda-1)^2,\\ \\lambda-1,\\ (\\lambda+1)^2")}。最后一个不变因子 ${tex("d_5(\\lambda)")} 是什么？`, `A 5×5 matrix has elementary divisors ${tex("(\\lambda-1)^2,\\ \\lambda-1,\\ (\\lambda+1)^2")}. What is the largest invariant factor ${tex("d_5(\\lambda)")}?`),
         options: [
           { text: tex("(\\lambda-1)^2(\\lambda+1)^2"), correct: true },
-          { text: tex("(\\lambda-1)^3(\\lambda+1)^2"), why: "d₅ 取每个素因式的最高次方幂，次高的 λ−1 留给 d₄。" },
-          { text: tex("(\\lambda-1)^2"), why: "(λ+1)² 也要放进 d₅，否则它无处可放：d₄ 必须整除 d₅。" },
-          { text: tex("(\\lambda-1)(\\lambda+1)"), why: "初等因子的方幂要原样放进不变因子，不能拆小。" },
+          { text: tex("(\\lambda-1)^3(\\lambda+1)^2"), why: divisorCopy("d₅ 取每个素因式的最高次方幂，次高的 λ−1 留给 d₄。", "Use only the largest power of each irreducible in d₅. Save the separate λ−1 for d₄.") },
+          { text: tex("(\\lambda-1)^2"), why: divisorCopy("(λ+1)² 也要放进 d₅，否则它无处可放：d₄ 必须整除 d₅。", "Include (λ+1)² in d₅ too: putting it only in d₄ would violate d₄ | d₅.") },
+          { text: tex("(\\lambda-1)(\\lambda+1)"), why: divisorCopy("初等因子的方幂要原样放进不变因子，不能拆小。", "Keep the powers intact rather than splitting them into powers of lower degree.") },
         ],
-        conclusion: `把每个素因式的方幂按次数从高到低排：${tex(String.raw`(\lambda-1)^2,\ \lambda-1`)} 与 ${tex(String.raw`(\lambda+1)^2`)}。各取最高次的相乘得 ${tex(String.raw`d_5=(\lambda-1)^2(\lambda+1)^2`)}，各取次高的相乘得 ${tex(String.raw`d_4=\lambda-1`)}，其余补 1：${tex("d_1=d_2=d_3=1")}。这样 ${tex(String.raw`d_4\mid d_5`)} 自动成立。`,
+        conclusion: divisorCopy(`把每个素因式的方幂按次数从高到低排：${tex(String.raw`(\lambda-1)^2,\ \lambda-1`)} 与 ${tex(String.raw`(\lambda+1)^2`)}。各取最高次的相乘得 ${tex(String.raw`d_5=(\lambda-1)^2(\lambda+1)^2`)}，各取次高的相乘得 ${tex(String.raw`d_4=\lambda-1`)}，其余补 1：${tex("d_1=d_2=d_3=1")}。这样 ${tex(String.raw`d_4\mid d_5`)} 自动成立。`, `Group the powers by their irreducible polynomial and order each group: ${tex(String.raw`(\lambda-1)^2,\ \lambda-1`)} and ${tex(String.raw`(\lambda+1)^2`)}. Multiply the highest powers to get ${tex(String.raw`d_5=(\lambda-1)^2(\lambda+1)^2`)}. The next layer gives ${tex(String.raw`d_4=\lambda-1`)}. Fill the remaining positions with 1: ${tex("d_1=d_2=d_3=1")}. By construction, ${tex(String.raw`d_4\mid d_5`)}.`),
       },
     },
   };
@@ -1029,8 +1036,8 @@
 
   function divisorLab(root) {
     const ui = skeleton(root, {
-      title: "初等因子积木",
-      task: `每一块积木是一个素因式的方幂，宽度是它的次数。按行排，每一行乘起来是一个不变因子；把行拆开，剩下的积木就是初等因子。切换数域，看 ${tex(String.raw`\lambda^2+1`)} 会不会碎开。`,
+      title: divisorCopy("初等因子积木", "Elementary divisor blocks"),
+      task: divisorCopy(`每一块积木是一个素因式的方幂，宽度是它的次数。按行排，每一行乘起来是一个不变因子；把行拆开，剩下的积木就是初等因子。切换数域，看 ${tex(String.raw`\lambda^2+1`)} 会不会碎开。`, `Each block represents a power of an irreducible polynomial, with width proportional to its degree. Multiply the blocks in a row to get one invariant factor. Separate the blocks to see the elementary divisors. Change the field to see what happens to ${tex(String.raw`\lambda^2+1`)}.`),
       toolbars: 2,
     });
     const [invCard, edCard] = ui.cards;
@@ -1057,7 +1064,7 @@
     ui.gateHost.after(ui.bars[1]);
     // a canvas only as tall as the most lines any view needs
     ui.stage.classList.add("ch8l-blocks");
-    const plane = K.plane2d(ui.stage, { extent: 3, hint: "", label: "不变因子与初等因子的积木" });
+    const plane = K.plane2d(ui.stage, { extent: 3, hint: "", label: divisorCopy("不变因子与初等因子的积木", "Blocks for invariant factors and elementary divisors") });
 
     /* the current preset's blocks over a field (one per row and prime power), and their places */
     const rows = () => DIVISOR_PRESETS[state.key].rows;
@@ -1205,7 +1212,7 @@
         if (Lr.firstRow > 0) write(Lr.left, Lr.top - 24, `d₁${Lr.firstRow > 1 ? `=${Lr.firstRow > 2 ? "…=" : ""}d${"₁₂₃₄₅"[Lr.firstRow - 1]}` : ""}=1`, "faint", { size: 12.5 });
       } else {
         const top = Lr.top + (Lc.top - Lr.top) * eDrop;
-        write(Lr.left, top - 24, `初等因子（${state.field === "C" ? "复数域" : "实数域"}上共 ${blocks().length} 个）`, "muted", { size: 13, weight: 700 });
+        write(Lr.left, top - 24, divisorCopy(`初等因子（${state.field === "C" ? "复数域" : "实数域"}上共 ${blocks().length} 个）`, `${blocks().length} elementary divisors over ${state.field === "C" ? "ℂ" : "ℝ"}`), "muted", { size: 13, weight: 700 });
       }
 
       if (!open && state.view === "inv") {
@@ -1348,16 +1355,17 @@
       const givenInv = preset.start === "inv";
       // the side that answers the question stays closed until the student has acted
       const shown = Boolean(flow?.revealed);
-      const later = (what) => `<p class="ch7l-muted">切换排法或数域之后，${what}在这里出现。</p>`;
+      const later = (what) => `<p class="ch7l-muted">${divisorCopy(`切换排法或数域之后，${what}在这里出现。`, "Change the grouping or field to reveal this list.")}</p>`;
+      const before = (what) => window.LAI18n?.english ? '<p class="ch7l-muted">Make a prediction above first.</p>' : waitNote(what);
       plane.setDraw((d) => draw(d, open && (shown || !givenInv), preset));
 
       const rowsTex = window.Ch8Blocks.invariantTex(preset.rows, state.field);
       const eds = blocks().map(btex);
-      invCard.innerHTML = `<h4>不变因子</h4>${
-        givenInv || shown ? `<ul class="ch8l-list">${rowsTex.map((x, i) => `<li>${tex(`d_${i + 1}=${x}`)}</li>`).join("")}</ul>` : open ? later("不变因子") : waitNote("不变因子")
+      invCard.innerHTML = `<h4>${divisorCopy("不变因子", "Invariant factors")}</h4>${
+        givenInv || shown ? `<ul class="ch8l-list">${rowsTex.map((x, i) => `<li>${tex(`d_${i + 1}=${x}`)}</li>`).join("")}</ul>` : open ? later("不变因子") : before("不变因子")
       }`;
-      edCard.innerHTML = `<h4>初等因子（${state.field === "C" ? "复数域" : "实数域"}）</h4>${
-        !givenInv || shown ? `<p>${tex(eds.join(",\\ "))}</p><p class="ch7l-muted">共 ${eds.length} 个。</p>` : open ? later("初等因子") : waitNote("初等因子")
+      edCard.innerHTML = `<h4>${divisorCopy(`初等因子（${state.field === "C" ? "复数域" : "实数域"}）`, `Elementary divisors over ${state.field === "C" ? "ℂ" : "ℝ"}`)}</h4>${
+        !givenInv || shown ? `<p>${tex(eds.join(",\\ "))}</p><p class="ch7l-muted">${divisorCopy(`共 ${eds.length} 个。`, `${eds.length} total.`)}</p>` : open ? later("初等因子") : before("初等因子")
       }`;
       ui.bars[1].querySelectorAll("button").forEach((b) => (b.disabled = !open));
     }
@@ -1386,8 +1394,8 @@
       K.chips(
         views,
         [
-          ["inv", "按不变因子排"],
-          ["ed", "拆成初等因子"],
+          ["inv", divisorCopy("按不变因子排", "Group by invariant factor")],
+          ["ed", divisorCopy("拆成初等因子", "Show elementary divisors")],
         ],
         (v) => {
           setView(v);
@@ -1398,8 +1406,8 @@
       K.chips(
         fields,
         [
-          ["R", "实数域"],
-          ["C", "复数域"],
+          ["R", divisorCopy("实数域", "Real numbers")],
+          ["C", divisorCopy("复数域", "Complex numbers")],
         ],
         (f) => {
           setField(f);
@@ -1420,7 +1428,7 @@
       anim = { from: new Map(), t: 1, raf: 0 };
       split = { s: 0, target: 0, raf: 0, timer: 0, note: null };
       viewChips();
-      flow = gate(ui.gateHost, ui.result, { ...DIVISOR_PRESETS[key].predict, actHint: "记下了你的猜测。切换排法或数域，结论随后出现。", onReveal: () => redraw() });
+      flow = gate(ui.gateHost, ui.result, { ...DIVISOR_PRESETS[key].predict, actHint: divisorCopy("记下了你的猜测。切换排法或数域，结论随后出现。", "Prediction recorded. Change the grouping or field to reveal the result."), onReveal: () => redraw() });
       redraw();
     }
 
@@ -1442,62 +1450,63 @@
   /* ================= §6 若尔当标准形的理论推导 ================= */
 
   /* Integer matrices with the single eigenvalue 2 (built as XJX⁻¹ with |X|=1). */
+  const towerCopy = (zh, en) => window.LAI18n?.english ? en : zh;
   const TOWER_PRESETS = {
     a: {
       label: tex("A_1"),
       A: [[3, -1, 1, -2], [1, 2, 0, -1], [0, 1, 1, 1], [0, 0, 0, 2]],
       predict: {
-        question: `${tex("|\\lambda E-A_1|=(\\lambda-2)^4")}，${tex("N=A_1-2E")} 的秩是 2。${tex("A_1")} 的若尔当形中有几个若尔当块？`,
+        question: towerCopy(`${tex("|\\lambda E-A_1|=(\\lambda-2)^4")}，${tex("N=A_1-2E")} 的秩是 2。${tex("A_1")} 的若尔当形中有几个若尔当块？`, `Suppose ${tex("|\\lambda E-A_1|=(\\lambda-2)^4")} and ${tex("N=A_1-2E")} has rank 2. How many Jordan blocks does ${tex("A_1")} have?`),
         options: [
-          { text: "2 个", correct: true },
-          { text: "1 个", why: "块数等于 dim ker N=4−rank N=2。" },
-          { text: "3 个", why: "三个块时 ker N 是 3 维的，rank N=1。" },
-          { text: "4 个", why: "四个一阶块意味着 N=0，A₁=2E。" },
+          { text: towerCopy("2 个", "2"), correct: true },
+          { text: towerCopy("1 个", "1"), why: towerCopy("块数等于 dim ker N=4−rank N=2。", "There are dim ker N = 4 − rank N = 2 blocks.") },
+          { text: towerCopy("3 个", "3"), why: towerCopy("三个块时 ker N 是 3 维的，rank N=1。", "Three blocks would give a 3-dimensional kernel and rank N = 1.") },
+          { text: towerCopy("4 个", "4"), why: towerCopy("四个一阶块意味着 N=0，A₁=2E。", "Four blocks of size 1 would give N = 0 and A₁ = 2E.") },
         ],
-        conclusion: `每个若尔当块恰好贡献 ${tex(String.raw`\ker N`)} 的一个方向（链的最后一个向量），所以块数是 ${tex(String.raw`\nu_1=\dim\ker N=2`)}。继续往上：${tex(String.raw`\nu_2=3`)}、${tex(String.raw`\nu_3=4`)}，每层新增 ${tex(String.raw`b_k=\nu_k-\nu_{k-1}`)} 个点：${tex("b_1=2")}，${tex("b_2=1")}，${tex("b_3=1")}。阶数不小于 ${tex("k")} 的块有 ${tex("b_k")} 个，于是块的阶数是 3 和 1，初等因子是 ${tex(String.raw`(\lambda-2)^3,\ \lambda-2`)}。`,
+        conclusion: towerCopy(`每个若尔当块恰好贡献 ${tex(String.raw`\ker N`)} 的一个方向（链的最后一个向量），所以块数是 ${tex(String.raw`\nu_1=\dim\ker N=2`)}。继续往上：${tex(String.raw`\nu_2=3`)}、${tex(String.raw`\nu_3=4`)}，每层新增 ${tex(String.raw`b_k=\nu_k-\nu_{k-1}`)} 个点：${tex("b_1=2")}，${tex("b_2=1")}，${tex("b_3=1")}。阶数不小于 ${tex("k")} 的块有 ${tex("b_k")} 个，于是块的阶数是 3 和 1，初等因子是 ${tex(String.raw`(\lambda-2)^3,\ \lambda-2`)}。`, `Each Jordan block contributes its final chain vector to a basis of ${tex(String.raw`\ker N`)}. Thus the block count is ${tex(String.raw`\nu_1=\dim\ker N=2`)}. Higher layers give ${tex(String.raw`\nu_2=3`)} and ${tex(String.raw`\nu_3=4`)}. Their increments ${tex(String.raw`b_k=\nu_k-\nu_{k-1}`)} are ${tex("b_1=2")}, ${tex("b_2=1")}, and ${tex("b_3=1")}. Since ${tex("b_k")} counts blocks of size at least ${tex("k")}, the sizes are 3 and 1. The elementary divisors are ${tex(String.raw`(\lambda-2)^3,\ \lambda-2`)}.`),
       },
     },
     b: {
       label: tex("A_2"),
       A: [[4, -3, 4, -6], [2, 0, 2, -4], [2, -3, 6, -6], [1, -2, 3, -2]],
       predict: {
-        question: `${tex("|\\lambda E-A_2|=(\\lambda-2)^4")}，${tex("N=A_2-2E")} 的秩是 2，且 ${tex("N^2=0")}：任何向量被 ${tex("N")} 作用两次就变成 0。若尔当块的阶数是多少？`,
+        question: towerCopy(`${tex("|\\lambda E-A_2|=(\\lambda-2)^4")}，${tex("N=A_2-2E")} 的秩是 2，且 ${tex("N^2=0")}：任何向量被 ${tex("N")} 作用两次就变成 0。若尔当块的阶数是多少？`, `Suppose ${tex("|\\lambda E-A_2|=(\\lambda-2)^4")}, ${tex("N=A_2-2E")} has rank 2, and ${tex("N^2=0")}. Applying N twice sends every vector to zero. What are the Jordan block sizes?`),
         options: [
           { text: "2, 2", correct: true },
-          { text: "3, 1", why: "有 3 阶块时 N²≠0：链 ε₁→ε₂→ε₃ 上 N²ε₁=ε₃。" },
-          { text: "2, 1, 1", why: "三个块意味着 dim ker N=3，即 rank N=1。" },
-          { text: "4", why: "一个 4 阶块时 rank N=3。" },
+          { text: "3, 1", why: towerCopy("有 3 阶块时 N²≠0：链 ε₁→ε₂→ε₃ 上 N²ε₁=ε₃。", "A block of size 3 would give N² ≠ 0: in its chain ε₁ → ε₂ → ε₃, we have N²ε₁ = ε₃.") },
+          { text: "2, 1, 1", why: towerCopy("三个块意味着 dim ker N=3，即 rank N=1。", "Three blocks would give dim ker N = 3 and hence rank N = 1.") },
+          { text: "4", why: towerCopy("一个 4 阶块时 rank N=3。", "A single block of size 4 would give rank N = 3.") },
         ],
-        conclusion: `${tex(String.raw`\nu_1=2`)}，${tex(String.raw`\nu_2=4`)}：两条链，到第二层就用完了全部 4 个维度，${tex("b_1=b_2=2")}，没有第三层。两个块都是 2 阶，初等因子是 ${tex(String.raw`(\lambda-2)^2,\ (\lambda-2)^2`)}。与 ${tex("A_1")} 比较：${tex(String.raw`\operatorname{rank}N`)} 都是 2，块数相同，块的大小由更高层的 ${tex(String.raw`\nu_k`)} 决定。`,
+        conclusion: towerCopy(`${tex(String.raw`\nu_1=2`)}，${tex(String.raw`\nu_2=4`)}：两条链，到第二层就用完了全部 4 个维度，${tex("b_1=b_2=2")}，没有第三层。两个块都是 2 阶，初等因子是 ${tex(String.raw`(\lambda-2)^2,\ (\lambda-2)^2`)}。与 ${tex("A_1")} 比较：${tex(String.raw`\operatorname{rank}N`)} 都是 2，块数相同，块的大小由更高层的 ${tex(String.raw`\nu_k`)} 决定。`, `Here ${tex(String.raw`\nu_1=2`)} and ${tex(String.raw`\nu_2=4`)}. The two chains fill all four dimensions by the second layer, with ${tex("b_1=b_2=2")}. Both blocks have size 2, giving elementary divisors ${tex(String.raw`(\lambda-2)^2,\ (\lambda-2)^2`)}. Compare ${tex("A_1")}: both shifted matrices have rank 2 and the same block count, but the higher kernel dimensions ${tex(String.raw`\nu_k`)} distinguish the sizes.`),
       },
     },
     c: {
       label: tex("A_3"),
       A: [[3, -1, 1, -2], [2, 0, 2, -4], [1, -1, 3, -2], [0, 0, 0, 2]],
       predict: {
-        question: `${tex("|\\lambda E-A_3|=(\\lambda-2)^4")}，${tex("N=A_3-2E")} 的秩是 1。下列哪一个结论一定成立？`,
+        question: towerCopy(`${tex("|\\lambda E-A_3|=(\\lambda-2)^4")}，${tex("N=A_3-2E")} 的秩是 1。下列哪一个结论一定成立？`, `Suppose ${tex("|\\lambda E-A_3|=(\\lambda-2)^4")} and ${tex("N=A_3-2E")} has rank 1. Which conclusion must hold?`),
         options: [
-          { text: "有 3 个若尔当块，其中一个是 2 阶", correct: true },
-          { text: `${tex("A_3")} 可以对角化`, why: "可对角化要求 N=0，这里 rank N=1。" },
-          { text: "有 2 个 2 阶块", why: "两个块时 dim ker N=2，rank N 应为 2。" },
-          { text: "有 1 个 4 阶块", why: "一个 4 阶块时 rank N=3。" },
+          { text: towerCopy("有 3 个若尔当块，其中一个是 2 阶", "Three Jordan blocks, including one of size 2"), correct: true },
+          { text: towerCopy(`${tex("A_3")} 可以对角化`, `${tex("A_3")} is diagonalizable`), why: towerCopy("可对角化要求 N=0，这里 rank N=1。", "With this single eigenvalue, diagonalizability requires N = 0; here rank N = 1.") },
+          { text: towerCopy("有 2 个 2 阶块", "Two blocks of size 2"), why: towerCopy("两个块时 dim ker N=2，rank N 应为 2。", "Two blocks would give dim ker N = 2 and rank N = 2.") },
+          { text: towerCopy("有 1 个 4 阶块", "One block of size 4"), why: towerCopy("一个 4 阶块时 rank N=3。", "A single block of size 4 would give rank N = 3.") },
         ],
-        conclusion: `${tex(String.raw`\nu_1=3`)}：三条链。四个维度分给三条链，只能是 ${tex("2+1+1")}，${tex(String.raw`\nu_2=4`)}。若尔当形是 ${tex(String.raw`\operatorname{diag}(J(2,2),J(2,1),J(2,1))`)}，初等因子是 ${tex(String.raw`(\lambda-2)^2,\ \lambda-2,\ \lambda-2`)}。`,
+        conclusion: towerCopy(`${tex(String.raw`\nu_1=3`)}：三条链。四个维度分给三条链，只能是 ${tex("2+1+1")}，${tex(String.raw`\nu_2=4`)}。若尔当形是 ${tex(String.raw`\operatorname{diag}(J(2,2),J(2,1),J(2,1))`)}，初等因子是 ${tex(String.raw`(\lambda-2)^2,\ \lambda-2,\ \lambda-2`)}。`, `${tex(String.raw`\nu_1=3`)} gives three chains. Their positive lengths sum to four, so the sizes are ${tex("2+1+1")} and ${tex(String.raw`\nu_2=4`)}. The form is ${tex(String.raw`\operatorname{diag}(J(2,2),J(2,1),J(2,1))`)}, with elementary divisors ${tex(String.raw`(\lambda-2)^2,\ \lambda-2,\ \lambda-2`)}.`),
       },
     },
   };
 
   function towerLab(root) {
     const ui = skeleton(root, {
-      title: "核空间一层一层长高",
-      task: `${tex("N=A-2E")}。${tex(String.raw`\ker N\subseteq\ker N^2\subseteq\cdots`)} 一层层长大，第 ${tex("k")} 层新增的维数 ${tex("b_k")} 等于阶数不小于 ${tex("k")} 的若尔当块的个数。逐层往上，看链怎样搭成塔。`,
+      title: towerCopy("核空间一层一层长高", "Build the kernel one layer at a time"),
+      task: towerCopy(`${tex("N=A-2E")}。${tex(String.raw`\ker N\subseteq\ker N^2\subseteq\cdots`)} 一层层长大，第 ${tex("k")} 层新增的维数 ${tex("b_k")} 等于阶数不小于 ${tex("k")} 的若尔当块的个数。逐层往上，看链怎样搭成塔。`, `Let ${tex("N=A-2E")}. In the sequence ${tex(String.raw`\ker N\subseteq\ker N^2\subseteq\cdots`)}, the dimension gained at layer ${tex("k")} is ${tex("b_k")}, the number of Jordan blocks of size at least ${tex("k")}. Step through the layers to build the chain tower.`),
     });
     const [matCard, tableCard] = ui.cards;
     // k = the kernel layer reached so far; 0 = nothing climbed yet (only the zero vector)
     const state = { key: "a", k: 0 };
     let flow = null;
     ui.gateHost.addEventListener("click", () => redraw());
-    const plane = K.plane2d(ui.stage, { extent: 3, hint: "", label: "若尔当链组成的塔与核空间的维数" });
+    const plane = K.plane2d(ui.stage, { extent: 3, hint: "", label: towerCopy("若尔当链组成的塔与核空间的维数", "Jordan chain tower and kernel dimensions") });
     const controls = el("div", "ch7l-actions ch8l-under");
     ui.stage.append(controls);
 
@@ -1548,7 +1557,7 @@
           ctx.stroke();
           ctx.restore();
           write(20, yTop + 14, "ker N", "faint", { size: 12, weight: 700 });
-          write(towerW / 2 + 6, yTop - 28, "先在上方猜一猜，再一层层往上搭", "faint", { align: "center", size: 13 });
+          write(towerW / 2 + 6, yTop - 28, towerCopy("先在上方猜一猜，再一层层往上搭", "Predict first, then build the layers"), "faint", { align: "center", size: 13 });
           return;
         }
         const dx = Math.min(86, (towerW - 70) / Math.max(chains.length, 2));
@@ -1575,7 +1584,7 @@
           ctx.restore();
           write(20, yTop + 14, `ker N${j > 1 ? "²³⁴"[j - 2] : ""}`, on ? "subspace" : "faint", { size: 12, weight: 700 });
         }
-        if (k === 0) write(towerW / 2 + 6, baseY - 0.5 * gapY - 28, "按“往上一层”，求出 ker N", "faint", { align: "center", size: 13 });
+        if (k === 0) write(towerW / 2 + 6, baseY - 0.5 * gapY - 28, towerCopy("按“往上一层”，求出 ker N", "Choose Next layer to find ker N"), "faint", { align: "center", size: 13 });
         /* chains: level 1 at the bottom is the eigenvector; the generator sits on top */
         chains.forEach((len, c) => {
           const x = x0 + c * dx;
@@ -1651,13 +1660,13 @@
         }
       });
 
-      matCard.innerHTML = `<h4>矩阵</h4><div>${texD(`A=${numMatrix(A)}`)}</div><p>${tex("|\\lambda E-A|=(\\lambda-2)^4")}，${tex("N=A-2E")}</p>`;
+      matCard.innerHTML = `<h4>${towerCopy("矩阵", "Matrix")}</h4><div>${texD(`A=${numMatrix(A)}`)}</div><p>${tex("|\\lambda E-A|=(\\lambda-2)^4")}${towerCopy("，", ", ")}${tex("N=A-2E")}</p>`;
       if (!open) {
         controls.innerHTML = "";
-        tableCard.innerHTML = `<h4>逐层计数</h4>${waitNote("核空间的维数")}`;
+        tableCard.innerHTML = `<h4>${towerCopy("逐层计数", "Layer counts")}</h4>${towerCopy(waitNote("核空间的维数"), `<p class="ch7l-muted">Make a prediction to reveal the kernel dimensions.</p>`)}`;
         return;
       }
-      controls.innerHTML = `<button type="button" class="ch7l-btn" data-down${k <= 0 ? " disabled" : ""}>往下一层</button><button type="button" class="ch7l-btn is-primary" data-up${k >= top ? " disabled" : ""}>往上一层</button><span class="ch7l-muted">${k ? `当前：${tex(`\\ker N${k > 1 ? `^${k}` : ""}`)}，维数 ${nu[k]}` : "当前：只有零向量"}</span>`;
+      controls.innerHTML = `<button type="button" class="ch7l-btn" data-down${k <= 0 ? " disabled" : ""}>${towerCopy("往下一层", "Previous layer")}</button><button type="button" class="ch7l-btn is-primary" data-up${k >= top ? " disabled" : ""}>${towerCopy("往上一层", "Next layer")}</button><span class="ch7l-muted">${k ? towerCopy(`当前：${tex(`\\ker N${k > 1 ? `^${k}` : ""}`)}，维数 ${nu[k]}`, `Current: ${tex(`\\ker N${k > 1 ? `^${k}` : ""}`)}, dimension ${nu[k]}`) : towerCopy("当前：只有零向量", "Current layer: zero vector only")}</span>`;
       // the conclusion (all block sizes) opens only once the tower reaches the top layer
       controls.querySelector("[data-up]").addEventListener("click", () => {
         state.k = Math.min(top, k + 1);
@@ -1671,16 +1680,16 @@
       const rows = [];
       for (let j = 1; j <= k; j += 1)
         rows.push(`<tr><td>${j}</td><td>${n - nu[j]}</td><td>${nu[j]}</td><td>${b[j]}</td></tr>`);
-      let html = `<h4>逐层计数</h4>${
+      let html = `<h4>${towerCopy("逐层计数", "Layer counts")}</h4>${
         k ? `<table class="ch7l-table"><thead><tr><th>${tex("j")}</th><th>${tex(String.raw`\operatorname{rank}N^j`)}</th><th>${tex(String.raw`\nu_j`)}</th><th>${tex(String.raw`b_j=\nu_j-\nu_{j-1}`)}</th></tr></thead><tbody>${rows.join("")}</tbody></table>` : ""
       }`;
       if (k >= top) {
         const sizes = chains.slice();
         const blocks = sizes.map((s) => `J(2,${s})`).join(",\\ ");
         const ed = sizes.map((s) => (s > 1 ? `(\\lambda-2)^{${s}}` : "\\lambda-2")).join(",\\ ");
-        html += `<p class="ch7l-ok">${tex(String.raw`\nu`)} 已经等于 ${n}，塔搭完了。</p><p>${tex(`J=\\operatorname{diag}(${blocks})`)}</p><p>初等因子 ${tex(ed)}</p>`;
+        html += `<p class="ch7l-ok">${towerCopy(`${tex(String.raw`\nu`)} 已经等于 ${n}，塔搭完了。`, `The kernel dimension has reached ${n}. The tower is complete.`)}</p><p>${tex(`J=\\operatorname{diag}(${blocks})`)}</p><p>${towerCopy("初等因子", "Elementary divisors:")} ${tex(ed)}</p>`;
       } else {
-        html += `<p class="ch7l-muted">${k ? "继续往上一层。" : "从零向量出发，按“往上一层”。"}</p>`;
+        html += `<p class="ch7l-muted">${k ? towerCopy("继续往上一层。", "Continue to the next layer.") : towerCopy("从零向量出发，按“往上一层”。", "Start with the zero vector and select Next layer.")}</p>`;
       }
       tableCard.innerHTML = html;
     }
@@ -1691,18 +1700,19 @@
       (key) => {
         state.key = key;
         state.k = 0;
-        flow = gate(ui.gateHost, ui.result, { ...TOWER_PRESETS[key].predict, actHint: "记下了你的猜测。逐层往上数一数，结论随后出现。" });
+        flow = gate(ui.gateHost, ui.result, { ...TOWER_PRESETS[key].predict, actHint: towerCopy("记下了你的猜测。逐层往上数一数，结论随后出现。", "Prediction recorded. Climb to the top layer to reveal the result.") });
         redraw();
       },
       state.key,
     );
-    flow = gate(ui.gateHost, ui.result, { ...TOWER_PRESETS[state.key].predict, actHint: "记下了你的猜测。逐层往上数一数，结论随后出现。" });
+    flow = gate(ui.gateHost, ui.result, { ...TOWER_PRESETS[state.key].predict, actHint: towerCopy("记下了你的猜测。逐层往上数一数，结论随后出现。", "Prediction recorded. Climb to the top layer to reveal the result.") });
     redraw();
     return () => plane.destroy();
   }
 
   /* ================= §7 矩阵的有理标准形 ================= */
 
+  const rcCopy = (zh, en) => window.LAI18n?.english ? en : zh;
   const COMPANION_PRESETS = {
     p1: { label: String.raw`\lambda^3-2\lambda+1`, a: [1, -2, 0] },
     p2: { label: String.raw`(\lambda-1)^2(\lambda+1)`, a: [1, -1, -1] },
@@ -1727,40 +1737,40 @@
   }
 
   const COMPANION_PREDICT = {
-    question: `${tex("d(\\lambda)=\\lambda^3+a_2\\lambda^2+a_1\\lambda+a_0")}，${tex("C")} 是它的伴随矩阵：${tex("C")} 把 ${tex("e_1")} 送到 ${tex("e_2")}，${tex("e_2")} 送到 ${tex("e_3")}，${tex("e_3")} 送到 ${tex("-a_0e_1-a_1e_2-a_2e_3")}。${tex("C")} 的最小多项式是什么？`,
+    question: rcCopy(`${tex("d(\\lambda)=\\lambda^3+a_2\\lambda^2+a_1\\lambda+a_0")}，${tex("C")} 是它的伴随矩阵：${tex("C")} 把 ${tex("e_1")} 送到 ${tex("e_2")}，${tex("e_2")} 送到 ${tex("e_3")}，${tex("e_3")} 送到 ${tex("-a_0e_1-a_1e_2-a_2e_3")}。${tex("C")} 的最小多项式是什么？`, `Let ${tex("C")} be the companion matrix of ${tex("d(\\lambda)=\\lambda^3+a_2\\lambda^2+a_1\\lambda+a_0")}. It sends ${tex("e_1")} to ${tex("e_2")}, ${tex("e_2")} to ${tex("e_3")}, and ${tex("e_3")} to ${tex("-a_0e_1-a_1e_2-a_2e_3")}. What is the minimal polynomial of ${tex("C")}?`),
     options: [
-      { text: `就是 ${tex(String.raw`d(\lambda)`)}`, correct: true },
-      { text: `${tex(String.raw`d(\lambda)`)} 有重根时是它的真因式`, why: "e₁, Ce₁, C²e₁ 线性无关，次数小于 3 的多项式 g 都使 g(C)e₁≠0。" },
-      { text: `总是 ${tex(String.raw`\lambda^3`)}`, why: "C³=0 只在 a₀=a₁=a₂=0 时成立。" },
-      { text: `取决于 ${tex(String.raw`a_0,\ a_1,\ a_2`)} 的取值，没有统一答案`, why: "对任何系数，C 的最小多项式都是 d(λ)。" },
+      { text: rcCopy(`就是 ${tex(String.raw`d(\lambda)`)}`, `It is ${tex(String.raw`d(\lambda)`)}.`), correct: true },
+      { text: rcCopy(`${tex(String.raw`d(\lambda)`)} 有重根时是它的真因式`, `A proper divisor of ${tex(String.raw`d(\lambda)`)} when it has a repeated root.`), why: rcCopy("e₁, Ce₁, C²e₁ 线性无关，次数小于 3 的非零多项式 g 都使 g(C)e₁≠0。", "The vectors e₁, Ce₁, and C²e₁ are independent, so no nonzero polynomial of degree less than 3 annihilates e₁ under C.") },
+      { text: rcCopy(`总是 ${tex(String.raw`\lambda^3`)}`, `Always ${tex(String.raw`\lambda^3`)}.`), why: rcCopy("C³=0 只在 a₀=a₁=a₂=0 时成立。", "C³ = 0 only when a₀ = a₁ = a₂ = 0.") },
+      { text: rcCopy(`取决于 ${tex(String.raw`a_0,\ a_1,\ a_2`)} 的取值，没有统一答案`, `It depends on ${tex(String.raw`a_0,\ a_1,\ a_2`)}; there is no single answer.`), why: rcCopy("对任何系数，C 的最小多项式都是 d(λ)。", "For every choice of coefficients, the minimal polynomial is d(λ).") },
     ],
-    actHint: "记下了你的猜测。让 C 一步步作用在 e₁ 上，或拖动滑块，结论随后出现。",
-    conclusion: `${tex("C")} 把 ${tex("e_1")} 依次送到 ${tex("e_2")}、${tex("e_3")}，${tex("C^3e_1=Ce_3=-a_0e_1-a_1e_2-a_2e_3")}，所以 ${tex("d(C)e_1=0")}，进而 ${tex("d(C)=0")}。${tex(String.raw`e_1,\ Ce_1,\ C^2e_1`)} 线性无关，次数更低的多项式消不掉 ${tex("e_1")}，最小多项式就是 ${tex(String.raw`d(\lambda)`)}，${tex(String.raw`\lambda E-C`)} 的不变因子是 ${tex(String.raw`1,\ 1,\ d(\lambda)`)}。即使 ${tex(String.raw`d(\lambda)=(\lambda-1)^2(\lambda+1)`)} 有重根也是如此。`,
+    actHint: rcCopy("记下了你的猜测。让 C 一步步作用在 e₁ 上，或拖动滑块，结论随后出现。", "Prediction recorded. Apply C to e₁ step by step or move a coefficient slider."),
+    conclusion: rcCopy(`${tex("C")} 把 ${tex("e_1")} 依次送到 ${tex("e_2")}、${tex("e_3")}，${tex("C^3e_1=Ce_3=-a_0e_1-a_1e_2-a_2e_3")}，所以 ${tex("d(C)e_1=0")}，进而 ${tex("d(C)=0")}。${tex(String.raw`e_1,\ Ce_1,\ C^2e_1`)} 线性无关，次数更低的非零多项式消不掉 ${tex("e_1")}，最小多项式就是 ${tex(String.raw`d(\lambda)`)}，${tex(String.raw`\lambda E-C`)} 的不变因子是 ${tex(String.raw`1,\ 1,\ d(\lambda)`)}。即使 ${tex(String.raw`d(\lambda)=(\lambda-1)^2(\lambda+1)`)} 有重根也是如此。`, `Applying ${tex("C")} repeatedly to ${tex("e_1")} gives ${tex("e_2")}, then ${tex("e_3")}, then ${tex("C^3e_1=Ce_3=-a_0e_1-a_1e_2-a_2e_3")}. Thus ${tex("d(C)e_1=0")}. The polynomial d(C) commutes with C, so it kills the entire basis obtained by applying powers of C to e₁. Hence ${tex("d(C)=0")}. The vectors ${tex(String.raw`e_1,\ Ce_1,\ C^2e_1`)} are independent, so no nonzero polynomial of lower degree annihilates ${tex("e_1")} under C. The minimal polynomial is ${tex(String.raw`d(\lambda)`)}, and the invariant factors of ${tex(String.raw`\lambda E-C`)} are ${tex(String.raw`1,\ 1,\ d(\lambda)`)}. This holds even for a repeated-root polynomial such as ${tex(String.raw`d(\lambda)=(\lambda-1)^2(\lambda+1)`)}.`),
   };
 
   const ASSEMBLE_PREDICT = {
-    question: `三阶矩阵 ${tex("A")} 的不变因子是 ${tex("1,\\ \\lambda-1,\\ (\\lambda-1)(\\lambda+2)")}。它的有理标准形由哪些伴随块组成？`,
+    question: rcCopy(`三阶矩阵 ${tex("A")} 的不变因子是 ${tex("1,\\ \\lambda-1,\\ (\\lambda-1)(\\lambda+2)")}。它的有理标准形由哪些伴随块组成？`, `A 3 × 3 matrix ${tex("A")} has invariant factors ${tex("1,\\ \\lambda-1,\\ (\\lambda-1)(\\lambda+2)")}. Which companion blocks make up its rational canonical form?`),
     options: [
-      { text: `${tex(String.raw`C(\lambda-1)`)} 和 ${tex(String.raw`C((\lambda-1)(\lambda+2))`)}：一个 1 阶块、一个 2 阶块`, correct: true },
-      { text: `${tex("C(1)")}、${tex(String.raw`C(\lambda-1)`)}、${tex(String.raw`C((\lambda-1)(\lambda+2))`)} 三块`, why: "d₁=1 是 0 次多项式，它的伴随块是 0 阶，不占位置。" },
-      { text: `一个 3 阶块 ${tex(String.raw`C((\lambda-1)^2(\lambda+2))`)}`, why: "那是不变因子为 1, 1, (λ−1)²(λ+2) 的情形；这里 d₂=λ−1 不是 1。" },
-      { text: `三个 1 阶块 ${tex(String.raw`C(\lambda-1)`)}、${tex(String.raw`C(\lambda-1)`)}、${tex(String.raw`C(\lambda+2)`)}`, why: "diag(1,1,−2) 与 A 相似，但它是按初等因子排的若尔当形；有理标准形是每个非常数的不变因子一块。" },
+      { text: rcCopy(`${tex(String.raw`C(\lambda-1)`)} 和 ${tex(String.raw`C((\lambda-1)(\lambda+2))`)}：一个 1 阶块、一个 2 阶块`, `${tex(String.raw`C(\lambda-1)`)} and ${tex(String.raw`C((\lambda-1)(\lambda+2))`)}: one 1 × 1 block and one 2 × 2 block.`), correct: true },
+      { text: rcCopy(`${tex("C(1)")}、${tex(String.raw`C(\lambda-1)`)}、${tex(String.raw`C((\lambda-1)(\lambda+2))`)} 三块`, `Three blocks: ${tex("C(1)")}, ${tex(String.raw`C(\lambda-1)`)}, and ${tex(String.raw`C((\lambda-1)(\lambda+2))`)}.`), why: rcCopy("d₁=1 是 0 次多项式，它的伴随块是 0 阶，不占位置。", "The unit invariant factor d₁ = 1 has degree zero, so it contributes no block.") },
+      { text: rcCopy(`一个 3 阶块 ${tex(String.raw`C((\lambda-1)^2(\lambda+2))`)}`, `One 3 × 3 block: ${tex(String.raw`C((\lambda-1)^2(\lambda+2))`)}.`), why: rcCopy("那是不变因子为 1, 1, (λ−1)²(λ+2) 的情形；这里 d₂=λ−1 不是 1。", "That would give invariant factors 1, 1, and (λ−1)²(λ+2), but here d₂ = λ−1.") },
+      { text: rcCopy(`三个 1 阶块 ${tex(String.raw`C(\lambda-1)`)}、${tex(String.raw`C(\lambda-1)`)}、${tex(String.raw`C(\lambda+2)`)}`, `Three 1 × 1 blocks: ${tex(String.raw`C(\lambda-1)`)}, ${tex(String.raw`C(\lambda-1)`)}, and ${tex(String.raw`C(\lambda+2)`)}.`), why: rcCopy("diag(1,1,−2) 与 A 相似，但它是按初等因子排的若尔当形；有理标准形是每个非常数的不变因子一块。", "The diagonal matrix diag(1,1,−2) is similar to A, but it is a Jordan form. Rational canonical form uses one block per nonconstant invariant factor.") },
     ],
-    actHint: "记下了你的猜测。按“放入下一块”逐个放入伴随块，结论随后出现。",
-    conclusion: `每个次数至少为 1 的不变因子 ${tex("d_k")} 给出一个伴随块 ${tex("C(d_k)")}，按整除顺序沿对角线排列：${tex(String.raw`\operatorname{diag}(C(\lambda-1),C(\lambda^2+\lambda-2))`)}。${tex("d_1=1")} 不占位置；块的阶数之和 ${tex("1+2=3")} 等于各 ${tex("d_k")} 的次数之和，也等于 ${tex("A")} 的阶数。`,
+    actHint: rcCopy("记下了你的猜测。按“放入下一块”逐个放入伴随块，结论随后出现。", "Prediction recorded. Select Next factor to assemble the blocks."),
+    conclusion: rcCopy(`每个次数至少为 1 的不变因子 ${tex("d_k")} 给出一个伴随块 ${tex("C(d_k)")}，按整除顺序沿对角线排列：${tex(String.raw`\operatorname{diag}(C(\lambda-1),C(\lambda^2+\lambda-2))`)}。${tex("d_1=1")} 不占位置；块的阶数之和 ${tex("1+2=3")} 等于各 ${tex("d_k")} 的次数之和，也等于 ${tex("A")} 的阶数。`, `Each nonconstant invariant factor ${tex("d_k")} gives a companion block ${tex("C(d_k)")}. Put the blocks along the diagonal in divisibility order: ${tex(String.raw`\operatorname{diag}(C(\lambda-1),C(\lambda^2+\lambda-2))`)}. The unit factor ${tex("d_1=1")} gives no block. The block sizes sum to ${tex("1+2=3")}, the sum of the degrees of the ${tex("d_k")} and the size of ${tex("A")}.`),
   };
 
   function companionLab(root) {
     const ui = skeleton(root, {
-      title: "伴随矩阵：平移加反馈",
-      task: `${tex(String.raw`d(\lambda)=\lambda^3+a_2\lambda^2+a_1\lambda+a_0`)} 的伴随矩阵 ${tex("C")} 把 ${tex("e_1")} 送到 ${tex("e_2")}，${tex("e_2")} 送到 ${tex("e_3")}，再把 ${tex("e_3")} 按系数 ${tex(String.raw`-a_0,\ -a_1,\ -a_2`)} 送回来。让 ${tex("C")} 一步步作用在 ${tex("e_1")} 上，或用滑块改变系数；第二个模式把几个伴随块拼成有理标准形。`,
+      title: rcCopy("伴随矩阵：平移加反馈", "A companion matrix shifts and feeds back"),
+      task: rcCopy(`${tex(String.raw`d(\lambda)=\lambda^3+a_2\lambda^2+a_1\lambda+a_0`)} 的伴随矩阵 ${tex("C")} 把 ${tex("e_1")} 送到 ${tex("e_2")}，${tex("e_2")} 送到 ${tex("e_3")}，再把 ${tex("e_3")} 按系数 ${tex(String.raw`-a_0,\ -a_1,\ -a_2`)} 送回来。让 ${tex("C")} 一步步作用在 ${tex("e_1")} 上，或用滑块改变系数；第二个模式把几个伴随块拼成有理标准形。`, `Let ${tex("C")} be the companion matrix of ${tex(String.raw`d(\lambda)=\lambda^3+a_2\lambda^2+a_1\lambda+a_0`)}. It sends ${tex("e_1")} to ${tex("e_2")} and ${tex("e_2")} to ${tex("e_3")}. Its final column contains the negated coefficients ${tex("e_3")}. Apply ${tex(String.raw`-a_0,\ -a_1,\ -a_2`)} to ${tex("C")} step by step or use the sliders to change the coefficients. Switch modes to assemble the rational canonical form.`),
       toolbars: 2,
     });
     const [ctrlCard, readCard] = ui.cards;
     const state = { mode: "companion", a: COMPANION_PRESETS.p1.a.slice(), k: 0, placed: 0, flash: 0 };
     let flow = null;
     ui.gateHost.addEventListener("click", () => redraw());
-    const plane = K.plane2d(ui.stage, { extent: 3, hint: "", label: "伴随矩阵作用在 e₁, e₂, e₃ 上" });
+    const plane = K.plane2d(ui.stage, { extent: 3, hint: "", label: rcCopy("伴随矩阵作用在 e₁, e₂, e₃ 上", "A companion matrix acting on e₁, e₂, and e₃") });
 
     const companion = () => [
       [0, 0, -state.a[0]],
@@ -1791,12 +1801,12 @@
 
     function buildControls() {
       if (state.mode === "companion") {
-        ctrlCard.innerHTML = `<h4>${tex(String.raw`d(\lambda)`)} 的系数</h4>${["a₀", "a₁", "a₂"]
+        ctrlCard.innerHTML = `<h4>${rcCopy(`${tex(String.raw`d(\lambda)`)} 的系数`, `Coefficients of ${tex(String.raw`d(\lambda)`)}`)}</h4>${["a₀", "a₁", "a₂"]
           .map(
             (name, i) =>
               `<label class="ch8l-range"><span>${tex(`a_${i}`)}</span><input type="range" min="-3" max="3" step="1" value="${state.a[i]}" data-a="${i}" aria-label="${name}" /><b data-av="${i}">${minus(state.a[i])}</b></label>`,
           )
-          .join("")}<p data-dpoly></p><div class="ch7l-actions"><button type="button" class="ch7l-btn is-primary" data-step>${tex("C")} 作用一次</button><button type="button" class="ch7l-btn" data-back>回到 ${tex("e_1")}</button></div>`;
+          .join("")}<p data-dpoly></p><div class="ch7l-actions"><button type="button" class="ch7l-btn is-primary" data-step>${rcCopy(`${tex("C")} 作用一次`, `Apply ${tex("C")}`)}</button><button type="button" class="ch7l-btn" data-back>${rcCopy(`回到 ${tex("e_1")}`, `Back to ${tex("e_1")}`)}</button></div>`;
         sliders().forEach((sl) =>
           sl.addEventListener("input", () => {
             state.a[Number(sl.dataset.a)] = Number(sl.value);
@@ -1816,7 +1826,7 @@
           redraw();
         });
       } else {
-        ctrlCard.innerHTML = `<h4>不变因子</h4><p>${tex("1,\\ \\lambda-1,\\ (\\lambda-1)(\\lambda+2)")}</p><div class="ch7l-actions"><button type="button" class="ch7l-btn is-primary" data-place>放入下一块</button><button type="button" class="ch7l-btn" data-clear>清空</button></div>`;
+        ctrlCard.innerHTML = `<h4>${rcCopy("不变因子", "Invariant factors")}</h4><p>${tex("1,\\ \\lambda-1,\\ (\\lambda-1)(\\lambda+2)")}</p><div class="ch7l-actions"><button type="button" class="ch7l-btn is-primary" data-place>${rcCopy("放入下一块", "Next factor")}</button><button type="button" class="ch7l-btn" data-clear>${rcCopy("清空", "Clear")}</button></div>`;
         ctrlCard.querySelector("[data-place]").addEventListener("click", () => {
           if (state.placed >= 3) return;
           state.placed += 1;
@@ -1960,13 +1970,13 @@
         .map(({ c, v }, i) => `${c < 0 ? "−" : i ? "+" : ""}${Math.abs(c) === 1 ? "" : Math.abs(c)}${v}`)
         .join("") || "0";
       const captions = [
-        "从 e₁ 出发：按“C 作用一次”",
+        rcCopy("从 e₁ 出发：按“C 作用一次”", "Start at e₁: select Apply C"),
         "Ce₁=e₂",
         "C²e₁=Ce₂=e₃",
         `C³e₁=Ce₃=−a₀e₁−a₁e₂−a₂e₃=${combo}`,
       ];
       write(w / 2, h - 38, captions[k], k === 3 ? "image" : "drag", { size: narrow ? 12 : 14, weight: 700 });
-      write(w / 2, h - 16, `Ce₁=e₂，Ce₂=e₃，Ce₃=${combo}`, "muted", { size: narrow ? 11 : 12.5, weight: 600 });
+      write(w / 2, h - 16, `Ce₁=e₂, Ce₂=e₃, Ce₃=${combo}`, "muted", { size: narrow ? 11 : 12.5, weight: 600 });
     }
 
     function drawAssemble(d) {
@@ -2064,10 +2074,10 @@
         ctx.restore();
       });
       const captions = [
-        "每个不变因子给出一个伴随块，按“放入下一块”",
-        "d₁=1 是 0 次多项式：伴随块是 0 阶，不占位置",
-        "d₂=λ−1 → C(λ−1)=(1)，放在左上角",
-        "d₃=λ²+λ−2 → C(λ²+λ−2)，接着沿对角线放",
+        rcCopy("每个非常数不变因子给出一个伴随块，按“放入下一块”", "Select Next factor to build the form"),
+        rcCopy("d₁=1 是 0 次多项式：伴随块是 0 阶，不占位置", "d₁ = 1: no block"),
+        rcCopy("d₂=λ−1 → C(λ−1)=(1)，放在左上角", "Place C(λ−1) = (1) first"),
+        rcCopy("d₃=λ²+λ−2 → C(λ²+λ−2)，接着沿对角线放", "Place C(λ²+λ−2) next"),
       ];
       write(w / 2, h - 30, captions[n], n ? (n === 1 ? "muted" : ASSEMBLE.factors[n - 1].color) : "muted", { size: narrow ? 12 : 14 });
     }
@@ -2080,7 +2090,7 @@
       ctrlCard.querySelector("[data-dpoly]").innerHTML = tex(`d(\\lambda)=${ptex(dpoly())}`);
       ctrlCard.querySelector("[data-step]").disabled = state.k >= 3;
       if (!open) {
-        readCard.innerHTML = `<h4>伴随矩阵</h4>${waitNote(`${tex("C")}、最小多项式与不变因子`)}`;
+        readCard.innerHTML = `<h4>${rcCopy("伴随矩阵", "Companion matrix")}</h4>${rcCopy(waitNote(`${tex("C")}、最小多项式与不变因子`), `<p class="ch7l-muted">Make a prediction to see the matrix, then interact to reveal its minimal polynomial and invariant factors.</p>`)}`;
         return;
       }
       const C = K.mat(companion());
@@ -2089,25 +2099,25 @@
       const inv = P.invariantFactors(P.charMatrix(companion()));
       const shown = Boolean(flow?.revealed);
       const powers = ["e_1", "Ce_1=e_2", "C^2e_1=e_3", `C^3e_1=${["e_1", "e_2", "e_3"].map((v, i) => ({ c: -state.a[i], v })).filter(({ c }) => c).map(({ c, v }, i) => `${c < 0 ? "-" : i ? "+" : ""}${Math.abs(c) === 1 ? "" : Math.abs(c)}${v}`).join("") || "0"}`];
-      readCard.innerHTML = `<h4>伴随矩阵</h4><div>${texD(`C=${numMatrix(C)}`)}</div>
+      readCard.innerHTML = `<h4>${rcCopy("伴随矩阵", "Companion matrix")}</h4><div>${texD(`C=${numMatrix(C)}`)}</div>
         <p>${tex(powers.slice(0, state.k + 1).join(",\\ "))}</p>
         <ul class="ch8l-list"><li>${tex(`|\\lambda E-C|=${pfac(P.det(P.charMatrix(companion())))}`)}</li>
-        ${shown ? `<li>最小多项式 ${tex(pfac(mp))}</li>
-        <li>不变因子 ${tex(inv.map(pfac).join(",\\ "))}</li>` : ""}</ul>
-        ${shown ? `<p class="ch7l-muted">${P.eq(mp, dpoly()) ? `最小多项式就是 ${tex(String.raw`d(\lambda)`)}。` : ""}${tex(String.raw`e_1,\ Ce_1,\ C^2e_1`)} 恰好是 ${tex(String.raw`e_1,\ e_2,\ e_3`)}。</p>` : `<p class="ch7l-muted">让 ${tex("C")} 作用到 ${tex("C^3e_1")}，或拖动滑块，最小多项式与不变因子随后出现。</p>`}`;
+        ${shown ? `<li>${rcCopy("最小多项式", "Minimal polynomial")} ${tex(pfac(mp))}</li>
+        <li>${rcCopy("不变因子", "Invariant factors")} ${tex(inv.map(pfac).join(",\\ "))}</li>` : ""}</ul>
+        ${shown ? `<p class="ch7l-muted">${P.eq(mp, dpoly()) ? rcCopy(`最小多项式就是 ${tex(String.raw`d(\lambda)`)}。`, `The minimal polynomial is ${tex(String.raw`d(\lambda)`)}. `) : ""}${tex(String.raw`e_1,\ Ce_1,\ C^2e_1`)} ${rcCopy("恰好是", " are exactly ")}${tex(String.raw`e_1,\ e_2,\ e_3`)}${rcCopy("。", ".")}</p>` : `<p class="ch7l-muted">${rcCopy(`让 ${tex("C")} 作用到 ${tex("C^3e_1")}，或拖动滑块，最小多项式与不变因子随后出现。`, `Apply ${tex("C")} until you reach ${tex("C^3e_1")}, or move a slider, to reveal the minimal polynomial and invariant factors.`)}</p>`}`;
     }
 
     function readAssemble(open) {
       ctrlCard.querySelector("[data-place]").disabled = state.placed >= 3;
       if (!open) {
-        readCard.innerHTML = `<h4>有理标准形</h4>${waitNote("伴随块")}`;
+        readCard.innerHTML = `<h4>${rcCopy("有理标准形", "Rational canonical form")}</h4>${rcCopy(waitNote("伴随块"), `<p class="ch7l-muted">Make a prediction before assembling the companion blocks.</p>`)}`;
         return;
       }
       const items = [];
-      if (state.placed >= 1) items.push(`<li>${tex("d_1=1")}：0 阶，跳过</li>`);
+      if (state.placed >= 1) items.push(`<li>${tex("d_1=1")}${rcCopy("：0 阶，跳过", ": degree zero, no block")}</li>`);
       if (state.placed >= 2) items.push(`<li>${tex(`C(\\lambda-1)=${numMatrix(K.mat(companionOf(ASSEMBLE.factors[1].poly)))}`)}</li>`);
       if (state.placed >= 3) items.push(`<li>${tex(`C(\\lambda^2+\\lambda-2)=${numMatrix(K.mat(companionOf(ASSEMBLE.factors[2].poly)))}`)}</li>`);
-      let html = `<h4>有理标准形</h4><ul class="ch8l-list">${items.join("") || `<li class="ch7l-muted">还没有放入伴随块。</li>`}</ul>`;
+      let html = `<h4>${rcCopy("有理标准形", "Rational canonical form")}</h4><ul class="ch8l-list">${items.join("") || `<li class="ch7l-muted">${rcCopy("还没有放入伴随块。", "No companion blocks placed yet.")}</li>`}</ul>`;
       if (state.placed >= 3 && flow?.revealed) {
         const Rm = [
           [1, 0, 0],
@@ -2115,7 +2125,7 @@
           [0, 1, -1],
         ];
         const inv = P.invariantFactors(P.charMatrix(Rm));
-        html += `<p>${tex("R=\\operatorname{diag}\\bigl(C(\\lambda-1),C(\\lambda^2+\\lambda-2)\\bigr)")}</p><div>${texD(`R=${numMatrix(K.mat(Rm))}`)}</div><p>验算：${tex("\\lambda E-R")} 的不变因子是 ${tex(inv.map(pfac).join(",\\ "))}。</p>`;
+        html += `<p>${tex("R=\\operatorname{diag}\\bigl(C(\\lambda-1),C(\\lambda^2+\\lambda-2)\\bigr)")}</p><div>${texD(`R=${numMatrix(K.mat(Rm))}`)}</div><p>${rcCopy("验算：", "Check: ")}${tex("\\lambda E-R")}${rcCopy(" 的不变因子是 ", " has invariant factors ")}${tex(inv.map(pfac).join(",\\ "))}${rcCopy("。", ".")}</p>`;
       }
       readCard.innerHTML = html;
     }
@@ -2130,6 +2140,9 @@
 
     function setMode(mode) {
       state.mode = mode;
+      ui.stage.querySelector("canvas")?.setAttribute("aria-label", mode === "companion"
+        ? rcCopy("伴随矩阵作用在 e₁, e₂, e₃ 上", "A companion matrix acting on e₁, e₂, and e₃")
+        : rcCopy("拼成有理标准形的伴随块", "Companion blocks assembled into rational canonical form"));
       state.k = 0;
       state.placed = 0;
       state.flash = 0;
@@ -2141,8 +2154,8 @@
     K.chips(
       ui.bars[0],
       [
-        ["companion", "一个伴随矩阵"],
-        ["assemble", "拼出有理标准形"],
+        ["companion", rcCopy("一个伴随矩阵", "One companion matrix")],
+        ["assemble", rcCopy("拼出有理标准形", "Assemble the rational canonical form")],
       ],
       setMode,
       "companion",
@@ -2170,6 +2183,7 @@
 
   /* §4: three matrices with |λE−A|=(λ−2)³ and three different lists of invariant factors. */
   FIGURES.sameCharPoly = () => {
+    const en = Boolean(window.LAI18n?.english);
     const cols = [
       { x: 90, name: "A₁=2E", ones: [], d: ["λ−2", "λ−2", "λ−2"] },
       { x: 270, name: "A₂", ones: [[1, 0]], d: ["1", "λ−2", "(λ−2)²"] },
@@ -2196,8 +2210,13 @@
         return g;
       })
       .join("");
-    return `<svg class="ch7f-svg" viewBox="0 0 540 270" role="img" aria-label="特征多项式都是 (λ−2)³ 的三个矩阵有三组不同的不变因子">
-      ${body}<text x="270" y="262" text-anchor="middle" class="ch7f-small">三者的特征多项式都是 (λ−2)³，不变因子各不相同，两两不相似</text></svg>`;
+    const label = en
+      ? "Three matrices with characteristic polynomial (λ−2)³ and three different lists of invariant factors"
+      : "特征多项式都是 (λ−2)³ 的三个矩阵有三组不同的不变因子";
+    const caption = en
+      ? '<text x="270" y="260" text-anchor="middle" class="ch7f-small">Same characteristic polynomial (λ−2)³.</text><text x="270" y="278" text-anchor="middle" class="ch7f-small">Different invariant factors, so no two are similar.</text>'
+      : '<text x="270" y="262" text-anchor="middle" class="ch7f-small">三者的特征多项式都是 (λ−2)³，不变因子各不相同，两两不相似</text>';
+    return `<svg class="ch7f-svg" viewBox="0 0 540 ${en ? 286 : 270}" role="img" aria-label="${label}">${body}${caption}</svg>`;
   };
 
   /* ---------- theorem blocks ---------- */
@@ -2206,14 +2225,14 @@
     const f = section.theory;
     if (!root || !f) return;
     const ponder = (p) =>
-      p ? `<details class="ch3l-ponder"><summary><span>停一下</span>${p.q}</summary><p>${p.a}</p></details>` : "";
+      p ? `<details class="ch3l-ponder"><summary><span>${window.LAI18n?.english ? "Pause and think" : "停一下"}</span>${p.q}</summary><p>${p.a}</p></details>` : "";
     const figure = (key) => (FIGURES[key] ? `<figure class="ch7l-figure ch8l-figure">${FIGURES[key]()}</figure>` : "");
-    root.innerHTML = `<h2>定理与方法</h2><div class="ch7l-formal">${f.blocks
+    root.innerHTML = `<h2>${window.LAI18n?.english ? "Theorems and methods" : "定理与方法"}</h2><div class="ch7l-formal">${f.blocks
       .map(
         (b) =>
           `<article class="ch7l-theorem"><h3>${b.title}</h3>${b.tex ? `<div class="ch7l-theorem-math">${texD(b.tex)}</div>` : ""}${b.figure ? figure(b.figure) : ""}${b.text ? `<p>${b.text}</p>` : ""}${ponder(b.ponder)}</article>`,
       )
-      .join("")}${f.pitfalls?.length ? `<div class="ch7l-pitfalls"><h3>容易错在哪里</h3><ul>${f.pitfalls.map((p) => `<li>${p}</li>`).join("")}</ul></div>` : ""}</div>`;
+      .join("")}${f.pitfalls?.length ? `<div class="ch7l-pitfalls"><h3>${window.LAI18n?.english ? "Common pitfalls" : "容易错在哪里"}</h3><ul>${f.pitfalls.map((p) => `<li>${p}</li>`).join("")}</ul></div>` : ""}</div>`;
   }
 
   /* Theorem blocks always; a lab when given, moved above the theorem blocks. */

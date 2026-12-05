@@ -37,7 +37,7 @@
       },
     ],
     textbook: {
-      reference: matrixText("北大版《高等代数》第四章", "Advanced Algebra, Peking University edition, Chapter 4"),
+      reference: matrixText("北大版《高等代数》第四章", "Higher Algebra (Peking University edition), Chapter 4"),
       page: "",
       items: [
         matrixText("矩阵出现的背景与记录作用", "How matrices arise and what they record"),

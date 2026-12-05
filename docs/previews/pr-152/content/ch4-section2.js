@@ -40,7 +40,7 @@
       { label: tr("通常不交换", "Order matters in general"), text: (window.LAI18n?.english ? `${texInline("AB")} and ${texInline("BA")} may differ, though some matrices do commute.` : `${texInline("AB")} 与 ${texInline("BA")} 通常不同，但某些特殊矩阵仍然可以交换。`) },
     ],
     textbook: {
-      reference: tr("北大版《高等代数》第四章", "Advanced Algebra, Peking University edition, Chapter 4"),
+      reference: tr("北大版《高等代数》第四章", "Higher Algebra (Peking University edition), Chapter 4"),
       page: "",
       items: [
         tr("矩阵的加法、数乘及其运算律", "Matrix addition, scalar multiplication, and their laws"),

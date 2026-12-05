@@ -14,14 +14,14 @@
       { label: copy("辛内积", "Symplectic form"), text: copy(`${texInline(String.raw`\omega(\alpha,\beta)=-\omega(\beta,\alpha)`)}，且 ${texInline(String.raw`\omega`)} 非退化`, `Nondegenerate alternating form: ${texInline(String.raw`\omega(\alpha,\beta)=-\omega(\beta,\alpha)`)}`) },
       { label: copy("辛变换", "Symplectic transformation"), text: texInline(String.raw`K^TJK=J`) },
     ],
-    textbook: { reference: copy("北大版《高等代数》第十章 ＊§4", "Peking University edition of Advanced Algebra, Chapter 10 ＊§4"), items: [copy("辛空间与辛内积", "Symplectic spaces and symplectic forms"), copy("辛基", "Symplectic bases"), copy("辛变换", "Symplectic transformations")] },
+    textbook: { reference: copy("北大版《高等代数》第十章 ＊§4", "Higher Algebra (Peking University edition), Chapter 10, §4"), items: [copy("辛空间与辛内积", "Symplectic spaces and symplectic forms"), copy("辛基", "Symplectic bases"), copy("辛变换", "Symplectic transformations")] },
     interactive: { type: "slot", title: copy("保持有向面积的变换", "Transformations that preserve signed area") },
     theory: {
       blocks: [
         {
           title: copy("辛空间", "Symplectic spaces"),
           tex: String.raw`\omega(\alpha,\beta)=-\omega(\beta,\alpha),\qquad \omega(\alpha,\alpha)=0`,
-          text: copy(`数域 ${texInline("P")} 上的线性空间 ${texInline("V")} 带有一个非退化的反对称双线性函数 ${texInline(String.raw`\omega`)}，称为辛空间，${texInline(String.raw`\omega`)} 称为辛内积。反对称矩阵满足 ${texInline(String.raw`|A|=|A^T|=|-A|=(-1)^n|A|`)}，当数域的特征不为 2 时，${texInline("n")} 为奇数就有 ${texInline(String.raw`|A|=0`)}，所以辛空间的维数是偶数。`, `A symplectic space is a vector space ${texInline("V")} over ${texInline("P")} equipped with a nondegenerate skew-symmetric bilinear form ${texInline(String.raw`\omega`)}, called the symplectic form ${texInline(String.raw`\omega`)}. The matrix A of the form satisfies ${texInline(String.raw`|A|=|A^T|=|-A|=(-1)^n|A|`)}. Since the field has characteristic different from 2, odd ${texInline("n")} would force ${texInline(String.raw`|A|=0`)}, contradicting nondegeneracy. Thus the dimension is even.`),
+          text: copy(`数域 ${texInline("P")} 上的线性空间 ${texInline("V")} 带有一个非退化的反对称双线性函数 ${texInline(String.raw`\omega`)}，称为辛空间，${texInline(String.raw`\omega`)} 称为辛内积。反对称矩阵满足 ${texInline(String.raw`|A|=|A^T|=|-A|=(-1)^n|A|`)}，当数域的特征不为 2 时，${texInline("n")} 为奇数就有 ${texInline(String.raw`|A|=0`)}，所以辛空间的维数是偶数。`, `A symplectic space is a vector space ${texInline("V")} over ${texInline("P")} equipped with a nondegenerate skew-symmetric bilinear form ${texInline(String.raw`\omega`)}, called the symplectic form. The matrix A of the form satisfies ${texInline(String.raw`|A|=|A^T|=|-A|=(-1)^n|A|`)}. Since the field has characteristic different from 2, odd ${texInline("n")} would force ${texInline(String.raw`|A|=0`)}, contradicting nondegeneracy. Thus the dimension is even.`),
           ponder: {
             q: copy(`平面上 ${texInline(String.raw`\omega(x,y)=0`)} 说明 ${texInline("x")}、${texInline("y")} 是什么关系？`, `In the plane, what does ${texInline(String.raw`\omega(x,y)=0`)} tell you about ${texInline("x")} and ${texInline("y")}?`),
             a: copy(`${texInline("x")}、${texInline("y")} 共线：平行四边形退化成线段或一点，有向面积为 0。`, `The vectors ${texInline("x")} and ${texInline("y")} are linearly dependent. The parallelogram degenerates to a segment or a point, so its signed area is zero.`),

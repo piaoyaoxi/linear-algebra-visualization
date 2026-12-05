@@ -265,7 +265,16 @@
       onPick: () => lockables.forEach((node) => { node.disabled = false; }),
     });
     if (gate) lockables.forEach((node) => { node.disabled = true; });
-    observe(root.querySelector(".ch1-multivariate-stage"), render);
+    // A redraw updates the readout beside the canvas. Let layout finish before resizing it.
+    let resizeFrame = 0;
+    observe(root.querySelector(".ch1-multivariate-stage"), () => {
+      if (resizeFrame) return;
+      resizeFrame = requestAnimationFrame(() => {
+        resizeFrame = 0;
+        render();
+      });
+    });
+    window.ch1UseCleanup?.(() => cancelAnimationFrame(resizeFrame));
     render();
   }
 

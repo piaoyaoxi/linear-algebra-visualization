@@ -14,7 +14,7 @@ const section = window.LAI18n?.english ? {
   tags: ["Greatest common divisor", "Euclidean algorithm", "Relatively prime"],
   intro: `If ${t("f=qg+r")}, then the pairs ${t("f,g")} and ${t("g,r")} have exactly the same common divisors. Apply division with remainder repeatedly: the degrees of the nonzero remainders strictly decrease, and the last nonzero polynomial, normalized to be monic, is the greatest common divisor. This is the Euclidean algorithm.`,
   textbook: {
-    reference: "Peking University textbook, Higher Algebra, Chapter 1 §4",
+    reference: "Higher Algebra (Peking University edition), Chapter 1, §4",
     items: ["Greatest common divisors", "Euclidean algorithm", "Relatively prime polynomials"],
   },
   theory: {

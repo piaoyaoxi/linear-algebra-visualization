@@ -14,7 +14,7 @@ const section = window.LAI18n?.english ? {
   tags: ["Primitive polynomials", "Rational roots", "Eisenstein’s criterion"],
   intro: "Clear denominators to replace a rational polynomial by an integer polynomial without changing its reducibility over the rationals. An integer polynomial is primitive if the greatest common divisor of its coefficients is 1. By Gauss’s lemma, if an integer polynomial factors into two polynomials of smaller degree over the rationals, it also factors into two polynomials of smaller degree with integer coefficients.",
   textbook: {
-    reference: "Peking University textbook, Higher Algebra, Chapter 1 §9",
+    reference: "Higher Algebra (Peking University edition), Chapter 1, §9",
     items: ["Primitive polynomials and Gauss’s lemma", "Rational roots", "Eisenstein’s criterion"],
   },
   theory: {

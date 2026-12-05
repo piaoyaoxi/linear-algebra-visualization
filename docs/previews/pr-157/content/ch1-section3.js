@@ -14,7 +14,7 @@ const section = window.LAI18n?.english ? {
   tags: ["Division with remainder", "Divisibility", "Quotient and remainder"],
   intro: `To divide ${t("f(x)")} by a nonzero polynomial ${t("g(x)")}, divide the leading term of the current remainder by the leading term of ${t("g")}. This gives the next term of the quotient. Multiply that term by ${t("g")} and subtract: the leading term cancels. Stop when ${t("r=0")} or ${t("\\deg r<\\deg g")}.`,
   textbook: {
-    reference: "Peking University textbook, Higher Algebra, Chapter 1 §3",
+    reference: "Higher Algebra (Peking University edition), Chapter 1, §3",
     items: ["Division with remainder", "Definition and properties of divisibility"],
   },
   theory: {

@@ -11,7 +11,7 @@ const section = window.LAI18n?.english ? {
   tags: ["Irreducibility", "Factorization", "Uniqueness"],
   intro: "A nonconstant polynomial is irreducible over a field if it cannot be written as a product of two nonconstant polynomials over that field. Every nonconstant polynomial is a product of irreducible polynomials; the factors are unique up to order and multiplication by nonzero constants.",
   textbook: {
-    reference: "Peking University textbook, Higher Algebra, Chapter 1 §5",
+    reference: "Higher Algebra (Peking University edition), Chapter 1, §5",
     items: ["Irreducible polynomials", "Unique factorization theorem", "Standard form of the factorization"],
   },
   theory: {

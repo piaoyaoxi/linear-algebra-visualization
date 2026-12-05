@@ -14,7 +14,7 @@ const section = window.LAI18n?.english ? {
   tags: ["Fundamental theorem of algebra", "Conjugate roots", "Real quadratic factors"],
   intro: `The fundamental theorem of algebra says that every nonconstant polynomial with complex coefficients has at least one complex root. Removing one linear factor at a time, we can factor it completely into linear factors. When the coefficients are real, ${t("f(\\bar z)=\\overline{f(z)}")}. Thus a nonreal root ${t("\\alpha")} and its conjugate ${t("\\bar\\alpha")} occur together and yield a real quadratic factor.`,
   textbook: {
-    reference: "Peking University textbook, Higher Algebra, Chapter 1 §8",
+    reference: "Higher Algebra (Peking University edition), Chapter 1, §8",
     items: ["Fundamental theorem of algebra", "Factorization over the complex numbers", "Factorization over the real numbers"],
   },
   theory: {

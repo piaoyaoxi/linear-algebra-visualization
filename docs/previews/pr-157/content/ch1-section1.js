@@ -14,7 +14,7 @@
     tags: ["fields of numbers", "closure", "coefficient field"],
     intro: `A field of numbers is a set of complex numbers that contains 0 and 1 and is closed under addition, subtraction, multiplication, and division by nonzero elements. The field determines which coefficients are allowed in a polynomial and in its factors. For example, ${t("x^2-2")} is irreducible over ${t("\\mathbb{Q}")}, but over ${t("\\mathbb{R}")} it factors as ${t("(x-\\sqrt2)(x+\\sqrt2)")}.`,
     textbook: {
-      reference: "Peking University edition, Advanced Algebra, Chapter 1 §1",
+      reference: "Higher Algebra (Peking University edition), Chapter 1, §1",
       items: ["Definition of a field of numbers", "Examples and non-examples"],
     },
     theory: {

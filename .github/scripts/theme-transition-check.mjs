@@ -3,7 +3,7 @@
 // colour and then snapping at the end. SITE_BASE overrides the default local server.
 import { chromium } from "playwright";
 
-const base = process.env.SITE_BASE || "http://127.0.0.1:4173/learn.html";
+const base = process.env.SITE_BASE || "http://127.0.0.1:4173/learn.html?lang=zh";
 const routes = ["ch6/intersection-sum", "ch2/determinant-intro"];
 const rgb = (s) => (s.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
 const lum = (s) => { const [r, g, b] = rgb(s); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };

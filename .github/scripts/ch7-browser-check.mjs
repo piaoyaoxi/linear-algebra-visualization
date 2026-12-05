@@ -5,7 +5,7 @@ import { chromium } from "playwright";
 // Browser gate for Chapter 7: every lesson renders without errors; every lab
 // draws a real canvas, keeps its conclusion behind a prediction and responds
 // to its controls; the page never scrolls sideways.
-const base = process.env.CH7_BASE_URL || "http://127.0.0.1:4173/learn.html";
+const base = process.env.CH7_BASE_URL || "http://127.0.0.1:4173/learn.html?lang=zh";
 const routes = [
   "linear-map-definition",
   "linear-map-operations",

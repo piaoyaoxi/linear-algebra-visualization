@@ -36,7 +36,7 @@
 
   function piMarkup() {
     return `
-      <button class="example-pi" type="button" data-example-pi hidden aria-label="再次播放正确反馈">
+      <button class="example-pi" type="button" data-example-pi hidden aria-label="${window.LAI18n.pick("再次播放正确反馈", "Replay success animation")}">
         <svg viewBox="0 0 100 84" aria-hidden="true">
           <path d="M22 23 C38 28 65 28 80 23"></path>
           <path d="M39 25 C45 39 42 59 33 76"></path>
@@ -60,17 +60,17 @@
     const example = section.example;
     const fieldName = `${section.id}-example-choice`;
     return `
-      <h2>代表例题</h2>
+      <h2>${window.LAI18n.pick("代表例题", "Worked example")}</h2>
       <div class="example-challenge" data-example-challenge data-example-mode="choice" data-state="idle">
         <canvas class="example-burst-layer" data-example-burst aria-hidden="true"></canvas>
         <div class="example-challenge-content">
           <div class="example-challenge-head">
-            <span class="example-label">例题 · 先作答再看解析</span>
+            <span class="example-label">${window.LAI18n.pick("例题 · 先作答再看解析", "Try the example before reading the solution")}</span>
             <h3>${escapeText(example.title)}</h3>
           </div>
           <p class="example-challenge-question">${example.question}</p>
           <fieldset class="example-choice-list" aria-label="${escapeText(example.title)}">
-            <legend class="sr-only">请选择一个答案</legend>
+            <legend class="sr-only">${window.LAI18n.pick("请选择一个答案", "Choose an answer")}</legend>
             ${displayOrder(example)
               .map(
                 (index, position) => [example.choices[index], index, position],
@@ -87,12 +87,12 @@
               .join("")}
           </fieldset>
           <div class="example-challenge-actions">
-            <button class="button primary example-check" type="button" data-example-action disabled>检查</button>
+            <button class="button primary example-check" type="button" data-example-action disabled>${window.LAI18n.pick("检查", "Check answer")}</button>
             ${piMarkup()}
-            <div class="example-feedback" data-example-feedback aria-live="polite">选择一个答案后再检查。</div>
+            <div class="example-feedback" data-example-feedback aria-live="polite">${window.LAI18n.pick("选择一个答案后再检查。", "Choose an answer first.")}</div>
           </div>
           <div class="example-explanation" data-example-explanation hidden>
-            <h4>答案与分析</h4>
+            <h4>${window.LAI18n.pick("答案与分析", "Solution and explanation")}</h4>
             ${renderSteps(example)}
           </div>
         </div>
@@ -102,20 +102,20 @@
   function renderStepChallenge(section) {
     const example = section.example;
     return `
-      <h2>代表例题</h2>
+      <h2>${window.LAI18n.pick("代表例题", "Worked example")}</h2>
       <div class="example-challenge" data-example-challenge data-example-mode="steps" data-state="idle">
         <canvas class="example-burst-layer" data-example-burst aria-hidden="true"></canvas>
         <div class="example-challenge-content">
           <div class="example-challenge-head">
-            <span class="example-label">例题 · 逐步展开</span>
+            <span class="example-label">${window.LAI18n.pick("例题 · 逐步展开", "Reveal the example step by step")}</span>
             <h3>${escapeText(example.title)}</h3>
           </div>
           <p class="example-challenge-question">${example.question}</p>
           <ol class="example-step-list" data-example-step-list></ol>
           <div class="example-challenge-actions">
-            <button class="button primary example-check" type="button" data-example-action>显示第一步</button>
+            <button class="button primary example-check" type="button" data-example-action>${window.LAI18n.pick("显示第一步", "Show first step")}</button>
             ${piMarkup()}
-            <div class="example-feedback" data-example-feedback aria-live="polite">先独立思考，再逐步核对。</div>
+            <div class="example-feedback" data-example-feedback aria-live="polite">${window.LAI18n.pick("先独立思考，再逐步核对。", "Try it yourself, then check your reasoning one step at a time.")}</div>
           </div>
         </div>
       </div>`;
@@ -263,9 +263,9 @@
     const feedback = root.querySelector("[data-example-feedback]");
     const explanation = root.querySelector("[data-example-explanation]");
     const pi = root.querySelector("[data-example-pi]");
-    action.textContent = "检查";
+    action.textContent = window.LAI18n.pick("检查", "Check answer");
     action.disabled = true;
-    feedback.textContent = "选择一个答案后再检查。";
+    feedback.textContent = window.LAI18n.pick("选择一个答案后再检查。", "Choose an answer first.");
     explanation.hidden = true;
     pi.hidden = true;
   }
@@ -281,13 +281,13 @@
     clearChoiceMarks(root);
     explanation.hidden = true;
     pi.hidden = true;
-    action.textContent = "检查";
+    action.textContent = window.LAI18n.pick("检查", "Check answer");
     action.disabled = !hasSelection;
     feedback.textContent = hasSelection
       ? keepSelectionFeedback
-        ? "保留了上次选择，可以修改后再次检查。"
-        : "已经选择，可以检查。"
-      : "选择一个答案后再检查。";
+        ? window.LAI18n.pick("保留了上次选择，可以修改后再次检查。", "Your previous choice is selected. Change it or check again.")
+        : window.LAI18n.pick("已经选择，可以检查。", "Ready to check.")
+      : window.LAI18n.pick("选择一个答案后再检查。", "Choose an answer first.");
   }
 
   function evaluateChoiceChallenge(root, example) {
@@ -307,9 +307,9 @@
     if (!selectedChoice?.correct) {
       root.dataset.state = "wrong";
       selectedLabel.classList.add("is-wrong");
-      action.textContent = "再试一次";
+      action.textContent = window.LAI18n.pick("再试一次", "Try again");
       action.disabled = false;
-      feedback.innerHTML = "<strong>还差一点</strong>先重新判断这一步的结构，答案暂不展开。";
+      feedback.innerHTML = window.LAI18n.pick("<strong>还差一点</strong>先重新判断这一步的结构，答案暂不展开。", "<strong>Not quite.</strong> Reconsider the setup before revealing the solution.");
       explanation.hidden = true;
       pi.hidden = true;
       return;
@@ -317,9 +317,9 @@
 
     root.dataset.state = "correct";
     selectedLabel.classList.add("is-correct");
-    action.textContent = "重做";
+    action.textContent = window.LAI18n.pick("重做", "Reset example");
     action.disabled = false;
-    feedback.innerHTML = "<strong>答对了</strong>解析已经展开。点击 π 可以再次播放反馈。";
+    feedback.innerHTML = window.LAI18n.pick("<strong>答对了</strong>解析已经展开。点击 π 可以再次播放反馈。", "<strong>Correct.</strong> The solution is now visible. Select π to replay the animation.");
     explanation.hidden = false;
     pi.hidden = false;
     window.requestAnimationFrame(() => triggerPiBurst(root));
@@ -336,7 +336,7 @@
         if (root.dataset.state === "idle") {
           action.disabled = false;
           const feedback = root.querySelector("[data-example-feedback]");
-          feedback.textContent = "已经选择，可以检查。";
+          feedback.textContent = window.LAI18n.pick("已经选择，可以检查。", "Ready to check.");
           return;
         }
         prepareChoiceRecheck(root);
@@ -366,8 +366,8 @@
       visibleSteps = 0;
       root.dataset.state = "idle";
       list.innerHTML = "";
-      action.textContent = "显示第一步";
-      feedback.textContent = "先独立思考，再逐步核对。";
+      action.textContent = window.LAI18n.pick("显示第一步", "Show first step");
+      feedback.textContent = window.LAI18n.pick("先独立思考，再逐步核对。", "Try it yourself, then check your reasoning one step at a time.");
       pi.hidden = true;
     }
 
@@ -382,13 +382,13 @@
       list.insertAdjacentHTML("beforeend", `<li>${step}</li>`);
       visibleSteps += 1;
       if (visibleSteps < example.steps.length) {
-        action.textContent = "显示下一步";
-        feedback.textContent = `已展开 ${visibleSteps}/${example.steps.length} 步。`;
+        action.textContent = window.LAI18n.pick("显示下一步", "Show next step");
+        feedback.textContent = window.LAI18n.english ? `Showing ${visibleSteps} of ${example.steps.length} steps.` : `已展开 ${visibleSteps}/${example.steps.length} 步。`;
         return;
       }
       root.dataset.state = "correct";
-      action.textContent = "重新开始";
-      feedback.innerHTML = "<strong>推理完成</strong>已经走完全部步骤。";
+      action.textContent = window.LAI18n.pick("重新开始", "Start over");
+      feedback.innerHTML = window.LAI18n.pick("<strong>推理完成</strong>已经走完全部步骤。", "<strong>Finished.</strong> All steps are now visible.");
       pi.hidden = false;
       window.requestAnimationFrame(() => triggerPiBurst(root));
     });

@@ -220,22 +220,22 @@
         chapterId: chapter.id,
         chapterTitle: cleanText(chapter.title),
         chapterIndex,
-        sectionTitle: section ? cleanText(section.navTitle || section.title || section) : "章节导览",
+        sectionTitle: section ? cleanText(section.navTitle || section.title || section) : window.LAI18n.pick("章节导览", "Chapter overview"),
         sectionNumber: section && typeof section === "object" ? cleanText(section.number) : "",
         sectionIndex,
         subIndex,
       });
     };
 
-    const guide = { id: "guide", title: "导学" };
+    const guide = { id: "guide", title: window.LAI18n.pick("导学", "Study Guide") };
     jobs.push(() => pushEntry({
       chapter: guide,
       chapterIndex: -1,
       section: null,
       sectionIndex: -1,
       kind: "chapter",
-      title: "导学",
-      text: "如何使用 学习路线 从第一节开始",
+      title: window.LAI18n.pick("导学", "Study Guide"),
+      text: window.LAI18n.pick("如何使用 学习路线 从第一节开始", "How to use this site; course outline; start at Section 1"),
       href: "#guide",
     }));
 
@@ -269,7 +269,7 @@
         }
 
         if (!section || typeof section !== "object") return;
-        const sectionTitle = section.navTitle || section.title || section.textbookSection || `第 ${sectionIndex + 1} 节`;
+        const sectionTitle = section.navTitle || section.title || section.textbookSection || (window.LAI18n.english ? `Section ${sectionIndex + 1}` : `第 ${sectionIndex + 1} 节`);
         // One searchable destination per real route. Nested concepts, examples and self-tests
         // still participate in the full-text match, but do not create dozens of duplicate links
         // to the same section. Each field is read by a job of its own: reading it renders its
@@ -284,6 +284,14 @@
           .filter((key) => !["number", "navTitle", "title", "textbookSection"].includes(key) && !nonStudentTextKeys.has(key))
           .forEach((key) =>
             jobs.push(() => {
+              // Section-local translations must not leak into Chinese search or index hidden answers.
+              if (key === "englishExtras") {
+                if (!window.LAI18n.english) return;
+                const extras = section[key];
+                collect(extras?.ponders?.map((entry) => entry.q), parts);
+                collect(extras?.figures?.map((entry) => entry.caption), parts);
+                return;
+              }
               // exercises stand in for the self-test only when a section has no quiz
               if (key === "exercises" && section.quiz?.length) return;
               collect(section[key], parts, key);

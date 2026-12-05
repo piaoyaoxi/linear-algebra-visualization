@@ -60,7 +60,7 @@
       fig.className = "la-figcaption";
       if (prefix) {
         const label = document.createElement("b");
-        label.textContent = `图 ${prefix}-${counter.n}`;
+        label.textContent = `${window.LAI18n.pick("图", "Figure")} ${prefix}-${counter.n}`;
         fig.append(label);
       }
       // the hint's words as written: typeset.js may already have put its fixed gaps (U+2005) in
@@ -245,7 +245,7 @@
       if (!open && !b.disabled) {
         b.disabled = true;
         b.dataset.laGated = "1";
-        b.title = "先在上方猜一猜";
+        b.title = window.LAI18n.pick("先在上方猜一猜", "Make a prediction first");
       } else if (open && b.dataset.laGated) {
         b.disabled = false;
         delete b.dataset.laGated;

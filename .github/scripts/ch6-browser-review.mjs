@@ -5,7 +5,7 @@ import path from "node:path";
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
 
-const base = process.env.CH6_BASE_URL || "http://127.0.0.1:4173/learn.html";
+const base = process.env.CH6_BASE_URL || "http://127.0.0.1:4173/learn.html?lang=zh";
 const shots = process.env.CH6_SHOTS || "/tmp/ch6-screenshots";
 const sections = [
   "sets-maps",

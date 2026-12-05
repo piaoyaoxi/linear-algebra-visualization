@@ -1,0 +1,40 @@
+.topbar-language {
+  color: var(--text);
+  font-size: 0.8rem;
+  text-decoration: none;
+  white-space: nowrap;
+  padding-inline: 0.5rem;
+}
+.topbar-language:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+html[lang="en"] main { text-align: start; }
+html[lang="en"] .home-headline-fixed,
+html[lang="en"] .home-word-cn {
+  font-size: clamp(30px, 5vw, 72px);
+  letter-spacing: 0;
+  white-space: normal;
+  max-width: min(89vw, 15ch);
+}
+html[lang="en"] .home-word-en { display: none; }
+@media (max-width: 600px) {
+  html[lang="en"] .home-bar { gap: 8px; }
+  html[lang="en"] .home-brand {
+    font-size: clamp(12px, 3.75vw, 16px);
+    letter-spacing: 0.025em;
+    white-space: nowrap;
+  }
+  html[lang="en"] .home-bar-link {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+}
+html[lang="en"] body .lesson-cover h1 {
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+html[lang="en"] body :is(.ch3l-ponder, .lx-ponder):not([open]) > summary::after { content: "Reveal answer ↓"; }
+html[lang="en"] main .ch1-more-ops > summary::after { content: "Expand"; }
+html[lang="en"] main .ch1-more-ops[open] > summary::after { content: "Collapse"; }
+html[lang="en"] .ch1-graph-details summary::after { content: "Expand ▾"; }
+html[lang="en"] .ch1-graph-details[open] summary::after { content: "Collapse ▴"; }

@@ -7,7 +7,7 @@
 // set. SITE_BASE overrides the default local server.
 import { chromium } from "playwright";
 
-const base = process.env.SITE_BASE || "http://127.0.0.1:4173/learn.html";
+const base = process.env.SITE_BASE || "http://127.0.0.1:4173/learn.html?lang=zh";
 const ROUTES = ["ch2/permutations", "ch3/solvability", "ch5/positive-definite", "ch7/eigenvalues-eigenvectors", "ch8/jordan-derivation", "ch9/orthonormal-bases", "ch1/gcd-polynomials"];
 // where the budgets were set these lessons took 1.9–3.4 s in all, single tasks up to 1.7 s
 const BUDGET = { longest: 3500, lesson: 7000 };

@@ -10,7 +10,7 @@
   window.defineLessonFigure = (key, make) => figures.set(key, make);
 
   function ponderHtml(p) {
-    return `<details class="lx-ponder"><summary><span>停一下</span><span class="lx-q">${p.q}</span></summary><p>${p.a}</p></details>`;
+    return `<details class="lx-ponder"><summary><span>${window.LAI18n.pick("停一下", "Pause and think")}</span><span class="lx-q">${p.q}</span></summary><p>${p.a}</p></details>`;
   }
 
   function figureHtml(spec) {
@@ -20,7 +20,9 @@
   }
 
   function enhance(section, root) {
-    const extras = window.LESSON_EXTRAS?.[section?.id];
+    const base = window.LESSON_EXTRAS?.[section?.id];
+    const translated = window.LAI18n.english ? section?.englishExtras : null;
+    const extras = translated ? { ...base, ...translated } : base;
     if (!extras) return;
     const formal = root?.querySelector(`#${CSS.escape(section.id)}-formal`);
     if (!formal || formal.querySelector(".lx-extras")) return;

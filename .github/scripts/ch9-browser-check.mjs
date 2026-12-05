@@ -5,7 +5,7 @@ import { chromium } from "playwright";
 // Browser gate for Chapter 9: every lab must render, accept a prediction,
 // respond to clicks and drags, and keep its conclusion hidden until answered
 // (§3, §5, §6, §7: until the student has predicted and then acted once).
-const base = process.env.CH9_BASE || "http://127.0.0.1:4173/learn.html";
+const base = process.env.CH9_BASE || "http://127.0.0.1:4173/learn.html?lang=zh";
 const shots = "/tmp/ch9-browser-screenshots";
 fs.mkdirSync(shots, { recursive: true });
 

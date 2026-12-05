@@ -10,7 +10,7 @@ async function open(route, initScript) {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   if (initScript) await page.addInitScript(initScript);
-  await page.goto(`${origin}/learn.html#${route}`, { waitUntil: "networkidle" });
+  await page.goto(`${origin}/learn.html?lang=zh#${route}`, { waitUntil: "networkidle" });
   await page.locator("#chapterNav .chapter-group").first().waitFor({ state: "attached" });
   return { page, errors };
 }

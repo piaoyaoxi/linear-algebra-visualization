@@ -1,7 +1,7 @@
 import { chromium } from "playwright";
 import { mkdir } from "node:fs/promises";
 
-const base = "http://127.0.0.1:4173/learn.html";
+const base = "http://127.0.0.1:4173/learn.html?lang=zh";
 const shotDir = "/tmp/ch5-orbit-shots";
 
 async function openLesson(page, id) {

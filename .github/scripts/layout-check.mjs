@@ -5,7 +5,7 @@
 // SITE_BASE overrides the default local server.
 import { chromium } from "playwright";
 
-const base = process.env.SITE_BASE || "http://127.0.0.1:4173/learn.html";
+const base = process.env.SITE_BASE || "http://127.0.0.1:4173/learn.html?lang=zh";
 const browser = await chromium.launch();
 const problems = [];
 

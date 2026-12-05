@@ -1,7 +1,7 @@
 const { test, expect } = require("@playwright/test");
 
 async function openLesson(page, id) {
-  await page.goto(`http://127.0.0.1:4173/learn.html#ch2/${id}`, { waitUntil: "networkidle" });
+  await page.goto(`http://127.0.0.1:4173/learn.html?lang=zh#ch2/${id}`, { waitUntil: "networkidle" });
   await expect(page.locator(`#${id}-interactive .ch2-lab`).first()).toBeVisible();
 }
 

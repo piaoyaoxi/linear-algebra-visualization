@@ -6,7 +6,7 @@
  * 省流量模式、2G 网络下不预下载；明暗切换动画的图片也不预下载。
  */
 (() => {
-  const LEARN_URL = "./learn.html";
+  const LEARN_URL = new URL("./learn.html", location.href);
   // 先让首屏大图、开场动画和光影视频加载完，再开始
   const START_DELAY_MS = 4000;
   // 同时最多几个请求，不和首页自己的请求抢带宽
@@ -23,10 +23,9 @@
 
   function collect(html) {
     const doc = new DOMParser().parseFromString(html, "text/html");
-    const base = new URL(LEARN_URL, location.href);
     const urls = new Set();
     const add = (el) => {
-      const url = new URL(el.getAttribute(el.tagName === "SCRIPT" ? "src" : "href"), base);
+      const url = new URL(el.getAttribute(el.tagName === "SCRIPT" ? "src" : "href"), LEARN_URL);
       if (url.origin === location.origin) urls.add(url.href);
     };
     doc.querySelectorAll('link[rel="stylesheet"][href], link[rel="preload"][as="font"][href], script[src]').forEach(add);
@@ -61,7 +60,10 @@
   function start() {
     if (started || !allowed()) return;
     started = true;
-    fetch(LEARN_URL, { credentials: "same-origin", priority: "low" })
+    const startLink = document.querySelector(".home-cta");
+    const url = new URL(startLink?.href || LEARN_URL);
+    url.hash = "";
+    fetch(url, { credentials: "same-origin", priority: "low" })
       .then((response) => (response.ok ? response.text() : ""))
       .then((html) => (html ? warm(collect(html)) : null))
       .catch(() => {});
@@ -77,7 +79,8 @@
 
   // 指针移到、手指按到或键盘聚焦到去学习页的链接上时，不再等空闲，立刻开始
   const onIntent = (event) => {
-    if (event.target.closest?.('a[href^="./learn.html"]')) start();
+    const link = event.target.closest?.("a[href]");
+    if (link?.origin === LEARN_URL.origin && link.pathname === LEARN_URL.pathname) start();
   };
   ["pointerover", "touchstart", "focusin"].forEach((type) => {
     document.addEventListener(type, onIntent, { passive: true });

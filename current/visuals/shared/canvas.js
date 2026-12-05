@@ -83,7 +83,7 @@
       return list[index];
     };
     const say = (h) => {
-      live.textContent = `${h.name || `圆点 ${index + 1}`}：${where(h)}`;
+      live.textContent = `${h.name || `${window.LAI18n.pick("圆点", "Handle")} ${index + 1}`}${window.LAI18n.pick("：", ": ")}${where(h)}`;
     };
     canvas.addEventListener("keydown", (event) => {
       const list = handles();
@@ -100,7 +100,7 @@
       if (event.key === "Escape" && rotate && chosen) {
         chosen = false;
         show(null);
-        live.textContent = "方向键旋转视角";
+        live.textContent = window.LAI18n.pick("方向键旋转视角", "Use the arrow keys to rotate the view");
         return;
       }
       const dir = ARROWS[event.key];
@@ -117,7 +117,7 @@
       if (chosen && canvas.matches(":focus-visible")) show(current());
     });
     canvas.addEventListener("blur", () => show(null));
-    const refresh = () => canvas.setAttribute("aria-label", handles().length ? `${base}。${help}` : base);
+    const refresh = () => canvas.setAttribute("aria-label", handles().length ? `${base}${window.LAI18n.pick("。", ". ")}${help}` : base);
     refresh();
     return { refresh, holding: () => chosen && Boolean(handles().length) };
   }

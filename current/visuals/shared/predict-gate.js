@@ -32,12 +32,12 @@
 (() => {
   const shuffle = (items, key) => (window.LAStableShuffle ? window.LAStableShuffle(items, key) : items);
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
-  const ACT_HINT = "记下了你的猜测。现在动手操作一次，结论随后出现。";
-  const UNSURE_HINT = "好，先不猜。动手操作一次，答案随后出现。";
-  const FALLBACK_WHY = "动手操作后看看发生了什么。";
+  const ACT_HINT = window.LAI18n.pick("记下了你的猜测。现在动手操作一次，结论随后出现。", "Prediction recorded. Try the experiment once to reveal the result.");
+  const UNSURE_HINT = window.LAI18n.pick("好，先不猜。动手操作一次，答案随后出现。", "Try the experiment once to reveal the answer.");
+  const FALLBACK_WHY = window.LAI18n.pick("动手操作后看看发生了什么。", "Try the experiment and see what happens.");
   // a wrong guess reads “再看看图：<why>”; a why that starts with “看…” itself would say it twice
   const LOOK = /^\s*(?:请)?(?:注意)?(?:看一看|看看|看一下|观察一下|观察|看(?![清出到成作起见]))[，,：:\s]*/;
-  const lookAgain = (why) => `再看看图：${String(why).replace(LOOK, "")}`;
+  const lookAgain = (why) => window.LAI18n.english ? `Look again: ${why}` : `再看看图：${String(why).replace(LOOK, "")}`;
   const plain = (html) => {
     const div = document.createElement("div");
     div.innerHTML = html;
@@ -46,7 +46,7 @@
   };
 
   // the verdict in the note: ✓ and the explanation, the answer for “不确定”, or why the guess is wrong
-  const defaultVerdict = ({ ok, unsure, lead, right, why }) => (unsure ? `${lead}。${right}` : ok ? `✓ ${right}` : lookAgain(why));
+  const defaultVerdict = ({ ok, unsure, lead, right, why }) => (unsure ? `${lead}${window.LAI18n.pick("。", ". ")}${right}` : ok ? `✓ ${right}` : lookAgain(why));
 
   function create(spec) {
     const p = spec.prefix;
@@ -57,9 +57,9 @@
     const box = document.createElement("div");
     box.className = `${p}-predict`;
     box.dataset.laPredict = "";
-    box.innerHTML = `<div class="${p}-predict-q"><span>先猜一猜</span><p>${spec.question}</p></div><div class="${p}-predict-options">${options
+    box.innerHTML = `<div class="${p}-predict-q"><span>${window.LAI18n.pick("先猜一猜", "Make a prediction")}</span><p>${spec.question}</p></div><div class="${p}-predict-options">${options
       .map((o, i) => `<button type="button" data-i="${i}" data-ok="${o.correct ? "true" : "false"}" data-why="${esc(o.why || "")}">${o.text}</button>`)
-      .join("")}${extras ? `<button type="button" class="la-unsure">不确定，直接看</button><button type="button" class="la-opt-more">改选</button>` : ""}</div><p class="${p}-predict-feedback" hidden></p>${extras ? `<p class="la-option-why" hidden></p>` : ""}`;
+      .join("")}${extras ? `<button type="button" class="la-unsure">${window.LAI18n.pick("不确定，直接看", "Not sure. Show me")}</button><button type="button" class="la-opt-more">${window.LAI18n.pick("改选", "Change answer")}</button>` : ""}</div><p class="${p}-predict-feedback" hidden></p>${extras ? `<p class="la-option-why" hidden></p>` : ""}`;
     const buttons = [...box.querySelectorAll("button[data-i]")];
     const feedback = box.querySelector(`.${p}-predict-feedback`);
     const unsureButton = box.querySelector(".la-unsure");
@@ -75,7 +75,7 @@
       if (state.choice == null) delete box.dataset.laOpen;
       if (state.choice != null && !box.dataset.laOpen) box.dataset.laFold = "1";
       else delete box.dataset.laFold;
-      const label = box.dataset.laOpen ? "收起选项" : state.revealed ? "看全部选项" : "改选";
+      const label = box.dataset.laOpen ? window.LAI18n.pick("收起选项", "Hide choices") : state.revealed ? window.LAI18n.pick("看全部选项", "Show all choices") : window.LAI18n.pick("改选", "Change answer");
       if (more.textContent !== label) more.textContent = label;
     }
 
@@ -108,20 +108,20 @@
       else {
         const mine = buttons[state.choice];
         mine.classList.add(ok ? "is-right" : "is-wrong");
-        if (extras) mine.insertAdjacentHTML("beforeend", `<em class="la-mine">你的猜测</em>`);
+        if (extras) mine.insertAdjacentHTML("beforeend", `<em class="la-mine">${window.LAI18n.pick("你的猜测", "Your prediction")}</em>`);
         // a wrong guess: the right option is marked as the answer as well
         if (state.choice !== answerIndex) answer?.classList.add("is-answer");
       }
       box.classList.add("is-done");
       const text = answer ? options[answerIndex].text : "";
-      const lead = plain(text) ? `答案是“${text.trim()}”` : "答案";
+      const lead = plain(text) ? (window.LAI18n.english ? `The answer is “${text.trim()}”` : `答案是“${text.trim()}”`) : window.LAI18n.pick("答案", "Answer");
       state.html = (spec.verdict || defaultVerdict)({ ok, unsure: state.unsure, lead, right, why: option.why || spec.fallbackWhy || FALLBACK_WHY });
       feedback.hidden = false;
       feedback.innerHTML = state.html;
       if (unsureButton) unsureButton.disabled = !state.unsure;
       if (why) {
         why.hidden = false;
-        why.innerHTML = `<span class="la-option-hint">点其他选项，可以看它为什么对或错。</span>`;
+        why.innerHTML = `<span class="la-option-hint">${window.LAI18n.pick("点其他选项，可以看它为什么对或错。", "Select another choice to see why it is right or wrong.")}</span>`;
       }
       fold();
       spec.onReveal?.({ ok, unsure: state.unsure, lead, option, html: state.html });
@@ -133,7 +133,7 @@
       buttons.forEach((b) => b.classList.toggle("is-viewing", b === button));
       const reason = option.why || "";
       why.hidden = false;
-      why.innerHTML = `<b>${option.correct ? "✓ 这个选项对" : "× 这个选项不对"}</b>${reason ? `：${reason}` : "。"}`;
+      why.innerHTML = `<b>${option.correct ? window.LAI18n.pick("✓ 这个选项对", "✓ Correct") : window.LAI18n.pick("× 这个选项不对", "× Incorrect")}</b>${reason ? `${window.LAI18n.pick("：", ": ")}${reason}` : window.LAI18n.pick("。", ".")}`;
     }
 
     function note(html) {
@@ -287,7 +287,7 @@
           if (!gate.picked && !b.disabled) {
             b.disabled = true;
             b.dataset.laGated = "1";
-            b.title = "先在上方猜一猜";
+            b.title = window.LAI18n.pick("先在上方猜一猜", "Make a prediction first");
           } else if (gate.picked && b.dataset.laGated) {
             b.disabled = false;
             delete b.dataset.laGated;

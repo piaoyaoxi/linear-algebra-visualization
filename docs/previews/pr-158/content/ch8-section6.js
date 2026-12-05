@@ -14,7 +14,7 @@ defineChapter8Section("jordan-derivation", {
     { label: ch8s6("若尔当块", "Jordan block"), text: texInline(String.raw`\lambda E-J(\lambda_0,k)\simeq\operatorname{diag}(1,\dots,1,(\lambda-\lambda_0)^k)`) },
     { label: ch8s6("块数", "Blocks of size at least j"), text: texInline(ch8s6(String.raw`\#\{\text{阶}\ge j\}=\nu_j-\nu_{j-1}`, String.raw`b_j=\nu_j-\nu_{j-1}`)) },
   ],
-  textbook: { reference: ch8s6("北大版《高等代数》第八章 §6", "Advanced Algebra (Peking University edition), Chapter 8 §6"), items: [ch8s6("若尔当块的初等因子", "Elementary divisors of one Jordan block"), ch8s6("若尔当形矩阵的初等因子", "Elementary divisors of a matrix in Jordan form"), ch8s6("复矩阵相似于若尔当形矩阵", "Existence of Jordan form over the complex numbers")] },
+  textbook: { reference: ch8s6("北大版《高等代数》第八章 §6", "Higher Algebra (Peking University edition), Chapter 8, §6"), items: [ch8s6("若尔当块的初等因子", "Elementary divisors of one Jordan block"), ch8s6("若尔当形矩阵的初等因子", "Elementary divisors of a matrix in Jordan form"), ch8s6("复矩阵相似于若尔当形矩阵", "Existence of Jordan form over the complex numbers")] },
   interactive: { type: "slot", title: ch8s6("核空间一层一层长高", "Build the kernel one layer at a time") },
   theory: {
     blocks: [

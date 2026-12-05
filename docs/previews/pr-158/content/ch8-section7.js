@@ -14,7 +14,7 @@
       { label: copy("伴随矩阵", "Companion matrix"), text: copy(`${texInline(String.raw`d(\lambda)`)} 的伴随矩阵的不变因子为 ${texInline(String.raw`1,\dots,1,d(\lambda)`)}`, `The companion matrix of ${texInline(String.raw`d(\lambda)`)} has invariant factors ${texInline(String.raw`1,\dots,1,d(\lambda)`)}.`) },
       { label: copy("有理标准形", "Rational canonical form"), text: copy(`${texInline("A")} 相似于各个非常数不变因子的伴随矩阵拼成的准对角矩阵`, `The matrix ${texInline("A")} is similar to the block diagonal matrix formed from the companion matrices of its nonconstant invariant factors.`) },
     ],
-    textbook: { reference: copy("北大版《高等代数》第八章 §7", "Peking University edition of Higher Algebra, Chapter 8 §7"), items: [copy("多项式的伴随矩阵", "Companion matrices of polynomials"), copy("伴随矩阵的不变因子", "Invariant factors of a companion matrix"), copy("有理标准形的存在与唯一", "Existence and uniqueness of rational canonical form")] },
+    textbook: { reference: copy("北大版《高等代数》第八章 §7", "Higher Algebra (Peking University edition), Chapter 8, §7"), items: [copy("多项式的伴随矩阵", "Companion matrices of polynomials"), copy("伴随矩阵的不变因子", "Invariant factors of a companion matrix"), copy("有理标准形的存在与唯一", "Existence and uniqueness of rational canonical form")] },
     interactive: { type: "slot", title: copy("伴随矩阵：平移加反馈", "A companion matrix shifts and feeds back") },
     theory: {
       blocks: [

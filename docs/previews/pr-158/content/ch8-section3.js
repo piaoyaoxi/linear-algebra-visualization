@@ -14,7 +14,7 @@
       { label: en ? "Determinantal divisor" : "行列式因子", text: texInline(en ? String.raw`D_k(\lambda)=\gcd\{\text{all }k\text{-minors}\}` : String.raw`D_k(\lambda)=\gcd\{\text{全部 }k\text{ 阶子式}\}`) },
       { label: (en ? "Invariant factor" : "不变因子"), text: texInline(String.raw`d_k=D_k/D_{k-1}`) },
     ],
-    textbook: { reference: (en ? "Peking University, Higher Algebra, Chapter 8 §3" : "北大版《高等代数》第八章 §3"), items: [(en ? "Determinantal divisors" : "行列式因子"), (en ? "Equivalent λ-matrices have the same determinantal divisors" : "等价 λ-矩阵有相同的行列式因子"), (en ? "Uniqueness of Smith normal form" : "标准形的唯一性"), (en ? "Invariant factors" : "不变因子"), (en ? "Invertible λ-matrices as products of elementary matrices" : "可逆 λ-矩阵是初等矩阵之积")] },
+    textbook: { reference: (en ? "Higher Algebra (Peking University edition), Chapter 8, §3" : "北大版《高等代数》第八章 §3"), items: [(en ? "Determinantal divisors" : "行列式因子"), (en ? "Equivalent λ-matrices have the same determinantal divisors" : "等价 λ-矩阵有相同的行列式因子"), (en ? "Uniqueness of Smith normal form" : "标准形的唯一性"), (en ? "Invariant factors" : "不变因子"), (en ? "Invertible λ-matrices as products of elementary matrices" : "可逆 λ-矩阵是初等矩阵之积")] },
     interactive: { type: "slot", title: (en ? "Grid of Minors" : "子式墙") },
     theory: {
       blocks: [

@@ -14,7 +14,7 @@ defineChapter8Section("elementary-divisors", {
     { label: ch8s5("初等因子", "Elementary divisors"), text: ch8s5("不变因子分解后得到的全部不可约因式方幂（计重数）", "The multiset of powers of irreducible polynomials obtained by factoring the invariant factors separately.") },
     { label: ch8s5("相似判别", "Similarity criterion"), text: ch8s5(`复矩阵 ${texInline(String.raw`A\sim B`)} ${texInline(String.raw`\Leftrightarrow`)} 初等因子相同`, `For complex matrices of the same order, ${texInline(String.raw`A\sim B`)} exactly when their elementary divisors agree as multisets.`) },
   ],
-  textbook: { reference: ch8s5("北大版《高等代数》第八章 §5", "Advanced Algebra (Peking University edition), Chapter 8 §5"), items: [ch8s5("初等因子的定义", "Definition of elementary divisors"), ch8s5("由初等因子还原不变因子", "Reconstructing invariant factors"), ch8s5("初等因子与相似", "Elementary divisors and similarity"), ch8s5("用对角形求初等因子", "Finding elementary divisors from a diagonal form")] },
+  textbook: { reference: ch8s5("北大版《高等代数》第八章 §5", "Higher Algebra (Peking University edition), Chapter 8, §5"), items: [ch8s5("初等因子的定义", "Definition of elementary divisors"), ch8s5("由初等因子还原不变因子", "Reconstructing invariant factors"), ch8s5("初等因子与相似", "Elementary divisors and similarity"), ch8s5("用对角形求初等因子", "Finding elementary divisors from a diagonal form")] },
   interactive: { type: "slot", title: ch8s5("初等因子积木", "Elementary divisor blocks") },
   theory: {
     blocks: [

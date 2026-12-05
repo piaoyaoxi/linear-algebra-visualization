@@ -14,7 +14,7 @@
       { label: (en ? "Elementary operations" : "初等变换"), text: (en ? `Swap rows, scale a row by a nonzero constant, or add ${texInline(String.raw`\varphi(\lambda)`)} times one row to another. The same operations apply to columns.` : `换行、乘非零常数、加上另一行的 ${texInline(String.raw`\varphi(\lambda)`)} 倍（列同样）`) },
       { label: (en ? "Smith normal form" : "标准形"), text: texInline(String.raw`\operatorname{diag}(d_1,\dots,d_r,0,\dots,0),\ d_i\mid d_{i+1}`) },
     ],
-    textbook: { reference: (en ? "Peking University, Higher Algebra, Chapter 8 §2" : "北大版《高等代数》第八章 §2"), items: [(en ? "Elementary operations and elementary matrices" : "初等变换与初等矩阵"), (en ? "Equivalence of λ-matrices" : "λ-矩阵的等价"), (en ? "Reducing the degree of the pivot" : "降低左上角次数的引理"), (en ? "Smith normal form" : "标准形")] },
+    textbook: { reference: (en ? "Higher Algebra (Peking University edition), Chapter 8, §2" : "北大版《高等代数》第八章 §2"), items: [(en ? "Elementary operations and elementary matrices" : "初等变换与初等矩阵"), (en ? "Equivalence of λ-matrices" : "λ-矩阵的等价"), (en ? "Reducing the degree of the pivot" : "降低左上角次数的引理"), (en ? "Smith normal form" : "标准形")] },
     interactive: { type: "slot", title: (en ? "Smith Form Workbench" : "标准形工作台") },
     theory: {
       blocks: [

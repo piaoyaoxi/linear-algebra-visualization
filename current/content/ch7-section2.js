@@ -14,7 +14,7 @@
       { label: en ? "Composition" : "乘积", text: en ? `${texInline(String.raw`(\sigma\tau)(\alpha)=\sigma(\tau(\alpha))`)}: apply ${texInline(String.raw`\tau`)} first, then ${texInline(String.raw`\sigma`)}.` : `${texInline(String.raw`(\sigma\tau)(\alpha)=\sigma(\tau(\alpha))`)}，先 ${texInline(String.raw`\tau`)} 后 ${texInline(String.raw`\sigma`)}。` },
       { label: en ? "Polynomial" : "多项式", text: en ? `${texInline(String.raw`f(\sigma)=a_m\sigma^m+\cdots+a_1\sigma+a_0E`)}.` : `${texInline(String.raw`f(\sigma)=a_m\sigma^m+\cdots+a_1\sigma+a_0E`)}。` },
     ],
-    textbook: en ? { reference: "Advanced Algebra (Peking University edition), Chapter 7, §2", items: ["Composition, addition, and scalar multiplication", "Inverse transformations", "Polynomials in a linear transformation"] } : { reference: "北大版《高等代数》第七章 §2", items: ["线性变换的乘法、加法与数量乘法", "逆变换", "线性变换的多项式"] },
+    textbook: en ? { reference: "Higher Algebra (Peking University edition), Chapter 7, §2", items: ["Composition, addition, and scalar multiplication", "Inverse transformations", "Polynomials in a linear transformation"] } : { reference: "北大版《高等代数》第七章 §2", items: ["线性变换的乘法、加法与数量乘法", "逆变换", "线性变换的多项式"] },
     interactive: false,
     theory: {
       blocks: [

@@ -14,7 +14,7 @@
       { label: en ? "Diagonalizability" : "可对角化", text: en ? `A linear transformation on an ${texInline(String.raw`n`)}-dimensional space has a diagonal matrix in some basis if and only if it has ${texInline(String.raw`n`)} linearly independent eigenvectors.` : `${texInline(String.raw`\sigma`)} 在某组基下的矩阵是对角矩阵，当且仅当 ${texInline(String.raw`\sigma`)} 有 ${texInline("n")} 个线性无关的特征向量。` },
       { label: en ? "Powers" : "幂", text: `${texInline(String.raw`A^k=X\operatorname{diag}(\lambda_1^k,\dots,\lambda_n^k)X^{-1}`)}` },
     ],
-    textbook: en ? { reference: "Advanced Algebra (Peking University edition), Chapter 7, §5", items: ["Criterion for diagonalizability", "Independence of eigenvectors for distinct eigenvalues", "Diagonalization of a matrix"] } : { reference: "北大版《高等代数》第七章 §5", items: ["线性变换可对角化的条件", "属于不同特征值的特征向量线性无关", "矩阵的对角化"] },
+    textbook: en ? { reference: "Higher Algebra (Peking University edition), Chapter 7, §5", items: ["Criterion for diagonalizability", "Independence of eigenvectors for distinct eigenvalues", "Diagonalization of a matrix"] } : { reference: "北大版《高等代数》第七章 §5", items: ["线性变换可对角化的条件", "属于不同特征值的特征向量线性无关", "矩阵的对角化"] },
     interactive: { type: "slot", title: en ? "What happens when you apply A repeatedly?" : "反复作用 A，点跑向哪里" },
     theory: {
       blocks: [

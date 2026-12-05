@@ -14,7 +14,7 @@
       { label: en ? "Linear transformation" : "线性变换", text: en ? `${texInline(String.raw`\sigma(\alpha+\beta)=\sigma\alpha+\sigma\beta`)}and ${texInline(String.raw`\sigma(k\alpha)=k\,\sigma\alpha`)}for all ${texInline(String.raw`\alpha,\beta\in V`)}and ${texInline(String.raw`k\in P`)}.` : `${texInline(String.raw`\sigma(\alpha+\beta)=\sigma\alpha+\sigma\beta`)}，${texInline(String.raw`\sigma(k\alpha)=k\,\sigma\alpha`)}，对一切 ${texInline(String.raw`\alpha,\beta\in V`)}、${texInline(String.raw`k\in P`)} 成立。` },
       { label: en ? "Linear map" : "线性映射", text: en ? `A map from ${texInline(String.raw`V`)}to another vector space ${texInline(String.raw`W`)}over the same field is linear if it satisfies the same two conditions.` : `${texInline("V")} 到另一个空间 ${texInline("W")} 的映射满足同样两条时，称为线性映射。` },
     ],
-    textbook: en ? { reference: "Advanced Algebra (Peking University edition), Chapter 7, §1", items: ["Definition of a linear transformation", "Basic properties of linear transformations"] } : { reference: "北大版《高等代数》第七章 §1", items: ["线性变换的定义", "线性变换的简单性质"] },
+    textbook: en ? { reference: "Higher Algebra (Peking University edition), Chapter 7, §1", items: ["Definition of a linear transformation", "Basic properties of linear transformations"] } : { reference: "北大版《高等代数》第七章 §1", items: ["线性变换的定义", "线性变换的简单性质"] },
     interactive: false,
     theory: {
       blocks: [

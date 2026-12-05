@@ -14,7 +14,7 @@
       { label: (en ? "Jordan block" : "若尔当块"), text: (en ? `The block ${texInline(String.raw`J(\lambda,k)`)} has order ${texInline("k")}, with ${texInline(String.raw`\lambda`)} along the main diagonal and ${texInline("1")} immediately below it.` : `${texInline(String.raw`J(\lambda,k)`)}：${texInline("k")} 阶，主对角线上全是 ${texInline(String.raw`\lambda`)}，紧挨在下方的一条斜线上全是 ${texInline("1")}。`) },
       { label: (en ? "Jordan form" : "若尔当形"), text: (en ? "A block diagonal matrix whose diagonal blocks are Jordan blocks." : "由若干若尔当块组成的准对角矩阵。") },
     ],
-    textbook: { reference: (en ? "Peking University, Higher Algebra, Chapter 7 §8" : "北大版《高等代数》第七章 §8"), items: [(en ? "Jordan blocks and Jordan matrices" : "若尔当块与若尔当形矩阵"), (en ? "Similarity of a complex matrix to Jordan form" : "复矩阵相似于若尔当形")] },
+    textbook: { reference: (en ? "Higher Algebra (Peking University edition), Chapter 7, §8" : "北大版《高等代数》第七章 §8"), items: [(en ? "Jordan blocks and Jordan matrices" : "若尔当块与若尔当形矩阵"), (en ? "Similarity of a complex matrix to Jordan form" : "复矩阵相似于若尔当形")] },
     interactive: false,
     theory: {
       blocks: [

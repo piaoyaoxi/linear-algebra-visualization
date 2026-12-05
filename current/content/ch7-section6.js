@@ -14,7 +14,7 @@
       { label: en ? "Image" : "值域", text: en ? `${texInline(String.raw`\sigma V=\{\sigma\alpha:\ \alpha\in V\}`)}. Its dimension is the rank of ${texInline(String.raw`\sigma`)}.` : `${texInline(String.raw`\sigma V=\{\sigma\alpha:\ \alpha\in V\}`)}，维数称为 ${texInline(String.raw`\sigma`)} 的秩。` },
       { label: en ? "Kernel" : "核", text: en ? `${texInline(String.raw`\sigma^{-1}(0)=\{\alpha\in V:\ \sigma\alpha=0\}`)}. Its dimension is the nullity of ${texInline(String.raw`\sigma`)}.` : `${texInline(String.raw`\sigma^{-1}(0)=\{\alpha\in V:\ \sigma\alpha=0\}`)}，维数称为 ${texInline(String.raw`\sigma`)} 的零度。` },
     ],
-    textbook: en ? { reference: "Advanced Algebra (Peking University edition), Chapter 7, §6", items: ["Image and kernel", "Rank and nullity", "The rank–nullity theorem"] } : { reference: "北大版《高等代数》第七章 §6", items: ["值域与核", "秩与零度", "维数公式"] },
+    textbook: en ? { reference: "Higher Algebra (Peking University edition), Chapter 7, §6", items: ["Image and kernel", "Rank and nullity", "The rank–nullity theorem"] } : { reference: "北大版《高等代数》第七章 §6", items: ["值域与核", "秩与零度", "维数公式"] },
     interactive: { type: "slot", title: en ? "Move along the kernel and watch the image" : "沿核滑动，像不动" },
     theory: {
       blocks: [

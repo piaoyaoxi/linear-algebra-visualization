@@ -11,7 +11,14 @@ for(const width of [1440,390,375]) {
  await page.getByRole('heading',{name:'Course contents',exact:true}).waitFor();
  assert.equal(await page.locator('a.home-cta').getAttribute('aria-label'),'Start learning');
  assert.match(await page.locator('a.home-cta').getAttribute('href'),/lang=en#guide/);
- await page.locator('a.home-cta').click();
+ const start = page.locator('a.home-cta');
+ const learnUrl = new URL(await start.getAttribute('href'), page.url());
+ learnUrl.hash = '';
+ await Promise.all([
+   page.waitForRequest((request) => request.resourceType() === 'fetch' && request.url() === learnUrl.href, {timeout: 3000}),
+   start.focus(),
+ ]);
+ await start.click();
  await page.getByRole('heading',{name:'Explore first, then define'}).waitFor();
  assert.equal(await page.locator('html').getAttribute('lang'),'en');
  assert.match(await page.locator('.sidebar-brand').getAttribute('href'),/index\.html\?lang=en$/);

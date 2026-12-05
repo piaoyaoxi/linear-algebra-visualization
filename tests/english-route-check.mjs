@@ -13,6 +13,16 @@ const failures = [];
 try {
   for (const width of widths) {
     const page = await browser.newPage({ viewport: { width, height: 844 }, reducedMotion: "reduce" });
+    await page.addInitScript(() => {
+      window.englishCanvasLabels = new Set();
+      for (const method of ["fillText", "strokeText"]) {
+        const original = CanvasRenderingContext2D.prototype[method];
+        CanvasRenderingContext2D.prototype[method] = function (text, ...args) {
+          if (/\p{Script=Han}/u.test(text)) window.englishCanvasLabels.add(String(text));
+          return original.call(this, text, ...args);
+        };
+      }
+    });
     await page.goto(url.href);
     await page.locator("nav.chapter-nav a[href^='#ch']").first().waitFor({ state: "attached" });
     const routes = await page.locator('nav.chapter-nav a[href^="#ch"]').evaluateAll(
@@ -28,6 +38,7 @@ try {
       page.on("pageerror", onError);
       page.on("console", onConsole);
       try {
+        await page.evaluate(() => window.englishCanvasLabels.clear());
         url.hash = route;
         await page.goto(url.href);
         await page.locator(`main [data-complete="${route.split("/")[1]}"]`).waitFor();
@@ -58,12 +69,13 @@ try {
             chinese: [...new Set(visibleText.split("\n").filter((line) => /\p{Script=Han}/u.test(line)))],
             accessibility: [...accessibility],
             decorative: [...decorative],
+            canvasLabels: [...window.englishCanvasLabels],
           };
         });
         assert.equal(sample.lang, "en");
         assert.ok(sample.scroll <= width + 1, `page scrollWidth=${sample.scroll}`);
         assert.equal(sample.tex, 0);
-        assert.deepEqual([...sample.chinese, ...sample.accessibility, ...sample.decorative], []);
+        assert.deepEqual([...sample.chinese, ...sample.accessibility, ...sample.decorative, ...sample.canvasLabels], []);
         assert.deepEqual(errors, []);
       } catch (error) {
         failures.push(`${width} ${route}: ${error.message}`);

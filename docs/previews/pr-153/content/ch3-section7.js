@@ -41,7 +41,7 @@ defineChapter3Section("binary-higher-degree", window.LAI18n?.english ? {
     },
   ],
   textbook: {
-    reference: "Peking University Advanced Algebra, Chapter 3, optional §7",
+    reference: "Higher Algebra (Peking University edition), Chapter 3, optional §7",
     page: "",
     items: ["Higher-Degree Systems in Two Variables", "Elimination", "Resultant", "Back-substitution and verification", "Repeated roots and degenerate cases"],
   },

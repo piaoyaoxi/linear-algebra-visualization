@@ -11,7 +11,7 @@ defineChapter3Section("linear-dependence", window.LAI18n?.english ? {
     { label: "Linear dependence", text: `There are scalars ${texInline("k_1,\\dots,k_s")}, not all zero, such that ${texInline("k_1\\alpha_1+\\cdots+k_s\\alpha_s=0")}.` },
     { label: "Maximal linearly independent sublist", text: "A linearly independent sublist to which no further vector from the list can be added while preserving independence. Equivalently, it is independent and spans every vector in the original list." },
   ],
-  textbook: { reference: "Peking University edition of Advanced Algebra, Chapter 3 §3", items: ["Linear dependence and independence", "Expressing vectors as linear combinations", "Maximal linearly independent sublists and rank"] },
+  textbook: { reference: "Higher Algebra (Peking University edition), Chapter 3, §3", items: ["Linear dependence and independence", "Expressing vectors as linear combinations", "Maximal linearly independent sublists and rank"] },
   interactive: { type: "slot", title: "Does the third vector add a direction?" },
   theory: {
     blocks: [

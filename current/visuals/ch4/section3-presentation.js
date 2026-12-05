@@ -1,4 +1,5 @@
 (() => {
+  const tr = (zh, en) => window.LAI18n?.english ? en : zh;
   const SECTION_ID = "matrix-product-determinant-rank";
   const mathInline = (source) => (window.texInline ? window.texInline(source) : `<code>${source}</code>`);
   const mathDisplay = (source) => (window.texDisplay ? window.texDisplay(source) : `<code>${source}</code>`);
@@ -190,17 +191,22 @@
           const dir = u[1] < 0 || (u[1] === 0 && u[0] < 0) ? -1 : 1;
           const w = width;
           const h = height;
+          const ghostFont = "600 13px 'LA Serif Latin', 'LA Serif SC', 'Songti SC', serif";
+          ctx.save();
+          ctx.font = ghostFont;
+          const labelRoom = Math.max(70, ctx.measureText(options.ghostName).width + 12);
+          ctx.restore();
           let t = Math.max(w, h) / scale;
           let at = null;
           for (; t > 0.2; t *= 0.92) {
             const q = { x: origin.x + dir * u[0] * t * scale, y: origin.y - dir * u[1] * t * scale };
-            if (q.x > 18 && q.x < w - 70 && q.y > 26 && q.y < h - 18) { at = q; break; }
+            if (q.x > 18 && q.x < w - labelRoom && q.y > 26 && q.y < h - 18) { at = q; break; }
           }
           if (at) {
             ctx.save();
             ctx.globalAlpha = 0.9;
             ctx.setLineDash([]);
-            ctx.font = "600 13px 'LA Serif Latin', 'LA Serif SC', 'Songti SC', serif";
+            ctx.font = ghostFont;
             ctx.lineWidth = 4;
             ctx.strokeStyle = palette.paper;
             ctx.fillStyle = palette.image;
@@ -232,8 +238,8 @@
 
     const firstEnd = point(1, 0, true);
     const secondEnd = point(0, 1, true);
-    drawArrow(ctx, origin, firstEnd, palette.v1, options.firstLabel ?? "第 1 列", 3.1);
-    drawArrow(ctx, origin, secondEnd, palette.v2, options.secondLabel ?? "第 2 列", 3.1);
+    drawArrow(ctx, origin, firstEnd, palette.v1, options.firstLabel ?? tr("第 1 列", "Col. 1"), 3.1);
+    drawArrow(ctx, origin, secondEnd, palette.v2, options.secondLabel ?? tr("第 2 列", "Col. 2"), 3.1);
 
     ctx.save();
     ctx.fillStyle = palette.text;
@@ -310,50 +316,50 @@
   function renderFormal(formal) {
     if (!formal) return;
     formal.innerHTML = `
-      <h2>面积倍率与独立方向</h2>
+      <h2>${tr("面积倍率与独立方向", "Area Scaling and Independent Directions")}</h2>
       <div class="s3-formal">
-        <p class="s3-lead">两列张成的平行四边形同时回答两个问题：行列式给出面积倍率和方向是否翻转，秩给出输出还剩几个独立方向。</p>
+        <p class="s3-lead">${tr("两列张成的平行四边形同时回答两个问题：行列式给出面积倍率和方向是否翻转，秩给出输出还剩几个独立方向。", "The parallelogram formed by the two columns reveals both quantities: the determinant gives the area scale factor and tells us whether orientation reverses, while the rank counts the independent directions in the image.")}</p>
 
         <section class="s3-formal-module" aria-labelledby="s3-two-meters-title">
-          <div class="s3-module-heading"><span>01</span><div><h3 id="s3-two-meters-title">同一张图，两个仪表</h3><p>行列式和秩会在坍缩处相遇，但它们记录的信息不同。</p></div></div>
+          <div class="s3-module-heading"><span>01</span><div><h3 id="s3-two-meters-title">${tr("同一张图，两个仪表", "One Picture, Two Measurements")}</h3><p>${tr("行列式和秩会在坍缩处相遇，但它们记录的信息不同。", "The determinant and rank both detect collapse, but they measure different things.")}</p></div></div>
           <div class="s3-two-meters">
-            <article><span>连续量</span><strong>行列式</strong>${mathDisplay("\\det(A)=ad-bc")}<p>绝对值连续记录面积倍率；符号记录两列的方向顺序。</p></article>
-            <article><span>离散量</span><strong>秩</strong>${mathDisplay("\\operatorname{rank}(A)\\in\\{0,1,2\\}")}<p>二维输出是平面、直线还是一个点。秩只在临界状态跳变。</p></article>
+            <article><span>${tr("连续量", "Continuous quantity")}</span><strong>${tr("行列式", "Determinant")}</strong>${mathDisplay("\\det(A)=ad-bc")}<p>${tr("绝对值连续记录面积倍率；符号记录两列的方向顺序。", "The absolute value gives the area scale factor; the sign gives the orientation of the ordered columns when they are independent.")}</p></article>
+            <article><span>${tr("离散量", "Discrete quantity")}</span><strong>${tr("秩", "Rank")}</strong>${mathDisplay("\\operatorname{rank}(A)\\in\\{0,1,2\\}")}<p>${tr("二维输出是平面、直线还是一个点。秩只在临界状态跳变。", "The image is a plane, a line, or a point. Rank changes abruptly when an independent direction is gained or lost.")}</p></article>
           </div>
           <div class="s3-sign-strip">
-            <div><i class="is-positive"></i><strong>${mathInline("\\det>0")}</strong><span>面积保留方向</span></div>
-            <div><i class="is-negative"></i><strong>${mathInline("\\det<0")}</strong><span>面积保留但方向翻转</span></div>
-            <div><i class="is-zero"></i><strong>${mathInline("\\det=0")}</strong><span>平面坍缩，秩下降</span></div>
+            <div><i class="is-positive"></i><strong>${mathInline("\\det>0")}</strong><span>${tr("面积保留方向", "Orientation preserved")}</span></div>
+            <div><i class="is-negative"></i><strong>${mathInline("\\det<0")}</strong><span>${tr("面积保留但方向翻转", "Orientation reversed")}</span></div>
+            <div><i class="is-zero"></i><strong>${mathInline("\\det=0")}</strong><span>${tr("平面坍缩，秩下降", "The image has dimension below 2")}</span></div>
           </div>
         </section>
 
         <section class="s3-formal-module" aria-labelledby="s3-det-one-title">
-          <div class="s3-module-heading"><span>02</span><div><h3 id="s3-det-one-title">${mathInline("\\det(A)=1")} 只说明面积不变</h3><p>单位矩阵、剪切和互补缩放可以拥有同一个行列式。</p></div></div>
+          <div class="s3-module-heading"><span>02</span><div><h3 id="s3-det-one-title">${tr(`${mathInline("\\det(A)=1")} 只说明面积不变`, `${mathInline("\\det(A)=1")} preserves area`)}</h3><p>${tr("单位矩阵、剪切和互补缩放可以拥有同一个行列式。", "The identity, a shear, and a scaling with reciprocal factors can have the same determinant.")}</p></div></div>
           <div class="s3-det-one-gallery">
-            <article>${miniShape([[1, 0], [0, 1]], "单位矩阵保持单位正方形")}<strong>单位矩阵</strong>${mathInline("\\det(E)=1")}<p>形状与面积都不变。</p></article>
-            <article>${miniShape([[1, 0.8], [0, 1]], "剪切保持面积但改变形状")}<strong>剪切</strong>${mathInline("\\det(S)=1")}<p>形状改变，面积仍为 1。</p></article>
-            <article>${miniShape([[2, 0], [0, 0.5]], "一方向放大另一方向缩小")}<strong>互补缩放</strong>${mathInline("\\det(D)=1")}<p>宽度乘 2，高度乘 1/2。</p></article>
+            <article>${miniShape([[1, 0], [0, 1]], tr("单位矩阵保持单位正方形", "The identity leaves the unit square unchanged"))}<strong>${tr("单位矩阵", "Identity")}</strong>${mathInline("\\det(E)=1")}<p>${tr("形状与面积都不变。", "Shape and area are unchanged.")}</p></article>
+            <article>${miniShape([[1, 0.8], [0, 1]], tr("剪切保持面积但改变形状", "The shear preserves area but changes shape"))}<strong>${tr("剪切", "Shear")}</strong>${mathInline("\\det(S)=1")}<p>${tr("形状改变，面积仍为 1。", "The shape changes; the area is still 1.")}</p></article>
+            <article>${miniShape([[2, 0], [0, 0.5]], tr("一方向放大另一方向缩小", "Scaling stretches along one axis and shrinks along the other"))}<strong>${tr("互补缩放", "Reciprocal scaling")}</strong>${mathInline("\\det(D)=1")}<p>${tr("宽度乘 2，高度乘 1/2。", "Width doubles; height halves.")}</p></article>
           </div>
         </section>
 
         <section class="s3-formal-module" aria-labelledby="s3-laws-title">
-          <div class="s3-module-heading"><span>03</span><div><h3 id="s3-laws-title">乘积的两条主线</h3><p>面积倍率可以累积；独立方向受到最窄一步的限制。</p></div></div>
+          <div class="s3-module-heading"><span>03</span><div><h3 id="s3-laws-title">${tr("乘积的两条主线", "Two Rules for Products")}</h3><p>${tr("面积倍率可以累积；独立方向受到最窄一步的限制。", "Area scale factors multiply, but the number of independent directions cannot exceed the rank of either factor.")}</p></div></div>
           <div class="s3-law-pair">
-            <article><span>面积计量</span>${mathDisplay("\\det(AB)=\\det(A)\\det(B)")}<p>先经过 ${mathInline("B")}，再经过 ${mathInline("A")}；单位面积依次乘上两个缩放因子。</p></article>
-            <article><span>方向瓶颈</span>${mathDisplay("\\operatorname{rank}(AB)\\leq\\min\\{\\operatorname{rank}(A),\\operatorname{rank}(B)\\}")}<p>一旦输出被压到直线，后面的线性变换只能移动或继续压缩这条直线。</p></article>
+            <article><span>${tr("面积计量", "Area scaling")}</span>${mathDisplay("\\det(AB)=\\det(A)\\det(B)")}<p>${tr(`先经过 ${mathInline("B")}，再经过 ${mathInline("A")}；单位面积依次乘上两个缩放因子。`, `Apply ${mathInline("B")}, then ${mathInline("A")}. The area scale factors from the two steps multiply.`)}</p></article>
+            <article><span>${tr("方向瓶颈", "Rank bound")}</span>${mathDisplay("\\operatorname{rank}(AB)\\leq\\min\\{\\operatorname{rank}(A),\\operatorname{rank}(B)\\}")}<p>${tr("一旦输出被压到直线，后面的线性变换只能移动或继续压缩这条直线。", "Once the image lies on a line through the origin, the next map can only send that line to a line through the origin or to the origin itself.")}</p></article>
           </div>
           <div class="s3-invertible-note">
-            <strong>可逆因子不会成为瓶颈</strong>
-            <p>${mathInline("A")} 可逆时，${mathInline("\\operatorname{rank}(AB)=\\operatorname{rank}(B)")}；${mathInline("B")} 可逆时，${mathInline("\\operatorname{rank}(AB)=\\operatorname{rank}(A)")}。</p>
+            <strong>${tr("可逆因子不会成为瓶颈", "An Invertible Factor Preserves Rank")}</strong>
+            <p>${tr(`${mathInline("A")} 可逆时，${mathInline("\\operatorname{rank}(AB)=\\operatorname{rank}(B)")}；${mathInline("B")} 可逆时，${mathInline("\\operatorname{rank}(AB)=\\operatorname{rank}(A)")}。`, `If ${mathInline("A")} is invertible, then ${mathInline("\\operatorname{rank}(AB)=\\operatorname{rank}(B)")}. If ${mathInline("B")} is invertible, then ${mathInline("\\operatorname{rank}(AB)=\\operatorname{rank}(A)")}.`)}</p>
           </div>
         </section>
 
         <section class="s3-formal-module" aria-labelledby="s3-row-column-title">
-          <div class="s3-module-heading"><span>04</span><div><h3 id="s3-row-column-title">行秩与列秩是同一个数</h3><p>转置会交换行与列，却不会改变独立方向的数量。</p></div></div>
+          <div class="s3-module-heading"><span>04</span><div><h3 id="s3-row-column-title">${tr("行秩与列秩是同一个数", "Row Rank Equals Column Rank")}</h3><p>${tr("转置会交换行与列，却不会改变独立方向的数量。", "Transposition exchanges rows and columns without changing rank.")}</p></div></div>
           <div class="s3-transpose-rank" data-s3-transpose-rank>
             <div class="s3-transpose-matrix" data-s3-transpose-matrix>${matrixGrid([[1, 0, 1], [0, 1, 1]])}</div>
-            <button type="button" data-s3-transpose-toggle>转置</button>
-            <div class="s3-transpose-copy"><strong data-s3-transpose-name>${mathInline("M")} 是 ${mathInline("2\\times3")}</strong><p data-s3-transpose-text>两行独立；三列中第三列是前两列之和。行秩与列秩都等于 2。</p></div>
+            <button type="button" data-s3-transpose-toggle>${tr("转置", "Transpose")}</button>
+            <div class="s3-transpose-copy"><strong data-s3-transpose-name>${mathInline("M")}${tr(" 是 ", " is ")}${mathInline("2\\times3")}</strong><p data-s3-transpose-text>${tr("两行独立；三列中第三列是前两列之和。行秩与列秩都等于 2。", "The two rows are independent. The third column is the sum of the first two, which are independent. Both ranks are 2.")}</p></div>
           </div>
           <div class="s3-rank-equality">${mathDisplay("\\operatorname{rank}(M^T)=\\operatorname{rank}(M)")}</div>
         </section>
@@ -371,11 +377,11 @@
     const paint = () => {
       const matrix = flipped ? transposed : original;
       lab.querySelector("[data-s3-transpose-matrix]").innerHTML = matrixGrid(matrix);
-      lab.querySelector("[data-s3-transpose-name]").innerHTML = flipped ? `${mathInline("M^T")} 是 ${mathInline("3\\times2")}` : `${mathInline("M")} 是 ${mathInline("2\\times3")}`;
+      lab.querySelector("[data-s3-transpose-name]").innerHTML = flipped ? `${mathInline("M^T")}${tr(tr(" 是 ", " is "), " is ")}${mathInline("3\\times2")}` : `${mathInline("M")}${tr(tr(" 是 ", " is "), " is ")}${mathInline("2\\times3")}`;
       lab.querySelector("[data-s3-transpose-text]").textContent = flipped
-        ? "原来的列成为行，原来的行成为列；独立方向数仍是 2。"
-        : "两行独立；三列中第三列是前两列之和。行秩与列秩都等于 2。";
-      lab.querySelector("[data-s3-transpose-toggle]").innerHTML = flipped ? `转置回 ${mathInline("M")}` : "转置";
+        ? tr("原来的列成为行，原来的行成为列；独立方向数仍是 2。", "Columns become rows and rows become columns. The rank is still 2.")
+        : tr("两行独立；三列中第三列是前两列之和。行秩与列秩都等于 2。", "The two rows are independent. The third column is the sum of the first two, which are independent. Both ranks are 2.");
+      lab.querySelector("[data-s3-transpose-toggle]").innerHTML = flipped ? `${tr(tr("转置回 ", "Transpose back to "), "Transpose back to ")}${mathInline("M")}` : tr("转置", "Transpose");
       lab.classList.toggle("is-transposed", flipped);
     };
     lab.querySelector("[data-s3-transpose-toggle]")?.addEventListener("click", () => {
@@ -388,14 +394,14 @@
   function renderInteractive(interactive) {
     if (!interactive) return;
     interactive.innerHTML = `
-      <h2>交互实验</h2>
+      <h2>${tr("交互实验", "Interactive Lab")}</h2>
       <div class="s3-lab" data-s3-lab>
         <div class="s3-lab-heading">
-          <div><h3>连续作用两个矩阵</h3><p>先作用 ${mathInline("B")}，再作用 ${mathInline("A")}，合起来就是 ${mathInline("AB")}。“面积倍率”看面积怎样累积，“丢掉的方向”看压扁之后还能不能恢复。</p></div>
+          <div><h3>${tr("连续作用两个矩阵", "Compose Two Matrix Transformations")}</h3><p>${tr(`先作用 ${mathInline("B")}，再作用 ${mathInline("A")}，合起来就是 ${mathInline("AB")}。“面积倍率”看面积怎样累积，“丢掉的方向”看压扁之后还能不能恢复。`, `Apply ${mathInline("B")} first, then ${mathInline("A")}, to get ${mathInline("AB")}. Compare the area scale factors, then see what happens when a transformation loses a dimension.`)}</p></div>
         </div>
-        <div class="s3-tabs" role="tablist" aria-label="第三节实验视角">
-          <button type="button" role="tab" class="is-active" aria-selected="true" data-s3-tab="product">面积倍率</button>
-          <button type="button" role="tab" aria-selected="false" data-s3-tab="bottleneck">丢掉的方向</button>
+        <div class="s3-tabs" role="tablist" aria-label="${tr("第三节实验视角", "Experiment views")}">
+          <button type="button" role="tab" class="is-active" aria-selected="true" data-s3-tab="product">${tr("面积倍率", "Area Scaling")}</button>
+          <button type="button" role="tab" aria-selected="false" data-s3-tab="bottleneck">${tr("丢掉的方向", "Lost Directions")}</button>
         </div>
 
         <div class="s3-panels">
@@ -403,24 +409,24 @@
             <div class="s3-product-lab" data-s3-product-lab>
               <div data-s3-product-gate></div>
               <div class="s3-product-actions">
-                <button type="button" class="button primary is-primary" data-s3-product-play>同步播放 ${mathInline("AB")} 与 ${mathInline("BA")}</button>
-                <button type="button" class="button" data-s3-product-reset>重置</button>
+                <button type="button" class="button primary is-primary" data-s3-product-play>${tr(`同步播放 ${mathInline("AB")} 与 ${mathInline("BA")}`, `Play ${mathInline("AB")} and ${mathInline("BA")} together`)}</button>
+                <button type="button" class="button" data-s3-product-reset>${tr("重置", "Reset")}</button>
               </div>
-              <p class="s3-product-given">${mathInline("A=\\begin{bmatrix}2&0\\\\0&1\\end{bmatrix}")}（横向拉伸 2 倍），${mathInline("B=\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}")}（剪切）。</p>
+              <p class="s3-product-given">${tr(`${mathInline("A=\\begin{bmatrix}2&0\\\\0&1\\end{bmatrix}")}（横向拉伸 2 倍），${mathInline("B=\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}")}（剪切）。`, `${mathInline("A=\\begin{bmatrix}2&0\\\\0&1\\end{bmatrix}")} (horizontal stretch by 2), ${mathInline("B=\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}")} (shear).`)}</p>
               <div class="s3-product-grid">
-                <article class="s3-canvas-card"><div class="s3-stage-top"><strong>${mathInline("AB")}：先 ${mathInline("B")} 后 ${mathInline("A")}</strong><span data-s3-ab-stage>单位正方形</span></div><canvas data-s3-ab-canvas aria-label="AB 的连续面积变换"></canvas></article>
-                <article class="s3-canvas-card"><div class="s3-stage-top"><strong>${mathInline("BA")}：先 ${mathInline("A")} 后 ${mathInline("B")}</strong><span data-s3-ba-stage>单位正方形</span></div><canvas data-s3-ba-canvas aria-label="BA 的连续面积变换"></canvas></article>
+                <article class="s3-canvas-card"><div class="s3-stage-top"><strong>${tr(`${mathInline("AB")}：先 ${mathInline("B")} 后 ${mathInline("A")}`, `${mathInline("AB")}: ${mathInline("B")} then ${mathInline("A")}`)}</strong><span data-s3-ab-stage>${tr("单位正方形", "Unit square")}</span></div><canvas data-s3-ab-canvas aria-label="${tr("AB 的连续面积变换", "Successive area transformations for AB")}"></canvas></article>
+                <article class="s3-canvas-card"><div class="s3-stage-top"><strong>${tr(`${mathInline("BA")}：先 ${mathInline("A")} 后 ${mathInline("B")}`, `${mathInline("BA")}: ${mathInline("A")} then ${mathInline("B")}`)}</strong><span data-s3-ba-stage>${tr("单位正方形", "Unit square")}</span></div><canvas data-s3-ba-canvas aria-label="${tr("BA 的连续面积变换", "Successive area transformations for BA")}"></canvas></article>
               </div>
               <div class="s3-area-meter" data-s3-product-answer hidden>
-                <div><span>起点</span><strong>1</strong><small>单位正方形面积</small></div><i>×</i>
-                <div><span>${mathInline("\\det(B)")}</span><strong>1</strong><small>剪切保持面积</small></div><i>×</i>
-                <div><span>${mathInline("\\det(A)")}</span><strong>2</strong><small>横向拉伸两倍</small></div><i>=</i>
-                <div class="is-result"><span>最终面积</span><strong>2</strong><small>${mathInline("AB")} 与 ${mathInline("BA")} 相同</small></div>
+                <div><span>${tr("起点", "Start")}</span><strong>1</strong><small>${tr("单位正方形面积", "Unit square area")}</small></div><i>×</i>
+                <div><span>${mathInline("\\det(B)")}</span><strong>1</strong><small>${tr("剪切保持面积", "Shear preserves area")}</small></div><i>×</i>
+                <div><span>${mathInline("\\det(A)")}</span><strong>2</strong><small>${tr("横向拉伸两倍", "Horizontal stretch by 2")}</small></div><i>=</i>
+                <div class="is-result"><span>${tr("最终面积", "Final area")}</span><strong>2</strong><small>${tr(`${mathInline("AB")} 与 ${mathInline("BA")} 相同`, `Same for ${mathInline("AB")} and ${mathInline("BA")}`)}</small></div>
               </div>
               <div class="s3-product-conclusion" data-s3-product-answer hidden>
                 <div>${mathDisplay("\\det(AB)=\\det A\\cdot\\det B=2")}</div>
                 <div>${mathDisplay("\\det(BA)=\\det B\\cdot\\det A=2")}</div>
-                <p>两种顺序得到的平行四边形不同，面积倍率却相同：每一步的倍率依次相乘。</p>
+                <p>${tr("两种顺序得到的平行四边形不同，面积倍率却相同：每一步的倍率依次相乘。", "The two orders give different parallelograms but the same area scale factor: multiply the factor from each step.")}</p>
               </div>
             </div>
           </section>
@@ -428,20 +434,20 @@
           <section class="s3-panel" role="tabpanel" data-s3-panel="bottleneck" hidden>
             <div class="s3-bottleneck-lab" data-s3-bottleneck-lab>
               <div data-s3-bottleneck-gate></div>
-              <div class="s3-bottleneck-controls" role="group" aria-label="选择第二步矩阵 A">
-                <button type="button" data-s3-bottleneck="shear">剪切</button>
-                <button type="button" data-s3-bottleneck="rotate">旋转 90°</button>
-                <button type="button" data-s3-bottleneck="stretch">纵向拉伸</button>
-                <button type="button" data-s3-bottleneck="kill">把 ${mathInline("y=x")} 压到 0</button>
+              <div class="s3-bottleneck-controls" role="group" aria-label="${tr("选择第二步矩阵 A", "Choose A for the second step")}">
+                <button type="button" data-s3-bottleneck="shear">${tr("剪切", "Shear")}</button>
+                <button type="button" data-s3-bottleneck="rotate">${tr("旋转 90°", "Rotate 90°")}</button>
+                <button type="button" data-s3-bottleneck="stretch">${tr("纵向拉伸", "Vertical Stretch")}</button>
+                <button type="button" data-s3-bottleneck="kill">${tr(`把 ${mathInline("y=x")} 压到 0`, `Send ${mathInline("y=x")} to 0`)}</button>
               </div>
               <div class="s3-bottleneck-flow">
-                <article class="s3-canvas-card"><div class="s3-stage-top"><strong>第一步：${mathInline("B")}</strong><span>平面 → 直线 ${mathInline("y=x")}</span></div><canvas data-s3-b-canvas aria-label="秩一矩阵 B 的输出"></canvas><footer>${mathInline(`B=${matrixTex(BOTTLENECK_B)},\\ \\operatorname{rank}(B)=1`)}</footer></article>
+                <article class="s3-canvas-card"><div class="s3-stage-top"><strong>${tr(`第一步：${mathInline("B")}`, `Step 1: ${mathInline("B")}`)}</strong><span>${tr("平面 → 直线 ", "Plane → line ")}${mathInline("y=x")}</span></div><canvas data-s3-b-canvas aria-label="${tr("秩一矩阵 B 的输出", "Image of the rank-one matrix B")}"></canvas><footer>${mathInline(`B=${matrixTex(BOTTLENECK_B)},\\ \\operatorname{rank}(B)=1`)}</footer></article>
                 <div class="s3-flow-arrow"><strong data-s3-a-label>${mathInline("A=?")}</strong><span data-s3-a-matrix></span></div>
-                <article class="s3-canvas-card"><div class="s3-stage-top"><strong>第二步：${mathInline("AB")}</strong><span data-s3-ab-rank-label>等待选择 ${mathInline("A")}</span></div><canvas data-s3-bottleneck-canvas aria-label="复合矩阵 AB 的输出"></canvas><footer data-s3-bottleneck-rank></footer></article>
+                <article class="s3-canvas-card"><div class="s3-stage-top"><strong>${tr(`第二步：${mathInline("AB")}`, `Step 2: ${mathInline("AB")}`)}</strong><span data-s3-ab-rank-label>${tr("等待选择 ", "Choose ")}${mathInline("A")}</span></div><canvas data-s3-bottleneck-canvas aria-label="${tr("复合矩阵 AB 的输出", "Image of the product AB")}"></canvas><footer data-s3-bottleneck-rank></footer></article>
               </div>
               <div class="s3-bottleneck-readout">
-                <strong data-s3-bottleneck-title>选一个 ${mathInline("A")}</strong>
-                <p data-s3-bottleneck-copy>${mathInline("B")} 已经把整个平面压到直线 ${mathInline("y=x")} 上。选一个 ${mathInline("A")} 作用在这条直线上，看 ${mathInline("AB")} 的输出。</p>
+                <strong data-s3-bottleneck-title>${tr("选一个 ", "Choose ")}${mathInline("A")}</strong>
+                <p data-s3-bottleneck-copy>${tr(`${mathInline("B")} 已经把整个平面压到直线 ${mathInline("y=x")} 上。选一个 ${mathInline("A")} 作用在这条直线上，看 ${mathInline("AB")} 的输出。`, `${mathInline("B")} has collapsed the plane onto the line ${mathInline("y=x")}. Choose ${mathInline("A")} to act on this line, then observe the image of ${mathInline("AB")}.`)}</p>
               </div>
             </div>
           </section>
@@ -500,14 +506,14 @@
       root: lab,
       manual: true,
       key: "visuals/ch4/section3-presentation.js#product",
-      question: `${mathInline("\\det A=2")}，${mathInline("\\det B=1")}。先 ${mathInline("B")} 后 ${mathInline("A")} 得到 ${mathInline("AB")}，先 ${mathInline("A")} 后 ${mathInline("B")} 得到 ${mathInline("BA")}。两个平行四边形会怎样？`,
+      question: tr(`${mathInline("\\det A=2")}，${mathInline("\\det B=1")}。先 ${mathInline("B")} 后 ${mathInline("A")} 得到 ${mathInline("AB")}，先 ${mathInline("A")} 后 ${mathInline("B")} 得到 ${mathInline("BA")}。两个平行四边形会怎样？`, `${mathInline("\\det A=2")}, ${mathInline("\\det B=1")}. Applying ${mathInline("B")} then ${mathInline("A")} gives ${mathInline("AB")}; applying ${mathInline("A")} then ${mathInline("B")} gives ${mathInline("BA")}. How do the resulting parallelograms compare?`),
       options: [
-        ["形状不同，面积都是 2", true, ""],
-        ["形状相同，面积都是 2", false, "AB 的第二列是 (2,1)ᵀ，BA 的第二列是 (1,1)ᵀ，两个平行四边形不一样。"],
-        ["形状不同，面积分别是 2 和 1", false, "两种顺序经过的是同样两步，倍率都是 2×1。"],
-        ["面积都是 3", false, "面积倍率相乘：1×2=2，不是相加。"],
+        [tr("形状不同，面积都是 2", "Different shapes, both with area 2"), true, ""],
+        [tr("形状相同，面积都是 2", "The same shape, both with area 2"), false, tr("AB 的第二列是 (2,1)ᵀ，BA 的第二列是 (1,1)ᵀ，两个平行四边形不一样。", "The second column of AB is (2,1)ᵀ; for BA it is (1,1)ᵀ. The parallelograms are different.")],
+        [tr("形状不同，面积分别是 2 和 1", "Different shapes, with areas 2 and 1"), false, tr("两种顺序经过的是同样两步，倍率都是 2×1。", "Both orders use the same two steps, so both scale area by 2 × 1.")],
+        [tr("面积都是 3", "Both have area 3"), false, tr("面积倍率相乘：1×2=2，不是相加。", "Multiply the area scale factors: 1 × 2 = 2.")],
       ],
-      right: "✓ 形状取决于顺序，面积倍率与顺序无关：每经过一步，面积就乘上这一步的行列式。",
+      right: tr("✓ 形状取决于顺序，面积倍率与顺序无关：每经过一步，面积就乘上这一步的行列式。", "✓ The order changes the shape, but not the area scale factor. Each step scales area by the absolute value of its determinant."),
       onReveal: () => answers.forEach((n) => { n.hidden = false; }),
     });
     let run = 0;
@@ -517,33 +523,33 @@
       cancelCanvasAnimation(baCanvas);
       drawTransformScene(abCanvas, I, { firstLabel: "e₁", secondLabel: "e₂" });
       drawTransformScene(baCanvas, I, { firstLabel: "e₁", secondLabel: "e₂" });
-      abStage.textContent = "单位正方形";
-      baStage.textContent = "单位正方形";
+      abStage.textContent = tr("单位正方形", "Unit square");
+      baStage.textContent = tr("单位正方形", "Unit square");
     };
     lab.querySelector("[data-s3-product-play]")?.addEventListener("click", async () => {
       reset();
       const id = run;
       // labels name the step; the current area is shown only once a step is complete
-      abStage.innerHTML = `第 1 步：作用 ${mathInline("B")}`;
-      baStage.innerHTML = `第 1 步：作用 ${mathInline("A")}`;
+      abStage.innerHTML = tr(`第 1 步：作用 ${mathInline("B")}`, `Step 1: Apply ${mathInline("B")}`);
+      baStage.innerHTML = tr(`第 1 步：作用 ${mathInline("A")}`, `Step 1: Apply ${mathInline("A")}`);
       await Promise.all([
         animateCanvasTo(abCanvas, PRODUCT_B, { drawOptions: { firstLabel: "Be₁", secondLabel: "Be₂", ghost: I } }),
         animateCanvasTo(baCanvas, PRODUCT_A, { drawOptions: { firstLabel: "Ae₁", secondLabel: "Ae₂", ghost: I } }),
       ]);
       if (id !== run) return;
-      abStage.textContent = "当前面积 1";
-      baStage.textContent = "当前面积 2";
+      abStage.textContent = tr("当前面积 1", "Current area: 1");
+      baStage.textContent = tr("当前面积 2", "Current area: 2");
       if (!reducedMotion()) await new Promise((resolve) => setTimeout(resolve, 420));
       if (id !== run) return;
-      abStage.innerHTML = `第 2 步：作用 ${mathInline("A")}`;
-      baStage.innerHTML = `第 2 步：作用 ${mathInline("B")}`;
+      abStage.innerHTML = tr(`第 2 步：作用 ${mathInline("A")}`, `Step 2: Apply ${mathInline("A")}`);
+      baStage.innerHTML = tr(`第 2 步：作用 ${mathInline("B")}`, `Step 2: Apply ${mathInline("B")}`);
       await Promise.all([
         animateCanvasTo(abCanvas, PRODUCT_AB, { drawOptions: { firstLabel: "ABe₁", secondLabel: "ABe₂", ghost: PRODUCT_B, ghostLabels: ["Be₁", "Be₂"] } }),
         animateCanvasTo(baCanvas, PRODUCT_BA, { drawOptions: { firstLabel: "BAe₁", secondLabel: "BAe₂", ghost: PRODUCT_A, ghostLabels: ["Ae₁", "Ae₂"] } }),
       ]);
       if (id !== run) return;
-      abStage.textContent = "最终面积 2";
-      baStage.textContent = "最终面积 2";
+      abStage.textContent = tr("最终面积 2", "Final area: 2");
+      baStage.textContent = tr("最终面积 2", "Final area: 2");
       gate?.acted();
     });
     lab.querySelector("[data-s3-product-reset]")?.addEventListener("click", reset);
@@ -557,10 +563,10 @@
     const resultCanvas = lab.querySelector("[data-s3-bottleneck-canvas]");
     // every A acts on the line y = x that B left behind
     const presets = {
-      shear: { label: "剪切", matrix: [[1, 1], [0, 1]], title: "直线被剪切到另一个方向", copy: `剪切可逆，它把 ${mathInline("y=x")} 送到经过 ${mathInline("(2,1)")} 的直线。输出仍是一条直线，${mathInline("\\operatorname{rank}(AB)=\\operatorname{rank}(B)=1")}。` },
-      rotate: { label: "旋转 90°", matrix: [[0, -1], [1, 0]], title: `直线转到了 ${mathInline("y=-x")}`, copy: `旋转可逆，直线换了位置，独立方向仍然只有 1 个，${mathInline("\\operatorname{rank}(AB)=1")}。` },
-      stretch: { label: "纵向拉伸", matrix: [[1, 0], [0, 2]], title: "直线变陡，仍是直线", copy: `纵向拉伸可逆，${mathInline("y=x")} 变成 ${mathInline("y=2x")}。长度和方向变了，${mathInline("\\operatorname{rank}(AB)=1")}。` },
-      kill: { label: `压掉 ${mathInline("y=x")}`, matrix: [[1, -1], [1, -1]], title: "秩继续下降到 0", copy: `这个 ${mathInline("A")} 不可逆，恰好把 ${mathInline("y=x")} 上的每个点送到原点，所以 ${mathInline("AB=0")}，${mathInline("\\operatorname{rank}(AB)=0")}。` },
+      shear: { label: tr("剪切", "Shear"), matrix: [[1, 1], [0, 1]], title: tr("直线被剪切到另一个方向", "The shear changes the direction"), copy: tr(`剪切可逆，它把 ${mathInline("y=x")} 送到经过 ${mathInline("(2,1)")} 的直线。输出仍是一条直线，${mathInline("\\operatorname{rank}(AB)=\\operatorname{rank}(B)=1")}。`, `The shear is invertible. It sends ${mathInline("y=x")} to the line through the origin and ${mathInline("(2,1)")}. The image is still a line, so ${mathInline("\\operatorname{rank}(AB)=\\operatorname{rank}(B)=1")}.`) },
+      rotate: { label: tr("旋转 90°", "Rotate 90°"), matrix: [[0, -1], [1, 0]], title: tr(`直线转到了 ${mathInline("y=-x")}`, `The image is now ${mathInline("y=-x")}`), copy: tr(`旋转可逆，直线换了位置，独立方向仍然只有 1 个，${mathInline("\\operatorname{rank}(AB)=1")}。`, `The rotation is invertible. The line turns, but its dimension stays 1: ${mathInline("\\operatorname{rank}(AB)=1")}.`) },
+      stretch: { label: tr("纵向拉伸", "Vertical Stretch"), matrix: [[1, 0], [0, 2]], title: tr("直线变陡，仍是直线", "The line gets steeper"), copy: tr(`纵向拉伸可逆，${mathInline("y=x")} 变成 ${mathInline("y=2x")}。长度和方向变了，${mathInline("\\operatorname{rank}(AB)=1")}。`, `The vertical stretch is invertible. It sends ${mathInline("y=x")} to ${mathInline("y=2x")}. Lengths and directions change, but ${mathInline("\\operatorname{rank}(AB)=1")}.`) },
+      kill: { label: tr(`压掉 ${mathInline("y=x")}`, `Send ${mathInline("y=x")} to 0`), matrix: [[1, -1], [1, -1]], title: tr("秩继续下降到 0", "Rank drops to 0"), copy: tr(`这个 ${mathInline("A")} 不可逆，恰好把 ${mathInline("y=x")} 上的每个点送到原点，所以 ${mathInline("AB=0")}，${mathInline("\\operatorname{rank}(AB)=0")}。`, `This ${mathInline("A")} is singular. It sends each point of ${mathInline("y=x")} to the origin, so ${mathInline("AB=0")} and ${mathInline("\\operatorname{rank}(AB)=0")}.`) },
     };
     drawTransformScene(bCanvas, BOTTLENECK_B, { firstLabel: "Be₁", secondLabel: "Be₂", ghost: I });
     drawTransformScene(resultCanvas, BOTTLENECK_B, { firstLabel: "Be₁", secondLabel: "Be₂" });
@@ -569,15 +575,15 @@
       root: lab,
       manual: true,
       key: "visuals/ch4/section3-presentation.js#bottleneck",
-      question: `${mathInline("B")} 已经把整个平面压到直线 ${mathInline("y=x")} 上。能不能找到一个 ${mathInline("A")}，让 ${mathInline("AB")} 的输出重新铺满整个平面？`,
+      question: tr(`${mathInline("B")} 已经把整个平面压到直线 ${mathInline("y=x")} 上。能不能找到一个 ${mathInline("A")}，让 ${mathInline("AB")} 的输出重新铺满整个平面？`, `${mathInline("B")} has collapsed the plane onto the line ${mathInline("y=x")}. Can you choose ${mathInline("A")} so that the image of ${mathInline("AB")} fills the plane again?`),
       options: [
-        [`不能：无论 ${mathInline("A")} 是什么，${mathInline("AB")} 的输出最多是一条直线`, true, ""],
-        [`能：选一个可逆的 ${mathInline("A")} 就行`, false, "可逆的 A 只把这条直线送到另一条直线，rank(AB)=rank(B)=1。"],
-        [`能：选一个行列式很大的 ${mathInline("A")}`, false, "A 只能作用在 B 的输出上，一条直线乘多大的倍数仍是直线。"],
-        [`只有 ${mathInline("A=B^{-1}")} 时能`, false, "B 不可逆（det B=0），没有逆矩阵。"],
+        [tr(`不能：无论 ${mathInline("A")} 是什么，${mathInline("AB")} 的输出最多是一条直线`, `No. For any ${mathInline("A")}, the image of ${mathInline("AB")} has dimension at most 1.`), true, ""],
+        [tr(`能：选一个可逆的 ${mathInline("A")} 就行`, `Yes. Choose an invertible ${mathInline("A")}.`), false, tr("可逆的 A 只把这条直线送到另一条直线，rank(AB)=rank(B)=1。", "An invertible A sends the line to a line. The rank remains 1.")],
+        [tr(`能：选一个行列式很大的 ${mathInline("A")}`, `Yes. Choose ${mathInline("A")} with a large determinant.`), false, tr("A 只能作用在 B 的输出上，一条直线乘多大的倍数仍是直线。", "A acts only on the image of B. A nonzero scaling of a line through the origin leaves it a line.")],
+        [tr(`只有 ${mathInline("A=B^{-1}")} 时能`, `Yes, but only if ${mathInline("A=B^{-1}")}.`), false, tr("B 不可逆（det B=0），没有逆矩阵。", "B has determinant zero and is not invertible.")],
       ],
       onPick: () => lab.querySelectorAll("[data-s3-bottleneck]").forEach((b) => { b.disabled = false; b.removeAttribute("title"); }),
-      right: `✓ ${mathInline("AB")} 的每个输出都是 ${mathInline("A")} 作用在 ${mathInline("B")} 的某个输出上，而 ${mathInline("B")} 的输出全在 ${mathInline("y=x")} 上，所以 ${mathInline("AB")} 的输出全在 ${mathInline("A")} 把这条直线送到的地方：一条直线或一个点。这就是 ${mathInline("\\operatorname{rank}(AB)\\leq\\min\\{\\operatorname{rank}(A),\\operatorname{rank}(B)\\}")}。`,
+      right: tr(`✓ ${mathInline("AB")} 的每个输出都是 ${mathInline("A")} 作用在 ${mathInline("B")} 的某个输出上，而 ${mathInline("B")} 的输出全在 ${mathInline("y=x")} 上，所以 ${mathInline("AB")} 的输出全在 ${mathInline("A")} 把这条直线送到的地方：一条直线或一个点。这就是 ${mathInline("\\operatorname{rank}(AB)\\leq\\min\\{\\operatorname{rank}(A),\\operatorname{rank}(B)\\}")}。`, `✓ Each output of ${mathInline("AB")} comes from ${mathInline("A")} acting on an output of ${mathInline("B")}. Since the image of ${mathInline("B")} lies on ${mathInline("y=x")}, ${mathInline("A")} can send it only to a line through the origin or to the origin itself. In general, ${mathInline("\\operatorname{rank}(AB)\\leq\\min\\{\\operatorname{rank}(A),\\operatorname{rank}(B)\\}")}: the image of the composition is contained in the image of ${mathInline("A")} and is a linear image of the image of ${mathInline("B")}.`),
     });
 
     const select = async (id) => {
@@ -585,20 +591,20 @@
       if (!preset) return;
       lab.querySelectorAll("[data-s3-bottleneck]").forEach((button) => button.classList.toggle("is-active", button.dataset.s3Bottleneck === id));
       const product = multiply(preset.matrix, BOTTLENECK_B);
-      lab.querySelector("[data-s3-a-label]").innerHTML = `${mathInline("A")}：${preset.label}`;
+      lab.querySelector("[data-s3-a-label]").innerHTML = `${mathInline("A")}${tr("：", ": ")}${preset.label}`;
       lab.querySelector("[data-s3-a-matrix]").innerHTML = matrixGrid(preset.matrix);
       const rank = window.LAExact.rankOf(window.LAExact.matFromNumbers(product));
-      lab.querySelector("[data-s3-ab-rank-label]").textContent = rank === 1 ? "直线 → 直线" : "直线 → 一个点";
+      lab.querySelector("[data-s3-ab-rank-label]").textContent = rank === 1 ? tr("直线 → 直线", "Line → line") : tr("直线 → 一个点", "Line → point");
       lab.querySelector("[data-s3-bottleneck-rank]").innerHTML = mathInline(`AB=${matrixTex(product)},\\ \\operatorname{rank}(AB)=${rank}`);
       lab.querySelector("[data-s3-bottleneck-title]").innerHTML = preset.title;
       lab.querySelector("[data-s3-bottleneck-copy]").innerHTML = preset.copy;
       // start each choice from B's output, so the move from the dashed line is visible
-      drawTransformScene(resultCanvas, BOTTLENECK_B, { firstLabel: "", secondLabel: "", ghost: BOTTLENECK_B, ghostName: "B 的像" });
+      drawTransformScene(resultCanvas, BOTTLENECK_B, { firstLabel: "", secondLabel: "", ghost: BOTTLENECK_B, ghostName: tr("B 的像", "Image of B") });
       gate?.acted();
-      await animateCanvasTo(resultCanvas, product, { drawOptions: { firstLabel: "ABe₁", secondLabel: "ABe₂", ghost: BOTTLENECK_B, ghostLabels: ["Be₁", "Be₂"], ghostName: "B 的像" } });
+      await animateCanvasTo(resultCanvas, product, { drawOptions: { firstLabel: "ABe₁", secondLabel: "ABe₂", ghost: BOTTLENECK_B, ghostLabels: ["Be₁", "Be₂"], ghostName: tr("B 的像", "Image of B") } });
     };
     lab.querySelectorAll("[data-s3-bottleneck]").forEach((button) => {
-      if (!gate?.picked) { button.disabled = true; button.title = "先在上方猜一猜"; }
+      if (!gate?.picked) { button.disabled = true; button.title = tr("先在上方猜一猜", "Make a prediction above first"); }
       button.addEventListener("click", () => select(button.dataset.s3Bottleneck));
     });
   }

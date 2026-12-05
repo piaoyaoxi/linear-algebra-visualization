@@ -1,4 +1,5 @@
 (() => {
+  const tr = (zh, en) => window.LAI18n?.english ? en : zh;
   const MODEL = Object.freeze({
     A: [
       [2, 0],
@@ -437,8 +438,8 @@
     ctx.stroke();
     ctx.restore();
 
-    const label1 = t < 0.08 ? "b₁" : t > 0.92 ? "Ab₁" : "列₁";
-    const label2 = t < 0.08 ? "b₂" : t > 0.92 ? "Ab₂" : "列₂";
+    const label1 = t < 0.08 ? "b₁" : t > 0.92 ? "Ab₁" : tr("列₁", "Col. 1");
+    const label2 = t < 0.08 ? "b₂" : t > 0.92 ? "Ab₂" : tr("列₂", "Col. 2");
     drawArrow(ctx, origin, p1, palette.v1, label1, 3.2);
     drawArrow(ctx, origin, p3, palette.coral, label2, 3.2);
 
@@ -487,9 +488,9 @@
     const b2 = interpolateVector([1, 1], [2, 1], progress);
     // Plain text vectors — avoids .tex-inline chip layout fights in the side panel.
     readout.innerHTML = `
-      <div><span>第一列</span><strong class="s2c-plain-vec">(${formatNumber(b1[0])}, ${formatNumber(b1[1])})ᵀ</strong></div>
-      <div><span>第二列</span><strong class="s2c-plain-vec">(${formatNumber(b2[0])}, ${formatNumber(b2[1])})ᵀ</strong></div>
-      <p>${progress < 0.98 ? "A 正在分别作用于 B 的两列；平行四边形随之变形。" : "两根向量现在正是 AB 的两列。"}</p>`;
+      <div><span>${tr("第一列", "First column")}</span><strong class="s2c-plain-vec">(${formatNumber(b1[0])}, ${formatNumber(b1[1])})ᵀ</strong></div>
+      <div><span>${tr("第二列", "Second column")}</span><strong class="s2c-plain-vec">(${formatNumber(b2[0])}, ${formatNumber(b2[1])})ᵀ</strong></div>
+      <p>${progress < 0.98 ? tr("A 正在分别作用于 B 的两列；平行四边形随之变形。", "A transforms each column of B, changing the parallelogram.") : tr("两根向量现在正是 AB 的两列。", "These two vectors are now the columns of AB.")}</p>`;
   }
 
   function vectorLabelForCompose(stageIndex) {
@@ -500,12 +501,12 @@
 
   function renderLab(root) {
     root.innerHTML = `
-      <h2>交互实验</h2>
+      <h2>${tr("交互实验", "Interactive experiment")}</h2>
       <div class="s2c-lab" data-s2c-lab>
         <header class="s2c-header">
           <div>
-            <h3>矩阵乘法：在连续画面里完成</h3>
-            <p>取 ${texInline(`A=${matrixTex(MODEL.A)}`)}，${texInline(`B=${matrixTex(MODEL.B)}`)}，输入 ${texInline(`x=${vectorTex(MODEL.x)}`)}。</p>
+            <h3>${tr("矩阵乘法：在连续画面里完成", "Matrix multiplication in motion")}</h3>
+            <p>${tr(`取 ${texInline(`A=${matrixTex(MODEL.A)}`)}，${texInline(`B=${matrixTex(MODEL.B)}`)}，输入 ${texInline(`x=${vectorTex(MODEL.x)}`)}。`, `Use ${texInline(`A=${matrixTex(MODEL.A)}`)} and ${texInline(`B=${matrixTex(MODEL.B)}`)} with input ${texInline(`x=${vectorTex(MODEL.x)}`)}.`)}</p>
           </div>
           <div class="s2c-data-strip">
             <span>${texInline(`AB=${matrixTex(MODEL.AB)}`)}</span>
@@ -513,53 +514,53 @@
           </div>
         </header>
 
-        <div class="s2c-tabs" role="tablist" aria-label="矩阵乘法的两种观察方式">
-          <button type="button" class="is-active" role="tab" aria-selected="true" data-s2c-tab="compose">连续复合</button>
-          <button type="button" role="tab" aria-selected="false" data-s2c-tab="order">交换顺序</button>
+        <div class="s2c-tabs" role="tablist" aria-label="${tr("矩阵乘法的两种观察方式", "Two ways to explore matrix multiplication")}">
+          <button type="button" class="is-active" role="tab" aria-selected="true" data-s2c-tab="compose">${tr("连续复合", "Composition")}</button>
+          <button type="button" role="tab" aria-selected="false" data-s2c-tab="order">${tr("交换顺序", "Reverse the order")}</button>
         </div>
 
         <div class="s2c-panels">
           <section class="s2c-panel is-active" data-s2c-panel="compose" role="tabpanel">
             <div class="s2c-stage-copy">
-              <p>同一张网格先经过 ${texInline("B")}，再经过 ${texInline("A")}。紫色向量是输入 ${texInline("x")} 在当前变换下的像；虚线留下它经过的位置。</p>
+              <p>${tr(`同一张网格先经过 ${texInline("B")}，再经过 ${texInline("A")}。紫色向量是输入 ${texInline("x")} 在当前变换下的像；虚线留下它经过的位置。`, `The grid is transformed first by ${texInline("B")}, then by ${texInline("A")}. The purple arrow shows where ${texInline("x")} is now, and the dashed line traces its path.`)}</p>
             </div>
             <div data-s2c-compose-gate></div>
             <div class="s2c-canvas-shell">
-              <canvas class="s2c-main-canvas" data-s2c-compose-canvas aria-label="矩阵复合连续动画"></canvas>
-              <div class="s2c-stage-badge" data-s2c-compose-badge>初始：单位网格与 ${texInline("x")}</div>
+              <canvas class="s2c-main-canvas" data-s2c-compose-canvas aria-label="${tr("矩阵复合连续动画", "Animation of two successive matrix transformations")}"></canvas>
+              <div class="s2c-stage-badge" data-s2c-compose-badge>${tr(`初始：单位网格与 ${texInline("x")}`, `Start: unit grid and ${texInline("x")}`)}</div>
             </div>
             <div class="s2c-controls">
-              <button type="button" class="is-primary" data-s2c-compose-play>播放 ${texInline("B\\to A")}</button>
-              <button type="button" data-s2c-compose-direct>直接看 ${texInline("AB")}</button>
-              <button type="button" data-s2c-compose-reset>重置</button>
+              <button type="button" class="is-primary" data-s2c-compose-play>${tr(`播放 ${texInline("B\\to A")}`, `Play ${texInline("B\\to A")}`)}</button>
+              <button type="button" data-s2c-compose-direct>${tr(`直接看 ${texInline("AB")}`, `Show ${texInline("AB")} directly`)}</button>
+              <button type="button" data-s2c-compose-reset>${tr("重置", "Reset")}</button>
             </div>
             <div class="s2c-process-track" data-s2c-process-track>
-              <span class="is-active" data-s2c-pt="0">${texInline("x=(1,1)^T")}</span><i>经过 ${texInline("B")}</i><span data-s2c-pt="1">${texInline("Bx")}</span><i>再经过 ${texInline("A")}</i><span data-s2c-pt="2">${texInline("A(Bx)")}</span>
+              <span class="is-active" data-s2c-pt="0">${texInline("x=(1,1)^T")}</span><i>${tr(`经过 ${texInline("B")}`, `Apply ${texInline("B")}`)}</i><span data-s2c-pt="1">${texInline("Bx")}</span><i>${tr(`再经过 ${texInline("A")}`, `Then apply ${texInline("A")}`)}</i><span data-s2c-pt="2">${texInline("A(Bx)")}</span>
             </div>
             <div class="s2c-conclusion" data-s2c-compose-conclusion hidden>
               <strong>${texInline("A(Bx)=(AB)x")}</strong>
-              <p>两步的终点 ${texInline("(4,1)^T")} 正是乘积矩阵 ${texInline("AB")} 作用在 ${texInline("x")} 上的结果。矩阵乘法 ${texInline("AB")} 就是“先做 ${texInline("B")}，再做 ${texInline("A")}”这个复合变换的矩阵。</p>
+              <p>${tr(`两步的终点 ${texInline("(4,1)^T")} 正是乘积矩阵 ${texInline("AB")} 作用在 ${texInline("x")} 上的结果。矩阵乘法 ${texInline("AB")} 就是“先做 ${texInline("B")}，再做 ${texInline("A")}”这个复合变换的矩阵。`, `The two-step path ends at ${texInline("(4,1)^T")}, exactly where ${texInline("AB")} sends ${texInline("x")}. The product ${texInline("AB")} represents applying ${texInline("B")} first and then ${texInline("A")}.`)}</p>
             </div>
           </section>
 
           <section class="s2c-panel" data-s2c-panel="order" role="tabpanel" hidden>
             <div class="s2c-stage-copy">
-              <p>从同一个单位方格出发，左右同时播放：左边先剪切后拉伸，右边先拉伸后剪切；中间状态不同，最终结果也不同。</p>
+              <p>${tr("从同一个单位方格出发，左右同时播放：左边先剪切后拉伸，右边先拉伸后剪切；中间状态不同，最终结果也不同。", "Both animations start from the unit square. AB shears, then stretches; BA stretches, then shears. Watch how the intermediate and final shapes differ.")}</p>
             </div>
             <div class="s2c-order-grid">
               <article>
-                <header><strong>${texInline("AB")}</strong><span>先 ${texInline("B")}，后 ${texInline("A")}</span></header>
-                <div class="s2c-canvas-shell"><canvas data-s2c-order-ab aria-label="AB 的作用顺序动画"></canvas><div class="s2c-stage-badge" data-s2c-order-ab-badge>初始</div></div>
+                <header><strong>${texInline("AB")}</strong><span>${tr(`先 ${texInline("B")}，后 ${texInline("A")}`, `Apply ${texInline("B")} then ${texInline("A")}`)}</span></header>
+                <div class="s2c-canvas-shell"><canvas data-s2c-order-ab aria-label="${tr("AB 的作用顺序动画", "Animation: B then A")}"></canvas><div class="s2c-stage-badge" data-s2c-order-ab-badge>${tr("初始", "Start")}</div></div>
                 <div>${texDisplay(`AB=${matrixTex(MODEL.AB)}`)}</div>
               </article>
               <article>
-                <header><strong>${texInline("BA")}</strong><span>先 ${texInline("A")}，后 ${texInline("B")}</span></header>
-                <div class="s2c-canvas-shell"><canvas data-s2c-order-ba aria-label="BA 的作用顺序动画"></canvas><div class="s2c-stage-badge" data-s2c-order-ba-badge>初始</div></div>
+                <header><strong>${texInline("BA")}</strong><span>${tr(`先 ${texInline("A")}，后 ${texInline("B")}`, `Apply ${texInline("A")} then ${texInline("B")}`)}</span></header>
+                <div class="s2c-canvas-shell"><canvas data-s2c-order-ba aria-label="${tr("BA 的作用顺序动画", "Animation: A then B")}"></canvas><div class="s2c-stage-badge" data-s2c-order-ba-badge>${tr("初始", "Start")}</div></div>
                 <div>${texDisplay(`BA=${matrixTex(MODEL.BA)}`)}</div>
               </article>
             </div>
-            <div class="s2c-controls"><button type="button" class="is-primary" data-s2c-order-play>同步播放两种顺序</button><button type="button" data-s2c-order-reset>重置</button></div>
-            <div class="s2c-conclusion"><strong>${texInline("AB\\ne BA")}</strong><p>第二个过程面对的中间图形不同，因此最终平行四边形和矩阵元素也不同。</p></div>
+            <div class="s2c-controls"><button type="button" class="is-primary" data-s2c-order-play>${tr("同步播放两种顺序", "Play both orders")}</button><button type="button" data-s2c-order-reset>${tr("重置", "Reset")}</button></div>
+            <div class="s2c-conclusion"><strong>${texInline("AB\\ne BA")}</strong><p>${tr("第二个过程面对的中间图形不同，因此最终平行四边形和矩阵元素也不同。", "The second transformation receives a different shape in each order. The final parallelograms and the matrix entries differ.")}</p></div>
           </section>
         </div>
 
@@ -641,20 +642,20 @@
     const points = [...root.querySelectorAll("[data-s2c-pt]")];
     const Bx = multiplyMatrixVector(MODEL.B, MODEL.x);
     const ABx = multiplyMatrixVector(MODEL.AB, MODEL.x);
-    const labels = [`初始：单位网格与 ${texInline("x")}`, `第一步：${texInline("B")} 完成剪切 ${texInline("\\to Bx")}`, `第二步：${texInline("A")} 继续拉伸 ${texInline("\\to A(Bx)")}`];
+    const labels = [tr(`初始：单位网格与 ${texInline("x")}`, `Start: unit grid and ${texInline("x")}`), tr(`第一步：${texInline("B")} 完成剪切 ${texInline("\\to Bx")}`, `Step 1: shear by ${texInline("B")} ${texInline("\\to Bx")}`), tr(`第二步：${texInline("A")} 继续拉伸 ${texInline("\\to A(Bx)")}`, `Step 2: stretch by ${texInline("A")} ${texInline("\\to A(Bx)")}`)];
     const vec = (v) => `(${v[0]},${v[1]})^T`;
     const gate = window.LAPredictGate?.mount(root.querySelector("[data-s2c-compose-gate]"), {
       root: panel,
       manual: true,
       key: "visuals/ch4/section2-continuous.js#compose",
-      question: `${texInline("x")} 先经过 ${texInline("B")} 到达 ${texInline("Bx")}，再经过 ${texInline("A")} 到达 ${texInline("A(Bx)")}。这个终点和乘积矩阵 ${texInline("AB")} 一次作用得到的 ${texInline("(AB)x")} 相比会怎样？`,
+      question: tr(`${texInline("x")} 先经过 ${texInline("B")} 到达 ${texInline("Bx")}，再经过 ${texInline("A")} 到达 ${texInline("A(Bx)")}。这个终点和乘积矩阵 ${texInline("AB")} 一次作用得到的 ${texInline("(AB)x")} 相比会怎样？`, `Apply ${texInline("B")} to ${texInline("x")} to get ${texInline("Bx")}, then apply ${texInline("A")} to reach ${texInline("A(Bx)")}. How does this endpoint compare with ${texInline("(AB)x")}, obtained by applying ${texInline("AB")} directly?`),
       options: [
-        ["两者是同一个点", true, ""],
-        ["不同：两步走得更远", false, "两步的终点 (4, 1)ᵀ 和 (AB)x 完全重合。"],
-        [`只有 ${texInline("x")} 是 ${texInline("e_1")} 或 ${texInline("e_2")} 时才相同`, false, "对任意 x 都有 A(Bx)=(AB)x，AB 的每一列正是 A 作用在 B 的列上。"],
-        [`和 ${texInline("(BA)x")} 是同一个点`, false, "(BA)x=(3, 1)ᵀ，那是先 A 后 B 的结果。"],
+        [tr("两者是同一个点", "They coincide"), true, ""],
+        [tr("不同：两步走得更远", "The two-step route ends farther away"), false, tr("两步的终点 (4, 1)ᵀ 和 (AB)x 完全重合。", "Both routes end at (4, 1)ᵀ.")],
+        [tr(`只有 ${texInline("x")} 是 ${texInline("e_1")} 或 ${texInline("e_2")} 时才相同`, `They coincide only for ${texInline("x=e_1")} or ${texInline("x=e_2")}`), false, tr("对任意 x 都有 A(Bx)=(AB)x，AB 的每一列正是 A 作用在 B 的列上。", "For every x, A(Bx) = (AB)x. Each column of AB is A applied to the corresponding column of B.")],
+        [tr(`和 ${texInline("(BA)x")} 是同一个点`, `The two-step route ends at ${texInline("(BA)x")}`), false, tr("(BA)x=(3, 1)ᵀ，那是先 A 后 B 的结果。", "(BA)x = (3, 1)ᵀ comes from applying A first, then B.")],
       ],
-      right: `✓ 两步的终点 ${texInline("A(Bx)=(4,1)^T")}，与 ${texInline("(AB)x")} 重合。${texInline("AB")} 就是“先 ${texInline("B")} 后 ${texInline("A")}”的复合变换的矩阵。`,
+      right: tr(`✓ 两步的终点 ${texInline("A(Bx)=(4,1)^T")}，与 ${texInline("(AB)x")} 重合。${texInline("AB")} 就是“先 ${texInline("B")} 后 ${texInline("A")}”的复合变换的矩阵。`, `✓ The endpoint ${texInline("A(Bx)=(4,1)^T")} coincides with ${texInline("(AB)x")}. The matrix ${texInline("AB")} represents applying ${texInline("B")} first, then ${texInline("A")}.`),
       onReveal: () => {
         conclusion.hidden = false;
         points[2].innerHTML = texInline(`A(Bx)=(AB)x=${vec(ABx)}`);
@@ -710,7 +711,7 @@
         animateCanvasSequence(canvas, [{ matrix: MODEL.I }, { matrix: MODEL.AB }], {
           stageDrawOptions: (stage, done) => ({ ...stageDrawOptions(stage === 0 ? 0 : 2, 0), vectorLabel: stage === 0 ? "x" : "(AB)x" }),
           onStage: (index) => {
-            badge.innerHTML = index === 0 ? labels[0] : `一次完成：${texInline("AB")} 直接把 ${texInline("x")} 送到终点`;
+            badge.innerHTML = index === 0 ? labels[0] : tr(`一次完成：${texInline("AB")} 直接把 ${texInline("x")} 送到终点`, `In one step: ${texInline("AB")} sends ${texInline("x")} directly to the endpoint`);
             setProcessStep(root, index === 0 ? 0 : 2);
           },
         });
@@ -771,7 +772,7 @@
         bCell: bCells.find((cell) => Number(cell.dataset.row) === k && Number(cell.dataset.col) === col),
       }));
 
-      work.innerHTML = `<span>第 ${row + 1} 行 × 第 ${col + 1} 列</span><strong data-s2c-work-formula></strong><p data-s2c-work-note>准备依次配对。</p>`;
+      work.innerHTML = `<span>${tr(`第 ${row + 1} 行 × 第 ${col + 1} 列`, `Row ${row + 1} × column ${col + 1}`)}</span><strong data-s2c-work-formula></strong><p data-s2c-work-note>${tr("准备依次配对。", "Pair entries in order.")}</p>`;
       const formula = work.querySelector("[data-s2c-work-formula]");
       const note = work.querySelector("[data-s2c-work-note]");
       const full = terms.map((term) => `${term.a}\\cdot${term.b}`).join("+");
@@ -786,7 +787,7 @@
             });
             term.aCell?.classList.add("is-row-source", "is-pair-active");
             term.bCell?.classList.add("is-column-source", "is-pair-active");
-            note.textContent = `第 ${index + 1} 对：${term.a} × ${term.b} = ${term.product}`;
+            note.textContent = tr(`第 ${index + 1} 对：${term.a} × ${term.b} = ${term.product}`, `Pair ${index + 1}: ${term.a} × ${term.b} = ${term.product}`);
           }, index * 520),
         );
       });
@@ -799,7 +800,7 @@
             term.bCell?.classList.add("is-column-source");
           });
           formula.innerHTML = texInline(`c_{${row + 1}${col + 1}}=${full}=${MODEL.AB[row][col]}`);
-          note.textContent = "所有配对乘积相加，得到这个结果元素。";
+          note.textContent = tr("所有配对乘积相加，得到这个结果元素。", "Add the products to obtain this entry.");
         }, terms.length * 520),
       );
     };
@@ -815,14 +816,14 @@
     const baCanvas = root.querySelector("[data-s2c-order-ba]");
     const abBadge = root.querySelector("[data-s2c-order-ab-badge]");
     const baBadge = root.querySelector("[data-s2c-order-ba-badge]");
-    const drawOpts = { vector: false, firstLabel: "列1", secondLabel: "列2" };
+    const drawOpts = { vector: false, firstLabel: tr("列1", "Col. 1"), secondLabel: tr("列2", "Col. 2") };
     const reset = () => {
       cancelCanvasAnimation(abCanvas);
       cancelCanvasAnimation(baCanvas);
       drawTransformScene(abCanvas, MODEL.I, drawOpts);
       drawTransformScene(baCanvas, MODEL.I, drawOpts);
-      abBadge.textContent = "初始";
-      baBadge.textContent = "初始";
+      abBadge.textContent = tr("初始", "Start");
+      baBadge.textContent = tr("初始", "Start");
     };
     root.querySelector("[data-s2c-order-play]")?.addEventListener(
       "click",
@@ -830,13 +831,13 @@
         animateCanvasSequence(abCanvas, [{ matrix: MODEL.I }, { matrix: MODEL.B }, { matrix: MODEL.AB }], {
           drawOptions: drawOpts,
           onStage: (index) => {
-            abBadge.innerHTML = ["初始", `${texInline("B")}：剪切`, `${texInline("A")}：拉伸后得到 ${texInline("AB")}`][Math.min(index, 2)];
+            abBadge.innerHTML = [tr("初始", "Start"), tr(`${texInline("B")}：剪切`, `${texInline("B")}: shear`), tr(`${texInline("A")}：拉伸后得到 ${texInline("AB")}`, `${texInline("A")}: stretch to get ${texInline("AB")}`)][Math.min(index, 2)];
           },
         });
         animateCanvasSequence(baCanvas, [{ matrix: MODEL.I }, { matrix: MODEL.A }, { matrix: MODEL.BA }], {
           drawOptions: drawOpts,
           onStage: (index) => {
-            baBadge.innerHTML = ["初始", `${texInline("A")}：先拉伸`, `${texInline("B")}：剪切后得到 ${texInline("BA")}`][Math.min(index, 2)];
+            baBadge.innerHTML = [tr("初始", "Start"), tr(`${texInline("A")}：先拉伸`, `${texInline("A")}: stretch first`), tr(`${texInline("B")}：剪切后得到 ${texInline("BA")}`, `${texInline("B")}: shear to get ${texInline("BA")}`)][Math.min(index, 2)];
           },
         });
       },
@@ -857,7 +858,7 @@
     if (column && column.offsetParent !== null) drawColumnScene(column, Number(column.dataset.progress || 0));
     const ab = root.querySelector("[data-s2c-order-ab]");
     const ba = root.querySelector("[data-s2c-order-ba]");
-    const orderOpts = { vector: false, firstLabel: "列1", secondLabel: "列2" };
+    const orderOpts = { vector: false, firstLabel: tr("列1", "Col. 1"), secondLabel: tr("列2", "Col. 2") };
     if (ab && ab.offsetParent !== null) drawTransformScene(ab, currentMatrices.get(ab) || MODEL.I, orderOpts);
     if (ba && ba.offsetParent !== null) drawTransformScene(ba, currentMatrices.get(ba) || MODEL.I, orderOpts);
   }

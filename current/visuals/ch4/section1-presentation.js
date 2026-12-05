@@ -1,4 +1,5 @@
 (() => {
+  const mt = (zh, en) => window.LAI18n?.english ? en : zh;
   const mathInline = (source) => (window.texInline ? window.texInline(source) : `<code>${source}</code>`);
   const mathDisplay = (source) => (window.texDisplay ? window.texDisplay(source) : `<code>${source}</code>`);
 
@@ -67,7 +68,7 @@
     const c3y = e1y + (e2y - oy);
 
     return `
-      <svg class="source-basis-svg" viewBox="0 0 280 156" role="img" aria-label="两个基本方向经过变换后成为矩阵的两列">
+      <svg class="source-basis-svg" viewBox="0 0 280 156" role="img" aria-label="${mt("两个基本方向经过变换后成为矩阵的两列", "The images of the two basis vectors form the columns of the matrix")}">
         <g class="basis-grid">
           <path d="M40 40H240M40 64H240M40 88H240M40 112H240M40 136H240"></path>
           <path d="M64 28V140M100 28V140M136 28V140M172 28V140M208 28V140"></path>
@@ -94,9 +95,9 @@
 
   function renderSourceCards() {
     return `
-      <div class="matrix-source-grid" aria-label="矩阵的三种来源">
+      <div class="matrix-source-grid" aria-label="${mt("矩阵的三种来源", "Three interpretations of a matrix")}">
         <article class="matrix-source-card">
-          <div class="matrix-source-kicker">图像与数据</div>
+          <div class="matrix-source-kicker">${mt("图像与数据", "Images and data")}</div>
           <div class="pixel-matrix-demo" aria-hidden="true">
             <div class="pixel-picture">
               ${pixelColors.map((color) => `<span style="--pixel:${color}"></span>`).join("")}
@@ -108,28 +109,28 @@
                 .join("")}
             </div>
           </div>
-          <h3>像素按行列保存</h3>
-          <p>图像可以被离散成像素网格，每个位置保存亮度或颜色通道的数值。</p>
+          <h3>${mt("像素按行列保存", "Pixels form a grid")}</h3>
+          <p>${mt("图像可以被离散成像素网格，每个位置保存亮度或颜色通道的数值。", "A digital image is a grid of pixels. Each pixel stores a brightness or a set of color values.")}</p>
         </article>
 
         <article class="matrix-source-card">
-          <div class="matrix-source-kicker">方程组</div>
+          <div class="matrix-source-kicker">${mt("方程组", "Linear systems")}</div>
           <div class="source-equation">
             ${mathDisplay("\\begin{cases}2x-y=3\\\\x+3y=5\\end{cases}")}
             <span class="source-arrow">→</span>
             ${mathDisplay("\\begin{bmatrix}2&-1\\\\1&3\\end{bmatrix}")}
           </div>
-          <h3>系数形成统一对象</h3>
-          <p>每一行对应一个方程，每一列对应一个未知量，位置把关系保存下来。</p>
+          <h3>${mt("系数形成统一对象", "Coefficients form one array")}</h3>
+          <p>${mt("每一行对应一个方程，每一列对应一个未知量，位置把关系保存下来。", "Each row represents an equation and each column an unknown. The position tells you where each coefficient belongs.")}</p>
         </article>
 
         <article class="matrix-source-card matrix-source-card-basis">
-          <div class="matrix-source-kicker">方向变化</div>
+          <div class="matrix-source-kicker">${mt("方向变化", "Transformations")}</div>
           <div class="source-basis-stage" aria-hidden="true">
             ${renderBasisFigure()}
           </div>
-          <h3>两列记录两个基本方向</h3>
-          <p>二维矩阵的第一列和第二列，分别记录 ${mathInline("Ae_1")} 与 ${mathInline("Ae_2")}。</p>
+          <h3>${mt("两列记录两个基本方向", "The columns show where the basis vectors go")}</h3>
+          <p>${mt(`二维矩阵的第一列和第二列，分别记录 ${mathInline("Ae_1")} 与 ${mathInline("Ae_2")}。`, `The first and second columns record ${mathInline("Ae_1")} and ${mathInline("Ae_2")}, respectively.`)}</p>
         </article>
       </div>
     `;
@@ -146,7 +147,7 @@
               data-row="${rowIndex + 1}"
               data-col="${colIndex + 1}"
               data-value="${value}"
-              aria-label="第 ${rowIndex + 1} 行第 ${colIndex + 1} 列，数值 ${String(value).replace(/^-/, "−")}"
+              aria-label="${mt(`第 ${rowIndex + 1} 行第 ${colIndex + 1} 列，数值 ${String(value).replace(/^-/, "−")}`, `Row ${rowIndex + 1}, column ${colIndex + 1}, value ${String(value).replace(/^-/, "−")}`)}"
             >${String(value).replace(/^-/, "−")}</button>
           `,
         ),
@@ -160,19 +161,19 @@
         left: "\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}",
         right: "\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}",
         correct: "equal",
-        explanation: "形状相同，对应位置的四个元素也全部相同。",
+        explanation: mt("形状相同，对应位置的四个元素也全部相同。", "The matrices have the same dimensions, and all four corresponding entries agree."),
       },
       {
         left: "\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}",
         right: "\\begin{bmatrix}1&3\\\\2&4\\end{bmatrix}",
         correct: "different",
-        explanation: "第二个矩阵交换了两个非对角位置；数字集合相同，位置不同。",
+        explanation: mt("第二个矩阵交换了两个非对角位置；数字集合相同，位置不同。", "The second matrix swaps the off-diagonal entries. The numbers are the same, but their positions differ."),
       },
       {
         left: "\\begin{bmatrix}1&2&3\\\\4&5&6\\end{bmatrix}",
         right: "\\begin{bmatrix}1&4\\\\2&5\\\\3&6\\end{bmatrix}",
         correct: "different",
-        explanation: `左边是 ${mathInline("2\\times3")}，右边是 ${mathInline("3\\times2")}，形状已经不同。`,
+        explanation: mt(`左边是 ${mathInline("2\\times3")}，右边是 ${mathInline("3\\times2")}，形状已经不同。`, `The left matrix is ${mathInline("2\\times3")} and the right matrix is ${mathInline("3\\times2")}; their dimensions differ.`),
       },
     ];
 
@@ -185,9 +186,9 @@
               <span class="equality-symbol" aria-hidden="true">?</span>
               ${mathDisplay(item.right)}
             </div>
-            <div class="equality-actions" role="group" aria-label="判断第 ${index + 1} 组矩阵是否相等">
-              <button type="button" data-equality-answer="equal">相等</button>
-              <button type="button" data-equality-answer="different">不相等</button>
+            <div class="equality-actions" role="group" aria-label="${mt(`判断第 ${index + 1} 组矩阵是否相等`, `Compare matrix pair ${index + 1}`)}">
+              <button type="button" data-equality-answer="equal">${mt("相等", "Equal")}</button>
+              <button type="button" data-equality-answer="different">${mt("不相等", "Different")}</button>
             </div>
             <p class="equality-feedback" aria-live="polite" data-equality-feedback>${item.explanation}</p>
           </article>
@@ -198,12 +199,12 @@
 
   function renderMatrixTypes() {
     const types = [
-      ["行向量", "\\begin{bmatrix}1&2&3\\end{bmatrix}"],
-      ["列向量", "\\begin{bmatrix}1\\\\2\\\\3\\end{bmatrix}"],
-      ["方阵", "\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}"],
-      ["长方形矩阵", "\\begin{bmatrix}1&2&3\\\\4&5&6\\end{bmatrix}"],
-      ["零矩阵", "\\begin{bmatrix}0&0\\\\0&0\\end{bmatrix}"],
-      ["单位矩阵", "E=\\begin{bmatrix}1&0\\\\0&1\\end{bmatrix}"],
+      [mt("行向量", "Row vector"), "\\begin{bmatrix}1&2&3\\end{bmatrix}"],
+      [mt("列向量", "Column vector"), "\\begin{bmatrix}1\\\\2\\\\3\\end{bmatrix}"],
+      [mt("方阵", "Square matrix"), "\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}"],
+      [mt("长方形矩阵", "Rectangular matrix"), "\\begin{bmatrix}1&2&3\\\\4&5&6\\end{bmatrix}"],
+      [mt("零矩阵", "Zero matrix"), "\\begin{bmatrix}0&0\\\\0&0\\end{bmatrix}"],
+      [mt("单位矩阵", "Identity matrix"), "E=\\begin{bmatrix}1&0\\\\0&1\\end{bmatrix}"],
     ];
 
     return types
@@ -222,16 +223,16 @@
     if (!formal || formal.dataset.sectionOneReady === "true") return;
 
     formal.innerHTML = `
-      <h2>从数字表到有位置的结构</h2>
+      <h2>${mt("从数字表到有位置的结构", "Reading the structure of a matrix")}</h2>
       <div class="section-one-foundation">
-        <p class="section-one-lead">先读清矩阵的行列结构，再理解这些数字怎样来自图像、方程组和方向变化。位置一旦改变，矩阵表达的关系也随之改变。</p>
+        <p class="section-one-lead">${mt("先读清矩阵的行列结构，再理解这些数字怎样来自图像、方程组和方向变化。位置一旦改变，矩阵表达的关系也随之改变。", "Read the rows and columns first, then see how they represent images, linear systems, and transformations. Moving an entry changes what it represents.")}</p>
 
         <section class="section-one-module" aria-labelledby="matrix-source-title">
           <div class="module-heading">
             <span>01</span>
             <div>
-              <h3 id="matrix-source-title">矩阵为什么会出现</h3>
-              <p>不同问题使用同一种行列语言保存关系。</p>
+              <h3 id="matrix-source-title">${mt("矩阵为什么会出现", "Where matrices come from")}</h3>
+              <p>${mt("不同问题使用同一种行列语言保存关系。", "The same array structure records relationships in different settings.")}</p>
             </div>
           </div>
           ${renderSourceCards()}
@@ -241,17 +242,17 @@
           <div class="module-heading">
             <span>02</span>
             <div>
-              <h3 id="matrix-anatomy-title">矩阵解剖：行、列、阶与元素</h3>
-              <p>切换观察方式，再点击矩阵中的任意元素。</p>
+              <h3 id="matrix-anatomy-title">${mt("矩阵解剖：行、列、阶与元素", "Anatomy: rows, columns, dimensions, and entries")}</h3>
+              <p>${mt("切换观察方式，再点击矩阵中的任意元素。", "Choose a view, then select an entry.")}</p>
             </div>
           </div>
-          <div class="anatomy-toolbar" role="group" aria-label="矩阵观察方式">
-            <button type="button" class="is-active" data-anatomy-mode="element" aria-pressed="true">看元素</button>
-            <button type="button" data-anatomy-mode="row" aria-pressed="false">看行</button>
-            <button type="button" data-anatomy-mode="column" aria-pressed="false">看列</button>
+          <div class="anatomy-toolbar" role="group" aria-label="${mt("矩阵观察方式", "Matrix views")}">
+            <button type="button" class="is-active" data-anatomy-mode="element" aria-pressed="true">${mt("看元素", "Entry")}</button>
+            <button type="button" data-anatomy-mode="row" aria-pressed="false">${mt("看行", "Row")}</button>
+            <button type="button" data-anatomy-mode="column" aria-pressed="false">${mt("看列", "Column")}</button>
           </div>
           <div class="anatomy-lab">
-            <div class="anatomy-matrix-shell" aria-label="三行四列矩阵">
+            <div class="anatomy-matrix-shell" aria-label="${mt("三行四列矩阵", "Matrix with three rows and four columns")}">
               <span class="matrix-bracket matrix-bracket-left" aria-hidden="true"></span>
               <div class="anatomy-matrix" data-anatomy-matrix>${renderAnatomyMatrix()}</div>
               <span class="matrix-bracket matrix-bracket-right" aria-hidden="true"></span>
@@ -259,7 +260,7 @@
             <aside class="anatomy-readout" aria-live="polite">
               <div class="anatomy-order">${mathDisplay("A\\in\\mathbb{R}^{3\\times4}")}</div>
               <div data-anatomy-formula>${mathDisplay("a_{11}=2")}</div>
-              <p data-anatomy-text>数值 2 位于第 1 行、第 1 列；下标先读行，再读列。</p>
+              <p data-anatomy-text>${mt("数值 2 位于第 1 行、第 1 列；下标先读行，再读列。", "The value 2 is in row 1, column 1. Read the row index first.")}</p>
             </aside>
           </div>
         </section>
@@ -268,8 +269,8 @@
           <div class="module-heading">
             <span>03</span>
             <div>
-              <h3 id="matrix-equality-title">矩阵相等：先比形状，再比位置</h3>
-              <p>同一组数字换了排列，通常就成为另一个矩阵。</p>
+              <h3 id="matrix-equality-title">${mt("矩阵相等：先比形状，再比位置", "Matrix equality: compare dimensions, then entries")}</h3>
+              <p>${mt("同一组数字换了排列，通常就成为另一个矩阵。", "Rearranging the same numbers generally gives a different matrix.")}</p>
             </div>
           </div>
           <div class="equality-grid">${renderEqualityCases()}</div>
@@ -279,7 +280,7 @@
           <div class="module-heading">
             <span>04</span>
             <div>
-              <h3 id="matrix-types-title">本章会反复出现的基础矩阵</h3>
+              <h3 id="matrix-types-title">${mt("本章会反复出现的基础矩阵", "Common types of matrices")}</h3>
             </div>
           </div>
           <div class="matrix-type-grid">${renderMatrixTypes()}</div>
@@ -289,18 +290,18 @@
           <div class="module-heading">
             <span>05</span>
             <div>
-              <h3 id="shape-machine-title">尺寸机器：${mathInline("n")} 个输入坐标，${mathInline("m")} 个输出坐标</h3>
-              <p>矩阵的列数对应输入坐标数，行数对应输出坐标数。</p>
+              <h3 id="shape-machine-title">${mt(`尺寸机器：${mathInline("n")} 个输入坐标，${mathInline("m")} 个输出坐标`, `Dimensions: ${mathInline("n")} inputs, ${mathInline("m")} outputs`)}</h3>
+              <p>${mt("矩阵的列数对应输入坐标数，行数对应输出坐标数。", "Columns correspond to input coordinates; rows correspond to output coordinates.")}</p>
             </div>
           </div>
           <div class="shape-machine" data-shape-machine>
             <div class="shape-controls">
-              <label><span>输出维数 ${mathInline("m")}</span> <input type="range" min="1" max="4" value="3" data-shape-m /><output data-shape-m-value>3</output></label>
-              <label><span>输入维数 ${mathInline("n")}</span> <input type="range" min="1" max="4" value="2" data-shape-n /><output data-shape-n-value>2</output></label>
+              <label><span>${mt(`输出维数 ${mathInline("m")}`, `Output dimension ${mathInline("m")}`)}</span> <input type="range" min="1" max="4" value="3" data-shape-m /><output data-shape-m-value>3</output></label>
+              <label><span>${mt(`输入维数 ${mathInline("n")}`, `Input dimension ${mathInline("n")}`)}</span> <input type="range" min="1" max="4" value="2" data-shape-n /><output data-shape-n-value>2</output></label>
             </div>
             <div class="shape-flow">
               <div class="shape-port-group">
-                <strong data-input-label>2 维输入</strong>
+                <strong data-input-label>${mt("2 维输入", "2D input")}</strong>
                 <div class="shape-ports" data-input-ports></div>
               </div>
               <span class="shape-flow-arrow" aria-hidden="true">→</span>
@@ -310,7 +311,7 @@
               </div>
               <span class="shape-flow-arrow" aria-hidden="true">→</span>
               <div class="shape-port-group">
-                <strong data-output-label>3 维输出</strong>
+                <strong data-output-label>${mt("3 维输出", "3D output")}</strong>
                 <div class="shape-ports" data-output-ports></div>
               </div>
             </div>
@@ -319,8 +320,8 @@
         </section>
 
         <div class="column-reading-note">
-          <strong>先看列</strong>
-          <p>在二维变换中，第一列记录 ${mathInline("Ae_1")}，第二列记录 ${mathInline("Ae_2")}。改动一个元素，只有它所在那一列对应的箭头会移动。</p>
+          <strong>${mt("先看列", "Read the columns")}</strong>
+          <p>${mt(`在二维变换中，第一列记录 ${mathInline("Ae_1")}，第二列记录 ${mathInline("Ae_2")}。改动一个元素，只有它所在那一列对应的箭头会移动。`, `Column 1 records ${mathInline("Ae_1")}; column 2 records ${mathInline("Ae_2")}. Change an entry and only its column’s arrow moves.`)}</p>
         </div>
       </div>
     `;
@@ -356,14 +357,14 @@
 
       if (mode === "row") {
         formula.innerHTML = mathDisplay(`R_${row}=\\begin{bmatrix}${anatomyValues[row - 1].join("&")}\\end{bmatrix}`);
-        text.textContent = `第 ${row} 行横向读取四个位置，可以对应同一条记录或同一个方程。`;
+        text.textContent = mt(`第 ${row} 行横向读取四个位置，可以对应同一条记录或同一个方程。`, `Read the four entries of row ${row} from left to right. They may belong to a single record or equation.`);
       } else if (mode === "column") {
         const values = anatomyValues.map((item) => item[col - 1]);
         formula.innerHTML = mathDisplay(`C_${col}=\\begin{bmatrix}${values.join("\\\\")}\\end{bmatrix}`);
-        text.textContent = `第 ${col} 列纵向读取三个位置，可以对应同一变量或同一个输入方向。`;
+        text.textContent = mt(`第 ${col} 列纵向读取三个位置，可以对应同一变量或同一个输入方向。`, `Read the three entries of column ${col} from top to bottom. They may belong to one variable or one input direction.`);
       } else {
         formula.innerHTML = mathDisplay(`a_{${row}${col}}=${value}`);
-        text.textContent = `数值 ${value} 位于第 ${row} 行、第 ${col} 列；下标先读行，再读列。`;
+        text.textContent = mt(`数值 ${value} 位于第 ${row} 行、第 ${col} 列；下标先读行，再读列。`, `The value ${value} is in row ${row}, column ${col}. Read the row index first.`);
       }
     };
 
@@ -401,7 +402,7 @@
           });
           card.classList.toggle("is-correct", correct);
           card.classList.toggle("is-wrong", !correct);
-          if (feedback) feedback.innerHTML = correct ? `判断正确。${defaultHtml}` : "再检查一次：先比较行数和列数，再逐个比较对应位置。";
+          if (feedback) feedback.innerHTML = correct ? mt(`判断正确。${defaultHtml}`, `Correct. ${defaultHtml}`) : mt("再检查一次：先比较行数和列数，再逐个比较对应位置。", "Try again. Compare the dimensions, then check each pair of corresponding entries.");
         });
       });
     });
@@ -418,15 +419,15 @@
       const n = Number(nInput.value);
       machine.querySelector("[data-shape-m-value]").value = m;
       machine.querySelector("[data-shape-n-value]").value = n;
-      machine.querySelector("[data-input-label]").textContent = `${n} 维输入`;
-      machine.querySelector("[data-output-label]").textContent = `${m} 维输出`;
+      machine.querySelector("[data-input-label]").textContent = mt(`${n} 维输入`, `${n}D input`);
+      machine.querySelector("[data-output-label]").textContent = mt(`${m} 维输出`, `${m}D output`);
       machine.querySelector("[data-shape-matrix-label]").innerHTML = mathInline(`${m}\\times${n}`);
-      machine.querySelector("[data-input-ports]").innerHTML = Array.from({ length: n }, (_, index) => `<span title="输入坐标 ${index + 1}">${index + 1}</span>`).join("");
-      machine.querySelector("[data-output-ports]").innerHTML = Array.from({ length: m }, (_, index) => `<span title="输出坐标 ${index + 1}">${index + 1}</span>`).join("");
+      machine.querySelector("[data-input-ports]").innerHTML = Array.from({ length: n }, (_, index) => `<span title="${mt(`输入坐标 ${index + 1}`, `Input coordinate ${index + 1}`)}">${index + 1}</span>`).join("");
+      machine.querySelector("[data-output-ports]").innerHTML = Array.from({ length: m }, (_, index) => `<span title="${mt(`输出坐标 ${index + 1}`, `Output coordinate ${index + 1}`)}">${index + 1}</span>`).join("");
       const grid = machine.querySelector("[data-shape-matrix]");
       grid.style.setProperty("--shape-cols", n);
       grid.innerHTML = Array.from({ length: m * n }, () => "<span></span>").join("");
-      machine.querySelector("[data-shape-explanation]").innerHTML = `${mathInline(`${m}\\times${n}`)} 矩阵有 ${n} 列，所以接收 ${n} 个输入坐标；它有 ${m} 行，所以产生 ${m} 个输出坐标。`;
+      machine.querySelector("[data-shape-explanation]").innerHTML = mt(`${mathInline(`${m}\\times${n}`)} 矩阵有 ${n} 列，所以接收 ${n} 个输入坐标；它有 ${m} 行，所以产生 ${m} 个输出坐标。`, `A ${mathInline(`${m}\\times${n}`)} matrix has ${n} ${n === 1 ? "column" : "columns"} for the input and ${m} ${m === 1 ? "row" : "rows"} for the output.`);
     };
 
     mInput.addEventListener("input", render);
@@ -440,26 +441,26 @@
    * Selecting a_ij highlights the same entry in all three readings; changing it
    * moves only the arrow of column j, along coordinate i.
    */
-  const ROWS = ["甲店", "乙店"];
-  const COLS = ["苹果", "梨"];
+  const ROWS = [mt("甲店", "Store A"), mt("乙店", "Store B")];
+  const COLS = [mt("苹果", "Apples"), mt("梨", "Pears")];
   const SUB = ["₁", "₂"];
 
   function renderThreeReadings(root) {
     if (!root) return undefined;
     // col: a whole column picked from a column title (null while a single entry is picked)
     const state = { A: [[2, 1], [1, 3]], sel: [1, 0], ghost: null, col: null };
-    root.innerHTML = `<h2>交互实验</h2>
+    root.innerHTML = `<h2>${mt("交互实验", "Interactive experiment")}</h2>
       <section class="ch3l-lab ml1-lab">
-        <header class="ch3l-head"><h3>同一张表，三种读法</h3><p>下面三处用的是同一个矩阵 ${mathInline("A")}。点 ${mathInline("A")} 中的一个元素，三处会同时标出它；选中后可以改它的值（0 到 4）。点列标题，三处同时标出这一整列。</p></header>
+        <header class="ch3l-head"><h3>${mt("同一张表，三种读法", "One matrix, three interpretations")}</h3><p>${mt(`下面三处用的是同一个矩阵 ${mathInline("A")}。点 ${mathInline("A")} 中的一个元素，三处会同时标出它；选中后可以改它的值（0 到 4）。点列标题，三处同时标出这一整列。`, `All three views use the same matrix ${mathInline("A")}. Select an entry to highlight it in all three views. Its value can range from 0 to 4. Select a column heading to highlight the entire column.`)}</p></header>
         <div data-ml1-gate></div>
         <div class="ml1-control">
-          <div class="ml1-matrix" role="group" aria-label="矩阵 A 的元素"><b class="ml1-name">${mathInline("A=")}</b><div class="ml1-colwrap"><div class="ml1-colheads" data-ml1-colheads></div><div class="ml1-cells" data-ml1-cells></div></div></div>
-          <div class="ml1-stepper"><b data-ml1-selname></b><button type="button" class="ch3l-btn" data-ml1-step="-1" aria-label="减 1">−1</button><button type="button" class="ch3l-btn is-primary" data-ml1-step="1" aria-label="加 1">+1</button></div>
+          <div class="ml1-matrix" role="group" aria-label="${mt("矩阵 A 的元素", "Entries of matrix A")}"><b class="ml1-name">${mathInline("A=")}</b><div class="ml1-colwrap"><div class="ml1-colheads" data-ml1-colheads></div><div class="ml1-cells" data-ml1-cells></div></div></div>
+          <div class="ml1-stepper"><b data-ml1-selname></b><button type="button" class="ch3l-btn" data-ml1-step="-1" aria-label="${mt("减 1", "Subtract 1")}">−1</button><button type="button" class="ch3l-btn is-primary" data-ml1-step="1" aria-label="${mt("加 1", "Add 1")}">+1</button></div>
         </div>
         <div class="ml1-views">
-          <figure class="ml1-view"><figcaption>数据表：行是店，列是水果（箱）</figcaption><div data-ml1-table></div></figure>
-          <figure class="ml1-view"><figcaption>方程组：行是方程，列是未知量</figcaption><div class="ml1-eqs" data-ml1-eqs></div></figure>
-          <figure class="ml1-view ml1-plane"><figcaption>平面：第 ${mathInline("j")} 列是 ${mathInline("Ae_j")} 的坐标</figcaption><canvas aria-label="Ae₁ 与 Ae₂"></canvas></figure>
+          <figure class="ml1-view"><figcaption>${mt("数据表：行是店，列是水果（箱）", "Data table: stores by fruit (boxes)")}</figcaption><div data-ml1-table></div></figure>
+          <figure class="ml1-view"><figcaption>${mt("方程组：行是方程，列是未知量", "Linear system: equations by unknown")}</figcaption><div class="ml1-eqs" data-ml1-eqs></div></figure>
+          <figure class="ml1-view ml1-plane"><figcaption>${mt(`平面：第 ${mathInline("j")} 列是 ${mathInline("Ae_j")} 的坐标`, `Plane: column ${mathInline("j")} gives the coordinates of ${mathInline("Ae_j")}`)}</figcaption><canvas aria-label="${mt("Ae₁ 与 Ae₂", "Ae₁ and Ae₂")}"></canvas></figure>
         </div>
         <div class="ch3l-card ml1-readout" data-ml1-readout></div>
       </section>`;
@@ -479,18 +480,18 @@
     function paintDom() {
       const [si, sj] = state.sel;
       const A = state.A;
-      cells.innerHTML = A.map((r, i) => r.map((v, j) => `<button type="button" class="${cls(i, j)}" data-ml1-cell="${i}${j}" aria-pressed="${isSel(i, j)}">${v}</button>`).join("")).join("");
+      cells.innerHTML = A.map((r, i) => r.map((v, j) => `<button type="button" class="${cls(i, j)}" data-ml1-cell="${i}${j}"${window.LAI18n?.english ? ` aria-label="Row ${i + 1}, column ${j + 1}, value ${v}"` : ""} aria-pressed="${isSel(i, j)}">${v}</button>`).join("")).join("");
       selName.innerHTML = mathInline(`a_{${si + 1}${sj + 1}}=${A[si][sj]}`);
-      lab.querySelector("[data-ml1-colheads]").innerHTML = [0, 1].map((j) => colHead(j, `第 ${j + 1} 列`)).join("");
+      lab.querySelector("[data-ml1-colheads]").innerHTML = [0, 1].map((j) => colHead(j, mt(`第 ${j + 1} 列`, `Column ${j + 1}`))).join("");
       tableBox.innerHTML = `<table class="ml1-table"><thead><tr><th></th>${COLS.map((c, j) => `<th>${colHead(j, c)}</th>`).join("")}</tr></thead><tbody>${A.map((r, i) => `<tr><th>${ROWS[i]}</th>${r.map((v, j) => `<td class="${cls(i, j)}">${v}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
       eqs.innerHTML = A.map((r, i) => `<p>${r.map((v, j) => `${j ? " + " : ""}<b class="${cls(i, j)}">${v}</b>${mathInline(`x_${j + 1}`)}`).join("")} = ${mathInline(`b_${i + 1}`)}</p>`).join("");
       const v = A[si][sj];
       const cj = state.col;
       readout.innerHTML = cj !== null
-        ? `<div class="ml1-head"><b>第 ${cj + 1} 列的三种读法</b><strong>${mathInline(`Ae_${cj + 1}=(${A[0][cj]},${A[1][cj]})`)}</strong></div><ul class="ml1-list"><li>数据表：两家店卖出的${COLS[cj]}，${A[0][cj]} 箱与 ${A[1][cj]} 箱。</li><li>方程组：两个方程中 ${mathInline(`x_${cj + 1}`)} 的系数。</li><li>平面：箭头 ${mathInline(`Ae_${cj + 1}`)} 的横、纵坐标。</li></ul>`
+        ? `<div class="ml1-head"><b>${mt(`第 ${cj + 1} 列的三种读法`, `Three ways to read column ${cj + 1}`)}</b><strong>${mathInline(`Ae_${cj + 1}=(${A[0][cj]},${A[1][cj]})`)}</strong></div><ul class="ml1-list"><li>${mt(`数据表：两家店卖出的${COLS[cj]}，${A[0][cj]} 箱与 ${A[1][cj]} 箱。`, `Data: ${COLS[cj].toLowerCase()}, ${A[0][cj]} boxes at Store A and ${A[1][cj]} at Store B.`)}</li><li>${mt(`方程组：两个方程中 ${mathInline(`x_${cj + 1}`)} 的系数。`, `Equations: the coefficients of ${mathInline(`x_${cj + 1}`)} in the two equations.`)}</li><li>${mt(`平面：箭头 ${mathInline(`Ae_${cj + 1}`)} 的横、纵坐标。`, `Plane: the horizontal and vertical coordinates of ${mathInline(`Ae_${cj + 1}`)}.`)}</li></ul>`
         : revealed
-        ? `<div class="ml1-head"><b>${mathInline(`a_{${si + 1}${sj + 1}}`)} 的三种读法</b><strong>${v}</strong></div><ul class="ml1-list"><li>数据表：${ROWS[si]}卖出${COLS[sj]} ${v} 箱。</li><li>方程组：第 ${si + 1} 个方程中 ${mathInline(`x_${sj + 1}`)} 的系数。</li><li>平面：${mathInline(`Ae_${sj + 1}`)} 的第 ${si + 1} 个坐标（${si === 0 ? "横" : "纵"}坐标）。</li></ul>`
-        : `<div class="ml1-head"><b>选中的元素</b><strong>${mathInline(`a_{${si + 1}${sj + 1}}=${v}`)}</strong></div><p>位于第 ${si + 1} 行、第 ${sj + 1} 列。下标先读行，再读列。</p>`;
+        ? `<div class="ml1-head"><b>${mathInline(`a_{${si + 1}${sj + 1}}`)}${mt(` 的三种读法`, ` in three views`)}</b><strong>${v}</strong></div><ul class="ml1-list"><li>${mt(`数据表：${ROWS[si]}卖出${COLS[sj]} ${v} 箱。`, `Data: ${ROWS[si]} sold ${v} ${v === 1 ? "box" : "boxes"} of ${COLS[sj].toLowerCase()}.`)}</li><li>${mt(`方程组：第 ${si + 1} 个方程中 ${mathInline(`x_${sj + 1}`)} 的系数。`, `Equations: the coefficient of ${mathInline(`x_${sj + 1}`)} in equation ${si + 1}.`)}</li><li>${mt(`平面：${mathInline(`Ae_${sj + 1}`)} 的第 ${si + 1} 个坐标（${si === 0 ? "横" : "纵"}坐标）。`, `Plane: the ${si === 0 ? "horizontal" : "vertical"} coordinate of ${mathInline(`Ae_${sj + 1}`)}.`)}</li></ul>`
+        : `<div class="ml1-head"><b>${mt("选中的元素", "Selected entry")}</b><strong>${mathInline(`a_{${si + 1}${sj + 1}}=${v}`)}</strong></div><p>${mt(`位于第 ${si + 1} 行、第 ${sj + 1} 列。下标先读行，再读列。`, `Row ${si + 1}, column ${sj + 1}. Read the row index first.`)}</p>`;
       lab.querySelector('[data-ml1-step="-1"]').disabled = !gate?.picked || v <= 0;
       const plus = lab.querySelector('[data-ml1-step="1"]');
       if (gate?.picked) plus.disabled = v >= 4;
@@ -562,7 +563,7 @@
       const A = state.A;
       // the arrow before the last edit, unless the edit left it where it was
       const g = state.ghost;
-      if (g && (g.x !== state.A[0][g.j] || g.y !== state.A[1][g.j])) arrow(g.x, g.y, g.j === 0 ? C.v1 : C.v2, `改前 Ae${SUB[g.j]}`, { ghost: true });
+      if (g && (g.x !== state.A[0][g.j] || g.y !== state.A[1][g.j])) arrow(g.x, g.y, g.j === 0 ? C.v1 : C.v2, mt(`改前 Ae${SUB[g.j]}`, `Old Ae${SUB[g.j]}`), { ghost: true });
       const [si, sj] = state.sel;
       const ex = A[0][sj];
       const ey = A[1][sj];
@@ -605,14 +606,14 @@
       root: lab,
       manual: true,
       key: "visuals/ch4/section1-presentation.js#three-readings",
-      question: `把 ${mathInline("a_{21}")} 从 1 改成 2。平面里哪个箭头会动，往哪个方向动？`,
+      question: mt(`把 ${mathInline("a_{21}")} 从 1 改成 2。平面里哪个箭头会动，往哪个方向动？`, `Change ${mathInline("a_{21}")} from 1 to 2. Which arrow moves, and in which direction?`),
       options: [
-        [`${mathInline("Ae_1")} 向上移动一格`, true, ""],
-        [`${mathInline("Ae_2")} 向上移动一格`, false, "a₂₁ 在第 1 列，第 1 列记录的是 Ae₁，Ae₂ 没有动。"],
-        [`${mathInline("Ae_1")} 向右移动一格`, false, "a₂₁ 在第 2 行，它是 Ae₁ 的第 2 个坐标，也就是纵坐标。"],
-        ["两个箭头都动", false, "一个元素只属于一列，只有这一列对应的箭头会动。"],
+        [mt(`${mathInline("Ae_1")} 向上移动一格`, `${mathInline("Ae_1")} moves up one unit`), true, ""],
+        [mt(`${mathInline("Ae_2")} 向上移动一格`, `${mathInline("Ae_2")} moves up one unit`), false, mt("a₂₁ 在第 1 列，第 1 列记录的是 Ae₁，Ae₂ 没有动。", "Entry a₂₁ is in column 1, so Ae₁ moves and Ae₂ stays fixed.")],
+        [mt(`${mathInline("Ae_1")} 向右移动一格`, `${mathInline("Ae_1")} moves right one unit`), false, mt("a₂₁ 在第 2 行，它是 Ae₁ 的第 2 个坐标，也就是纵坐标。", "Entry a₂₁ is in row 2, so it is the vertical coordinate of Ae₁.")],
+        [mt("两个箭头都动", "Both arrows move"), false, mt("一个元素只属于一列，只有这一列对应的箭头会动。", "An entry is in only one column, so only that column’s arrow moves.")],
       ],
-      right: `✓ ${mathInline("a_{21}")} 在第 1 列，所以属于 ${mathInline("Ae_1")}；在第 2 行，所以是纵坐标。同一个位置 ${mathInline("(i,j)")} 在数据表里是第 ${mathInline("i")} 家店的第 ${mathInline("j")} 种水果，在方程组里是第 ${mathInline("i")} 个方程中 ${mathInline("x_j")} 的系数。行和列的位置一旦定下，三种读法就同时定下。`,
+      right: mt(`✓ ${mathInline("a_{21}")} 在第 1 列，所以属于 ${mathInline("Ae_1")}；在第 2 行，所以是纵坐标。同一个位置 ${mathInline("(i,j)")} 在数据表里是第 ${mathInline("i")} 家店的第 ${mathInline("j")} 种水果，在方程组里是第 ${mathInline("i")} 个方程中 ${mathInline("x_j")} 的系数。行和列的位置一旦定下，三种读法就同时定下。`, `✓ The entry ${mathInline("a_{21}")} is in column 1, so it changes ${mathInline("Ae_1")}; it is in row 2, so it changes its vertical coordinate. Position ${mathInline("(i,j)")} also gives sales of fruit ${mathInline("j")} at store ${mathInline("i")}, and the coefficient of ${mathInline("x_j")} in equation ${mathInline("i")}.`),
       onPick: () => { state.sel = [1, 0]; state.ghost = null; paint(); },
     });
 

@@ -300,7 +300,7 @@
                 <div class="ch1-axis-key-grid">
                   <div><strong>${L("横坐标 ", "Horizontal coordinate ")}${tex("i")}</strong><small>${tex("x")}${L(" 的指数", " exponent")}</small></div>
                   <div><strong>${L("纵坐标 ", "Vertical coordinate ")}${tex("j")}</strong><small>${tex("y")}${L(" 的指数", " exponent")}</small></div>
-                  <div><strong>${L("斜线 ", "Diagonal ")}${tex("i+j=d")}</strong><small>${L("同一齐次层", "One homogeneous layer")}</small></div>
+                  <div><strong>${L("斜线 ", "")}${tex("i+j=d")}</strong><small>${L("同一齐次层", "Same total degree")}</small></div>
                 </div>
               </div>
               <p class="ch1-multivariate-summary" data-degree-summary></p>

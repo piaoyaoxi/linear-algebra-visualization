@@ -1,4 +1,6 @@
 (() => {
+  const tr = (zh, en) => window.LAI18n?.english ? en : zh;
+  const slideCaption = () => tr("实线箭头为 b；虚线显示沿 a₂ 方向滑动", "Solid: b · Dashed: slide along a₂");
   const { M, tex, display, formalShell, module, proofSteps, misconception } = window.Ch2PresentationUtils;
 
   const KEYS = ["a11", "a12", "a21", "a22", "b1", "b2"];
@@ -118,14 +120,14 @@
       root: lab,
       manual: true,
       key: "visuals/ch2/section7-presentation.js#near",
-      question: `图中 ${tex("a_1")}、${tex("a_2")} 几乎平行，${tex("D")} 很小但不为 0。让 ${tex("b_2")} 只减小 1/10，解 ${tex("x_1")}、${tex("x_2")} 会怎样？`,
+      question: tr(`图中 ${tex("a_1")}、${tex("a_2")} 几乎平行，${tex("D")} 很小但不为 0。让 ${tex("b_2")} 只减小 1/10，解 ${tex("x_1")}、${tex("x_2")} 会怎样？`, `The columns ${tex("a_1")} and ${tex("a_2")} are nearly parallel, so ${tex("D")} is small but nonzero. If you decrease ${tex("b_2")} by just 1/10, what happens to ${tex("x_1")} and ${tex("x_2")}?`),
       options: [
-        ["仍是唯一解，但变化很大", true, ""],
-        ["仍是唯一解，只变化一点点", false, "放大框里，b 只挪了一点，沿 a₂ 滑回 a₁ 所在直线的落点 x₁a₁ 却移出一大段。"],
-        ["变成无解", false, "D≠0 时，a₁、a₂ 能组合出平面上的任何 b，解一定存在。"],
-        ["变成无穷多解", false, "无穷多解要求 D=0；D≠0 时只有一组 x₁、x₂。"],
+        [tr("仍是唯一解，但变化很大", "The solution stays unique but changes a lot"), true, ""],
+        [tr("仍是唯一解，只变化一点点", "The solution stays unique and changes only slightly"), false, tr("放大框里，b 只挪了一点，沿 a₂ 滑回 a₁ 所在直线的落点 x₁a₁ 却移出一大段。", "In the inset, b barely moves, but sliding it parallel to a₂ makes the landing point x₁a₁ move a long way along the line through a₁.")],
+        [tr("变成无解", "There is no longer a solution"), false, tr("D≠0 时，a₁、a₂ 能组合出平面上的任何 b，解一定存在。", "Since D ≠ 0, a₁ and a₂ span the plane. Every b has a solution.")],
+        [tr("变成无穷多解", "There are now infinitely many solutions"), false, tr("无穷多解要求 D=0；D≠0 时只有一组 x₁、x₂。", "For D ≠ 0 the two columns form a basis, so the coordinates x₁ and x₂ are unique.")],
       ],
-      right: `✓ ${tex("D\\ne0")}，解仍唯一。${tex("a_2")} 几乎与 ${tex("a_1")} 平行，${tex("b")} 要沿 ${tex("a_2")} 走很远才能滑回 ${tex("a_1")} 所在直线，所以 ${tex("b")} 稍一挪动，落点 ${tex("x_1a_1")} 就移出一大段。${tex("x_i=D_i/D")} 的分母越小，解对 ${tex("b")} 越敏感。`,
+      right: tr(`✓ ${tex("D\\ne0")}，解仍唯一。${tex("a_2")} 几乎与 ${tex("a_1")} 平行，${tex("b")} 要沿 ${tex("a_2")} 走很远才能滑回 ${tex("a_1")} 所在直线，所以 ${tex("b")} 稍一挪动，落点 ${tex("x_1a_1")} 就移出一大段。${tex("x_i=D_i/D")} 的分母越小，解对 ${tex("b")} 越敏感。`, `✓ Since ${tex("D\\ne0")}, the solution remains unique. Because the columns are nearly parallel, a small change in ${tex("b")} moves the landing point ${tex("x_1a_1")} a long way along the line spanned by ${tex("a_1")}. For these columns a change in the numerator ${tex("D_i")} is amplified by division by the small ${tex("D")} in ${tex("x_i=D_i/D")}.`),
       onPick: () => render(),
       onReveal: () => render(),
     });
@@ -366,7 +368,7 @@
       ctx.font = `12px ${FONT}`;
       ctx.fillStyle = palette.muted;
       ctx.textBaseline = "middle";
-      ctx.fillText(`a₁ 放平 · 厚度 ×${lens.N}`, box.x + 10, up ? box.y + 13 : box.y + boxH - 11);
+      ctx.fillText(tr(`a₁ 放平 · 厚度 ×${lens.N}`, `a₁ horizontal · height ×${lens.N}`), box.x + 10, up ? box.y + 13 : box.y + boxH - 11);
       ctx.restore();
     }
 
@@ -381,7 +383,7 @@
       const view = M().drawTransformScene(canvas, [[cur.a11, cur.a12], [cur.a21, cur.a22]], {
         firstLabel: "a₁",
         secondLabel: "a₂",
-        caption: "实线箭头为 b；虚线显示沿 a₂ 方向滑动",
+        caption: slideCaption(),
         ...camera,
       });
       const ctx = canvas.getContext("2d");
@@ -422,7 +424,7 @@
           // on the a₂ side of the a₁ line: the label of a₁ sits on the other side
           const { n } = M().sideAway(view.origin, map(old.a1), map(old.a2));
           const at = map(old.land);
-          label(ctx, "改动前", at.x - n.x * 16, at.y - n.y * 16, palette, -n.x > 0.35 ? "left" : -n.x < -0.35 ? "right" : "center");
+          label(ctx, tr("改动前", "Before"), at.x - n.x * 16, at.y - n.y * 16, palette, -n.x > 0.35 ? "left" : -n.x < -0.35 ? "right" : "center");
         }
       }
 
@@ -472,10 +474,11 @@
             return { x, w, fits: x >= 6 && x + w <= view.width - 6 };
           };
           // one line when it fits beside the slide, otherwise two shorter lines
-          const one = place("沿 a₂ 方向滑到 x₁a₁");
-          const lines = one.fits ? ["沿 a₂ 方向滑到 x₁a₁"] : ["沿 a₂ 方向", "滑到 x₁a₁"];
-          const spot = one.fits ? one : place("滑到 x₁a₁");
-          const x = M().clamp(spot.x, 6, view.width - spot.w - 6);
+          const one = place(tr("沿 a₂ 方向滑到 x₁a₁", "Slide along a₂ to x₁a₁"));
+          const lines = one.fits ? [tr("沿 a₂ 方向滑到 x₁a₁", "Slide along a₂ to x₁a₁")] : [tr("沿 a₂ 方向", "Slide along a₂"), tr("滑到 x₁a₁", "to x₁a₁")];
+          const spot = one.fits ? one : place(tr("滑到 x₁a₁", "to x₁a₁"));
+          const maxWidth = Math.max(...lines.map((line) => ctx.measureText(line).width));
+          const x = M().clamp(spot.x, 6, view.width - maxWidth - 6);
           const y = M().clamp(mid.y + n.y * 14 - (lines.length - 1) * 7, 10, view.height - 30 - (lines.length - 1) * 14);
           ctx.restore();
           lines.forEach((text, i) => label(ctx, text, x, y + i * 14, palette, "left"));
@@ -511,7 +514,7 @@
             if (!best || score > best.score) best = { at, score, nx: sgn * normal.x };
           }
         }
-        if (best) label(ctx, "列空间", best.at.x, best.at.y, palette, best.nx < -0.3 ? "right" : best.nx > 0.3 ? "left" : "center");
+        if (best) label(ctx, tr("列空间", "Column space"), best.at.x, best.at.y, palette, best.nx < -0.3 ? "right" : best.nx > 0.3 ? "left" : "center");
       }
       {
         // b just past its tip, along its own direction
@@ -524,7 +527,7 @@
         const o = view.origin;
         [g.a1, g.a2, g.b, add(g.a1, g.a2)].forEach((p) => seg(o, map(p)));
         [map(g.a1), map(g.a2), target].forEach((p) => seg({ x: p.x + 4, y: p.y - 7 }, { x: p.x + 24, y: p.y - 7 }, 4));
-        seg({ x: 15, y: view.height - 16 }, { x: 15 + ctx.measureText("实线箭头为 b；虚线显示沿 a₂ 方向滑动").width * 1.15, y: view.height - 16 });
+        seg({ x: 15, y: view.height - 16 }, { x: 15 + ctx.measureText(slideCaption()).width * 1.15, y: view.height - 16 });
         drawLens(ctx, view, palette, g, states, samples);
       }
     }
@@ -546,36 +549,36 @@
       if (ex.D !== 0) {
         const x1 = ratio(ex.D1, ex.D).tex;
         const x2 = ratio(ex.D2, ex.D).tex;
-        const xs = (a, b) => `${tex(`x_1=${a}`)}，${tex(`x_2=${b}`)}`;
+        const xs = (a, b) => `${tex(`x_1=${a}`)}${tr("，", ", ")}${tex(`x_2=${b}`)}`;
         const old = ghost ? exact(ghost) : null;
-        const before = old && old.D !== 0 ? `（改动前：${xs(ratio(old.D1, old.D).tex, ratio(old.D2, old.D).tex)}）` : "";
-        const thin = `<strong>两列接近共线，${tex("D")} 很小但不为 0</strong>`;
+        const before = old && old.D !== 0 ? tr(`（改动前：${xs(ratio(old.D1, old.D).tex, ratio(old.D2, old.D).tex)}）`, ` (Before: ${xs(ratio(old.D1, old.D).tex, ratio(old.D2, old.D).tex)})`) : "";
+        const thin = tr(`<strong>两列接近共线，${tex("D")} 很小但不为 0</strong>`, `<strong>The columns are nearly parallel: ${tex("D")} is small but nonzero.</strong>`);
         if (ex.near) {
           // the size of the jump answers the prediction: x stays hidden until a prediction is picked
           solution.innerHTML = !picked()
-            ? `${thin}　${xs("?", "?")}。`
+            ? tr(`${thin}　${xs("?", "?")}。`, `${thin} ${xs("?", "?")}.`)
             : !revealed()
-              ? `${thin}　${xs(x1, x2)}${before}。`
-              : `<strong>唯一但敏感</strong>　${xs(x1, x2)}${before}。两列接近共线，${tex("D")} 很小，${tex("b")} 的微小变化会被 ${tex("D_i/D")} 放大。`;
+              ? tr(`${thin}　${xs(x1, x2)}${before}。`, `${thin} ${xs(x1, x2)}${before}.`)
+              : tr(`<strong>唯一但敏感</strong>　${xs(x1, x2)}${before}。两列接近共线，${tex("D")} 很小，${tex("b")} 的微小变化会被 ${tex("D_i/D")} 放大。`, `<strong>Unique but sensitive.</strong> ${xs(x1, x2)}${before}. With these nearly parallel columns, a small change in ${tex("b")} can cause a large change in the ratios ${tex("D_i/D")}.`);
           solution.className = "ch2-note is-zero";
         } else {
-          solution.innerHTML = `<strong>唯一解</strong>　${xs(x1, x2)}${before}。分子有向面积分别是原有向面积的 ${tex("x_1")}、${tex("x_2")} 倍。`;
+          solution.innerHTML = tr(`<strong>唯一解</strong>　${xs(x1, x2)}${before}。分子有向面积分别是原有向面积的 ${tex("x_1")}、${tex("x_2")} 倍。`, `<strong>Unique solution.</strong> ${xs(x1, x2)}${before}. The numerator areas are ${tex("x_1")} and ${tex("x_2")} times the original signed area, respectively.`);
           solution.className = "ch2-note is-positive";
         }
-        residual.innerHTML = `重构：${tex(`x_1a_1+x_2a_2=\\left(${ratio(t.b1, 10).tex},\\,${ratio(t.b2, 10).tex}\\right)^T`)}，正好回到 ${tex("b")}。`;
+        residual.innerHTML = tr(`重构：${tex(`x_1a_1+x_2a_2=\\left(${ratio(t.b1, 10).tex},\\,${ratio(t.b2, 10).tex}\\right)^T`)}，正好回到 ${tex("b")}。`, `Reconstruction: ${tex(`x_1a_1+x_2a_2=\\left(${ratio(t.b1, 10).tex},\\,${ratio(t.b2, 10).tex}\\right)^T`)} recovers ${tex("b")}, so the residual is zero.`);
         residual.className = "ch2-note is-positive";
-        proof.innerHTML = `${tex("D_1=\\det(b,a_2)=\\det(x_1a_1,a_2)=x_1D")}：把 ${tex("b")} 沿 ${tex("a_2")} 方向滑到 ${tex("x_1a_1")}，底边 ${tex("a_2")} 不动，高也不变，所以有向面积不变。`;
+        proof.innerHTML = tr(`${tex("D_1=\\det(b,a_2)=\\det(x_1a_1,a_2)=x_1D")}：把 ${tex("b")} 沿 ${tex("a_2")} 方向滑到 ${tex("x_1a_1")}，底边 ${tex("a_2")} 不动，高也不变，所以有向面积不变。`, `${tex("D_1=\\det(b,a_2)=\\det(x_1a_1,a_2)=x_1D")}. Slide ${tex("b")} parallel to ${tex("a_2")} until it reaches ${tex("x_1a_1")}. The base ${tex("a_2")} and the signed altitude stay fixed, so the signed area is unchanged.`);
       } else {
         const infinite = ex.kind === "infinite";
         solution.innerHTML = infinite
-          ? `<strong>${tex("D=0")} · 无穷多解</strong>　${tex("b")} 仍落在塌缩后的列空间中；克拉默公式没有非零分母，改用消元描述自由变量。`
-          : `<strong>${tex("D=0")} · 无解</strong>　${tex("b")} 不在列空间中；塌缩后的列向量无法合成 ${tex("b")}。`;
+          ? tr(`<strong>${tex("D=0")} · 无穷多解</strong>　${tex("b")} 仍落在塌缩后的列空间中；克拉默公式没有非零分母，改用消元描述自由变量。`, `<strong>${tex("D=0")} · Infinitely many solutions.</strong> The vector ${tex("b")} is in the column space. Cramer’s rule cannot divide by zero; use elimination to describe the free variables.`)
+          : tr(`<strong>${tex("D=0")} · 无解</strong>　${tex("b")} 不在列空间中；塌缩后的列向量无法合成 ${tex("b")}。`, `<strong>${tex("D=0")} · No solution.</strong> The vector ${tex("b")} is outside the column space. No linear combination of the columns gives ${tex("b")}.`);
         solution.className = infinite ? "ch2-note is-zero" : "ch2-note is-negative";
-        residual.innerHTML = infinite ? `列组合能够到达 ${tex("b")}，但表示不唯一。` : `任何列向量组合都无法到达 ${tex("b")}。`;
+        residual.innerHTML = infinite ? tr(`列组合能够到达 ${tex("b")}，但表示不唯一。`, `The columns span ${tex("b")}, but its representation is not unique.`) : tr(`任何列向量组合都无法到达 ${tex("b")}。`, `No linear combination of the columns gives ${tex("b")}.`);
         residual.className = infinite ? "ch2-note is-zero" : "ch2-note is-negative";
         proof.innerHTML = infinite
-          ? `两列压到同一条列空间直线上，${tex("b")} 也在线上：可以到达，但表示不唯一。`
-          : `两列压到同一条列空间直线上，${tex("b")} 却离开直线：任何列组合都无法到达。`;
+          ? tr(`两列压到同一条列空间直线上，${tex("b")} 也在线上：可以到达，但表示不唯一。`, `The column space has dimension less than two, and it contains ${tex("b")}. You can reach it, but the coefficients are not unique.`)
+          : tr(`两列压到同一条列空间直线上，${tex("b")} 却离开直线：任何列组合都无法到达。`, `The column space has dimension less than two, and ${tex("b")} lies outside it. No combination of the columns reaches it.`);
       }
 
       KEYS.forEach((key) => {
@@ -583,7 +586,7 @@
         root.querySelector(`[data-v="${key}"]`).textContent = ratio(t[key], 10).text;
       });
       nudge.disabled = !picked() || animating || t.b2 - 1 < -60;
-      if (!picked()) nudge.title = "先在上方猜一猜";
+      if (!picked()) nudge.title = tr("先在上方猜一猜", "Make a prediction above first");
       else nudge.removeAttribute("title");
       drawScene();
       M().pulseClass(root.querySelector("[data-d-card]"));
@@ -687,46 +690,46 @@
     formal(formal) {
       if (!formal) return;
       formal.innerHTML = formalShell(
-        "克拉默法则来自列线性",
-        `把 ${tex("b")} 放进第 ${tex("i")} 列后，沿这一列的线性展开会自动消去所有含重复列的项，只留下 ${tex("x_i\\det(A)")}。二维面积比给出同一结论的几何版本。`,
-        module("01", "替换列推导", `先写 ${tex("b")} 的列组合，再利用重复列为零。`, proofSteps([
-          `${tex("b=x_1a_1+\\cdots+x_na_n")}。`,
-          `在 ${tex("A_i")} 中把第 ${tex("i")} 列替换为 ${tex("b")}，并对该列使用分别线性。`,
-          `当 ${tex("b")} 的展开项使用 ${tex("a_j")}（${tex("j\\ne i")}）时，矩阵中出现两列 ${tex("a_j")}，行列式为 0。`,
-          `只剩 ${tex("\\det(A_i)=x_i\\det(A)")}；当 ${tex("\\det(A)\\ne0")} 时可除得公式。`,
+        tr("克拉默法则来自列线性", "Cramer’s rule follows from linearity in one column"),
+        tr(`把 ${tex("b")} 放进第 ${tex("i")} 列后，沿这一列的线性展开会自动消去所有含重复列的项，只留下 ${tex("x_i\\det(A)")}。二维面积比给出同一结论的几何版本。`, `Put ${tex("b")} in column ${tex("i")} and expand by linearity in that column. Terms with repeated columns vanish, leaving ${tex("x_i\\det(A)")}. In the plane, the same argument compares signed areas.`),
+        module("01", tr("替换列推导", "Proof by replacing one column"), tr(`先写 ${tex("b")} 的列组合，再利用重复列为零。`, `Write ${tex("b")} as a combination of the columns, then discard determinants with repeated columns.`), proofSteps([
+          tr(`${tex("b=x_1a_1+\\cdots+x_na_n")}。`, `${tex("b=x_1a_1+\\cdots+x_na_n")}.`),
+          tr(`在 ${tex("A_i")} 中把第 ${tex("i")} 列替换为 ${tex("b")}，并对该列使用分别线性。`, `Form ${tex("A_i")} by replacing column ${tex("i")} with ${tex("b")}, then use linearity in that column.`),
+          tr(`当 ${tex("b")} 的展开项使用 ${tex("a_j")}（${tex("j\\ne i")}）时，矩阵中出现两列 ${tex("a_j")}，行列式为 0。`, `When a term uses ${tex("a_j")} for ${tex("j\\ne i")}, it has two copies of column ${tex("a_j")}, so its determinant is zero.`),
+          tr(`只剩 ${tex("\\det(A_i)=x_i\\det(A)")}；当 ${tex("\\det(A)\\ne0")} 时可除得公式。`, `The surviving term gives ${tex("\\det(A_i)=x_i\\det(A)")}. Divide by the denominator if ${tex("\\det(A)\\ne0")}.`),
         ]) + `
-          <article class="ch2-def ch2-formula-block"><span class="kicker">公式</span><strong>${display("x_i=\\frac{\\det(A_i)}{\\det(A)}")}</strong><p>分母非零是公式成立与唯一解存在的共同条件。</p></article>
-        `) + module("02", `${tex("D=0")} 与接近 ${tex("D=0")} 是两种边界`, "一个决定解的类型，另一个提醒坐标对扰动敏感。", `
+          <article class="ch2-def ch2-formula-block"><span class="kicker">${tr("公式", "Formula")}</span><strong>${display("x_i=\\frac{\\det(A_i)}{\\det(A)}")}</strong><p>${tr("分母非零是公式成立与唯一解存在的共同条件。", "A nonzero denominator both permits division and guarantees a unique solution.")}</p></article>
+        `) + module("02", tr(`${tex("D=0")} 与接近 ${tex("D=0")} 是两种边界`, `Singular vs. nearly singular`), tr("一个决定解的类型，另一个提醒坐标对扰动敏感。", "Singularity changes the solution set. Near-parallel columns can make a unique solution sensitive to perturbations."), `
           <div class="ch2-card-grid">
-            <article class="ch2-card"><span class="kicker">${tex("D=0")} 且相容</span><h4>无穷多解</h4><p>${tex("b")} 落在塌缩后的列空间中，表示不唯一。</p></article>
-            <article class="ch2-card"><span class="kicker">${tex("D=0")} 且不相容</span><h4>无解</h4><p>${tex("b")} 离开列空间，任何列组合都无法到达它。</p></article>
-            <article class="ch2-card"><span class="kicker">${tex("D")} 很小但非零</span><h4>唯一但敏感</h4><p>两列接近共线，${tex("D_i/D")} 会放大输入中的微小变化。</p></article>
+            <article class="ch2-card"><span class="kicker">${tr(`${tex("D=0")} 且相容`, `${tex("D=0")}, consistent`)}</span><h4>${tr("无穷多解", "Infinitely many solutions")}</h4><p>${tr(`${tex("b")} 落在塌缩后的列空间中，表示不唯一。`, `${tex("b")} belongs to the column space, but its representation is not unique.`)}</p></article>
+            <article class="ch2-card"><span class="kicker">${tr(`${tex("D=0")} 且不相容`, `${tex("D=0")}, inconsistent`)}</span><h4>${tr("无解", "No solution")}</h4><p>${tr(`${tex("b")} 离开列空间，任何列组合都无法到达它。`, `${tex("b")} lies outside the column space. No column combination can recover it.`)}</p></article>
+            <article class="ch2-card"><span class="kicker">${tr(`${tex("D")} 很小但非零`, `${tex("D")} small but nonzero`)}</span><h4>${tr("唯一但敏感", "Unique but sensitive")}</h4><p>${tr(`两列接近共线，${tex("D_i/D")} 会放大输入中的微小变化。`, `When the columns are nearly parallel, small changes in the input can produce large changes in the ratios ${tex("D_i/D")}.`)}</p></article>
           </div>
         `) + misconception([
-          `替换的是第 ${tex("i")} 列，因为 ${tex("Ax")} 是列向量的线性组合。`,
-          `${tex("D=0")} 只说明克拉默公式不可用；无解与无穷多解需要继续判定。`,
-          `${tex("D")} 很小不等于 ${tex("D=0")}；理论上仍可能有唯一解，但数值会变得敏感。`,
+          tr(`替换的是第 ${tex("i")} 列，因为 ${tex("Ax")} 是列向量的线性组合。`, `Replace column ${tex("i")} because ${tex("Ax")} combines the columns of A.`),
+          tr(`${tex("D=0")} 只说明克拉默公式不可用；无解与无穷多解需要继续判定。`, `${tex("D=0")} rules out the ratio formula. To distinguish no solution from infinitely many over the reals, check whether b belongs to the column space.`),
+          tr(`${tex("D")} 很小不等于 ${tex("D=0")}；理论上仍可能有唯一解，但数值会变得敏感。`, `A small nonzero ${tex("D")} still gives a unique solution. Near-parallel columns can make that solution sensitive; a small determinant alone is not a scale-independent test for ill-conditioning.`),
         ]),
       );
     },
     interactive(root) {
       if (!root) return;
       root.innerHTML = `
-        <h2>交互实验</h2>
+        <h2>${tr("交互实验", "Interactive lab")}</h2>
         <div class="ch2-lab">
-          <div class="ch2-lab-head"><h3>Cramer 法则 · 列空间与面积比</h3></div>
+          <div class="ch2-lab-head"><h3>${tr("Cramer 法则 · 列空间与面积比", "Cramer’s rule: column space and signed area")}</h3></div>
           <div data-cramer-gate></div>
           <div class="ch2-cramer-layout">
             <div class="ch2-presets ch2-cramer-presets">
-              <button type="button" class="is-active" data-cramer-near>接近奇异</button>
-              <button type="button" data-cramer-ex>唯一解示例</button>
-              <button type="button" data-cramer-sing>${tex("D=0")} · 无穷多解</button>
-              <button type="button" data-cramer-none>${tex("D=0")} · 无解</button>
+              <button type="button" class="is-active" data-cramer-near>${tr("接近奇异", "Nearly singular")}</button>
+              <button type="button" data-cramer-ex>${tr("唯一解示例", "Unique solution")}</button>
+              <button type="button" data-cramer-sing>${tr(`${tex("D=0")} · 无穷多解`, `${tex("D=0")} · Infinitely many solutions`)}</button>
+              <button type="button" data-cramer-none>${tr(`${tex("D=0")} · 无解`, `${tex("D=0")} · No solution`)}</button>
             </div>
             <div class="ch2-cramer-main">
-              <div class="ch2-stage"><canvas data-cramer-canvas aria-label="克拉默法则列向量与常数向量画布"></canvas></div>
+              <div class="ch2-stage"><canvas data-cramer-canvas aria-label="${tr("克拉默法则列向量与常数向量画布", "Column vectors and right-hand-side vector for Cramer’s rule")}"></canvas></div>
               <div class="ch2-side">
-              <div class="ch2-presets ch2-cramer-act"><button type="button" class="is-primary" data-cramer-nudge>${tex("b_2")} 减小 1/10</button></div>
+              <div class="ch2-presets ch2-cramer-act"><button type="button" class="is-primary" data-cramer-nudge>${tr(`${tex("b_2")} 减小 1/10`, `Decrease ${tex("b_2")} by 1/10`)}</button></div>
               <div class="ch2-meter">
                 <div class="ch2-meter-card" data-d-card><strong>${tex("D")}</strong><span data-d></span></div>
                 <div class="ch2-meter-card"><strong>${tex("D_1")}</strong><span data-d1></span></div>
@@ -741,7 +744,7 @@
               <div data-residual class="ch2-note" aria-live="polite"></div>
             </div>
             <div class="ch2-cramer-controls">
-              <details class="ch2-tuning"><summary>调整 ${tex("a_1")}、${tex("a_2")} 与 ${tex("b")}</summary><div class="ch2-sliders">
+              <details class="ch2-tuning"><summary>${tr(`调整 ${tex("a_1")}、${tex("a_2")} 与 ${tex("b")}`, `Adjust ${tex("a_1")}, ${tex("a_2")}, and ${tex("b")}`)}</summary><div class="ch2-sliders">
                 ${["a11", "a12", "a21", "a22", "b1", "b2"].map((key) => `<label><span>${tex(key.replace(/(\d+)$/, "_{$1}"))}</span><input data-k="${key}" type="range" min="-6" max="6" step="0.1" aria-label="${key}" /><span data-v="${key}"></span></label>`).join("")}
               </div></details>
             </div>

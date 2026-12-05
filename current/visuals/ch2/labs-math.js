@@ -566,7 +566,7 @@
       ctx.fill();
       ctx.restore();
       // the label goes where it crosses nothing drawn: beside the arc first, then behind the origin
-      const label = det > 0 ? "逆时针 · det>0" : "顺时针 · det<0";
+      const label = det > 0 ? (window.LAI18n?.english ? "CCW · det > 0" : "逆时针 · det>0") : (window.LAI18n?.english ? "CW · det < 0" : "顺时针 · det<0");
       deferred.push((boxes) => {
         const w = measureLabel(ctx, label, 12, 650);
         const mid = t1 + turn / 2;
@@ -706,9 +706,9 @@
   const complementIndices = (n, selected) => Array.from({ length: n }, (_, index) => index).filter((index) => !selected.includes(index));
 
   function detStatus(det, tolerance = 1e-7) {
-    if (Math.abs(det) < tolerance) return { key: "zero", label: Math.abs(det) < EPS ? "维度塌缩" : "接近塌缩", cls: "is-zero" };
-    if (det > 0) return { key: "positive", label: "方向保持", cls: "is-positive" };
-    return { key: "negative", label: "方向翻转", cls: "is-negative" };
+    if (Math.abs(det) < tolerance) return { key: "zero", label: Math.abs(det) < EPS ? (window.LAI18n?.english ? "Collapsed" : "维度塌缩") : (window.LAI18n?.english ? "Nearly collapsed" : "接近塌缩"), cls: "is-zero" };
+    if (det > 0) return { key: "positive", label: (window.LAI18n?.english ? "Preserved" : "方向保持"), cls: "is-positive" };
+    return { key: "negative", label: (window.LAI18n?.english ? "Reversed" : "方向翻转"), cls: "is-negative" };
   }
 
   function classifySystem2(A, b) {

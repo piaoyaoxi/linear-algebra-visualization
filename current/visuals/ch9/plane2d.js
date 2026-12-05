@@ -61,12 +61,12 @@
     canvas.className = "ch9p-canvas";
     canvas.tabIndex = 0;
     canvas.setAttribute("role", "img");
-    canvas.setAttribute("aria-label", options.label || "平面图");
+    canvas.setAttribute("aria-label", options.label || (window.LAI18n?.english ? "Coordinate plane" : "平面图"));
     wrap.append(canvas);
     if (options.hint !== "") {
       const hint = document.createElement("div");
       hint.className = "ch9p-hint";
-      hint.textContent = options.hint || "拖动圆点改变向量";
+      hint.textContent = options.hint || (window.LAI18n?.english ? "Drag the handles to move the vectors" : "拖动圆点改变向量");
       wrap.append(hint);
     }
     host.append(wrap);
@@ -608,7 +608,7 @@
         keyed = h ? handles.filter((x) => !x.hidden?.()).indexOf(h) : -1;
         render();
       },
-      help: "方向键移动圆点，Enter 键换下一个圆点",
+      help: window.LAI18n?.english ? "Use the arrow keys to move a handle and Enter to select the next one." : "方向键移动圆点，Enter 键换下一个圆点",
     });
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
